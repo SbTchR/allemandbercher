@@ -21,7 +21,8 @@ function isActive(href: string) {
     <nav class="main-nav" aria-label="Navigation principale">
       {
         navigationItems.map((item) => (
-          <a class:list={{ active: isActive(item.href) }} href={withBase(item.href)}>
+          <a class:list={{ active: isActive(item.href) }} href={withBase(item.href)}
+            aria-current={currentPath === item.href ? 'page' : isActive(item.href) ? 'location' : undefined}>
             {item.label}
           </a>
         ))

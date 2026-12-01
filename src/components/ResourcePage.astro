@@ -29,7 +29,9 @@ import ListeningPractice from './ListeningPractice.astro';
 import TheoryPracticeSuite from './TheoryPracticeSuite.astro';
 import VerbPositionPracticeSuite from './VerbPositionPracticeSuite.astro';
 import WritingExerciseLab from './WritingExerciseLab.astro';
-import ChapterOnePractice from './ChapterOnePractice.astro';
+import ChapterPractice from './ChapterPractice.astro';
+import { chapterOnePractice } from '../data/chapter-practice/9h-k1';
+import { chapterTwoPractice } from '../data/chapter-practice/9h-k2';
 import { grammarTheoryPageSlugs, type GrammarTheoryPageSlug } from '../data/grammarTheory';
 import { lessonResources } from '../data/lessonResources';
 import { withBase } from '../lib/paths';
@@ -102,11 +104,16 @@ const theoryCategoryLabels = {
   general: 'Théorie générale',
 };
 const isExerciseChapter = entry.collection === 'exercices' && entry.data.pageType === 'chapitre';
-const hasChapterOnePractice =
-  entry.collection === 'exercices' && entry.data.level === '9H' && slug === 'kap-1-die-neue-schule';
+const chapterPractices = new Map([
+  ['9H/kap-1-die-neue-schule', chapterOnePractice],
+  ['9H/kap-2-meine-stadt', chapterTwoPractice],
+]);
+const chapterPractice = entry.collection === 'exercices'
+  ? chapterPractices.get(`${entry.data.level}/${slug}`)
+  : undefined;
 const hasChapterDashboard =
   isExerciseChapter &&
-  !hasChapterOnePractice &&
+  !chapterPractice &&
   (entry.data.communicationObjectives.length > 0 || entry.data.languageFocus.length > 0 || Boolean(entry.data.finalMission));
 
 ---
@@ -131,11 +138,11 @@ const hasChapterDashboard =
         <h1>{entry.data.title}</h1>
         {
           primaryAction ? (
-            <button class="quest-launch-button" type="button" data-open-resource-modal>
+            <button class="quest-launch-button" type="button" aria-haspopup="dialog" aria-controls="resource-modal" data-open-resource-modal>
               {primaryAction.label}
             </button>
           ) : (
-            entry.data.description && <p class="lead">{entry.data.description}</p>
+            !chapterPractice && entry.data.description && <p class="lead">{entry.data.description}</p>
           )
         }
       </div>
@@ -183,7 +190,7 @@ const hasChapterDashboard =
     }
 
     {isLearningPage && <LessonSupport />}
-    {hasChapterOnePractice ? <ChapterOnePractice /> : <div id={isLearningPage ? 'lesson' : undefined} class:list={['resource-layout', { 'resource-layout-wide': !hasAside }]}>
+    {chapterPractice ? <ChapterPractice parts={chapterPractice} /> : <div id={isLearningPage ? 'lesson' : undefined} class:list={['resource-layout', { 'resource-layout-wide': !hasAside }]}>
       <div class="prose">
         {
           entry.collection === 'theorie' ? (
@@ -272,10 +279,10 @@ const hasChapterDashboard =
 
     {
       primaryAction && (
-        <dialog class="resource-modal" data-resource-modal>
+        <dialog class="resource-modal" id="resource-modal" aria-labelledby="resource-modal-title" data-resource-modal>
           <div class="resource-modal-panel">
             <div class="resource-modal-header">
-              <h2>{primaryAction.title}</h2>
+              <h2 id="resource-modal-title">{primaryAction.title}</h2>
               <button class="resource-modal-close" type="button" data-close-resource-modal>
                 Fermer
               </button>

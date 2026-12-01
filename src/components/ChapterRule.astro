@@ -1,0 +1,164 @@
+---
+import type { ChapterRule } from '../data/chapter-practice/types';
+import { withBase } from '../lib/paths';
+
+type Props = { rule: ChapterRule; id: string };
+const { rule, id } = Astro.props;
+const examples = rule.examples ?? [];
+---
+
+<aside class="chapter-rule" aria-labelledby={id}>
+  <h3 id={id}>{rule.title}</h3>
+  <p>{rule.explanation}</p>
+
+  {rule.table && (
+    <table>
+      <caption>{rule.table.caption}</caption>
+      <thead><tr>{rule.table.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+      <tbody>
+        {rule.table.rows.map(([first, ...cells]) => (
+          <tr>
+            <th scope="row" lang="de">{typeof first === 'string' ? first : first.text}</th>
+            {cells.map((cell) => (
+              <td lang="de">
+                {typeof cell === 'string' ? cell : (
+                  <span class:list={['case-chip', cell.tone && `case-chip-${cell.tone}`]}>{cell.text}</span>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+
+  {examples.length > 0 && (
+    <div class="rule-examples" data-chapter-rule-examples>
+      {examples.length > 1 && (
+        <div class="example-picker" role="group" aria-label="Choisir un exemple" data-example-picker hidden>
+          {examples.map((example, index) => (
+            <button type="button" data-example-choice aria-controls={`${id}-exemple-${index}`}
+              aria-pressed={index === 0 ? 'true' : 'false'}>{example.label}</button>
+          ))}
+        </div>
+      )}
+      {examples.map((example, index) => (
+        <div class="example-panel" id={`${id}-exemple-${index}`} data-example-panel>
+          <dl>
+            {example.rows.map((row) => (
+              <div class="diagram-row">
+                <dt>{row.label}</dt>
+                <dd>
+                  {row.cells.map((cell) => (
+                    typeof cell === 'string' ? <span lang="de">{cell}</span> : (
+                      <span class:list={['case-chip', cell.tone && `case-chip-${cell.tone}`]}>
+                        {cell.label && <small>{cell.label}</small>}
+                        {cell.omit ? <del lang="de">{cell.text}</del> : <strong lang="de">{cell.text}</strong>}
+                      </span>
+                    )
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {example.note && <p class="example-note">{example.note}</p>}
+        </div>
+      ))}
+    </div>
+  )}
+
+  <ul aria-label="Théorie complète">
+    {rule.links.map((link) => <li><a href={withBase(link.href)}>{link.label}</a></li>)}
+  </ul>
+</aside>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-chapter-rule-examples]').forEach((examples) => {
+    const picker = examples.querySelector<HTMLElement>('[data-example-picker]');
+    if (!picker) return;
+    const choices = [...picker.querySelectorAll<HTMLButtonElement>('[data-example-choice]')];
+    const panels = [...examples.querySelectorAll<HTMLElement>('[data-example-panel]')];
+
+    function showExample(selected: number) {
+      choices.forEach((choice, index) => choice.setAttribute('aria-pressed', String(index === selected)));
+      panels.forEach((panel, index) => { panel.hidden = index !== selected; });
+    }
+
+    choices.forEach((choice, index) => choice.addEventListener('click', () => showExample(index)));
+    showExample(0);
+    picker.hidden = false;
+  });
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+
+  .chapter-rule {
+    padding: 14px 16px;
+    border-left: 4px solid var(--accent-2);
+    background: var(--bg);
+  }
+
+  .chapter-rule h3 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-size: clamp(1.14rem, 2.2vw, 1.5rem);
+    line-height: 1.2;
+  }
+
+  p { max-width: 76ch; margin: 0; }
+
+  table {
+    width: 100%;
+    max-width: 40rem;
+    margin-top: 12px;
+    border-collapse: collapse;
+    background: white;
+    text-align: left;
+  }
+
+  caption { padding-bottom: 4px; color: var(--muted); font-size: 0.9rem; font-weight: 750; text-align: left; }
+  th, td { padding: 6px 9px; border: 1px solid var(--border); vertical-align: middle; overflow-wrap: anywhere; }
+  thead th { background: var(--bg-top); }
+  tbody th { overflow-wrap: normal; }
+
+  .rule-examples { max-width: 55rem; margin-top: 11px; }
+  .example-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+  .example-picker button {
+    min-height: 44px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 750;
+    transition: background-color 150ms, border-color 150ms;
+  }
+
+  .example-picker button:hover { border-color: var(--accent); }
+  .example-picker button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: white; }
+
+  .example-panel { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: white; }
+  .example-panel + .example-panel:not([hidden]) { margin-top: 6px; }
+  .example-panel dl { margin: 0; }
+  .diagram-row { display: grid; grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr); align-items: center; gap: 6px 14px; }
+  .diagram-row + .diagram-row { margin-top: 8px; }
+  .diagram-row dt { color: var(--muted); font-size: 0.88rem; font-weight: 750; }
+  .diagram-row dd { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; }
+  .case-chip { display: inline-grid; gap: 2px; margin: 0; border-radius: 6px; padding: 5px 8px; animation: none; }
+  .case-chip small { font-size: 0.72rem; font-weight: 750; }
+  .case-chip-tail { background: var(--grammar-tail-soft); color: var(--grammar-tail); }
+  table .case-chip { border-width: 0; padding: 3px 5px; line-height: 1.3; }
+  .example-note { margin-top: 8px; font-size: 0.93rem; }
+  .chapter-rule ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 3px 0 0; padding: 0; list-style: none; }
+  .chapter-rule a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-weight: 700; text-underline-offset: 3px; }
+
+  @media (max-width: 520px) {
+    .diagram-row { grid-template-columns: 1fr; gap: 4px; }
+    th, td { padding: 4px; }
+    table { font-size: 0.86rem; }
+  }
+</style>

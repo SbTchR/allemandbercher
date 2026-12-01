@@ -5,12 +5,11 @@ import { withBase } from '../lib/paths';
 
 <Layout title="Accueil" description="Site de ressources d’allemand pour les élèves de Bercher.">
   <section class="hero home-hero">
-    <div>
-      <h1>Allemandbercher.ch</h1>
+    <div class="home-hero-copy">
+      <h1>Allemand<wbr />bercher<span>.ch</span></h1>
+      <p>Des ressources pour apprendre l’allemand, de la 9H à la 11H, tous niveaux confondus.</p>
     </div>
-    <aside class="hero-callout" aria-label="Phrase d'accroche">
-      <p>Une aide à l'apprentissage de l'allemand aux élèves de 9-11H tous niveaux confondus.</p>
-    </aside>
+    <div class="home-map" aria-hidden="true"></div>
   </section>
 
   <section class="content-band home-main-panel" aria-labelledby="home-routes-title">
@@ -21,14 +20,14 @@ import { withBase } from '../lib/paths';
 
     <div class="quest-grid">
       <a class="quest-card" href={withBase('/conseils/')}>
-        <span class="quest-rank">01</span>
+        <span class="quest-rank" aria-hidden="true">01</span>
         <span class="quest-title">Conseils</span>
         <span class="quest-copy">Trouve des conseils pour préparer les tests.</span>
         <span class="quest-action">Ouvrir la piste</span>
       </a>
 
       <a class="quest-card" href={withBase('/exercices/')}>
-        <span class="quest-rank">02</span>
+        <span class="quest-rank" aria-hidden="true">02</span>
         <span class="quest-title">Exercices</span>
         <span class="quest-copy">
           Exerce-toi en ligne avec des exercices interactifs auto-corrigés pour chaque chapitre vu en classe.
@@ -37,7 +36,7 @@ import { withBase } from '../lib/paths';
       </a>
 
       <a class="quest-card" href={withBase('/theorie/')}>
-        <span class="quest-rank">03</span>
+        <span class="quest-rank" aria-hidden="true">03</span>
         <span class="quest-title">Théorie</span>
         <span class="quest-copy">
           Revois la théorie de tous les thèmes de grammaire et entraine-toi grâce à des exercices de drill.
@@ -46,7 +45,7 @@ import { withBase } from '../lib/paths';
       </a>
 
       <a class="quest-card" href={withBase('/vocabulaire/')}>
-        <span class="quest-rank">04</span>
+        <span class="quest-rank" aria-hidden="true">04</span>
         <span class="quest-title">Vocabulaire</span>
         <span class="quest-copy">
           Apprends le vocabulaire à l'aide d'applications comme Quizlet et de conseils pour apprendre plus facilement.

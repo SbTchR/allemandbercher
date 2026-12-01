@@ -1,0 +1,644 @@
+---
+import type { ChapterPart } from '../data/chapter-practice/types';
+import { withBase } from '../lib/paths';
+import ChapterRule from './ChapterRule.astro';
+
+type Props = { parts: ChapterPart[] };
+const { parts } = Astro.props;
+---
+
+<div class="chapter-practice" data-chapter-practice>
+  <nav class="chapter-menu" aria-label="Progression dans le chapitre" data-chapter-menu>
+    <ol>
+      {parts.map((part) => (
+        <li>
+          <a href={`#${part.id}`} aria-controls={part.id}>
+            {part.menuLabel}
+            <span class="chapter-sr-only" data-complete-label hidden> · exercice réussi</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  {parts.map((part, index) => (
+    <section class="chapter-part" id={part.id} aria-labelledby={`${part.id}-title`} data-chapter-part>
+      <header class="chapter-part-intro">
+        <div>
+          <h2 id={`${part.id}-title`} tabindex="-1">
+            <span lang="de">{part.titleDe}</span>
+            <span class="chapter-title-fr">{part.titleFr}</span>
+          </h2>
+          <p class="chapter-objective">{part.objective}</p>
+          <ul class="chapter-references" aria-label="Exercices dans la méthode">
+            <li><strong>Kursbuch</strong> {part.kursbuch}</li>
+            <li><strong>Arbeitsbuch</strong> {part.arbeitsbuch}</li>
+          </ul>
+        </div>
+        <div class="chapter-illustration">
+          <img src={withBase(part.image)} alt="" width="460" height="460"
+            loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+      </header>
+
+      <div class="chapter-body">
+        {part.rule && <ChapterRule rule={part.rule} id={`${part.id}-rule`} />}
+
+        <form class="chapter-exercise" aria-labelledby={`${part.id}-exercise`} data-chapter-exercise>
+          <h3 id={`${part.id}-exercise`}>{part.exercise.title}</h3>
+          <p>{part.exercise.instruction}</p>
+          {part.exercise.context && (
+            <dl class="chapter-context" lang="de">
+              {part.exercise.context.map((row) => (
+                <div><dt>{row.label}</dt><dd>{row.text}</dd></div>
+              ))}
+            </dl>
+          )}
+          {part.exercise.map && (
+            <figure class="chapter-map">
+              <figcaption id={`${part.id}-map-title`}>
+                <strong>{part.exercise.map.name}</strong>
+                <span>{part.exercise.map.note}</span>
+              </figcaption>
+              <table aria-labelledby={`${part.id}-map-title`}>
+                <thead><tr><td></td>{part.exercise.map.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+                <tbody>
+                  {part.exercise.map.rows.map((row, rowIndex) => (
+                    <tr>
+                      <th scope="row">{rowIndex + 1}</th>
+                      {row.map((place) => <td lang="de">{place}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </figure>
+          )}
+          <ol class="chapter-items">
+            {part.exercise.items.map((item, itemIndex) => {
+              const itemId = `${part.id}-phrase-${itemIndex + 1}`;
+              const fragments = item.sentence.split('___');
+              return (
+                <li>
+                  <p class="chapter-cue" id={`${itemId}-cue`}>{item.cue}</p>
+                  <span class="chapter-sr-only" id={`${itemId}-sentence`} lang="de">{fragments.join('…')}</span>
+                  <p class="chapter-sentence" lang="de">
+                    {fragments.map((fragment, gapIndex) => (
+                      <>
+                        {fragment}
+                        {item.gaps[gapIndex] && (
+                          <span class:list={['chapter-gap', {
+                            'chapter-gap-long': [item.gaps[gapIndex].answer, ...(item.gaps[gapIndex].variants ?? [])]
+                              .some((answer) => answer.includes(' ') || answer.length > 12),
+                          }]}>
+                            <input
+                              type="text"
+                              autocomplete="off"
+                              autocapitalize="none"
+                              spellcheck="false"
+                              aria-label={`Phrase ${itemIndex + 1}, réponse ${gapIndex + 1}`}
+                              aria-describedby={`${itemId}-cue ${itemId}-sentence ${itemId}-indice-${gapIndex}`}
+                              data-answers={JSON.stringify([item.gaps[gapIndex].answer, ...(item.gaps[gapIndex].variants ?? [])])}
+                              data-hint={item.gaps[gapIndex].hint}
+                              data-feedback={`${itemId}-retour-${gapIndex}`}
+                              data-gap-number={item.gaps.length > 1 ? gapIndex + 1 : undefined}
+                              data-case-sensitive={item.gaps[gapIndex].caseSensitive || undefined}
+                            />
+                            <span class="chapter-gap-mark" aria-hidden="true" data-gap-mark></span>
+                          </span>
+                        )}
+                      </>
+                    ))}
+                  </p>
+                  {item.gaps.map((_, gapIndex) => (
+                    <div class="chapter-gap-review" id={`${itemId}-retour-${gapIndex}`} hidden>
+                      <p class="chapter-gap-feedback" id={`${itemId}-indice-${gapIndex}`} data-gap-feedback hidden></p>
+                      <button type="button" class="chapter-reveal" data-gap-reveal hidden aria-expanded="false"
+                        aria-controls={`${itemId}-corrige-${gapIndex}`}>
+                        <span data-reveal-label>Voir le corrigé</span>
+                        <span class="chapter-sr-only"> de la phrase {itemIndex + 1}, trou {gapIndex + 1}</span>
+                      </button>
+                      <p class="chapter-solution" id={`${itemId}-corrige-${gapIndex}`} data-gap-solution hidden>
+                        Réponse attendue <strong lang="de"></strong>
+                      </p>
+                    </div>
+                  ))}
+                </li>
+              );
+            })}
+          </ol>
+          <div class="chapter-exercise-actions">
+            <button type="submit" class="quest-launch-button">Vérifier</button>
+            <button type="reset" class="chapter-reset">Recommencer</button>
+          </div>
+          <output class="chapter-result" aria-live="polite"></output>
+        </form>
+
+        <nav class="chapter-part-nav" aria-label="Partie précédente ou suivante">
+          {parts[index - 1] && (
+            <a class="text-link" href={`#${parts[index - 1].id}`}
+              aria-label={`Partie précédente · ${parts[index - 1].menuLabel}`} data-chapter-jump="previous">
+              <span aria-hidden="true">←</span> {parts[index - 1].menuLabel}
+            </a>
+          )}
+          {parts[index + 1] && (
+            <a class="text-link" href={`#${parts[index + 1].id}`}
+              aria-label={`Partie suivante · ${parts[index + 1].menuLabel}`} data-chapter-jump="next">
+              {parts[index + 1].menuLabel} <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </nav>
+      </div>
+    </section>
+  ))}
+</div>
+
+<script>
+  const attemptsBeforeCorrection = 3;
+
+  function normalizeAnswer(value: string, caseSensitive: boolean) {
+    const normalized = value.normalize('NFC').trim().replace(/[.!?]+$/, '').trimEnd().replace(/\s+/g, ' ')
+      .replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue').replaceAll('ß', 'ss')
+      .replaceAll('Ä', 'Ae').replaceAll('Ö', 'Oe').replaceAll('Ü', 'Ue').replaceAll('ẞ', 'SS');
+    return caseSensitive ? normalized : normalized.toLowerCase();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-chapter-practice]').forEach((chapter) => {
+    const menu = chapter.querySelector<HTMLElement>('[data-chapter-menu]');
+    const links = Array.from(chapter.querySelectorAll<HTMLAnchorElement>('[data-chapter-menu] a'));
+    const parts = Array.from(chapter.querySelectorAll<HTMLElement>('[data-chapter-part]'));
+    const defaultPart = parts[0];
+    if (!defaultPart) return;
+
+    function showPart(id: string) {
+      const current = parts.find((part) => part.id === id) ?? defaultPart;
+      parts.forEach((part) => { part.hidden = part !== current; });
+      links.forEach((link) => {
+        if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+      return current;
+    }
+
+    showPart(location.hash.slice(1));
+    window.addEventListener('hashchange', () => showPart(location.hash.slice(1)));
+
+    chapter.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest<HTMLAnchorElement>('[data-chapter-menu] a, [data-chapter-jump]');
+      if (!link) return;
+
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      const part = showPart(link.hash.slice(1));
+      if (link.hasAttribute('data-chapter-jump')) menu?.scrollIntoView({ block: 'start' });
+      part.querySelector('h2')?.focus({ preventScroll: true });
+    });
+
+    parts.forEach((part, index) => {
+      const form = part.querySelector<HTMLFormElement>('[data-chapter-exercise]');
+      const result = form?.querySelector<HTMLOutputElement>('output');
+      const progressLink = links[index];
+      const done = progressLink?.querySelector<HTMLElement>('[data-complete-label]');
+      if (!form || !result || !progressLink || !done) return;
+
+      const gaps = Array.from(form.querySelectorAll<HTMLInputElement>('input[data-answers]'), (input) => {
+        const caseSensitive = input.hasAttribute('data-case-sensitive');
+        const answers = JSON.parse(input.dataset.answers ?? '[]') as string[];
+        const review = document.getElementById(input.dataset.feedback ?? '');
+        const reveal = review?.querySelector<HTMLButtonElement>('[data-gap-reveal]');
+        const solution = review?.querySelector<HTMLElement>('[data-gap-solution]');
+        return {
+          input,
+          caseSensitive,
+          accepted: answers.map((answer) => normalizeAnswer(answer, caseSensitive)),
+          expected: answers[0] ?? '',
+          hint: input.dataset.hint ?? '',
+          number: input.dataset.gapNumber,
+          attempts: new Set<string>(),
+          review,
+          feedback: review?.querySelector<HTMLElement>('[data-gap-feedback]'),
+          reveal,
+          revealLabel: reveal?.querySelector<HTMLElement>('[data-reveal-label]'),
+          solution,
+          solutionText: solution?.querySelector('strong'),
+          mark: input.parentElement?.querySelector<HTMLElement>('[data-gap-mark]'),
+        };
+      });
+
+      function setDone(complete: boolean) {
+        progressLink.classList.toggle('is-complete', complete);
+        if (done) done.hidden = !complete;
+      }
+
+      function showSolution(gap: typeof gaps[number], open: boolean) {
+        if (gap.solutionText) gap.solutionText.textContent = open ? gap.expected : '';
+        if (gap.solution) gap.solution.hidden = !open;
+        gap.reveal?.setAttribute('aria-expanded', String(open));
+        if (gap.revealLabel) gap.revealLabel.textContent = open ? 'Masquer le corrigé' : 'Voir le corrigé';
+      }
+
+      function updateGap(gap: typeof gaps[number], state: 'idle' | 'correct' | 'wrong') {
+        const correct = state === 'correct';
+        const wrong = state === 'wrong';
+        const unlocked = !correct && gap.attempts.size >= attemptsBeforeCorrection;
+
+        gap.input.classList.toggle('is-correct', correct);
+        gap.input.classList.toggle('is-wrong', wrong);
+        if (wrong) gap.input.setAttribute('aria-invalid', 'true');
+        else gap.input.removeAttribute('aria-invalid');
+        if (gap.mark) gap.mark.textContent = correct ? '✓' : wrong ? '×' : '';
+        if (gap.review) gap.review.hidden = !wrong && !unlocked;
+        if (gap.reveal) gap.reveal.hidden = !unlocked;
+        if (!unlocked) showSolution(gap, false);
+        if (gap.feedback) {
+          gap.feedback.hidden = !wrong;
+          if (wrong) {
+            const count = Math.min(gap.attempts.size, attemptsBeforeCorrection);
+            const prefix = gap.number ? `Trou ${gap.number} · ` : '';
+            gap.feedback.textContent = `${prefix}Essai ${count} sur ${attemptsBeforeCorrection}. ${gap.hint}`;
+          }
+        }
+      }
+
+      for (const gap of gaps) {
+        gap.input.addEventListener('input', () => {
+          updateGap(gap, 'idle');
+          result.textContent = '';
+          setDone(false);
+        });
+        gap.reveal?.addEventListener('click', () => {
+          if (gap.reveal?.hidden || !gap.solution) return;
+          showSolution(gap, gap.solution.hidden);
+        });
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        let correctCount = 0;
+        let emptyCount = 0;
+
+        for (const gap of gaps) {
+          const answer = normalizeAnswer(gap.input.value, gap.caseSensitive);
+          if (!answer) {
+            emptyCount += 1;
+            updateGap(gap, 'idle');
+          } else if (gap.accepted.includes(answer)) {
+            correctCount += 1;
+            updateGap(gap, 'correct');
+          } else {
+            gap.attempts.add(answer);
+            updateGap(gap, 'wrong');
+          }
+        }
+
+        const complete = correctCount === gaps.length;
+        setDone(complete);
+        const score = `${correctCount} / ${gaps.length} réponses correctes.`;
+        if (complete) result.textContent = 'Bravo, toutes les réponses sont correctes !';
+        else if (emptyCount === gaps.length) result.textContent = 'Saisis au moins une réponse avant de vérifier.';
+        else {
+          const advice = emptyCount ? 'Pense aux réponses manquantes.' : 'Relis les indices puis réessaie.';
+          const hasCorrection = gaps.some((gap) => gap.reveal && !gap.reveal.hidden);
+          const correction = hasCorrection ? ' Les boutons de corrigé apparaissent près des trous concernés.' : '';
+          result.textContent = `${score} ${advice}${correction}`;
+        }
+      });
+
+      form.addEventListener('reset', () => {
+        gaps.forEach((gap) => {
+          gap.attempts.clear();
+          updateGap(gap, 'idle');
+        });
+        result.textContent = '';
+        setDone(false);
+      });
+    });
+  });
+</script>
+
+<style>
+  .chapter-practice {
+    --answer-line: color-mix(in srgb, var(--muted) 80%, white);
+    --answer-success: #147056;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  [hidden] { display: none !important; }
+
+  .chapter-menu {
+    scroll-margin-top: 94px;
+  }
+
+  .chapter-menu ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 7px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel-strong);
+    list-style: none;
+  }
+
+  .chapter-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: var(--text);
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: background-color 150ms, border-color 150ms, transform 150ms;
+  }
+
+  .chapter-menu a:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .chapter-menu a[aria-current="step"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: white;
+    box-shadow: inset 0 -3px var(--accent-2);
+  }
+
+  .chapter-menu a:active { transform: translateY(1px); }
+
+  .chapter-menu a.is-complete::after {
+    content: '';
+    width: 6px;
+    height: 10px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+
+  .chapter-part {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    scroll-margin-top: 88px;
+  }
+
+  .chapter-part-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(136px, 25%);
+    align-items: center;
+    gap: clamp(8px, 2vw, 24px);
+    padding: clamp(16px, 2.5vw, 26px);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: linear-gradient(110deg, var(--ink), var(--text));
+    color: white;
+  }
+
+  .chapter-part-intro h2 {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.55rem, 3.6vw, 2.65rem);
+    overflow-wrap: break-word;
+  }
+
+  .chapter-part-intro h2:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 5px;
+  }
+
+  .chapter-title-fr {
+    display: block;
+    margin-top: 5px;
+    color: var(--accent-2);
+    font-size: clamp(0.94rem, 1.7vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .chapter-objective {
+    max-width: 57ch;
+    margin: 12px 0;
+    color: var(--bg-top);
+    line-height: 1.45;
+  }
+
+  .chapter-references {
+    display: grid;
+    gap: 2px;
+    width: fit-content;
+    margin: 0;
+    padding: 6px 11px;
+    border-left: 3px solid var(--accent-2);
+    border-radius: 0 6px 6px 0;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.83rem;
+    line-height: 1.4;
+    list-style: none;
+  }
+
+  .chapter-illustration {
+    display: grid;
+    justify-items: center;
+    background: radial-gradient(ellipse, rgba(255, 201, 40, 0.28), transparent 69%);
+  }
+
+  .chapter-illustration img {
+    display: block;
+    width: min(100%, 190px);
+    height: auto;
+    user-select: none;
+  }
+
+  .chapter-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: clamp(14px, 3vw, 28px);
+  }
+
+  .chapter-body h3 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-size: clamp(1.14rem, 2.2vw, 1.5rem);
+    line-height: 1.2;
+  }
+
+  .chapter-context {
+    display: grid;
+    gap: 1px;
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--bg);
+  }
+
+  .chapter-context > div {
+    display: grid;
+    grid-template-columns: minmax(100px, 13%) minmax(0, 1fr);
+    gap: 4px 10px;
+    padding: 3px 0;
+  }
+
+  .chapter-context dt { color: var(--ink); font-weight: 800; }
+  .chapter-context dd { margin: 0; }
+
+  .chapter-map { max-width: 36rem; margin: 0 0 18px; }
+  .chapter-map figcaption { line-height: 1.4; }
+  .chapter-map figcaption span { display: block; margin-top: 3px; color: var(--muted); font-size: 0.93rem; }
+  .chapter-map table { width: 100%; margin-top: 4px; border-spacing: 8px; text-align: center; }
+  .chapter-map th { color: var(--muted); font-size: 0.85rem; }
+  .chapter-map th[scope="row"] { width: 1rem; }
+  .chapter-map td[lang] {
+    position: relative;
+    padding: 8px 4px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-top);
+    color: var(--ink);
+    font-weight: 750;
+    line-height: 1.3;
+  }
+
+  .chapter-map td[lang]:not(:last-child)::after,
+  .chapter-map tbody tr:not(:last-child) td[lang]::before {
+    position: absolute;
+    background: var(--muted);
+    content: '';
+  }
+
+  .chapter-map td[lang]:not(:last-child)::after { top: 50%; left: calc(100% + 1px); width: 8px; height: 2px; }
+  .chapter-map tbody tr:not(:last-child) td[lang]::before { top: calc(100% + 1px); left: 50%; width: 2px; height: 8px; }
+
+  .chapter-items {
+    margin: 0 0 18px;
+    padding-left: 1.6rem;
+  }
+
+  .chapter-items li { padding: 12px 0; border-top: 1px solid var(--border); }
+  .chapter-items li::marker { color: var(--link); font-weight: 800; }
+  .chapter-cue { margin: 0 0 5px; color: var(--muted); font-size: 0.95rem; }
+  .chapter-sentence { margin: 0; color: var(--ink); font-weight: 700; line-height: 1.6; }
+
+  .chapter-gap {
+    position: relative;
+    display: inline-block;
+    width: min(100%, 8.5rem);
+    margin: 2px 0;
+    vertical-align: middle;
+  }
+
+  .chapter-gap-long { width: min(100%, 16rem); }
+
+  .chapter-gap input {
+    width: 100%;
+    min-height: 44px;
+    padding: 5px 28px 5px 9px;
+    border: 1px solid var(--answer-line);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .chapter-gap-mark {
+    position: absolute;
+    inset: 50% 10px auto auto;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .chapter-gap input.is-correct {
+    border-color: var(--answer-success);
+    background: color-mix(in srgb, var(--answer-success) 12%, white);
+  }
+
+  .chapter-gap input.is-correct + .chapter-gap-mark { color: var(--answer-success); }
+  .chapter-gap input.is-wrong { border-color: var(--link); background: var(--accent-soft); }
+  .chapter-gap input.is-wrong + .chapter-gap-mark { color: var(--link); }
+  .chapter-gap-feedback { margin: 5px 0 0; color: var(--link); font-size: 0.92rem; }
+  .chapter-gap-review { margin-top: 5px; }
+  .chapter-gap-review .chapter-gap-feedback { margin: 0 0 4px; }
+
+  .chapter-reveal {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--link);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 750;
+  }
+
+  .chapter-reveal:hover { border-color: var(--accent); }
+  .chapter-solution { margin: 6px 0 0; padding: 5px 10px; border-left: 3px solid var(--accent-2); background: var(--bg); }
+  .chapter-solution strong { margin-left: 4px; color: var(--ink); }
+
+  .chapter-exercise-actions, .chapter-part-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chapter-exercise-actions .quest-launch-button { width: auto; }
+
+  .chapter-reset {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--link);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+  }
+
+  .chapter-reset:hover { background: var(--accent-soft); }
+  .chapter-result { display: block; margin-top: 8px; font-weight: 800; }
+  .chapter-result:empty { display: none; }
+  .chapter-part-nav { padding-top: 14px; border-top: 1px solid var(--border); }
+  .chapter-part-nav a { min-height: 44px; gap: 8px; }
+  .chapter-part-nav a[data-chapter-jump="next"] { margin-left: auto; }
+
+  .chapter-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    .chapter-menu, .chapter-part { scroll-margin-top: 12px; }
+  }
+
+  @media (max-width: 520px) {
+    .chapter-menu ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .chapter-menu a { padding-inline: 4px; font-size: 0.84rem; }
+    .chapter-part-intro { grid-template-columns: minmax(0, 1fr) minmax(72px, 24%); }
+    .chapter-part-intro h2 { font-size: clamp(1.35rem, 5vw, 1.7rem); }
+    .chapter-objective { font-size: 0.95rem; }
+    .chapter-context > div { grid-template-columns: 1fr; gap: 0; }
+    .chapter-map td[lang] { font-size: 0.88rem; }
+  }
+
+  @media (max-width: 360px) {
+    .chapter-menu ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chapter-menu a:active { transform: none; }
+  }
+</style>

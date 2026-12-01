@@ -1,5 +1,7 @@
 # Structure des pages « Exercices » - 9H
 
+Les consignes actuelles de reconstruction et le suivi des chapitres se trouvent dans le [plan 9H–11H](./plan-exercices.md).
+
 Document de cadrage pour les futures pages d'exercices d'`allemandbercher`, construites en suivant la progression de **Geni@l Klick 9H**.
 
 ## 1. But du document
