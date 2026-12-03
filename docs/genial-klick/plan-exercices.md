@@ -81,6 +81,22 @@ Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 31–38. Le Wortschat
 
 Les sept illustrations de partie et la planche des trois situations de vœux ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/9h-k4/`. Le défi phrases d’origine reste accessible en haut de la page.
 
+## 9H K5 · Wir fahren weg!
+
+Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 45–52. Le Wortschatzheft `Voc 9H.pdf` donne le vocabulaire et les phrases-types aux p. 31–36, puis les entraînements aux p. 37–38. Le parcours reprend la carte mentale pour l’auberge et la stratégie du bilan p. 52 pour repérer les éléments qui changent dans une carte postale.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Wo liegt das? | Ex. 1 p. 45 | Ex. 1 p. 45 | Situer une ville avec `liegen` et un point cardinal. |
+| Wohin und womit? | Ex. 2 p. 46 | Ex. 3 p. 46 | Choisir le groupe de destination et le distinguer du moyen de transport. |
+| Eine Nacht in der Jugendherberge | Ex. 3–5 p. 47 | Ex. 4–5 p. 47 | Regrouper des informations et les réemployer pour réserver. |
+| Was möchten Sie, bitte? | Ex. 6–7 p. 48 | Ex. 6 et 7a–b p. 48, ex. 7c–d p. 49 | Associer un produit à son contenant et employer l’article et la formule de commande adaptés. |
+| Grüsse aus den Ferien! | Ex. 8–10 p. 49 | Ex. 8–9 p. 49 | Compléter une carte postale originale avec ses formules et les détails du séjour. |
+| Wohin und warum? | Ex. 11–12 p. 50 | Ex. 10 p. 50 et ex. 11 p. 51 | Relier une envie à une activité, choisir un lieu ou un camp et donner une raison. |
+| Einverstanden? | Ex. 13–15 p. 51 | Ex. 12–13 p. 51 | Compléter une discussion qui passe de la proposition à l’accord. |
+
+Les sept illustrations de partie et la planche de commande du snack ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/9h-k5/`. Le défi phrases d’origine est accessible depuis l’en-tête.
+
 ## Suivi
 
 | Chapitre | État |
@@ -89,7 +105,8 @@ Les sept illustrations de partie et la planche des trois situations de vœux ont
 | 9H K2 | Cinq blocs. Rappels et exercices enrichis sur les structures de phrase et les stratégies de lecture. 53 phrases. |
 | 9H K3 | Six blocs reconstruits à partir des trois supports. 64 phrases. |
 | 9H K4 | Sept blocs reconstruits à partir des trois supports. 72 phrases. |
-| 9H K5–K8, 10H K1–K8 et 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 9H K5 | Sept blocs reconstruits à partir des trois supports. 73 phrases. |
+| 9H K6–K8, 10H K1–K8 et 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
