@@ -1,6 +1,11 @@
+---
+interface Props { methodLabel?: string }
+const { methodLabel = 'Comprendre' } = Astro.props;
+---
 <nav class="lesson-shortcuts" aria-label="Dans cette fiche">
-  <a href="#lesson">Comprendre</a>
+  <a href="#lesson">{methodLabel}</a>
   <a href="#practice">M’entraîner</a>
+  <slot />
 </nav>
 <script>
   document.querySelectorAll<HTMLTableElement>('.learning-page .prose table').forEach(table => {

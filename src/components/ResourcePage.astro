@@ -23,12 +23,9 @@ import SyntaxQuestionsLesson from './SyntaxQuestionsLesson.astro';
 import SyntaxVerbPositionLesson from './SyntaxVerbPositionLesson.astro';
 import TheoryBox from './TheoryBox.astro';
 import TheoryObservation from './TheoryObservation.astro';
-import AdviceJourney from './AdviceJourney.astro';
 import LessonSupport from './LessonSupport.astro';
-import ListeningPractice from './ListeningPractice.astro';
 import TheoryPracticeSuite from './TheoryPracticeSuite.astro';
 import VerbPositionPracticeSuite from './VerbPositionPracticeSuite.astro';
-import WritingExerciseLab from './WritingExerciseLab.astro';
 import ChapterPractice from './ChapterPractice.astro';
 import { chapterOnePractice } from '../data/chapter-practice/9h-k1';
 import { chapterTwoPractice } from '../data/chapter-practice/9h-k2';
@@ -43,7 +40,7 @@ type Props = {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const isLearningPage = entry.collection === 'theorie' || entry.collection === 'conseils';
+const isLearningPage = entry.collection === 'theorie';
 const hasObjectives = entry.data.objectives.length > 0;
 const hasAside = entry.data.externalLinks.length > 0;
 const primaryAction = entry.data.primaryAction;
@@ -87,7 +84,6 @@ const customAdvancedConjugationSlug =
   advancedConjugationSlugs.includes(slug as AdvancedConjugationSlug)
     ? (slug as AdvancedConjugationSlug)
     : undefined;
-const hasWritingExerciseLab = entry.collection === 'conseils' && slug === 'expression-ecrite';
 const extraResources = entry.collection === 'theorie' ? lessonResources[`${entry.data.category}/${slug}`] ?? [] : [];
 const hasHeaderCallout = hasObjectives;
 const hasDedicatedTheoryPractice =
@@ -235,8 +231,6 @@ const hasChapterDashboard =
                 )
               }
             </TheoryBox>
-          ) : entry.collection === 'conseils' ? (
-            <AdviceJourney><Content /></AdviceJourney>
           ) : (
             <Content />
           )
@@ -261,15 +255,12 @@ const hasChapterDashboard =
     {hasModalSentenceLesson && <ModalSentencePracticeSuite />}
     {hasPerfectSentenceLesson && <PerfectSentencePracticeSuite />}
     {customGrammarSlug === 'les-cas-theorie-de-base' && <CasesPracticeSuite />}
-    {hasWritingExerciseLab && <WritingExerciseLab />}
     {
       entry.collection === 'theorie' && slug && !hasDedicatedTheoryPractice && (
         <TheoryPracticeSuite category={entry.data.category} slug={slug} />
       )
     }
 
-    {entry.collection === 'conseils' && slug === 'comprehension-orale' && <ListeningPractice />}
-    {entry.collection === 'conseils' && slug && <TheoryPracticeSuite category="conseils" slug={slug} />}
     </div>
     {extraResources.length > 0 && <section class="content-band">
       <h2>D’autres exercices pour continuer</h2>

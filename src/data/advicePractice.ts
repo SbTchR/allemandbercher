@@ -13,7 +13,7 @@ export const advicePracticePages: Record<string, TheoryPracticePage> = {
     ]},
   },
   'conseils/comprehension-orale': {
-    title: 'Prépare ton écoute', intro: 'Choisis une stratégie, puis écoute le court message ci-dessus.', level:'Révision',
+    title: 'Prépare ton écoute', intro: 'Choisis la stratégie qui correspond à chaque situation.', level:'Révision',
     choices: {title:'Écouter avec une mission',intro:'Repère ce que la consigne demande.',items:[
       {prompt:'Tu dois trouver l’heure du rendez-vous.',sentence:'À quoi vas-tu faire attention ?',choices:['Aux nombres et aux heures','À chaque mot inconnu','À la grammaire de toutes les phrases'],answer:'Aux nombres et aux heures',hint:'Tu cherches une information précise.',feedback:'C’est une écoute sélective : concentre-toi sur les horaires.'},
       {prompt:'Tu ne comprends pas un mot.',sentence:'L’enregistrement continue. Que fais-tu ?',choices:['Je continue à écouter','Je reste bloqué sur ce mot','Je laisse toutes les réponses vides'],answer:'Je continue à écouter',hint:'Les informations suivantes peuvent t’aider.',feedback:'Continue. Utilise le contexte et vérifie à la deuxième écoute.'},

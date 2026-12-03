@@ -1,6 +1,7 @@
 ---
 title: "Compréhension écrite"
-description: "Apprends à anticiper le contenu d’un texte, repérer les informations utiles et déjouer les principaux pièges de lecture en allemand."
+germanTitle: "Lesen"
+description: "Trouve les indices qui répondent à la question posée."
 section: "conseils"
 category: "general"
 sourceUrl: "https://www.allemandbercher.ch/conseils/compr%C3%A9hension-%C3%A9crite"
@@ -13,139 +14,34 @@ migrationNotes:
   - "Les tableaux de suffixes, de pronoms réfléchis et de nuances ont été reconstruits en HTML modifiable."
 ---
 
-<section class="advice-dashboard" aria-label="Méthode de compréhension écrite">
-<article>
-<strong>Avant</strong>
-<p>Observer le titre, les consignes et les images pour anticiper le thème.</p>
-</article>
-<article>
-<strong>Pendant</strong>
-<p>Lire les questions, chercher les indices utiles et laisser de côté le reste.</p>
-</article>
-<article>
-<strong>Après</strong>
-<p>Vérifier les pièges: négation, nuances, pronoms, verbes et distracteurs.</p>
-</article>
-</section><section data-advice-step="Préparer">
-<h2>Préparer</h2>
-<section class="advice-reading-section">
-<h3>Observer le contexte</h3>
-<div class="lesson-card-content">
-<p>Des mots inconnus ? Commence par les indices autour du texte.</p>
-<ul class="advice-checklist">
-<li>Lis le titre de l’exercice et les consignes.</li>
-<li>Observe les images et les informations autour du texte.</li>
-<li>Demande-toi de quoi le texte pourrait parler.</li>
-<li>Fais déjà des liens avec le vocabulaire que tu connais.</li>
-</ul>
+<section id="preparer" data-advice-step="Orienter ma lecture">
+<h2>Lis la question avant le texte</h2>
+<p>Observe le titre, les images et la consigne. <strong>Que cherches-tu ?</strong> La question détermine les mots auxquels tu vas prêter attention.</p>
+<div class="worked-example" data-advice-choices data-source-image-replacement="stratégies de lecture">
+<h3>Une annonce, trois façons de la lire</h3>
+<p class="example-line" lang="de">Am Freitag <mark data-example-cue="theme">spielt unsere Band</mark> <mark data-example-cue="lieu">im Park</mark>. <mark data-example-cue="prix">Der Eintritt ist frei.</mark></p>
+<div data-example-option="theme"><h4>Le thème</h4><p><strong>De quoi parle l’annonce ?</strong> <em lang="de">Unsere Band</em> et <em lang="de">spielt</em> te mettent sur la piste d’un concert. C’est une lecture globale.</p></div>
+<div data-example-option="lieu"><h4>Une information</h4><p><strong>Où a lieu le concert ?</strong> Cherche un lieu. <em lang="de">Im Park</em> suffit pour répondre. C’est une lecture sélective.</p></div>
+<div data-example-option="prix"><h4>Le sens précis</h4><p><strong>Faut-il payer pour entrer ?</strong> Lis la deuxième phrase en entier. <em lang="de">Der Eintritt ist frei</em> signifie que l’entrée est gratuite. C’est une lecture détaillée.</p></div>
 </div>
+<p>À toi d’essayer avec ton texte. Surligne seulement les mots qui t’aident à répondre.</p>
 </section>
-<section class="advice-reading-section">
-<h3>Repérer le type d'exercice</h3>
-<div class="lesson-card-content">
-<p>Demande-toi ce que tu devras faire avant de lire le texte. Cela peut te faire gagner du temps car tu n’as pas toujours besoin de tout comprendre.</p>
-<div class="advice-table-wrap">
-<table class="quest-table advice-table" data-source-image-replacement="stratégies de lecture">
-<thead>
-<tr>
-<th>Type</th>
-<th>Objectif</th>
-<th>Stratégie</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>Compréhension globale</th>
-<td>Comprendre le thème général ou repérer un avis positif/négatif.</td>
-<td>Focalise-toi sur les mots-clés et les mots qui expriment la nuance: <strong>nicht</strong>, <strong>kein</strong>, <strong>nur</strong>, <strong>auch</strong>.</td>
-</tr>
-<tr>
-<th>Compréhension sélective</th>
-<td>Répondre à des QCM, des vrai-faux ou chercher une information précise.</td>
-<td>Repère les mots-clés dans les questions, puis cherche des synonymes, contraires ou mots du même champ lexical dans le texte.</td>
-</tr>
-<tr>
-<th>Compréhension détaillée</th>
-<td>Répondre à des questions ouvertes ou comprendre une phrase précisément.</td>
-<td>Repère où se trouve la réponse, puis cherche à comprendre la phrase entière avant de répondre.</td>
-</tr>
-</tbody>
-</table>
+
+<section id="indices" data-advice-step="Trouver les indices">
+<h2>Appuie-toi sur ce que tu reconnais</h2>
+<p>À la première lecture, repère le sujet de chaque paragraphe. Cherche ensuite <strong>qui fait quoi, où et quand</strong> dans le passage qui t’intéresse.</p>
+<div class="worked-example"><h3>Un mot composé inconnu</h3>
+<p class="example-line" lang="de">Mein Brieffreund wohnt in Bern.</p>
+<details><summary>Décomposer « Brieffreund »</summary>
+<p><em lang="de">Der Brief</em> signifie « la lettre » et <em lang="de">der Freund</em>, « l’ami ». Un <em lang="de">Brieffreund</em> est donc un correspondant.</p></details>
 </div>
-</div>
-</section>
-<section class="advice-reading-section">
-<h3>Se focaliser sur ce que tu comprends</h3>
-<div class="lesson-card-content">
-<p>Tu n’as pas besoin de tout traduire pour répondre aux questions.</p>
-<div class="mini-note">
-<strong>Mission rapide</strong>
-<p>Lis d’abord les questions, puis surligne seulement les mots qui peuvent aider à y répondre.</p>
-</div>
-</div>
-</section>
-</section><section data-advice-step="Trouver les indices">
-<h2>Trouver les indices</h2>
-<section class="advice-reading-section">
-<h3>Décortiquer le texte</h3>
-<div class="lesson-card-content">
-<p>Lors de la première lecture, repère les différentes parties du texte et le thème de chacune afin de savoir où chercher les informations par la suite.</p>
-<p>Les infos principales comme <strong>qui</strong>, <strong>quand</strong>, <strong>quoi</strong> et <strong>où</strong> se trouvent généralement dans l’introduction.</p>
-<p>Les mots de temps indiquent l’ordre des événements :</p>
-<div class="word-map">
-<span><strong>zuerst</strong> d’abord</span>
-<span><strong>in den Ferien</strong> pendant les vacances</span>
-<span><strong>am Morgen</strong> le matin</span>
-<span><strong>drei Tage später</strong> trois jours plus tard</span>
-<span><strong>dann</strong> ensuite</span>
-<span><strong>zum Schluss</strong> pour finir</span>
-</div>
-</div>
-</section>
-<section class="advice-reading-section">
-<h3>Repérer les distracteurs</h3>
-<div class="lesson-card-content">
-<p>Repère les petits pièges qui peuvent t’induire en erreur.</p>
-<div class="advice-grid two-columns">
-<article>
-<strong>Compréhension globale</strong>
-<p>Si plusieurs textes ou titres évoquent le même thème, concentre-toi sur ce qui les différencie. Il faut souvent faire appel à l’implicite.</p>
-<p><em>Exemple:</em> Paul aimerait faire du ski mais n’a pas beaucoup d’argent. Une annonce à 200.- la semaine peut donc être la bonne piste.</p>
-</article>
-<article>
-<strong>Compréhension sélective ou détaillée</strong>
-<p>Quand tu penses avoir trouvé la réponse dans le texte, vérifie si l’information n’est pas nuancée ou contredite avant ou après.</p>
-</article>
-</div>
-</div>
-</section>
-<section class="advice-reading-section">
-<h3>Déduire le sens de certains mots</h3>
-<div class="lesson-card-content">
-<p>Focalise-toi sur les mots que tu comprends dans une phrase et observe sa structure. Traduis la phrase dans ta tête en laissant les mots inconnus en allemand.</p>
-<blockquote>Die Mutter muss ständig auf die Kinder aufpassen.<br />La maman doit <strong>ständig aufpassen</strong> sur les enfants.</blockquote>
-<p>Si tu n’arrives pas à déduire le sens de la phrase en elle-même, observe les phrases juste avant et juste après.</p>
-<div class="advice-grid three-columns">
-<article>
-<strong>Noms de lieux ou de personnes</strong>
-<p>Ils sont souvent précédés d’une préposition: <strong>in</strong>, <strong>zu</strong>, <strong>nach</strong>.</p>
-</article>
-<article>
-<strong>Mots composés</strong>
-<p>Décortique les mots: <strong>der Brieffreund</strong> = Brief (lettre) + Freund (ami), donc « le correspondant ».</p>
-<p>Autre exemple: <strong>die Studiengebühren</strong> = Studien (études) + Gebühren (mot inconnu). Tu peux déjà comprendre qu’il s’agit des « Gebühren d’études » et affiner le sens grâce au contexte.</p>
-</article>
-<article>
-<strong>Mots répétés</strong>
-<p>Si un mot apparaît plusieurs fois, le contexte peut t’aider à le deviner.</p>
-</article>
-</div>
-<div class="mini-note">
-<strong>Indice important</strong>
-<p>Identifie le type du mot : nom, verbe, adjectif, adverbe, préposition ou déterminant. Un nom commence par une majuscule ; un suffixe peut aider.</p>
-</div>
-<div class="advice-table-wrap">
-<table class="quest-table advice-table compact-advice-table" data-source-image-replacement="suffixes des noms">
+<details class="reference"><summary>Si une partie de la phrase m’échappe</summary>
+<p>Garde les mots reconnus et reviens au passage inconnu. Dans <em lang="de">Die Mutter muss ständig auf die Kinder aufpassen</em>, tu reconnais peut-être déjà la mère et les enfants. Les phrases voisines peuvent t’aider à retrouver l’idée de « surveiller ».</p>
+<p>Une préposition comme <em lang="de">in</em> ou <em lang="de">nach</em> peut annoncer un lieu. Pour un mot répété, compare ses emplois. Dans <em lang="de">Studiengebühren</em>, la première partie indique un lien avec les études.</p>
+</details>
+<details class="reference"><summary>Reconnaître un nom grâce à sa terminaison</summary>
+<p>Demande-toi si le mot inconnu est un nom, un verbe ou un adjectif. La majuscule et des suffixes comme <em lang="de">-heit</em>, <em lang="de">-keit</em> ou <em lang="de">-ung</em> aident à repérer un nom. On rencontre aussi <em lang="de">-tion</em>, <em lang="de">-nis</em> et <em lang="de">-chen</em>.</p>
+<table class="reference-table" data-source-image-replacement="suffixes des noms">
 <thead>
 <tr>
 <th scope="col">Suffixe</th>
@@ -161,66 +57,37 @@ migrationNotes:
 <tr><th scope="row">-er / -erin</th><td>Ces terminaisons désignent souvent des personnes.</td><td><strong>der Lehrer, die Lehrerin, der Verkäufer, die Wissenschaftlerin</strong>...</td></tr>
 </tbody>
 </table>
+</details>
+<details class="reference"><summary>Suivre l’ordre des événements</summary>
+<div class="word-list">
+<span><strong>zuerst</strong> d’abord</span>
+<span><strong>in den Ferien</strong> pendant les vacances</span>
+<span><strong>am Morgen</strong> le matin</span>
+<span><strong>drei Tage später</strong> trois jours plus tard</span>
+<span><strong>dann</strong> ensuite</span>
+<span><strong>zum Schluss</strong> pour finir</span>
 </div>
-<div class="mini-note">
-<strong>En complément</strong>
-<p>D’autres terminaisons peuvent aussi signaler un nom: <strong>-tion</strong>, <strong>-nis</strong> et <strong>-chen</strong>.</p>
-</div>
-</div>
+</details>
 </section>
-</section><section data-advice-step="Décoder la phrase">
-<h2>Décoder la phrase</h2>
-<section class="advice-reading-section">
-<h3>Observer la structure d’une phrase</h3>
-<div class="lesson-card-content">
-<p>Pour comprendre une phrase, demande-toi: <strong>qui fait quoi ?</strong> Retrouve le sujet, le verbe et les compléments de verbe, puis remets-les dans l’ordre dans ta tête.</p>
-<div class="advice-table-wrap">
-<table class="quest-table advice-table" data-source-image-replacement="verbes à particule séparable">
-<thead>
-<tr>
-<th>Difficulté</th>
-<th>Ce qu’il faut chercher</th>
-<th>Exemple</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>Inversion sujet-verbe</th>
-<td>La phrase commence parfois par le complément.</td>
-<td><strong>Am Montag</strong> gehe ich in die Schule.</td>
-</tr>
-<tr>
-<th>Verbe à la fin</th>
-<td>Subordonnée, passé composé ou verbe de modalité.</td>
-<td>
-<strong>Subordonnée:</strong> Ich denke, dass ich heute nicht in die Schule <strong>komme</strong>.<br />
-<strong>Passé composé:</strong> Ich bin gestern nicht in die Schule <strong>gekommen</strong>.<br />
-<strong>Modalité:</strong> Ich muss morgen unbedingt in die Schule <strong>gehen</strong>.
-</td>
-</tr>
-<tr>
-<th>Infinitif à retrouver</th>
-<td>Un participe passé cache souvent l’infinitif.</td>
-<td>gegangen → gehen / gewesen → sein</td>
-</tr>
-</tbody>
-</table>
+
+<section id="decoder" data-advice-step="Décoder la phrase">
+<h2>Retrouve le verbe en entier</h2>
+<p>Repère le sujet et le verbe conjugué. Regarde aussi la fin de la proposition. Une particule, un infinitif ou un participe peut y préciser toute l’action.</p>
+<div class="worked-example" data-source-image-replacement="verbes à particule séparable"><h3>Que fait le groupe ?</h3>
+<p class="example-line" lang="de">Um acht Uhr hört die Band auf.</p>
+<details><summary>Retrouver les deux parties du verbe</summary>
+<p lang="de">Die Band <strong class="verb-part">hört</strong> um acht Uhr <strong class="verb-part">auf</strong>.</p>
+<p>Le verbe est <em lang="de">aufhören</em>, « s’arrêter ». Le groupe s’arrête à huit heures. Seul, <em lang="de">hören</em> veut dire « entendre ».</p></details>
 </div>
-</div>
-</section>
-<section class="advice-reading-section">
-<h3>Repérer les verbes à particule séparable</h3>
-<div class="lesson-card-content">
-<p>Un verbe à particule n’a pas le même sens que le verbe de base. Pense que la particule est souvent à la fin de la phrase.</p>
-<div class="advice-example-line"><span>hören</span><strong>entendre</strong><span>aufhören</span><strong>s’arrêter</strong></div>
-</div>
-</section>
-<section class="advice-reading-section">
-<h3>Repérer les verbes pronominaux</h3>
-<div class="lesson-card-content">
-<p>Tu ne peux comprendre les verbes comme <strong>sich freuen</strong> que si tu repères le pronom réfléchi.</p>
-<div class="advice-table-wrap">
-<table class="quest-table advice-table compact-advice-table" data-source-image-replacement="verbes réfléchis">
+<details class="reference"><summary>Où chercher le sujet et le verbe ?</summary>
+<ul><li>Après un groupe de temps, le sujet peut suivre le verbe. <span lang="de">Am Montag <strong>gehe ich</strong> in die Schule.</span></li>
+<li>Dans une subordonnée avec <em lang="de">dass</em>, cherche le verbe à la fin. <span lang="de">Ich denke, dass ich heute nicht <strong>komme</strong>.</span></li>
+<li>Un participe ou un infinitif complète le verbe conjugué. <span lang="de">Ich <strong>bin</strong> gestern <strong>gekommen</strong>. Ich <strong>muss</strong> jetzt <strong>gehen</strong>.</span> Pour le dictionnaire, retrouve l’infinitif (<em lang="de">gegangen → gehen, gewesen → sein</em>).</li></ul>
+</details>
+<details class="reference"><summary>Que remplace le pronom ?</summary>
+<p>Cherche le nom cité juste avant. Dans <span lang="de">Ich habe die Schüler gesehen, <strong>die</strong> nicht in die Schule gekommen sind</span>, le pronom relatif <em lang="de">die</em> reprend <em lang="de">die Schüler</em>.</p>
+<p>Un pronom peut aussi faire partie du verbe. Dans <span lang="de">Ich freue <strong>mich</strong> auf die Ferien</span>, <em lang="de">mich</em> va avec <em lang="de">sich freuen</em> (« se réjouir »).</p>
+<table class="reference-table" data-source-image-replacement="verbes réfléchis">
 <thead>
 <tr>
 <th scope="col">Sujet</th>
@@ -235,38 +102,20 @@ migrationNotes:
 <tr><td>er / sie / es</td><td>sich</td><td>sie / Sie</td><td>sich</td></tr>
 </tbody>
 </table>
-</div>
-<p><strong>Application:</strong></p>
-<div class="sentence-diagram">
-<span>Ich</span>
-<span>freue</span>
-<span>mich</span>
-<span>auf die Ferien.</span>
-</div>
-<p><strong>mich</strong> indique que le verbe est pronominal: <em>je me réjouis des vacances</em>.</p>
-</div>
+</details>
 </section>
-<section class="advice-reading-section">
-<h3>Comprendre les pronoms</h3>
-<div class="lesson-card-content">
-<p>Quand il y a un pronom dans la phrase, demande-toi qui ou quoi il remplace. Il peut s’agir d’une personne ou d’un groupe nominal cité précédemment dans le texte.</p>
-</div>
-</section>
-<section class="advice-reading-section">
-<h3>Comprendre les phrases relatives</h3>
-<div class="lesson-card-content">
-<p>Quand un mot comme <strong>der</strong>, <strong>die</strong>, <strong>das</strong> ou <strong>den</strong> n’est pas suivi d’un nom, il s’agit souvent d’un pronom relatif qu’on traduit par <strong>qui</strong> ou <strong>que</strong>.</p>
-<blockquote>Ich habe die Schüler gesehen, <strong>die</strong> nicht in die Schule gekommen sind.</blockquote>
-</div>
-</section>
-</section><section data-advice-step="Comprendre les nuances">
-<h2>Comprendre les nuances</h2>
-<section class="advice-reading-section">
-<h3>Comprendre la nuance</h3>
-<div class="lesson-card-content">
-<p>Tu dois connaître les mots qui expriment la négation et la nuance, car ils changent souvent le sens de la phrase.</p>
-<div class="advice-table-wrap">
-<table class="quest-table advice-table compact-advice-table" data-source-image-replacement="nombres et quantités">
+
+<section id="nuances" data-advice-step="Vérifier les nuances">
+<h2>Vérifie le petit mot qui change le sens</h2>
+<p>Quand tu trouves un mot-clé, lis aussi ce qui l’entoure. Une négation, une quantité ou une obligation peut changer ta réponse.</p>
+<div class="worked-example"><h3>Est-ce que Lina va au cinéma ?</h3>
+<p class="example-line" lang="de">Lina möchte ins Kino gehen, aber sie muss lernen.</p>
+<details><summary>Vérifier mon interprétation</summary>
+<p><em lang="de">Möchte</em> exprime son souhait. Après <em lang="de">aber</em>, <em lang="de">muss</em> indique son obligation. Lina aimerait aller au cinéma, mais elle doit étudier.</p>
+</details></div>
+<details class="reference"><summary>Retrouver les mots de nuance et de négation</summary>
+<p><em lang="de">Kein</em> accompagne un nom, <em lang="de">nur</em> limite une information, <em lang="de">auch</em> en ajoute une et <em lang="de">noch</em> indique souvent que la situation continue.</p>
+<table class="reference-table" data-source-image-replacement="nombres et quantités">
 <thead>
 <tr>
 <th scope="col">Mot</th>
@@ -290,13 +139,9 @@ migrationNotes:
 <tr><td>vielleicht</td><td>peut-être</td><td>wieder</td><td>de nouveau</td></tr>
 </tbody>
 </table>
-</div>
-<div class="mini-note">
-<strong>Conseil de lecture</strong>
-<p><strong>kein(e)</strong> accompagne un nom, <strong>nur</strong> limite une information, <strong>auch</strong> en ajoute une et <strong>noch</strong> indique souvent qu’une situation continue.</p>
-</div>
-<p>Les verbes de modalité sont aussi importants, car s’ils sont confondus, tu peux comprendre l’inverse de ce qui est écrit.</p>
-<div class="modal-grid">
+</details>
+<details class="reference"><summary>Distinguer les verbes de modalité</summary>
+<div class="word-list">
 <span><strong>dürfen</strong> avoir le droit</span>
 <span><strong>können</strong> pouvoir</span>
 <span><strong>wollen</strong> vouloir</span>
@@ -304,6 +149,8 @@ migrationNotes:
 <span><strong>müssen</strong> devoir (obligation)</span>
 <span><strong>sollen</strong> devoir (conseil)</span>
 </div>
-</div>
-</section>
+</details>
+<details class="reference"><summary>Départager deux réponses qui semblent possibles</summary>
+<p>Reviens à ce qui distingue les deux propositions. Pour Paul, qui cherche un séjour de ski avec un petit budget, le prix de chaque offre est un indice plus utile que le mot « ski ».</p>
+</details>
 </section>

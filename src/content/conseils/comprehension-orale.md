@@ -1,6 +1,7 @@
 ---
 title: "Compréhension orale"
-description: "Anticipe le document, écoute avec une mission précise et combine les indices sans chercher à comprendre chaque mot."
+germanTitle: "Hören"
+description: "Écoute avec une question en tête et vérifie tes indices."
 section: "conseils"
 category: "general"
 sourceUrl: "https://www.allemandbercher.ch/conseils/compr%C3%A9hension-orale"
@@ -12,178 +13,57 @@ images: []
 migrationNotes: []
 ---
 
-<section class="advice-dashboard" aria-label="Méthode de compréhension orale">
-<article>
-<strong>Avant l'écoute</strong>
-<p>Anticiper le thème, le type de document et les informations à trouver.</p>
-</article>
-<article>
-<strong>Pendant l'écoute</strong>
-<p>Repérer les mots-clés, les voix, les changements de sujet et les indices.</p>
-</article>
-<article>
-<strong>Après l'écoute</strong>
-<p>Combiner les informations et utiliser la deuxième écoute pour vérifier.</p>
-</article>
-</section>
-<p>Écoute régulièrement. Cherche d’abord les informations demandées : comprendre chaque mot n’est pas nécessaire.</p>
-<section class="content-band advice-visible-section" aria-labelledby="listening-types-title">
-<h2 id="listening-types-title">Les 3 types de compréhension orale</h2>
-<p>Avant l’audio, choisis ta mission d’écoute : thème général, information précise ou détail.</p>
-<div class="advice-table-wrap">
-<table class="quest-table advice-table">
-<thead>
-<tr>
-<th>Type</th>
-<th>Question à se poser</th>
-<th>Ce qu’il faut écouter</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>Compréhension globale</th>
-<td>De quoi ça parle ?</td>
-<td>Thème général, avis positif ou négatif, situation.</td>
-</tr>
-<tr>
-<th>Compréhension sélective</th>
-<td>Qu’est-ce qui est important ?</td>
-<td>Mots-clés, chiffres, noms, lieux, horaires, informations demandées.</td>
-</tr>
-<tr>
-<th>Compréhension détaillée</th>
-<td>Qu’est-ce qui est dit exactement ?</td>
-<td>Formulation précise, nuance, négation, contradiction, ordre des idées.</td>
-</tr>
-</tbody>
-</table>
+<section id="avant" data-advice-step="Avant l’écoute">
+<h2>Donne-toi une mission d’écoute</h2>
+<p>Lis la consigne et observe les images. Imagine <strong>qui va parler</strong> et dans quelle situation. Choisis ensuite l’information que tu veux entendre.</p>
+<div class="worked-example" id="listening-types-title" data-advice-choices>
+<h3>Tu vas entendre un message sur un répondeur</h3>
+<div data-example-option><h4>Le sujet</h4><p><strong>Pourquoi la personne appelle-t-elle ?</strong> Repère les mots répétés, le ton et la situation. C’est une écoute globale.</p></div>
+<div data-example-option><h4>Un horaire</h4><p><strong>À quelle heure faut-il venir ?</strong> Tends l’oreille aux nombres, à <em lang="de">Uhr</em> et à <em lang="de">halb</em>. C’est une écoute sélective.</p></div>
+<div data-example-option><h4>Un changement</h4><p><strong>Le rendez-vous est-il avancé ou repoussé ?</strong> Écoute les deux horaires et les mots qui les relient. C’est une écoute détaillée.</p></div>
 </div>
+<p>Avant de lancer ton audio, souligne les mots importants dans la question.</p>
+<details class="reference"><summary>Quels indices ai-je déjà avant l’écoute ?</summary>
+<ul><li>Le titre et les images donnent souvent le thème.</li><li>Le type de document te permet d’anticiper les voix. Tu n’attends pas le même échange dans une interview, une annonce ou une conversation téléphonique.</li><li>Repars aussi du vocabulaire et des situations rencontrés dans les exercices précédents.</li></ul></details>
 </section>
-<section class="advice-listening-journey" aria-label="Parcours d'écoute">
-<article class="advice-journey-card" data-advice-step="Avant l’écoute">
-<span class="advice-journey-step">1</span>
-<h2>Avant l'écoute</h2>
-<p>Lis le titre et la consigne. Ensuite, prépare ton écoute comme une mission.</p>
-<ul class="advice-checklist">
-<li>Quel type de texte vais-je entendre: interview, dialogue, émission radio, téléphone ?</li>
-<li>Qu’est-ce que je dois attendre de ce type de document : qui parle, dans quel ordre et avec quel objectif ?</li>
-<li>Quels sujets seront probablement abordés ?</li>
-<li>Qu’est-ce que je connais déjà sur le thème : ce qui a été fait dans les exercices précédents ou ma culture générale ?</li>
-<li>À quoi devrai-je faire attention durant l’écoute ?</li>
-<li>Les images ou informations autour de la consigne donnent-elles des indices ?</li>
-</ul>
-<p>Décide si tu dois tout comprendre, te concentrer sur des informations précises ou seulement identifier le thème et un avis positif ou négatif.</p>
-<div class="mini-note">
-<strong>Astuce</strong>
-<p>Mets en évidence les mots importants dans l’exercice. Ils t’aideront à repérer l’information dans le texte audio.</p>
-</div>
-</article>
 
-<article class="advice-journey-card" data-advice-step="Pendant">
-<span class="advice-journey-step">2</span>
-<h2>Pendant l'écoute</h2>
-<p>Concentre-toi sur les informations que tu cherches et garde en tête les questions auxquelles tu dois répondre.</p>
-<div class="advice-grid two-columns">
-<article>
-<strong>Situation de communication</strong>
-<p>Sois attentif aux changements de parole: qui parle ? à qui ? dans quelle situation ?</p>
-</article>
-<article>
-<strong>Structure du texte</strong>
-<p>Sois attentif aux éléments qui structurent le texte : à quel moment le sujet change, quels connecteurs sont employés et quels mots sont répétés.</p>
-</article>
-<article>
-<strong>Champ lexical</strong>
-<p>Concentre-toi sur les mots présents dans les exercices, sur ceux que tu entends dans le même champ lexical et sur leurs synonymes.</p>
-</article>
-<article>
-<strong>Mot inconnu</strong>
-<p>Déduis avec le contexte, cherche un mot ressemblant ou continue jusqu’à comprendre à nouveau quelque chose.</p>
-</article>
-</div>
-</article>
-
-<article class="advice-journey-card" data-advice-step="Après">
-<span class="advice-journey-step">3</span>
-<h2>Après l'écoute</h2>
-<p>Combine les informations comprises pour éliminer les distracteurs et trouver les solutions.</p>
-<div class="advice-flow">
-<span>Je complète</span>
-<span>J’élimine</span>
-<span>Je prépare la 2e écoute</span>
-<span>Je vérifie</span>
-</div>
-<p>Utilise la deuxième écoute pour compléter tes réponses et vérifier celles que tu as déjà trouvées.</p>
-</article>
+<section id="pendant" data-advice-step="Pendant l’écoute">
+<h2>Garde le fil quand un mot t’échappe</h2>
+<p>Écoute d’abord les voix, les mots connus et les changements de sujet. Note uniquement <strong>les indices utiles à ta mission</strong>.</p>
+<div class="worked-example"><h3>Deux lieux dans la même annonce</h3>
+<p class="example-line" lang="de">Wir treffen uns nicht am Bahnhof, sondern vor dem Kino.</p>
+<details><summary>Quel lieu retenir ?</summary><p>Le rendez-vous est <strong>devant le cinéma</strong>. <em lang="de">Nicht</em> écarte la gare et <em lang="de">sondern</em> introduit le bon lieu.</p></details></div>
+<details class="reference"><summary>Quels indices écouter ?</summary>
+<ul><li>Une nouvelle voix peut annoncer une réponse ou un autre avis.</li><li>Un connecteur ou un changement de sujet indique que l’on passe à une autre idée.</li><li>Un synonyme peut remplacer le mot de la consigne. Si un mot t’échappe, continue jusqu’au prochain indice.</li></ul></details>
 </section>
-<section class="content-band advice-reactor-spotlight" aria-labelledby="language-reactor-title">
-<p class="home-section-label">Outil conseillé</p>
-<h2 id="language-reactor-title">S'entraîner avec Language Reactor</h2>
-<p>Le site gratuit <a href="http://www.languagereactor.com/">www.languagereactor.com</a> est très pratique pour entraîner la compréhension orale de manière agréable.</p>
-<div class="advice-grid three-columns">
-<article>
-<strong>Sous-titres</strong>
-<p>Regarde une vidéo YouTube en allemand avec des sous-titres traduits automatiquement.</p>
-</article>
-<article>
-<strong>Mot par mot</strong>
-<p>Passe la souris sur un mot pour afficher sa traduction.</p>
-</article>
-<article>
-<strong>Pause automatique</strong>
-<p>Paramètre la lecture pour s’arrêter après chaque phrase et continuer avec la barre d’espace.</p>
-</article>
-</div>
-<p>Il fonctionne aussi avec certains films ou certaines séries Netflix, à condition d'avoir un abonnement.</p>
-</section>
-<section class="content-band advice-resource-section" aria-labelledby="listening-exercises-title">
-<h2 id="listening-exercises-title">Exercices en ligne</h2>
-<p>Ces sites proposent des exercices de compréhension orale de différents niveaux.</p>
-<div class="external-button-grid">
-<a href="https://www.deutsch-to-go.de/lernen/hoertexte-einfach/">Deutsch to go</a>
-<a href="https://www.deutsch-perfekt.com/deutsch-ueben/hoerverstehen">Deutsch perfekt</a>
 
-<a href="https://lingua.com/fr/allemand/ecoute/">Lingua</a>
-<a href="https://www.youtube.com/@gieduvn">Gieduvn</a>
-<a href="https://www.youtube.com/playlist?list=PLsoAwWtvF3L0rEBLC33J2jIlNjwfsXg88">Playlist YouTube</a>
-
-</div>
+<section id="apres" data-advice-step="Après l’écoute">
+<h2>Prépare une deuxième écoute ciblée</h2>
+<p>Complète d’abord ce que tu as compris. Pour chaque hésitation, formule <strong>une question précise</strong> avant de réécouter.</p>
+<div class="worked-example"><h3>Tu as noté deux heures</h3>
+<p class="example-line" lang="de">14 Uhr · halb drei</p>
+<details><summary>Que vérifier à la deuxième écoute ?</summary>
+<p>Demande-toi quelle heure correspond au rendez-vous et laquelle correspond au début du film. Écoute les mots autour de chaque horaire.</p>
+</details></div>
+<p>Dans l’onglet <a href="#practice">M’entraîner</a>, écoute le message du cinéma et vérifie tes réponses avec l’enregistrement.</p>
 </section>
-<section class="content-band advice-resource-section" aria-labelledby="listening-podcast-title">
-<h2 id="listening-podcast-title">Podcast pour apprendre l'allemand</h2>
-<div class="external-button-grid">
-<a href="https://deutschtraining.org/podcast/">Deutschtraining Podcast</a>
-</div>
-</section>
-<section class="content-band advice-resource-section" aria-labelledby="listening-youtube-title">
-<h2 id="listening-youtube-title">Chaînes YouTube par thème</h2>
-<p>Ralentis un peu les vidéos et utilise <a href="http://www.languagereactor.com/">Language Reactor</a> pour avoir les sous-titres en allemand et en français en même temps.</p>
-<h3>Trends, réseaux sociaux, musique</h3>
-<div class="external-button-grid">
-<a href="https://www.youtube.com/@LeFloid">LeFloid</a>
-<a href="https://www.youtube.com/@JuliaBeautx">Julia Beautx</a>
-<a href="https://www.youtube.com/@martifischer">Marti Fischer</a>
-<a href="https://www.youtube.com/channel/UCXup1ITuwbY5r_Gn2K2_TXA">Chaîne YouTube</a>
-</div>
-<h3>Jeux vidéos</h3>
-<div class="external-button-grid">
-<a href="https://www.youtube.com/@gronkh">Gronkh</a>
-<a href="https://www.youtube.com/@KoGamingTV">KoGamingTV</a>
-<a href="https://www.youtube.com/@Paluten">Paluten</a>
-</div>
-<h3>Humour</h3>
-<div class="external-button-grid">
 
-<a href="https://www.youtube.com/@spacefrogs">Space Frogs</a>
-<a href="https://www.youtube.com/@LeonMachere">Leon Machere — caméras cachées</a>
-</div>
-<h3>News animés</h3>
-<div class="external-button-grid">
-<a href="https://www.youtube.com/@ninotakutv">NinotakuTV</a>
-</div>
-<h3>Beauté</h3>
-<div class="external-button-grid">
-<a href="https://www.youtube.com/@BibisBeautyPalace">BibisBeautyPalace</a>
-<a href="https://www.youtube.com/@barbarasofie_">Barbara Sofie</a>
-</div>
+<section id="ressources" data-advice-resources>
+<h2>Choisis une écoute en allemand</h2>
+<p>Prends un extrait court sur un sujet qui t’intéresse. Fixe-toi une question avant de lancer la lecture.</p>
+<details class="reference" id="listening-exercises-title"><summary>Exercices d’écoute et podcast</summary>
+<ul><li><a href="https://www.deutsch-to-go.de/lernen/hoertexte-einfach/">Deutsch to go</a></li>
+<li><a href="https://www.deutsch-perfekt.com/deutsch-ueben/hoerverstehen">Deutsch perfekt</a></li>
+<li><a href="https://lingua.com/fr/allemand/ecoute/">Lingua</a></li>
+<li><a href="https://www.youtube.com/@gieduvn">Gieduvn</a> et <a href="https://www.youtube.com/playlist?list=PLsoAwWtvF3L0rEBLC33J2jIlNjwfsXg88">playlist d’écoute</a></li>
+<li id="listening-podcast-title"><a href="https://deutschtraining.org/podcast/">Deutschtraining Podcast</a></li></ul></details>
+<details class="reference" id="language-reactor-title"><summary>Utiliser les sous-titres avec Language Reactor</summary>
+<p>Sur une vidéo YouTube compatible, affiche les sous-titres allemands et français. Survole un mot pour voir sa traduction, ou active la pause après chaque phrase et reprends avec la barre d’espace. Tu peux aussi essayer avec un film ou une série compatible si tu as déjà accès à Netflix.</p>
+<p><a href="https://www.languagereactor.com/">Ouvrir Language Reactor</a></p></details>
+<details class="reference" id="listening-youtube-title"><summary>Chaînes YouTube par thème</summary>
+<ul><li><strong>Musique et tendances.</strong> <a href="https://www.youtube.com/@LeFloid">LeFloid</a>, <a href="https://www.youtube.com/@JuliaBeautx">Julia Beautx</a>, <a href="https://www.youtube.com/@martifischer">Marti Fischer</a>, <a href="https://www.youtube.com/channel/UCXup1ITuwbY5r_Gn2K2_TXA">autre chaîne</a>.</li>
+<li><strong>Jeux vidéo.</strong> <a href="https://www.youtube.com/@gronkh">Gronkh</a>, <a href="https://www.youtube.com/@KoGamingTV">KoGamingTV</a>, <a href="https://www.youtube.com/@Paluten">Paluten</a>.</li>
+<li><strong>Humour.</strong> <a href="https://www.youtube.com/@spacefrogs">Space Frogs</a> et <a href="https://www.youtube.com/@LeonMachere">Leon Machère</a>.</li>
+<li><strong>Anime.</strong> <a href="https://www.youtube.com/@ninotakutv">NinotakuTV</a>.</li>
+<li><strong>Beauté.</strong> <a href="https://www.youtube.com/@BibisBeautyPalace">BibisBeautyPalace</a> et <a href="https://www.youtube.com/@barbarasofie_">Barbara Sofie</a>.</li></ul></details>
 </section>

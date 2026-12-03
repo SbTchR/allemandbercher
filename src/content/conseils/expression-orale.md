@@ -1,6 +1,7 @@
 ---
 title: "Expression orale"
-description: "Prépare ton vocabulaire, entraîne-toi à parler et construis un message complet, compréhensible, cohérent et fluide."
+germanTitle: "Sprechen"
+description: "Prends la parole et fais avancer une conversation."
 section: "conseils"
 category: "general"
 sourceUrl: "https://www.allemandbercher.ch/conseils/expression-orale"
@@ -12,137 +13,50 @@ images: []
 migrationNotes: []
 ---
 
-<section class="advice-dashboard" aria-label="Méthode d'expression orale">
-<article>
-<strong>Préparer</strong>
-<p>Construire une réserve de mots, de phrases-types et d’idées sur le thème.</p>
-</article>
-<article>
-<strong>S'entraîner</strong>
-<p>Parler à haute voix, simuler des situations et s’habituer à réagir.</p>
-</article>
-<article>
-<strong>Réussir</strong>
-<p>Produire un message complet, compréhensible, cohérent et fluide.</p>
-</article>
-</section><section data-advice-step="Préparer">
-<h2>Préparer</h2>
-<section class="advice-reading-section">
-<h3>Se préparer</h3>
-<div class="lesson-card-content">
-<p>Prépare des listes de vocabulaire en fonction du thème qui est évalué.</p>
-<div class="advice-grid three-columns">
-<article><strong>Verbes</strong><p>Les verbes fréquemment utilisés et ceux qui sont spécifiques au thème.</p></article>
-<article><strong>Adjectifs et adverbes</strong><p>Des adjectifs utiles et quelques adverbes comme « peut-être », « probablement », « parfois » ou « certainement ».</p></article>
-<article><strong>Noms du thème</strong><p>Des mots précis, parfois plus difficiles : pour le sport, par exemple, <em>der Verein</em> ou <em>die Mannschaft</em>.</p></article>
-<article><strong>Mots fréquents</strong><p>Quelque chose, quelqu’un, personne, ces, chaque, aussi, seulement, encore...</p></article>
-<article><strong>Phrases-types</strong><p>Les formulations des encadrés bleus du Kursbuch ou de ton dossier de cours.</p></article>
-<article><strong>Réactions</strong><p>Des questions, relances et réponses courtes pour ne pas transformer le dialogue en interrogatoire.</p></article>
-</div>
-<p>Tu trouves une liste de mots fréquents sur <a href="../vocabulaire/">cette page</a>.</p>
-<div class="mini-note warning-note">
-<strong>À retenir</strong>
-<p>Lors du test, tu devras te forcer à utiliser les phrases-types et le vocabulaire que tu as préparés.</p>
-</div>
-</div>
-</section>
-</section><section data-advice-step="Parler">
-<h2>Parler</h2>
-<section class="advice-reading-section">
-<h3>S'entraîner</h3>
-<div class="lesson-card-content">
-<p>On n'apprend pas à parler la bouche fermée, comme on n'apprend pas à marcher en restant assis.</p>
-<p>Entraîne-toi à parler à haute voix ou au moins dans ta tête en t'imaginant des situations de la vie quotidienne dans lesquelles tu devrais réagir spontanément.</p>
-<details class="mini-challenge">
-<summary>Mission IA: conversation guidée</summary>
-<div>
-<p>Les assistants vocaux IA comme ChatGPT ou Google Gemini peuvent mener une conversation naturelle en allemand avec toi.</p>
-<p>Demande-leur seulement :</p>
-<blockquote>J'ai 12 ans, j'ai un niveau A2 en allemand et j'aimerais m'entraîner à parler dans cette langue. Discute avec moi de [thème choisi] et corrige-moi quand je n'utilise pas les bons mots ou que je fais des erreurs de prononciation.</blockquote>
-</div>
+<section id="preparer" data-advice-step="Préparer mes idées">
+<h2>Prépare de quoi répondre et rebondir</h2>
+<p>Choisis quelques mots du thème et une <strong>question à poser à ton partenaire</strong>. Des mots-clés suffisent pour garder de la place pour sa réponse.</p>
+<div class="worked-example"><h3>Ton partenaire parle de sport</h3>
+<p class="example-line" lang="de">Ich spiele am Samstag Tennis.</p>
+<details><summary>Découvrir une relance possible</summary>
+<p lang="de">Mit wem spielst du?</p><p>Tu reprends l’activité que ton partenaire vient de citer. Tu peux ensuite parler de la personne avec qui tu joues.</p>
+</details></div>
+<details class="reference"><summary>Quels mots préparer ?</summary>
+<ul><li>Des noms précis avec leur article, comme <em lang="de">der Verein</em> ou <em lang="de">die Mannschaft</em>, et des verbes utiles sur le thème.</li>
+<li>Des adjectifs et des adverbes pour exprimer un avis ou une fréquence. Retrouve les <a href="../vocabulaire/#mots-frequents">mots fréquents</a>.</li>
+<li>Une phrase-type du Kursbuch, une réaction courte et une question que tu sais adapter.</li></ul>
 </details>
-<section class="embed-panel compact-embed-panel" aria-label="Conseil d'enregistrement">
-<h2>S'enregistrer</h2>
-<p>Utilise l’enregistreur de ton téléphone ou de ton ordinateur pour t’écouter, repérer les hésitations, puis recommencer la même prise en parlant plus naturellement.</p>
 </section>
-</div>
-</section>
-</section><section data-advice-step="Vérifier son message">
-<h2>Vérifier son message</h2>
-<section class="advice-section-title">
-<h2>Pour réussir un exercice d'expression orale, le message doit être...</h2>
-</section>
-<section class="advice-criteria-grid" aria-label="Quatre critères pour réussir">
-<article class="advice-criterion-card">
-<h3>Complet</h3>
-<div class="lesson-card-content">
-<p>Donne toutes les informations demandées. Un message complet contient d’abord des idées compréhensibles.</p>
-<p>Pour enrichir le message, ajoute une précision, une réplique ou une idée liée au thème.</p>
-<ul class="advice-checklist">
-<li>Donne toutes les informations demandées par la consigne.</li>
-<li>Pour viser plus haut, ajoute des informations supplémentaires.</li>
-<li>Dans un dialogue, ajoute une réplique ou une question liée.</li>
-<li>Dans un monologue, précise une information de base ou dévie légèrement du sujet sans devenir hors sujet.</li>
-</ul>
-</div>
-</article>
 
-<article class="advice-criterion-card">
-<h3>Compréhensible</h3>
-<div class="lesson-card-content">
-<p>Pour qu'un message passe entre deux interlocuteurs, il doit être compréhensible. Une information incompréhensible est inutile et ne compte pas.</p>
-<div class="before-after">
-<article>
-<strong>Phrase trop complexe</strong>
-<p>Je pense que mon ami Patrick qui sait parler deux langues a de la chance, car il peut voyager et découvrir d'autres pays.</p>
-</article>
-<article>
-<strong>Version plus sûre</strong>
-<p>Mon ami Patrick parle deux langues. Il a de la chance. Il peut voyager et découvrir d'autres pays.</p>
-</article>
-</div>
-<p>N’oublie pas que certaines structures de la langue française ne sont pas traduisibles à la lettre en allemand. Ne cherche donc pas à traduire les expressions mot à mot.</p>
-<blockquote>Est-ce que M. Müller est gentil ? → <strong>Ist Herr Müller nett ?</strong></blockquote>
-<blockquote><strong>tragen</strong> = porter et <strong>das Glück</strong> = le bonheur, mais « porter bonheur » se dit <strong>Glück bringen</strong>.</blockquote>
-<p>Il ne faut pas se focaliser uniquement sur la grammaire. Ce n'est pas très grave s'il y a des fautes tant qu'elles ne gênent pas la compréhension.</p>
-<blockquote><strong>Ich trage einen schwarzen Pullover.</strong> Même si tu dis <strong>Ich trage ein schwarz Pullover</strong>, le message reste compréhensible : continue à parler, puis corrige cette forme à l’entraînement.</blockquote>
-</div>
-</article>
-
-<article class="advice-criterion-card">
-<h3>Cohérent</h3>
-<div class="lesson-card-content">
-<p>Les phrases doivent être liées entre elles au niveau du sens. Il ne doit pas y avoir de contradiction.</p>
-<div class="advice-grid two-columns">
-<article>
-<strong>Dans un dialogue</strong>
-<p>Réponds à la question, puis relance ton partenaire. Vous devez tous les deux pouvoir poser des questions.</p>
-</article>
-<article>
-<strong>Dans un monologue</strong>
-<p>Relie tes idées : « J’aime le sport. Je joue au foot. Je m’entraîne le mardi et le jeudi. »</p>
-</article>
-</div>
-<blockquote>Aimes-tu l'allemand ? → Oui bien sûr, j'adore ça ! Sais-tu quand nous avons la prochaine période d'allemand ?</blockquote>
-</div>
-</article>
-
-<article class="advice-criterion-card">
-<h3>Fluide</h3>
-<div class="lesson-card-content">
-<p>Parle à un rythme régulier avec des phrases courtes.</p>
-<ul class="advice-checklist">
-<li>Connais le vocabulaire relatif au thème abordé.</li>
-<li>Prépare de petites phrases-types.</li>
-<li>Utilise un vocabulaire simple et maîtrisé.</li>
-<li>Construis la phrase dans ta tête avant de la dire si nécessaire.</li>
-<li>Essaie de formuler directement en allemand plutôt que de traduire depuis le français : tu gagnes du temps et évites des expressions intraduisibles, des mots inconnus et des phrases trop complexes.</li>
-</ul>
-<div class="mini-note">
-<strong>Quand tu bloques</strong>
-<p>Ne t’arrête pas. Trouve une autre façon de dire la même chose ou choisis simplement une autre information à donner.</p>
-</div>
-</div>
-</article>
+<section id="parler" data-advice-step="Parler à voix haute">
+<h2>Joue une courte scène à voix haute</h2>
+<p>Imagine une situation du quotidien. Fais une première tentative, écoute-toi et recommence en améliorant <strong>un seul point</strong>.</p>
+<div class="worked-example"><h3>Propose une sortie à un ami</h3>
+<p class="example-line" lang="de">Hast du am Samstag Zeit?</p>
+<details><summary>Continuer le dialogue</summary>
+<p lang="de">Ja, am Nachmittag. Warum?<br>Hast du Lust, ins Kino zu gehen?</p>
+<p>Rejoue la scène en changeant le jour ou l’activité. Laisse à ton partenaire le temps de répondre.</p>
+</details></div>
+<details class="reference"><summary>M’écouter pour progresser</summary>
+<p>Utilise l’enregistreur de ton appareil. Réécoute un court passage, repère une hésitation, puis redis la même idée avec une phrase plus courte.</p>
+</details>
+<details class="reference"><summary>M’entraîner avec un assistant vocal</summary>
+<p>Si tu utilises un assistant vocal comme ChatGPT ou Gemini, tu peux lui donner cette consigne et choisir toi-même le thème.</p>
+<blockquote>Je travaille l’allemand au niveau A2. Discute avec moi de mes loisirs. Pose une question à la fois, laisse-moi répondre, puis aide-moi à reformuler une phrase.</blockquote>
+</details>
 </section>
+
+<section id="verifier" data-advice-step="Vérifier mon message">
+<h2>Est-ce que mon partenaire peut me suivre ?</h2>
+<p>Après ton essai, choisis le critère qui t’aiderait le plus pour la prochaine prise de parole.</p>
+<details class="reference"><summary>Complet · Ai-je donné les informations demandées ?</summary>
+<p>Reprends les points de la consigne. Dans un dialogue, ajoute une relance. Dans un monologue, développe une idée avec un exemple lié au thème.</p></details>
+<details class="reference"><summary>Compréhensible · Mes phrases sont-elles claires ?</summary>
+<p>Si une phrase devient difficile, coupe-la en deux. Écoute le rythme de ces deux phrases. <em lang="de">Patrick spricht zwei Sprachen. Er kann in vielen Ländern mit den Leuten sprechen.</em></p>
+<p>Appuie-toi sur des expressions connues, comme <em lang="de">Glück bringen</em> pour « porter bonheur ». Pour demander « Est-ce que M. Müller est gentil ? », tu peux dire <em lang="de">Ist Herr Müller nett?</em></p>
+<p>Si ton partenaire a compris malgré une erreur, poursuis l’échange. Tu pourras ensuite reprendre une forme que tu veux mieux dire, par exemple <em lang="de">Ich trage einen schwarzen Pullover.</em></p></details>
+<details class="reference"><summary>Cohérent · Mes idées sont-elles liées ?</summary>
+<p>Réponds à ce que l’autre vient de dire, puis relance la discussion. En monologue, relie une activité à un moment de ta semaine. <em lang="de">Ich mag Sport. Ich spiele Fussball. Am Dienstag trainiere ich mit meiner Mannschaft.</em></p></details>
+<details class="reference"><summary>Fluide · Que faire quand je bloque ?</summary>
+<p>Prends une courte pause, puis essaie avec des mots plus simples. Si tu n’as pas compris ton partenaire, demande-lui de répéter avec <em lang="de">Kannst du das bitte wiederholen?</em></p></details>
 </section>

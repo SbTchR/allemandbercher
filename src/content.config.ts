@@ -50,6 +50,7 @@ const conseils = defineCollection({
   loader: glob({ base: './src/content/conseils', pattern: '**/*.md' }),
   schema: resourceSchema.extend({
     section: z.literal('conseils'),
+    germanTitle: z.string().optional(),
     pageType: z.literal('autre'),
   }),
 });
