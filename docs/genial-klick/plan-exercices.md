@@ -6,7 +6,7 @@ Traiter un chapitre à la fois. Terminer l’analyse des sources, la création d
 
 1. Ouvrir le **Kursbuch**, l’**Arbeitsbuch** et le **Wortschatzheft** dans le dossier de la méthode. Relever, dans l’ordre du chapitre, les exercices et les pages, les champs lexicaux, les phrases-types des encadrés bleus et les points de grammaire, de syntaxe ou de conjugaison réellement travaillés. Repérer le vocabulaire commun aux niveaux dans le Wortschatzheft. Les synthèses servent à s’orienter avant de vérifier les références dans les trois supports. [9H](./progression-9h.md) · [10H](./progression-10h.md) · [11H](./progression-11h.md)
 2. Créer **un bloc par partie** dans l’ordre du chapitre. Afficher un seul bloc à la fois. Le menu de progression donne accès à chacun des blocs et indique celui qui est ouvert. Réutiliser le composant `src/components/ChapterPractice.astro` pour les parcours à trous et placer les données du chapitre dans `src/data/chapter-practice/`.
-3. Mettre dans chaque bloc un titre évocateur en allemand et en français, une illustration originale **générée sur fond transparent**, des repères comme « Kursbuch ex. 2 p. 8 » et « Arbeitsbuch ex. 3–4 p. 8 », et un objectif en une phrase. En 9H, reprendre les objets de jeu stylisés en 3D. En 10H, privilégier une illustration éditoriale aux proportions réalistes, aux textures mates et aux couleurs sobres, avec des objets facilement reconnaissables. Générer les supports visuels d’exercice avec ImageGen. Vérifier chaque détail utilisé dans les questions et proposer un équivalent textuel. Garder les ressources originales de la méthode en local.
+3. Mettre dans chaque bloc un titre évocateur en allemand et en français, une illustration originale **générée sur fond transparent**, des repères comme « Kursbuch ex. 2 p. 8 » et « Arbeitsbuch ex. 3–4 p. 8 », et un objectif en une phrase. En 9H, reprendre les objets de jeu stylisés en 3D. Pour les nouveaux chapitres de 10H, s’inspirer des inventaires de jeux d’aventure, avec des objets aux proportions réalistes, des silhouettes nettes et les accents bleu nuit, rouge et jaune du site. Générer les supports visuels d’exercice avec ImageGen. Vérifier chaque détail utilisé dans les questions et proposer un équivalent textuel. Garder les ressources originales de la méthode en local.
 4. Ajouter un rappel si la partie travaille une règle, une structure de phrase ou une stratégie de compréhension ou de mémorisation. Partir de ce que l’élève doit décider ou construire dans l’exercice, puis lui montrer comment le faire sur un exemple. Pour une structure complexe, faire apparaître les étapes ou comparer deux phrases qui diffèrent sur le point étudié. Limiter le rappel aux formes utilisées dans le chapitre. Quand une stratégie est expliquée, l’exercice la fait appliquer en même temps qu’il reprend le lexique ou les phrases-types. Réutiliser le panneau de rappel, ses schémas annotés, tableaux courts ou exemples interactifs. Reprendre les couleurs grammaticales du site avec des libellés explicites. Si une fiche de théorie correspond, y renvoyer par un bouton.
 5. Écrire **un exercice autocorrectif substantiel** par bloc. Donner une consigne courte. Afficher les phrases à trous en grands caractères, une à la fois dans le carrousel, et garder le support de lecture ou le plan visible dans le bloc. Des mots à remettre en ordre peuvent servir si l’ordre est l’apprentissage visé. Mobiliser surtout le lexique du chapitre, dans des situations originales. Éviter les choix fermés à deux ou trois options. Prévoir les variantes correctes et un indice lié à chaque erreur, puis laisser l’élève réessayer. Changer de phrase conserve les réponses et les essais. Après trois réponses différentes, non vides et incorrectes pour un même trou, afficher à cet endroit le bouton « Voir le corrigé ». Le bouton révèle la réponse de ce seul trou.
 6. Conserver le bouton **« Lancer le défi phrases »** en haut de chaque chapitre. Garder le bloc `primaryAction` dans les métadonnées Markdown avec le fichier HTML du chapitre dans `public/embeds/exercices/`. Le composant `ResourcePage.astro` ouvre ce défi dans une fenêtre au-dessus du parcours.
@@ -115,6 +115,23 @@ Le Kursbuch couvre le chapitre aux p. 37–46 et l’Arbeitsbuch aux p. 31–38.
 
 Les huit illustrations de partie et la planche de six vêtements ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/10h-k4/`. Elles reprennent une esthétique de revue, avec un grain de papier, des traits de graphite et des couleurs sourdes. La disposition et les couleurs de la planche correspondent aux questions sur les vêtements et les accords.
 
+## 10H K6 · Lies mal wieder!
+
+Le Kursbuch couvre le chapitre aux p. 63–72 et l’Arbeitsbuch aux p. 53–60. Le Wortschatzheft `Voc 10H.pdf` présente le lexique et les phrases-types aux p. 37–40, puis les exercices aux p. 41–42. Une enquête originale au musée permet d’appliquer les stratégies avant, pendant et après la lecture.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Was liest du gern? | Ex. 1–2 p. 63 | Ex. 1–2 p. 53 et ex. 3 p. 54 | Croiser couverture et résumé, reconnaître les genres et présenter un livre. |
+| Wo und warum lesen wir? | Ex. 3 p. 64 et ex. 4 p. 64–65 | Ex. 4 p. 54 et ex. 5 p. 54–55 | Repérer le texte, le lieu et la raison, puis interpréter les résultats d’un sondage. |
+| Welcher Film? Welches Buch? | Ex. 5–6 p. 65 | Ex. 6–7 p. 55 | Choisir la forme de `welch-` selon le genre, le nombre et le rôle dans la question. |
+| Die leere Vitrine | Ex. 7–8 p. 66 et ex. 9–10 p. 67 | Ex. 8 p. 56 | Faire une première supposition à partir de l’image et du titre, puis relever les faits paragraphe par paragraphe. |
+| Stimmt der Verdacht? | Ex. 11–13 p. 68 et ex. 14–15 p. 69 | Ex. 9 p. 56, ex. 10–11 p. 57 et ex. 12 p. 58 | Comparer les horaires et les témoignages, formuler une hypothèse et justifier sa conclusion. |
+| Hab vor der Bibliothek gewartet | Ex. 16a p. 70 | Ex. 13 p. 58 | Identifier la personne qui écrit et expliciter le sujet ou la forme abrégée dans un chat. |
+| Was war gestern los? | Ex. 16b–d p. 70–71 | Ex. 14 p. 58–59 et ex. 15–16 p. 59 | Choisir et conjuguer les cinq modaux au prétérit et réutiliser `war` et `hatte`. |
+| Es tut mir leid | Ex. 17 p. 71 | Ex. 17 p. 59 | Compléter les formules d’excuses, la raison et une proposition dans deux situations. |
+
+Les huit illustrations et les deux supports de lecture ont été générés avec ImageGen et optimisés en WebP transparent dans `public/assets/exercices/10h-k6/`. Les motifs des trois couvertures et la vitrine vide fournissent les indices visuels utilisés dans les exercices. Le défi phrases du chapitre reste accessible depuis l’en-tête.
+
 ## Suivi
 
 | Chapitre | État |
@@ -125,7 +142,8 @@ Les huit illustrations de partie et la planche de six vêtements ont été gén�
 | 9H K4 | Sept blocs reconstruits à partir des trois supports. 72 phrases. |
 | 9H K5 | Sept blocs reconstruits à partir des trois supports. 73 phrases. |
 | 10H K4 | Huit blocs reconstruits à partir des trois supports. 85 phrases. |
-| 9H K6–K8, 10H K1–K3 et K5–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 10H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
+| 9H K6–K8, 10H K1–K3, K5 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
