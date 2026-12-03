@@ -8,7 +8,7 @@ pageType: "theorie"
 objectives:
   - "repérer le verbe de modalité conjugué et l’infinitif"
   - "placer le verbe de modalité en 2e position et l’infinitif à la fin"
-  - "construire une phrase affirmative avec deux formes verbales"
+  - "construire une affirmation ou une question avec deux formes verbales"
 externalLinks: []
 images: []
 migrationNotes: []

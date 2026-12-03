@@ -1,171 +1,189 @@
 ---
-const items = [
+const groups = [
   {
-    prompt: 'Je peux jouer au football aujourd’hui.',
-    options: [
-      'Ich kann heute Fussball spielen.',
-      'Ich heute kann Fussball spielen.',
-      'Ich kann heute spielen Fussball.',
+    title: 'Phrase simple et question',
+    level: 'Dès la 9H',
+    items: [
+      {
+        goal: 'Conjuguer : une obligation',
+        prompt: 'Nous devons ranger la salle de classe.',
+        parts: ['Wir', 'das Klassenzimmer aufräumen.'],
+        answers: ['müssen'],
+        hint: 'Le verbe müssen exprime une obligation. Quelle forme va avec wir ?',
+      },
+      {
+        goal: 'Choisir le verbe : une permission',
+        prompt: 'Peter a le droit de rester dehors plus longtemps.',
+        parts: ['Peter', 'länger draussen bleiben.'],
+        answers: ['darf'],
+        hint: 'Pour « avoir le droit de », pense à dürfen et conjugue-le avec Peter.',
+      },
+      {
+        goal: 'Placer les deux verbes',
+        prompt: 'Ce soir, Lina veut regarder un film. Commence par Heute Abend. Utilise wollen et sehen.',
+        parts: ['Heute Abend', 'Lina einen Film', '.'],
+        answers: ['will', 'sehen'],
+        hint: 'Heute Abend compte comme un seul groupe. Conjugue wollen avec Lina et laisse sehen à l’infinitif.',
+      },
+      {
+        goal: 'Construire une question oui/non',
+        prompt: 'Est-ce que tu sais nager ? Utilise können et schwimmen.',
+        parts: ['', 'du', '?'],
+        answers: ['Kannst', 'schwimmen'],
+        hint: 'Dans une question oui/non, le verbe conjugué vient avant du. L’infinitif vient à la fin.',
+      },
     ],
-    answer: 0,
-    hint: 'Le verbe conjugué vient en 2e position ; l’infinitif ferme la phrase.',
-    solution:
-      '<span class="mark-subject">Ich</span> <span class="mark-verb">kann</span> heute Fussball <span class="mark-verbal-tail">spielen</span>.',
   },
   {
-    prompt: 'Ce soir, Peter a le droit de sortir.',
-    options: [
-      'Heute Abend Peter darf ausgehen.',
-      'Heute Abend darf Peter ausgehen.',
-      'Heute Abend darf ausgehen Peter.',
+    title: 'Relier deux phrases',
+    level: 'Pour aller plus loin',
+    items: [
+      {
+        goal: 'Après deshalb',
+        prompt: 'Il pleut, c’est pourquoi je voudrais rester à la maison. Utilise möchte et bleiben.',
+        parts: ['Es regnet, deshalb', 'ich zu Hause', '.'],
+        answers: ['möchte', 'bleiben'],
+        hint: 'Dans la deuxième phrase, deshalb est en 1re position. Le verbe conjugué suit, puis ich.',
+      },
+      {
+        goal: 'À la fin d’une subordonnée',
+        prompt: 'Mia est contente parce qu’elle peut venir. Utilise kommen et können.',
+        parts: ['Mia ist froh, weil sie', '', '.'],
+        answers: ['kommen', 'kann'],
+        hint: 'Après weil, les deux verbes se retrouvent à la fin : l’infinitif d’abord, le verbe conjugué en dernier.',
+      },
     ],
-    answer: 1,
-    hint: 'Heute Abend occupe la 1re position. Le verbe conjugué doit venir juste après.',
-    solution:
-      '<span class="mark-time">Heute Abend</span> <span class="mark-verb">darf</span> <span class="mark-subject">Peter</span> <span class="mark-verbal-tail">ausgehen</span>.',
-  },
-  {
-    prompt: 'Nous devons ranger la salle de classe.',
-    options: [
-      'Wir müssen aufräumen das Klassenzimmer.',
-      'Wir das Klassenzimmer müssen aufräumen.',
-      'Wir müssen das Klassenzimmer aufräumen.',
-    ],
-    answer: 2,
-    hint: 'Avec le sujet en premier, müssen vient en 2e position et aufräumen à la fin.',
-    solution:
-      '<span class="mark-subject">Wir</span> <span class="mark-verb">müssen</span> das Klassenzimmer <span class="mark-verbal-tail">aufräumen</span>.',
   },
 ];
 ---
 
-<section
-  class="content-band theory-practice-suite"
-  aria-labelledby="modal-sentence-practice-title"
-  data-modal-sentence-practice
->
+<section class="content-band theory-practice-suite" aria-labelledby="modal-sentence-practice-title" data-modal-practice>
   <div class="theory-practice-hero">
     <div>
-      <p class="home-section-label">Exercice intégré</p>
-      <h2 id="modal-sentence-practice-title">Ferme la pince verbale</h2>
-      <p>Une seule activité courte pour vérifier la place des deux verbes.</p>
+      <p class="home-section-label">Je m’entraîne</p>
+      <h2 id="modal-sentence-practice-title">Complète les phrases</h2>
+      <p>Écris un verbe dans chaque case. Si tu bloques, vérifie pour obtenir un indice avant d’ouvrir le corrigé.</p>
     </div>
-    <span>9H</span>
   </div>
 
-  <article class="theory-activity">
-    <div class="theory-activity-head">
-      <div>
-        <p class="theory-activity-kicker">Choix guidé</p>
-        <h3>Choisis la phrase bien construite</h3>
-        <p>Choisis la phrase correcte. Tu peux corriger chaque situation séparément.</p>
+  <noscript><p>Écris tes réponses, puis compare-les avec les corrigés de chaque phrase.</p></noscript>
+
+  {groups.map((group, groupIndex) => (
+    <details class="lesson-card modal-exercise-group" open={groupIndex === 0} data-modal-group>
+      <summary>{group.title} <small>· {group.level}</small></summary>
+      <div class="lesson-card-content">
+        <p data-modal-controls hidden>
+          <output data-modal-score aria-live="polite">0 / {group.items.length} réussies sans ouvrir le corrigé</output>
+        </p>
+
+        <div class="theory-item-grid">
+          {group.items.map((item, itemIndex) => {
+            const key = `modal-${groupIndex}-${itemIndex}`;
+            return (
+              <form class="theory-practice-item modal-exercise" data-modal-item data-hint={item.hint}
+                autocomplete="off" aria-labelledby={`${key}-goal`}>
+                <p id={`${key}-goal`}><strong>{itemIndex + 1}. {item.goal}</strong></p>
+                <p id={`${key}-prompt`}>{item.prompt}</p>
+                <div class="modal-exercise-sentence" lang="de">
+                  {item.parts.map((part, index) => (
+                    <>
+                      {part && <span>{part}</span>}
+                      {index < item.answers.length && (
+                        <input type="text" data-modal-gap data-answer={item.answers[index]} autocapitalize="none"
+                          spellcheck="false" aria-label={`Verbe ${index + 1}`}
+                          aria-describedby={`${key}-prompt ${key}-feedback`} />
+                      )}
+                    </>
+                  ))}
+                </div>
+                <p data-modal-controls hidden><button class="text-link" type="submit">Vérifier</button></p>
+                <p id={`${key}-feedback`} data-modal-feedback aria-live="polite"></p>
+                <details data-modal-solution>
+                  <summary>Voir le corrigé</summary>
+                  <p lang="de">
+                    {item.parts.map((part, index) => (
+                      <>{part}{index < item.answers.length && <>{part && ' '}<strong>{item.answers[index]}</strong>{item.parts[index + 1] && !/^[.!?]/.test(item.parts[index + 1]) || index + 1 < item.answers.length ? ' ' : ''}</>}</>
+                    ))}
+                  </p>
+                  <p>{item.hint}</p>
+                </details>
+              </form>
+            );
+          })}
+        </div>
+        <p data-modal-controls hidden><button type="button" class="text-link" data-modal-reset>Recommencer cette partie</button></p>
       </div>
-      <output data-modal-score aria-live="polite">0 / {items.length}</output>
-    </div>
-
-    <div class="theory-item-grid">
-      {
-        items.map((item, itemIndex) => (
-          <section
-            class="theory-practice-item"
-            data-modal-item
-            data-answer={item.answer}
-            data-hint={item.hint}
-          >
-            <p class="theory-item-prompt">
-              <strong>{itemIndex + 1}.</strong> {item.prompt}
-            </p>
-            <div class="theory-choice-row" role="group" aria-label={`Réponses pour la phrase ${itemIndex + 1}`}>
-              {
-                item.options.map((option, optionIndex) => (
-                  <button type="button" lang="de" data-modal-choice={optionIndex} aria-pressed="false">
-                    {option}
-                  </button>
-                ))
-              }
-            </div>
-            <div class="theory-feedback-row">
-              <button class="text-link" type="button" data-show-modal-solution hidden>Voir le corrigé</button>
-              <p data-modal-feedback aria-live="polite"></p>
-            </div>
-            <p class="theory-built-sentence" lang="de" data-modal-solution hidden set:html={item.solution}></p>
-          </section>
-        ))
-      }
-    </div>
-
-    <div class="theory-action-row theory-suite-actions">
-      <button class="text-link" type="button" data-reset-modal-practice>Recommencer</button>
-    </div>
-  </article>
+    </details>
+  ))}
 </section>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-modal-sentence-practice]').forEach((practice) => {
-    const items = Array.from(practice.querySelectorAll<HTMLElement>('[data-modal-item]'));
-    const score = practice.querySelector<HTMLOutputElement>('[data-modal-score]');
+  const normalize = (value: string) => value.trim().normalize('NFC').toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue');
 
+  document.querySelectorAll<HTMLElement>('[data-modal-group]').forEach((group) => {
+    const forms = Array.from(group.querySelectorAll<HTMLFormElement>('[data-modal-item]'));
+    const score = group.querySelector<HTMLOutputElement>('[data-modal-score]');
     const updateScore = () => {
-      const correct = items.filter((item) => item.dataset.state === 'correct').length;
-      if (score) score.textContent = `${correct} / ${items.length}`;
+      const count = forms.filter((form) => form.dataset.state === 'correct' && !form.hasAttribute('data-revealed')).length;
+      if (score) score.textContent = `${count} / ${forms.length} réussies sans ouvrir le corrigé`;
     };
-
-    items.forEach((item) => {
-      const answer = Number(item.dataset.answer ?? -1);
-      const choices = Array.from(item.querySelectorAll<HTMLButtonElement>('[data-modal-choice]'));
-      const feedback = item.querySelector<HTMLElement>('[data-modal-feedback]');
-      const revealButton = item.querySelector<HTMLButtonElement>('[data-show-modal-solution]');
-      const solution = item.querySelector<HTMLElement>('[data-modal-solution]');
-
-      choices.forEach((button) => {
-        button.addEventListener('click', () => {
-          const isCorrect = Number(button.dataset.modalChoice ?? -1) === answer;
-
-          choices.forEach((choice) => {
-            choice.classList.remove('is-correct', 'is-wrong');
-            choice.setAttribute('aria-pressed', String(choice === button));
-          });
-          button.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
-          item.dataset.state = isCorrect ? 'correct' : 'wrong';
-
-          if (feedback) {
-            feedback.textContent = isCorrect ? 'Correct : les deux verbes encadrent la phrase.' : item.dataset.hint ?? 'Réessaie.';
-            feedback.classList.toggle('is-correct', isCorrect);
-            feedback.classList.toggle('is-wrong', !isCorrect);
-          }
-          if (revealButton) revealButton.hidden = false;
-          if (solution) solution.hidden = true;
-          updateScore();
-        });
-      });
-
-      revealButton?.addEventListener('click', () => {
-        if (solution) solution.hidden = false;
-        revealButton.hidden = true;
-      });
-    });
-
-    practice.querySelector('[data-reset-modal-practice]')?.addEventListener('click', () => {
-      items.forEach((item) => {
-        item.removeAttribute('data-state');
-        item.querySelectorAll<HTMLButtonElement>('[data-modal-choice]').forEach((choice) => {
-          choice.classList.remove('is-correct', 'is-wrong');
-          choice.setAttribute('aria-pressed', 'false');
-        });
-        const feedback = item.querySelector<HTMLElement>('[data-modal-feedback]');
-        const revealButton = item.querySelector<HTMLButtonElement>('[data-show-modal-solution]');
-        const solution = item.querySelector<HTMLElement>('[data-modal-solution]');
-        if (feedback) {
-          feedback.textContent = '';
-          feedback.classList.remove('is-correct', 'is-wrong');
+    forms.forEach((form) => {
+      const fields = Array.from(form.querySelectorAll<HTMLInputElement>('[data-modal-gap]'));
+      const feedback = form.querySelector<HTMLElement>('[data-modal-feedback]');
+      const solution = form.querySelector<HTMLDetailsElement>('[data-modal-solution]');
+      const clear = () => {
+        delete form.dataset.state;
+        for (const field of fields) field.removeAttribute('aria-invalid');
+        if (feedback) feedback.textContent = '';
+        updateScore();
+      };
+      form.addEventListener('input', clear);
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const empty = fields.find((field) => !field.value.trim());
+        if (empty) {
+          if (feedback) feedback.textContent = 'Complète toutes les cases avant de vérifier.';
+          empty.focus();
+          return;
         }
-        if (revealButton) revealButton.hidden = true;
-        if (solution) solution.hidden = true;
+        const errors = fields.filter((field) => normalize(field.value) !== normalize(field.dataset.answer ?? ''));
+        for (const field of fields) field.setAttribute('aria-invalid', String(errors.includes(field)));
+        form.dataset.state = errors.length ? 'retry' : 'correct';
+        if (feedback) feedback.textContent = errors.length
+          ? form.dataset.hint ?? 'Réessaie.'
+          : form.hasAttribute('data-revealed') ? 'C’est correct. Réessaie sans le corrigé pour te tester.' : 'Bien joué ! La phrase est complète.';
+        updateScore();
       });
-      updateScore();
-      practice.querySelector<HTMLButtonElement>('[data-modal-choice]')?.focus();
+      solution?.addEventListener('toggle', () => {
+        if (!solution.open || form.dataset.state === 'correct') return;
+        form.setAttribute('data-revealed', '');
+        updateScore();
+      });
     });
-
-    updateScore();
+    group.querySelector('[data-modal-reset]')?.addEventListener('click', () => {
+      forms.forEach((form) => {
+        form.reset();
+        delete form.dataset.revealed;
+        const solution = form.querySelector<HTMLDetailsElement>('[data-modal-solution]');
+        if (solution) solution.open = false;
+        form.dispatchEvent(new Event('input'));
+      });
+      forms[0]?.querySelector('input')?.focus();
+    });
+    group.querySelectorAll<HTMLElement>('[data-modal-controls]').forEach((control) => { control.hidden = false; });
   });
 </script>
+
+<style>
+  .modal-exercise-group + .modal-exercise-group { margin-top: 1rem; }
+  .modal-exercise-group summary small { font-weight: normal; }
+  .modal-exercise p { margin-block: .45rem; }
+  .modal-exercise-sentence { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; margin-block: .65rem; }
+  .modal-exercise input { width: 8ch; min-width: 7rem; max-width: 100%; min-height: 2.75rem; padding: .3rem .45rem; font: inherit; border: 2px solid var(--border); border-radius: .45rem; }
+  .modal-exercise input[aria-invalid="true"] { border-color: #a12626; }
+  .modal-exercise[data-state="correct"] input { border-color: #266a36; }
+  .modal-exercise input:focus-visible { outline: 2px solid #155b94; outline-offset: 2px; }
+  .modal-exercise summary { cursor: pointer; }
+  .modal-exercise [data-modal-feedback]:empty { margin: 0; }
+</style>

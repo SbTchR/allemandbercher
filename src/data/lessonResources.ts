@@ -1,5 +1,11 @@
-// Additional working resources from the original site, checked on 6 September 2026.
+// Additional resources reviewed for the corresponding theory lessons.
 export const lessonResources: Record<string, { label: string; url: string }[]> = {
+  "syntaxe/les-phrases-avec-verbe-de-modalite": [
+    {
+      label: "GermanUp (A1–A2) : écrire les phrases de l’activité 7.3",
+      url: "https://germanup.org/grammatik/modalverben-bewegungsrichtung-und-uhrzeit-uebungen#grammarExerciseApp"
+    }
+  ],
   "grammaire/le-comparatif": [
     {
       "label": "Ralf Kinas : comparatif",
