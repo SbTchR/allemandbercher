@@ -62,14 +62,15 @@ Quelques exercices pour entraîner les verbes de modalité.
 <a href="https://www.grammatiktraining.de/modalverben/schreibuebung-saetze-mit-modalverben-bilden.html" target="_blank" rel="noreferrer">Grammatiktraining · exercice 6</a>
 <a href="https://www.hueber.de/shared/uebungen/schritte-international/fset.php?Exercise=2&amp;Lection=6&amp;SubExercise=1&amp;Volume=3" target="_blank" rel="noreferrer">hueber.de · exercice 7</a>
 </div>
+
 ## Les verbes de modalité au prétérit
 
-Ces verbes sont irréguliers au prétérit, car leur radical change (ils perdent les trémas qu’ils ont à l’infinitif par exemple).
+Le radical de **können**, **dürfen**, **mögen** et **müssen** change au prétérit. Ces quatre verbes perdent le tréma de l’infinitif.
 
-Au prétérit, on ajoute la marque **-te-** entre le radical et la terminaison :
+Pour former le prétérit, ajoute **-te** à **konn-**, **durf-**, **woll-**, **moch-**, **muss-** ou **soll-**.
 
-- radicaux : **konn-**, **durf-**, **woll-**, **moch-**, **muss-**, **soll-** ;
-- terminaisons : aucune avec **ich** et **er / sie / es**, **-st** avec **du**, **-en** avec **wir** et **sie / Sie**, **-t** avec **ihr**.
+- Avec **ich** et **er / sie / es**, la forme s’arrête à **-te**.
+- Ajoute **-st** avec **du**, **-n** avec **wir** et **sie / Sie**, et **-t** avec **ihr**. Par exemple, **konn-** + **-te** + **-n** donne **wir konnten**.
 
 <table data-source-image-replacement="verbes de modalité au prétérit">
   <caption>Verbes de modalité au prétérit</caption>
