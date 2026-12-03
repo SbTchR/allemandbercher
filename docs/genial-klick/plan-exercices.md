@@ -6,19 +6,20 @@ Traiter un chapitre à la fois. Terminer l’analyse des sources, la création d
 
 1. Ouvrir le **Kursbuch**, l’**Arbeitsbuch** et le **Wortschatzheft** dans le dossier de la méthode. Relever, dans l’ordre du chapitre, les exercices et les pages, les champs lexicaux, les phrases-types des encadrés bleus et les points de grammaire, de syntaxe ou de conjugaison réellement travaillés. Repérer le vocabulaire commun aux niveaux dans le Wortschatzheft. Les synthèses servent à s’orienter avant de vérifier les références dans les trois supports. [9H](./progression-9h.md) · [10H](./progression-10h.md) · [11H](./progression-11h.md)
 2. Créer **un bloc par partie** dans l’ordre du chapitre. Afficher un seul bloc à la fois. Le menu de progression donne accès à chacun des blocs et indique celui qui est ouvert. Réutiliser le composant `src/components/ChapterPractice.astro` pour les parcours à trous et placer les données du chapitre dans `src/data/chapter-practice/`.
-3. Mettre dans chaque bloc un titre évocateur en allemand et en français, une illustration originale **générée sur fond transparent**, des repères comme « Kursbuch ex. 2 p. 8 » et « Arbeitsbuch ex. 3–4 p. 8 », et un objectif en une phrase. Donner aux illustrations un style jeu vidéo adapté à des adolescents. Générer les supports visuels d’exercice avec ImageGen. Vérifier chaque détail utilisé dans les questions et proposer un équivalent textuel. Garder les ressources originales de la méthode en local.
+3. Mettre dans chaque bloc un titre évocateur en allemand et en français, une illustration originale **générée sur fond transparent**, des repères comme « Kursbuch ex. 2 p. 8 » et « Arbeitsbuch ex. 3–4 p. 8 », et un objectif en une phrase. En 9H, reprendre les objets de jeu stylisés en 3D. En 10H, privilégier une illustration éditoriale aux proportions réalistes, aux textures mates et aux couleurs sobres, avec des objets facilement reconnaissables. Générer les supports visuels d’exercice avec ImageGen. Vérifier chaque détail utilisé dans les questions et proposer un équivalent textuel. Garder les ressources originales de la méthode en local.
 4. Ajouter un rappel si la partie travaille une règle, une structure de phrase ou une stratégie de compréhension ou de mémorisation. Limiter le rappel à ce qui est utilisé dans le chapitre. Quand une stratégie est expliquée, l’exercice la fait appliquer en même temps qu’il reprend le lexique ou les phrases-types. Réutiliser le panneau de rappel, ses schémas annotés, tableaux courts ou exemples interactifs. Reprendre les couleurs grammaticales du site avec des libellés explicites. Si une fiche de théorie correspond, y renvoyer par un bouton.
 5. Écrire **un exercice autocorrectif substantiel** par bloc. Donner une consigne courte. Afficher les phrases à trous en grands caractères, une à la fois dans le carrousel, et garder le support de lecture ou le plan visible dans le bloc. Des mots à remettre en ordre peuvent servir si l’ordre est l’apprentissage visé. Mobiliser surtout le lexique du chapitre, dans des situations originales. Éviter les choix fermés à deux ou trois options. Prévoir les variantes correctes et un indice lié à chaque erreur, puis laisser l’élève réessayer. Changer de phrase conserve les réponses et les essais. Après trois réponses différentes, non vides et incorrectes pour un même trou, afficher à cet endroit le bouton « Voir le corrigé ». Le bouton révèle la réponse de ce seul trou.
 6. Conserver le bouton **« Lancer le défi phrases »** en haut de chaque chapitre. Garder le bloc `primaryAction` dans les métadonnées Markdown avec le fichier HTML du chapitre dans `public/embeds/exercices/`. Le composant `ResourcePage.astro` ouvre ce défi dans une fenêtre au-dessus du parcours.
 7. Les boutons de compréhension écrite et orale autocorrigées seront ajoutés après la sélection des ressources par l’enseignant. Les tâches de production orale et écrite sont reportées.
 8. Vérifier la page depuis l’index des exercices sous `/allemandbercher`. Tester l’ouverture et la fermeture du défi phrases et vérifier qu’il charge l’exercice du bon chapitre. Essayer le menu, les rappels interactifs et le carrousel au clavier et sur mobile. Tester une réussite, les variantes, le retour à la phrase précédente, le déblocage après trois erreurs pour un seul trou et la remise à zéro. Relire les solutions comme un élève du niveau visé. Vérifier qu’une réponse juste témoigne bien de l’apprentissage attendu, que la consigne fixe les réponses possibles et que le lexique du support reste abordable. Construire avec `npm run build` et vérifier les nouveaux liens.
+9. Publier chaque chapitre validé sur GitHub. Vérifier le succès du déploiement GitHub Pages et ouvrir la nouvelle page publique avant de la signaler prête.
 
 ## Organisation des prochaines reprises
 
 - Préparer un seul tableau de travail par chapitre avec les pages et numéros d’exercices, la structure ou la stratégie, le lexique utile et le support visuel. Partir de la progression existante, puis ouvrir les passages concernés dans les trois supports. Réutiliser le tableau pour rédiger, illustrer et relire les exercices.
 - Une fois les exercices définis, lancer ensemble les illustrations indépendantes du chapitre. Vérifier les plans et les autres supports directement avec les questions qui les utilisent.
 - Garder la relecture pédagogique et l’inspection sur ordinateur et mobile pour chaque chapitre. Reprendre les composants existants et le même scénario navigateur pour contrôler le défi phrases, la navigation et le corrigé.
-- Quand plusieurs chapitres sont demandés ensemble, les traiter dans l’ordre. Une demande couvrant deux chapitres permet de mutualiser le repérage des sources et de lancer une compilation finale et un contrôle des liens pour le lot.
+- Suivre l’ordre demandé pour les chapitres. Quand plusieurs chapitres sont demandés ensemble, mutualiser le repérage des sources et publier chacun après ses vérifications.
 
 ## 9H K1 · Die neue Schule
 
@@ -97,6 +98,23 @@ Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 45–52. Le Wortschat
 
 Les sept illustrations de partie et la planche de commande du snack ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/9h-k5/`. Le défi phrases d’origine est accessible depuis l’en-tête.
 
+## 10H K4 · Kaufen, verkaufen, leihen
+
+Le Kursbuch couvre le chapitre aux p. 37–46 et l’Arbeitsbuch aux p. 31–38. Le Wortschatzheft `Voc 10H.pdf` donne le lexique et les phrases-types aux p. 24–27, puis les exercices aux p. 28–29. Les activités reprennent la stratégie de reconnaissance du type de texte et la réutilisation de phrases modèles.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Eine Einladung zur Modeschau | Ex. 1 p. 37 et ex. 2 p. 38 | Ex. 1–2 p. 31 | Repérer l’événement, le moment, le lieu et le bénéficiaire d’une invitation. Distinguer achat, vente, prêt et échange. |
+| Wer trägt was? | Ex. 3 p. 38 et ex. 4–6 p. 39 | Ex. 3–4 p. 32, ex. 5–6 p. 33 et ex. 7 p. 34 | Identifier un vêtement illustré et accorder l’adjectif au nominatif ou à l’accusatif après `ein`, `mein` ou `kein`. |
+| Wo finde ich das? | Ex. 7–8 p. 40 | Ex. 8 p. 34–35 | Associer un produit à un magasin et poser les questions utiles sur le lieu, le prix ou la couleur. |
+| Passt mir das? | Ex. 9–10 p. 41 | Ex. 9 p. 35 | Suivre l’échange de la recherche au paiement. Distinguer `passen` et `stehen` et reprendre le vêtement avec un pronom. |
+| Meine Lieblingsklamotten | Ex. 11–12 p. 42 | Ex. 10–11 p. 36 | Employer les adjectifs au pluriel sans article ou après `meine` et `keine`. |
+| Erlaubt ist, was gefällt? | Ex. 13–15 p. 43 | Ex. 12 p. 37 | Attribuer un avis et le rapporter avec `dass`, en comparant la place du verbe avec `weil` et `wenn`. |
+| Eine lange Reise | Ex. 16–17 p. 44 | Ex. 12 p. 37, lien thématique sur la production | Suivre les étapes de fabrication d’un vêtement fictif et comprendre une option de réutilisation. |
+| Hinter den Kulissen | Ex. 18–19 p. 45 | Ex. 1 et 4 p. 38 du bilan | Adapter des phrases modèles pour annoncer, commenter et raconter un défilé. |
+
+Les huit illustrations de partie et la planche de six vêtements ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/10h-k4/`. Elles reprennent une esthétique de revue, avec un grain de papier, des traits de graphite et des couleurs sourdes. La disposition et les couleurs de la planche correspondent aux questions sur les vêtements et les accords.
+
 ## Suivi
 
 | Chapitre | État |
@@ -106,7 +124,8 @@ Les sept illustrations de partie et la planche de commande du snack ont été g�
 | 9H K3 | Six blocs reconstruits à partir des trois supports. 64 phrases. |
 | 9H K4 | Sept blocs reconstruits à partir des trois supports. 72 phrases. |
 | 9H K5 | Sept blocs reconstruits à partir des trois supports. 73 phrases. |
-| 9H K6–K8, 10H K1–K8 et 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 10H K4 | Huit blocs reconstruits à partir des trois supports. 85 phrases. |
+| 9H K6–K8, 10H K1–K3 et K5–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
