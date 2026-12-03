@@ -22,27 +22,48 @@ function chapterTitle(chapter: ChapterItem) {
 ---
 
 <Layout title="Vocabulaire" description="Vocabulaire d’allemand par niveau et par chapitre.">
-  <section class="resource-header resource-header-with-callout vocabulary-landing-header">
+  <section class="resource-header vocabulary-header-compact">
     <div class="resource-title-block">
       <p class="eyebrow">Mots et expressions</p>
       <h1>Vocabulaire</h1>
     </div>
-
-    <aside class="objective-box vocabulary-intro-box" aria-labelledby="vocabulary-intro-title">
-      <div>
-        <h2 id="vocabulary-intro-title">Réviser les mots</h2>
-        <p>Quizlet, Gimkit, Blooket et application de révision pour apprendre les listes par chapitre.</p>
-      </div>
-      <div class="vocabulary-tool-actions">
-        <a class="text-link" href="https://sbtchr.github.io/AppVoc/">Application faite maison</a>
-        <span>Cabuu recommandé</span>
-      </div>
-    </aside>
   </section>
+
+  <section class="vocabulary-picker" aria-labelledby="vocabulary-picker-title" data-vocabulary-picker hidden>
+    <div>
+      <h2 id="vocabulary-picker-title">Choisis ton année</h2>
+      <p>Retrouve les listes de mots de chaque chapitre.</p>
+    </div>
+    <div class="vocabulary-picker-actions" role="group" aria-label="Année scolaire">
+      {levels.map((level) => (
+        <button type="button" data-vocabulary-choice={level} aria-pressed="false" aria-controls={`vocabulary-list-${level}`}>
+          {level}
+        </button>
+      ))}
+      <button type="button" data-vocabulary-choice="all" aria-pressed="false">Toutes les années</button>
+    </div>
+    <p class="vocabulary-picker-status" data-vocabulary-status role="status"></p>
+  </section>
+
+  <details class="lesson-card vocabulary-tools">
+    <summary>Applications pour réviser</summary>
+    <div class="lesson-card-content">
+      <aside class="objective-box vocabulary-intro-box" aria-labelledby="vocabulary-intro-title">
+        <div>
+          <h2 id="vocabulary-intro-title">Réviser les mots</h2>
+          <p>Quizlet, Gimkit, Blooket et application de révision pour apprendre les listes par chapitre.</p>
+        </div>
+        <div class="vocabulary-tool-actions">
+          <a class="text-link" href="https://sbtchr.github.io/AppVoc/">Application faite maison</a>
+          <span>Cabuu recommandé</span>
+        </div>
+      </aside>
+    </div>
+  </details>
 
   {
     levels.map((level) => (
-      <section class="content-band" aria-labelledby={`vocabulaire-${level}`}>
+      <section class="content-band" id={`vocabulary-list-${level}`} data-vocabulary-level={level} aria-labelledby={`vocabulaire-${level}`}>
         <div class="section-heading">
           <div>
             <p class="eyebrow">Niveau</p>
@@ -66,3 +87,84 @@ function chapterTitle(chapter: ChapterItem) {
     ))
   }
 </Layout>
+
+<script>
+  const picker = document.querySelector<HTMLElement>('[data-vocabulary-picker]');
+  const status = picker?.querySelector<HTMLElement>('[data-vocabulary-status]');
+  if (picker && status) {
+    const buttons = Array.from(picker.querySelectorAll<HTMLButtonElement>('[data-vocabulary-choice]'));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-vocabulary-level]'));
+    const options = new Set(buttons.map((button) => button.dataset.vocabularyChoice));
+    const fragment = '#vocabulaire-';
+
+    const choose = (level: string, announce = false) => {
+      for (const section of sections) {
+        section.hidden = level !== 'all' && level !== section.dataset.vocabularyLevel;
+      }
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.vocabularyChoice === level));
+      }
+      status.textContent = announce
+        ? level === 'all' ? 'Chapitres de toutes les années affichés.' : `Chapitres de ${level} affichés.`
+        : '';
+    };
+
+    const readLink = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith(fragment)) return hash ? 'all' : '';
+      const level = hash.slice(fragment.length);
+      return options.has(level) ? level : 'all';
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const level = button.dataset.vocabularyChoice;
+        if (!level) return;
+        choose(level, true);
+        const url = new URL(window.location.href);
+        url.hash = fragment + level;
+        window.history.replaceState(window.history.state, '', url);
+      });
+    }
+    window.addEventListener('hashchange', () => choose(readLink(), true));
+    choose(readLink());
+    picker.hidden = false;
+  }
+</script>
+
+<style>
+  .vocabulary-header-compact, .vocabulary-tools { margin-bottom: .8rem; }
+  .vocabulary-picker[hidden], [data-vocabulary-level][hidden] { display: none !important; }
+  .vocabulary-picker {
+    display: grid;
+    gap: .75rem;
+    padding: clamp(.85rem, 3vw, 1.2rem);
+    margin-block: 0 1rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .vocabulary-picker h2 { font-size: clamp(1.1rem, 3vw, 1.35rem); line-height: 1.25; margin: 0; }
+  .vocabulary-picker p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
+  .vocabulary-picker-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .vocabulary-picker-actions button {
+    min-height: 44px;
+    min-width: 54px;
+    padding: .38rem .65rem;
+    border: 1px solid var(--link);
+    border-radius: var(--radius-md);
+    color: var(--link);
+    background: white;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .vocabulary-picker-actions button:last-child:not([aria-pressed="true"]) {
+    border-color: var(--border);
+    color: var(--ink);
+  }
+  .vocabulary-picker-actions button[aria-pressed="true"] { background: var(--link); color: white; }
+  .vocabulary-picker-actions button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .vocabulary-picker .vocabulary-picker-status { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+</style>
