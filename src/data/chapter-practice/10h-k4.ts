@@ -13,16 +13,25 @@ export const chapterTenFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1–2 p. 31',
     objective: 'Tu repères les informations utiles dans une invitation et tu distingues acheter, vendre, emprunter et échanger.',
     rule: {
-      title: 'Reconnaître le type de texte et repérer les détails utiles',
-      explanation: 'Une invitation annonce un événement et donne les informations qui permettent d’y aller. Avant de lire chaque mot, repère la date, l’heure, le lieu et les personnes concernées.',
-      examples: [{
-        rows: [
-          { label: 'Événement', cells: ['Wir laden euch zu einer Tauschbörse ein.'] },
-          { label: 'Moment', cells: [{ text: 'Am 2. März um 14 Uhr', label: 'Wann?', tone: 'time' }] },
-          { label: 'Lieu', cells: [{ text: 'Im Jugendzentrum', label: 'Wo?', tone: 'preposition' }] },
-        ],
-        note: 'Was? demande ce qui est organisé. Für wen? sert à identifier à qui l’événement ou l’argent est destiné.',
-      }],
+      title: 'Lire une invitation à un événement',
+      explanation: 'La formule wir laden euch … ein annonce une invitation. Repère l’événement avec Was? et le lieu avec Wo? Pour l’heure, distingue l’ouverture des portes du début de l’événement. Si l’entrée finance une action, Für wen ist das Geld? demande qui en bénéficie.',
+      examples: [
+        { label: 'Repérer les informations', rows: [
+          { label: 'L’événement', cells: ['Wir laden euch zu einem Kleidertausch ein.'] },
+          { label: 'Le lieu', cells: [{ text: 'Im Jugendzentrum.', label: 'Wo?', tone: 'preposition' }] },
+          { label: 'L’horaire', cells: [
+            { text: 'Einlass um 14 Uhr', label: 'Ouverture', tone: 'time' },
+            { text: 'Beginn um 14.30 Uhr', label: 'Début', tone: 'time' },
+          ] },
+          { label: 'Le bénéficiaire', cells: ['Das Geld ist für den Jugendtreff.'] },
+        ] },
+        { label: 'Acheter, vendre, emprunter ou échanger', rows: [
+          { label: 'Je paie pour le garder', cells: ['Ich kaufe den Mantel.'] },
+          { label: 'Je le cède contre de l’argent', cells: ['Ich verkaufe den Mantel.'] },
+          { label: 'Je le rends plus tard', cells: ['Ich leihe mir den Mantel.'] },
+          { label: 'Chacun donne un vêtement', cells: ['Wir tauschen unsere Schals.'] },
+        ] },
+      ],
     },
     exercise: {
       title: 'Le rendez-vous du vendredi',
@@ -80,24 +89,39 @@ export const chapterTenFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 3–4 p. 32, ex. 5–6 p. 33 et ex. 7 p. 34',
     objective: 'Tu nommes le vêtement et tu accordes l’adjectif selon le genre et le rôle du groupe.',
     rule: {
-      title: 'Changer l’accord quand le vêtement change de rôle',
-      explanation: 'Repère d’abord le genre du vêtement et son rôle. Le sujet prend le nominatif. Après suchen, tragen ou haben, le vêtement recherché, porté ou possédé est à l’accusatif. Entre les deux, la forme change au masculin.',
+      title: 'Choisir l’article et la terminaison de l’adjectif',
+      explanation: 'Pars de l’article du nom, der, das ou die. Si le groupe est le sujet, prends le nominatif. Le vêtement qu’on cherche, qu’on porte ou qu’on possède est à l’accusatif. Au masculin, ein avec -er devient einen avec -en. Au neutre et au féminin, le groupe garde la même forme dans ces deux cas.',
       table: {
-        caption: 'Avec ein ou eine au singulier',
-        columns: ['Genre', 'Nominatif · sujet', 'Accusatif · objet'],
+        caption: 'Avec ein ou eine au singulier, et au pluriel sans article',
+        columns: ['Nom', 'Sujet · nominatif', 'Objet · accusatif'],
         rows: [
-          ['der', { text: 'ein blauer Hut', tone: 'nominative' }, { text: 'einen blauen Hut', tone: 'accusative' }],
-          ['das', { text: 'ein buntes Kleid', tone: 'nominative' }, { text: 'ein buntes Kleid', tone: 'accusative' }],
-          ['die', { text: 'eine kurze Jacke', tone: 'nominative' }, { text: 'eine kurze Jacke', tone: 'accusative' }],
+          ['der Hut', { text: 'ein blauer Hut', tone: 'nominative' }, { text: 'einen blauen Hut', tone: 'accusative' }],
+          ['das Kleid', { text: 'ein buntes Kleid', tone: 'nominative' }, { text: 'ein buntes Kleid', tone: 'accusative' }],
+          ['die Jacke', { text: 'eine kurze Jacke', tone: 'nominative' }, { text: 'eine kurze Jacke', tone: 'accusative' }],
+          ['die Schuhe (Pl.)', { text: 'weisse Schuhe', tone: 'nominative' }, { text: 'weisse Schuhe', tone: 'accusative' }],
         ],
       },
-      examples: [{
-        rows: [
-          { label: 'Avec mein', cells: [{ text: 'Mein grauer Schal', tone: 'nominative' }, 'liegt dort.'] },
-          { label: 'Avec kein', cells: ['Ich habe', { text: 'keinen grauen Schal.', tone: 'accusative' }] },
-        ],
-        note: 'Au singulier, les adjectifs gardent les mêmes terminaisons après mein et kein qu’après ein. Au pluriel sans article, l’adjectif prend ici -e, comme dans weisse Schuhe.',
-      }],
+      examples: [
+        { label: 'Sujet ou objet ?', rows: [
+          { label: 'Qu’est-ce qui est posé là ?', cells: [
+            { text: 'Ein blauer Hut', label: 'Sujet · ein et -er', tone: 'nominative' }, 'liegt da.',
+          ] },
+          { label: 'Qu’est-ce que Mina porte ?', cells: [
+            'Mina trägt', { text: 'einen blauen Hut.', label: 'Objet de trägt · einen et -en', tone: 'accusative' },
+          ] },
+        ], note: 'Dans la deuxième phrase, Mina est le sujet. Le chapeau est ce qu’elle porte.' },
+        { label: 'Avec mein et kein', rows: [
+          { label: 'Mon écharpe est ici', cells: [
+            { text: 'Mein grauer Schal', label: 'Sujet · -er', tone: 'nominative' }, 'liegt hier.',
+          ] },
+          { label: 'Je porte mon écharpe', cells: [
+            'Ich trage', { text: 'meinen grauen Schal.', label: 'Objet · -en', tone: 'accusative' },
+          ] },
+          { label: 'Je n’ai pas d’écharpe grise', cells: [
+            'Ich habe', { text: 'keinen grauen Schal.', label: 'Objet · -en', tone: 'accusative' },
+          ] },
+        ], note: 'Au singulier, l’adjectif prend les mêmes terminaisons après mein et kein qu’après ein.' },
+      ],
       links: [
         { label: 'L’accord des adjectifs', href: '/theorie/grammaire/les-adjectifs/' },
         { label: 'Les cas en allemand', href: '/theorie/grammaire/les-cas-theorie-de-base/' },
@@ -168,15 +192,23 @@ export const chapterTenFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 8 p. 34–35',
     objective: 'Tu identifies le magasin qui convient et tu formules la question utile pour te repérer ou acheter.',
     rule: {
-      title: 'Écouter le mot qui indique ce qu’on cherche',
-      explanation: 'Le produit aide à reconnaître le magasin. Quand tu demandes un renseignement, choisis une question qui correspond à ton besoin. Une réponse avec un lieu, une taille ou un prix donne un bon indice.',
-      examples: [{
-        rows: [
-          { label: 'Un rayon', cells: ['Wo finde ich die Akkus?', { text: 'Im Regal neben der Kasse.', label: 'Lieu' }] },
-          { label: 'Un prix', cells: ['Wie viel kostet der Rucksack?', { text: 'Er kostet 38 Franken.', label: 'Prix' }] },
-        ],
-      }],
-      links: [{ label: 'Poser une question', href: '/theorie/syntaxe/les-questions/' }],
+      title: 'Se renseigner sur un article',
+      explanation: 'Pour trouver un rayon, utilise Wo finde ich …? Pour le prix, emploie Was kostet …? au singulier et Was kosten …? au pluriel. Tu peux aussi commencer par Wie viel. Pour demander une autre couleur, utilise Haben Sie … auch in …?',
+      examples: [
+        { label: 'Demander un renseignement', rows: [
+          { label: 'Chercher un rayon', cells: ['Wo finde ich die Gürtel?', { text: 'Im Regal neben der Kasse.', label: 'Un emplacement' }] },
+          { label: 'Demander le prix', cells: [
+            { text: 'Was kostet der Schal?', label: 'Singulier' }, { text: 'Was kosten die Stiefel?', label: 'Pluriel' },
+          ] },
+          { label: 'Vérifier une couleur', cells: ['Haben Sie den Mantel auch in Braun?', 'Ja, auch in Braun.'] },
+        ] },
+        { label: 'Lire les enseignes', rows: [
+          { label: 'Des chaussures', cells: ['Schuhe → Schuhgeschäft'] },
+          { label: 'Des livres', cells: ['Bücher → Buchhandlung'] },
+          { label: 'Un voyage', cells: ['Reise → Reisebüro'] },
+        ], note: 'Dans ces noms composés, le premier mot indique le produit ou le service.' },
+      ],
+      links: [{ label: 'L’ordre des mots dans une question', href: '/theorie/syntaxe/les-questions/' }],
     },
     exercise: {
       title: 'Trois étages, plusieurs envies',
@@ -231,20 +263,28 @@ export const chapterTenFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 9 p. 35',
     objective: 'Tu suis un échange en magasin, de la taille demandée jusqu’au choix et au paiement.',
     rule: {
-      title: 'Construire l’échange à partir de ce qui manque',
-      explanation: 'Demande d’abord la taille et où essayer. Emploie passen pour parler de la coupe ou de la taille, et stehen pour dire qu’un vêtement va bien à quelqu’un côté style. Pour annoncer ton choix avec nehme, tu peux reprendre le vêtement par den, die ou das.',
+      title: 'De l’essayage à la caisse',
+      explanation: 'Vérifie la taille et demande où essayer. Pendant l’essayage, passen sert à dire si la taille convient. Stehen sert à dire si une couleur ou un style va bien à quelqu’un. Une fois ton choix fait, dis par exemple Die nehme ich, puis demande où payer.',
       examples: [
-        { label: 'Essayer et commenter', rows: [
-          { label: 'Demander à essayer', cells: ['Wo kann ich das Kleid anprobieren?'] },
-          { label: 'Taille', cells: ['Das Kleid ist zu weit.', { text: 'Es passt mir nicht.', label: 'passen' }] },
-          { label: 'Allure', cells: [{ text: 'Der Mantel steht dir gut.', label: 'stehen' }] },
+        { label: 'Trouver sa taille et essayer', rows: [
+          { label: 'Proposer son aide', cells: ['Kann ich dir helfen?', 'Ja, ich suche eine Jacke.'] },
+          { label: 'Demander la taille', cells: ['Welche Grösse hast du?', 'M.'] },
+          { label: 'Trouver les cabines', cells: ['Wo kann ich die Jacke anprobieren?', 'Die Kabinen sind links.'] },
         ] },
+        { label: 'Dire si ça va', rows: [
+          { label: 'La taille convient', cells: ['Die Jacke passt mir.'] },
+          { label: 'La taille ne convient pas', cells: [
+            'Die Jacke passt mir nicht.', { text: 'zu eng', label: 'Trop serrée' }, { text: 'zu weit', label: 'Trop large' },
+          ] },
+          { label: 'La couleur va bien', cells: ['Die blaue Jacke steht dir gut.'] },
+        ], note: 'Utilise mir pour dire « à moi » et dir quand tu parles de la personne que tu tutoies.' },
         { label: 'Choisir et payer', rows: [
-          { label: 'Choisir', cells: [{ text: 'Den Mantel', tone: 'accusative', label: 'Vêtement choisi' },
-            { text: 'nehme', tone: 'verb', label: 'Verbe' }, 'ich.'] },
-          { label: 'Le reprendre', cells: [{ text: 'Den', tone: 'accusative', label: 'Le manteau' }, { text: 'nehme', tone: 'verb' }, 'ich.'] },
-          { label: 'Payer', cells: ['Wo kann ich bezahlen?'] },
-        ], note: 'Le mot de reprise garde le genre et le cas du vêtement. Le manteau est masculin et objet de nehme, d’où la forme den.' },
+          { label: 'Nommer le vêtement', cells: ['Die Jacke nehme ich.'] },
+          { label: 'Reprendre le vêtement', cells: [
+            { text: 'Die', label: 'La veste', tone: 'accusative' }, { text: 'nehme', tone: 'verb' }, 'ich.',
+          ] },
+          { label: 'Demander la caisse', cells: ['Wo kann ich bezahlen?', 'An der Kasse beim Eingang.'] },
+        ], note: 'Pour reprendre un vêtement déjà nommé, dis Die nehme ich pour die Jacke, Das nehme ich pour das T-Shirt et Den nehme ich pour der Mantel. Le vêtement choisi est l’objet de nehmen, donc à l’accusatif.' },
       ],
       links: [
         { label: 'Les cas en allemand', href: '/theorie/grammaire/les-cas-theorie-de-base/' },
@@ -311,16 +351,26 @@ export const chapterTenFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 10–11 p. 36',
     objective: 'Tu décris des vêtements au pluriel et tu adaptes l’adjectif selon le déterminant qui le précède.',
     rule: {
-      title: 'Comparer -e et -en au pluriel',
-      explanation: 'Dans les sujets et les objets de cet exercice, un adjectif au pluriel prend -e sans article. Après meine ou keine, il prend -en. Avec gefallen, ce sont les vêtements qui plaisent, et le verbe se met au pluriel quand il y en a plusieurs.',
+      title: 'Choisir entre -e et -en au pluriel',
+      explanation: 'Dans les sujets et les groupes de vêtements à l’accusatif, la terminaison au pluriel dépend du déterminant. Sans déterminant, l’adjectif prend -e. Après meine ou keine, il prend -en. Avec gefallen, les vêtements sont le sujet. Quand ils sont au pluriel, le verbe l’est aussi.',
+      table: {
+        caption: 'L’adjectif selon le début du groupe',
+        columns: ['Adjectif', 'Sans déterminant · -e', 'Après meine ou keine · -en'],
+        rows: [
+          ['weit', 'weite Röcke', 'meine weiten Röcke'],
+          ['hoch', 'hohe Schuhe', 'keine hohen Schuhe'],
+          ['dunkel', 'dunkle Jeans', 'meine dunklen Jeans'],
+        ],
+      },
       examples: [
-        { label: 'Sans article', rows: [
-          { label: 'Sujet', cells: [{ text: 'Bunte Schals', tone: 'nominative' }, { text: 'gefallen', tone: 'verb' }, 'mir.'] },
-          { label: 'Objet', cells: ['Ich trage', { text: 'bunte Schals.', tone: 'accusative' }] },
+        { label: 'Ce qui me plaît', rows: [
+          { label: 'Sans déterminant', cells: [{ text: 'Bunte Schals', tone: 'nominative', label: 'Sujet · -e' },
+            { text: 'gefallen', label: 'Verbe au pluriel', tone: 'verb' }, 'mir.'] },
+          { label: 'Avec meine', cells: [{ text: 'Meine bunten Schals', tone: 'nominative', label: 'Sujet · -en' }, 'gefallen mir.'] },
         ] },
-        { label: 'Après meine ou keine', rows: [
-          { label: 'Mes vêtements', cells: [{ text: 'Meine bunten Schals', tone: 'nominative' }, 'sind bequem.'] },
-          { label: 'Négation', cells: ['Ich trage', { text: 'keine bunten Schals.', tone: 'accusative' }] },
+        { label: 'Ce que je porte', rows: [
+          { label: 'Sans déterminant', cells: ['Ich trage', { text: 'bunte Schals.', tone: 'accusative', label: 'Objet · -e' }] },
+          { label: 'Avec keine', cells: ['Ich trage', { text: 'keine bunten Schals.', tone: 'accusative', label: 'Objet · -en' }] },
         ] },
       ],
       links: [{ label: 'L’accord des adjectifs', href: '/theorie/grammaire/les-adjectifs/' }],
@@ -377,19 +427,27 @@ export const chapterTenFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 12 p. 37',
     objective: 'Tu attribues une opinion à la bonne personne et tu la rapportes dans une phrase avec dass.',
     rule: {
-      title: 'Rapporter des propos avec dass',
-      explanation: 'Après sagt, findet, denkt ou erzählt, introduis ce qui est dit ou pensé avec une virgule et dass. Le verbe conjugué se place à la fin du groupe, comme après weil et wenn. Adapte le pronom si tu passes de « je » à « il » ou « elle ».',
+      title: 'Transformer une phrase avec dass',
+      explanation: 'Place une virgule avant dass. Adapte le sujet et les pronoms à la personne dont tu parles. Mets le verbe conjugué à la fin du groupe après dass. Avec un modal ou au passé composé, place l’infinitif ou le participe juste avant le verbe conjugué.',
       examples: [
-        { label: 'Un verbe conjugué', rows: [
-          { label: 'Propos directs', cells: ['Nila sagt', '„Ich mag die Jacke.“'] },
-          { label: 'Propos rapportés', cells: ['Nila sagt, dass', { text: 'sie', tone: 'nominative' }, 'die Jacke',
-            { text: 'mag.', label: 'Verbe conjugué', tone: 'verb' }] },
-        ] },
+        { label: 'Rapporter un avis', rows: [
+          { label: 'Ce que dit Nila', cells: ['„Ich trage gern helle Jacken.“'] },
+          { label: 'Le changement de sujet', cells: [{ text: 'ich → sie', label: 'On parle de Nila', tone: 'nominative' }] },
+          { label: 'La phrase avec dass', cells: ['Nila sagt, dass', { text: 'sie', tone: 'nominative' }, 'gern helle Jacken',
+            { text: 'trägt.', label: 'Verbe conjugué à la fin', tone: 'verb' }] },
+        ], note: 'Si le sujet est déjà un nom, comme die Jacke, garde-le. Pour reprendre meine Kleidung, écris seine Kleidung si tu parles de lui, et ihre Kleidung si tu parles d’elle.' },
         { label: 'Deux formes verbales', rows: [
-          { label: 'Avec un modal', cells: ['Noor sagt, dass sie die Jacke',
+          { label: 'Le souhait', cells: ['Sie', { text: 'möchte', tone: 'verb' }, 'die Jacke kaufen.'] },
+          { label: 'Le souhait rapporté', cells: ['Noor sagt, dass sie die Jacke',
             { text: 'kaufen möchte.', label: 'Infinitif + modal conjugué', tone: 'verb' }] },
-          { label: 'Au passé composé', cells: ['Noor erzählt, dass sie die Jacke',
+          { label: 'L’achat passé', cells: ['Sie', { text: 'hat', tone: 'verb' }, 'die Jacke gekauft.'] },
+          { label: 'L’achat rapporté', cells: ['Noor erzählt, dass sie die Jacke',
             { text: 'gekauft hat.', label: 'Participe + auxiliaire conjugué', tone: 'verb' }] },
+        ] },
+        { label: 'dass, weil ou wenn ?', rows: [
+          { label: 'Ce que je pense', cells: ['Ich finde, dass der Mantel zu weit', { text: 'ist.', tone: 'verb' }] },
+          { label: 'La raison', cells: ['Ich nehme den Pullover, weil er bequem', { text: 'ist.', tone: 'verb' }] },
+          { label: 'La condition', cells: ['Ich trage den Schal, wenn es kalt', { text: 'ist.', tone: 'verb' }] },
         ] },
       ],
       links: [
@@ -458,14 +516,17 @@ export const chapterTenFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 12 p. 37 · en lien avec la production des vêtements',
     objective: 'Tu retrouves la matière, les lieux et les étapes de production d’un vêtement, puis une manière de le réutiliser.',
     rule: {
-      title: 'Associer chaque étape à un lieu et à une action',
-      explanation: 'Fais une ligne par étape avec la matière, le lieu et ce qui s’y passe. Regarde aussi le nom qui suit aus. Un nom de matière indique de quoi l’objet est fait. Un nom de lieu indique d’où il vient.',
+      title: 'De la matière au vêtement',
+      explanation: 'Pour suivre le trajet, associe chaque action à un lieu, de la fabrication du tissu à la vente du vêtement. Dans un groupe avec aus, un nom de matière indique de quoi l’objet est fait. Un nom de lieu indique sa provenance.',
       examples: [{
         rows: [
-          { label: 'La matière', cells: ['Die Bluse ist', { text: 'aus Baumwolle.', label: 'Matériau', tone: 'preposition' }] },
-          { label: 'La provenance', cells: ['Die Baumwolle kommt', { text: 'aus einem anderen Land.', label: 'Lieu', tone: 'preposition' }] },
-          { label: 'Réutiliser', cells: ['Die Bluse passt mir nicht mehr. Ich kann sie', { text: 'tauschen.', label: 'Échanger' }] },
+          { label: 'De quoi est-il fait ?', cells: ['Der Pullover ist', { text: 'aus Baumwolle.', label: 'Matière', tone: 'preposition' }] },
+          { label: 'D’où vient-il ?', cells: ['Der Pullover kommt', { text: 'aus der Schweiz.', label: 'Provenance', tone: 'preposition' }] },
+          { label: 'Les étapes', cells: ['Baumwolle → Stoff → T-Shirt → Geschäft'] },
+          { label: 'Réutiliser', cells: ['Der Pullover passt mir nicht mehr. Ich kann ihn',
+            { text: 'tauschen.', label: 'Échanger', tone: 'verb' }] },
         ],
+        note: 'Dans le texte, macht den Stoff correspond à la fabrication du tissu et näht das T-Shirt à la confection du vêtement.',
       }],
     },
     exercise: {
@@ -521,15 +582,19 @@ export const chapterTenFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1 et 4 p. 38 (bilan)',
     objective: 'Tu réutilises les formules d’annonce, de description et de bilan pour compléter un défilé.',
     rule: {
-      title: 'Adapter la phrase au moment du défilé',
-      explanation: 'Avant le défilé, l’annonce donne le lieu et l’heure. Pendant le défilé, une phrase présente la personne puis décrit les vêtements. Après, le bilan raconte ce qui s’est passé et combien de personnes sont venues.',
+      title: 'Reprendre les formules d’un défilé',
+      explanation: 'Choisis une phrase modèle selon le moment. Dans l’annonce, place la particule statt à la fin. Pendant le défilé, décris la tenue avec Er trägt ou Sie trägt, puis ajoute un vêtement avec Dazu. Dans le bilan, Es waren … Leute da indique le nombre de personnes. Pour raconter une action terminée, conjugue haben et mets le participe à la fin.',
       examples: [{
         rows: [
-          { label: 'Avant', cells: ['Die Modeschau findet', { text: 'am Samstag um 15 Uhr', tone: 'time' }, 'im Jugendzentrum statt.'] },
-          { label: 'Pendant', cells: ['Jetzt kommt Lina. Sie trägt', { text: 'eine kurze Jacke.', tone: 'accusative' }] },
-          { label: 'Après', cells: ['Nach der Show', { text: 'haben', tone: 'verb' }, 'wir Fotos', { text: 'gemacht.', tone: 'verb' }] },
+          { label: 'Annoncer', cells: ['Die Modeschau', { text: 'findet', tone: 'verb' }, { text: 'am Samstag', tone: 'time' },
+            'im Jugendzentrum', { text: 'statt.', label: 'Particule', tone: 'verb' }] },
+          { label: 'Décrire la tenue', cells: ['Jetzt kommt Lina. Sie hat', { text: 'eine kurze Jacke', tone: 'accusative' },
+            'an. Dazu trägt sie', { text: 'weisse Schuhe.', tone: 'accusative' }] },
+          { label: 'Donner le nombre de personnes', cells: ['Es waren etwa vierzig Leute da.'] },
+          { label: 'Raconter une action', cells: ['Nach der Show', { text: 'haben', tone: 'verb' }, 'wir Jacken',
+            { text: 'verkauft.', label: 'Participe passé', tone: 'verb' }] },
         ],
-        note: 'Garde la tournure du modèle et change les détails d’après ton programme.',
+        note: 'Repère les éléments à remplacer dans le modèle, comme le jour, le lieu ou le vêtement. Garde la place des verbes et des particules.',
       }],
     },
     exercise: {
