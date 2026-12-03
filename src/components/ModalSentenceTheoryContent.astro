@@ -20,28 +20,13 @@ const moechteRows = [
 ];
 ---
 
-<section class="chapter-dashboard" aria-label="À retenir sur les phrases avec un verbe de modalité">
-  <article>
-    <strong>En 2e position</strong>
-    <p class="dashboard-rule">
-      <span class="dashboard-rule-line"><span class="mark-verb">verbe de modalité conjugué</span></span>
-      <span class="dashboard-example-line" lang="de">Julia <span class="mark-verb">muss</span> ihr Zimmer aufräumen.</span>
-    </p>
-  </article>
-
-  <article>
-    <strong>À la fin</strong>
-    <p class="dashboard-rule">
-      <span class="dashboard-rule-line"><span class="mark-verbal-tail">infinitif sans zu</span></span>
-      <span class="dashboard-example-line" lang="de">Julia muss ihr Zimmer <span class="mark-verbal-tail">aufräumen</span>.</span>
-    </p>
-  </article>
-
-  <article>
-    <strong>Une pince verbale</strong>
-    <p>Les deux formes verbales encadrent le reste de la phrase.</p>
-  </article>
-</section>
+<div class="category-example-board" aria-label="Phrase modèle avec un verbe de modalité">
+  <p lang="de">
+    <span class="mark-subject">Julia</span> <span class="mark-verb">muss</span> ihr Zimmer
+    <span class="mark-verbal-tail">aufräumen</span>.
+  </p>
+  <small>Julia doit ranger sa chambre.</small>
+</div>
 
 <div class="grammar-callout">
   <strong>Le réflexe</strong>
@@ -55,40 +40,84 @@ const moechteRows = [
   <span><span class="role-chip mark-verbal-tail">infinitif</span> à la fin</span>
 </div>
 
-<div class="category-example-board" aria-label="Phrase modèle">
-  <p lang="de">
-    <span class="mark-time">Heute Abend</span> <span class="mark-verb">darf</span>
-    <span class="mark-subject">Peter</span> <span class="mark-verbal-tail">ausgehen</span>.
-  </p>
-  <small>
-    « Ce soir, Peter a le droit de sortir. » Le complément <strong lang="de">Heute Abend</strong> occupe la 1re position ;
-    le sujet passe donc après le verbe conjugué.
-  </small>
-</div>
+<p>Peter a le droit de rester dehors plus longtemps. Complète : <strong lang="de">Heute … Peter länger draussen bleiben.</strong>
+   Choisis entre <strong lang="de">muss</strong> et <strong lang="de">darf</strong>.</p>
 
-<div
-  class="syntax-two-verb-grid"
-  aria-label="Deux exemples analysés"
-  data-source-image-replacement="exemples de phrases avec un verbe de modalité"
->
-  <article>
-    <span>Sujet en premier</span>
-    <p lang="de">
-      <span class="mark-subject">Julia</span> <span class="mark-verb">muss</span> ihr Zimmer
-      <span class="mark-verbal-tail">aufräumen</span>.
-    </p>
-    <small>Julia doit ranger sa chambre.</small>
-  </article>
+<details class="lesson-card">
+  <summary>Voir la réponse</summary>
+  <div class="lesson-card-content">
+    <div class="category-example-board">
+      <p lang="de">
+        <span class="mark-time">Heute</span> <span class="mark-verb">darf</span>
+        <span class="mark-subject">Peter</span> länger draussen <span class="mark-verbal-tail">bleiben</span>.
+      </p>
+      <small><strong lang="de">darf</strong> exprime la permission ; <strong lang="de">muss</strong> exprimerait une obligation.</small>
+    </div>
+  </div>
+</details>
 
-  <article>
-    <span>Temps en premier</span>
-    <p lang="de">
-      <span class="mark-time">Morgen</span> <span class="mark-verb">möchte</span>
-      <span class="mark-subject">ich</span> nach Basel <span class="mark-verbal-tail">fahren</span>.
-    </p>
-    <small>Demain, j’aimerais aller à Bâle.</small>
-  </article>
-</div>
+<details class="lesson-card">
+  <summary>Revoir la place des verbes et d’autres exemples</summary>
+  <div class="lesson-card-content">
+    <section class="chapter-dashboard" aria-label="À retenir sur les phrases avec un verbe de modalité">
+      <article>
+        <strong>En 2e position</strong>
+        <p class="dashboard-rule">
+          <span class="dashboard-rule-line"><span class="mark-verb">verbe de modalité conjugué</span></span>
+          <span class="dashboard-example-line" lang="de">Julia <span class="mark-verb">muss</span> ihr Zimmer aufräumen.</span>
+        </p>
+      </article>
+
+      <article>
+        <strong>À la fin</strong>
+        <p class="dashboard-rule">
+          <span class="dashboard-rule-line"><span class="mark-verbal-tail">infinitif sans zu</span></span>
+          <span class="dashboard-example-line" lang="de">Julia muss ihr Zimmer <span class="mark-verbal-tail">aufräumen</span>.</span>
+        </p>
+      </article>
+
+      <article>
+        <strong>Une pince verbale</strong>
+        <p>Les deux formes verbales encadrent le reste de la phrase.</p>
+      </article>
+    </section>
+
+    <div class="category-example-board" aria-label="Phrase modèle">
+      <p lang="de">
+        <span class="mark-time">Heute Abend</span> <span class="mark-verb">darf</span>
+        <span class="mark-subject">Peter</span> <span class="mark-verbal-tail">ausgehen</span>.
+      </p>
+      <small>
+        « Ce soir, Peter a le droit de sortir. » Le complément <strong lang="de">Heute Abend</strong> occupe la 1re position ;
+        le sujet passe donc après le verbe conjugué.
+      </small>
+    </div>
+
+    <div
+      class="syntax-two-verb-grid"
+      aria-label="Deux exemples analysés"
+      data-source-image-replacement="exemples de phrases avec un verbe de modalité"
+    >
+      <article>
+        <span>Sujet en premier</span>
+        <p lang="de">
+          <span class="mark-subject">Julia</span> <span class="mark-verb">muss</span> ihr Zimmer
+          <span class="mark-verbal-tail">aufräumen</span>.
+        </p>
+        <small>Julia doit ranger sa chambre.</small>
+      </article>
+
+      <article>
+        <span>Temps en premier</span>
+        <p lang="de">
+          <span class="mark-time">Morgen</span> <span class="mark-verb">möchte</span>
+          <span class="mark-subject">ich</span> nach Basel <span class="mark-verbal-tail">fahren</span>.
+        </p>
+        <small>Demain, j’aimerais aller à Bâle.</small>
+      </article>
+    </div>
+  </div>
+</details>
 
 <details class="lesson-card">
   <summary>Revoir les six verbes et leurs nuances</summary>
