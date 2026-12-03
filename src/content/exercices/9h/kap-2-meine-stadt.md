@@ -7,4 +7,8 @@ category: "general"
 sourceUrl: "https://www.allemandbercher.ch/exercices/9h/kap-2-meine-stadt"
 pageType: "chapitre"
 order: 2
+primaryAction:
+  label: "Lancer le défi phrases"
+  title: "Phrases à bien connaître"
+  src: "/embeds/exercices/9h-kap-2-meine-stadt-phrases.html"
 ---

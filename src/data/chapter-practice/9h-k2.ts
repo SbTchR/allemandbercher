@@ -11,10 +11,33 @@ export const chapterTwoPractice: ChapterPart[] = [
     image: `${illustrations}/stadtorte.webp`,
     kursbuch: 'ex. 1–2 p. 15',
     arbeitsbuch: 'ex. 1–2 p. 15',
-    objective: 'Tu identifies les lieux et les commerces d’une ville à partir de ce qu’on y trouve ou de ce qu’on y fait.',
+    objective: 'Tu reconnais les lieux de la ville et tu dis ce qu’on y trouve ou ce qu’on peut y faire.',
+    rule: {
+      title: 'Mettre le lieu en premier',
+      explanation: 'Dans une phrase qui commence par un lieu, le verbe conjugué vient juste après le lieu, puis le sujet. Pour dire ce qu’on peut faire, utilise kann man et mets l’activité à la fin. Pour dire ce qu’il y a, utilise gibt es.',
+      examples: [
+        { label: 'Ce qu’on peut faire', rows: [
+          { label: 'Une activité', cells: [
+            { text: 'Im Schwimmbad', label: '1 · Lieu', tone: 'tail' },
+            { text: 'kann', label: '2 · Verbe', tone: 'verb' },
+            { text: 'man', label: 'Sujet', tone: 'nominative' },
+            { text: 'schwimmen.', label: 'Infinitif', tone: 'verb' },
+          ] },
+        ] },
+        { label: 'Ce qu’il y a', rows: [
+          { label: 'Un commerce', cells: [
+            { text: 'In dieser Strasse', label: '1 · Lieu', tone: 'tail' },
+            { text: 'gibt', label: '2 · Verbe', tone: 'verb' },
+            { text: 'es', label: 'Sujet', tone: 'nominative' },
+            'eine Apotheke.',
+          ] },
+        ] },
+      ],
+      links: [{ label: 'La place du verbe', href: '/theorie/syntaxe/la-place-du-verbe-principal/' }],
+    },
     exercise: {
       title: 'Une liste de courses et de détours',
-      instruction: 'Complète avec le mot qui convient dans chaque scène.',
+      instruction: 'Complète les scènes avec les mots qui conviennent.',
       items: [
         { cue: 'Sami fait ses courses au supermarché.', sentence: 'Sami braucht Shampoo und Käse. Er kauft beides im ___.', gaps: [
           { answer: 'Supermarkt', hint: 'Quel mot du chapitre désigne un magasin de produits alimentaires et de tous les jours ?' },
@@ -46,6 +69,12 @@ export const chapterTwoPractice: ChapterPart[] = [
         { cue: 'Deux petits pains, plutôt qu’un grand.', sentence: 'Sami holt zwei ___ in der Bäckerei.', gaps: [
           { answer: 'Brötchen', variants: ['Brötli', 'Semmeln'], hint: 'Le mot du chapitre est formé à partir de Brot, avec une petite terminaison.' },
         ] },
+        { cue: 'Au kiosque, on peut acheter un journal. Utilise können et man.', sentence: 'Am Kiosk ___ eine Zeitung kaufen.', gaps: [
+          { answer: 'kann man', hint: 'Le lieu occupe la première place. Écris le verbe conjugué puis man.' },
+        ] },
+        { cue: 'Il y a un cinéma au centre-ville. Utilise geben et es.', sentence: 'Im Stadtzentrum ___ ein Kino.', gaps: [
+          { answer: 'gibt es', hint: 'Réutilise la tournure es gibt, en plaçant le verbe juste après le lieu.' },
+        ] },
       ],
     },
   },
@@ -58,6 +87,29 @@ export const chapterTwoPractice: ChapterPart[] = [
     kursbuch: 'ex. 3 p. 16–17',
     arbeitsbuch: 'ex. 3–9 p. 16–17',
     objective: 'Tu relies les personnages, les lieux et les moments d’une histoire, et tu déduis le sens d’un mot grâce au contexte.',
+    rule: {
+      title: 'Chercher les indices dans le récit',
+      explanation: 'À la première lecture, repère les noms, les lieux et les moments. Si un mot te bloque ou peut avoir deux sens, relis les mots voisins pour voir ce qui colle avec la scène.',
+      examples: [
+        { label: 'Qui ? Où ? Quand ? Quoi ?', rows: [
+          { label: 'Phrase', cells: ['Am Montag wartet Amir an der Haltestelle.'] },
+          { label: 'Indices', cells: [
+            { text: 'Amir', label: 'Wer?' },
+            { text: 'an der Haltestelle', label: 'Wo?' },
+            { text: 'am Montag', label: 'Wann?', tone: 'time' },
+            { text: 'wartet', label: 'Was macht Amir?', tone: 'verb' },
+          ] },
+        ] },
+        { label: 'Un mot, deux sens', rows: [
+          { label: 'Des touristes', cells: [
+            'Vor dem Schloss warten viele Touristen.', { text: 'un château', label: 'Schloss', lang: 'fr' },
+          ] },
+          { label: 'Une clé', cells: [
+            'Der Schlüssel passt ins Schloss.', { text: 'une serrure', label: 'Schloss', lang: 'fr' },
+          ] },
+        ], note: 'Touristen suggère un bâtiment à visiter. Schlüssel indique qu’il s’agit de la serrure.' },
+      ],
+    },
     exercise: {
       title: 'Das Portemonnaie im Park',
       instruction: 'Lis le récit. Repère qui, où, quand et quoi, puis complète les phrases.',
@@ -83,17 +135,23 @@ export const chapterTwoPractice: ChapterPart[] = [
           { answer: 'Akku', hint: 'Repère le mot qui désigne la batterie du portable.' },
           { answer: 'leer', variants: ['entladen'], hint: 'Quel mot du récit signifie qu’il n’y a plus de charge ?' },
         ] },
-        { cue: 'Qui passe l’appel finalement ?', sentence: 'Am Kiosk ruft ___ Mara an.', gaps: [
-          { answer: 'Ben', hint: 'Er reprend le prénom qui vient d’être cité au kiosque.' },
+        { cue: 'Quel mot interrogatif t’aide à retrouver le prénom de la personne qui appelle ?', sentence: '___ ruft Mara an?', gaps: [
+          { answer: 'Wer', hint: 'Demande quelle personne fait l’action.' },
         ] },
-        { cue: 'Dans le parc, Bank désigne un siège. Complète pour dire qu’on peut s’y asseoir.', sentence: 'Auf der Bank im Park kann man ___.', gaps: [
-          { answer: 'sitzen', variants: ['sich setzen', 'sich hinsetzen', 'Platz nehmen'], hint: 'Une Bank dans un parc peut être un siège.' },
+        { cue: 'Relis la scène du parc. Que fait-on quand on prend place sur cette Bank ?', sentence: 'Auf der Bank im Park kann man ___.', gaps: [
+          { answer: 'sitzen', variants: ['sich setzen', 'sich hinsetzen', 'Platz nehmen'], hint: 'Les indices Park et auf einer Bank évoquent un siège. Quel verbe dit qu’on y est assis ?' },
+        ] },
+        { cue: 'Repère le verbe du récit qui montre que l’autre Bank est le lieu de travail de Mara.', sentence: 'Mara ___ in der Bank am Marktplatz.', gaps: [
+          { answer: 'arbeitet', hint: 'Relis la phrase avec heute dans la deuxième scène.' },
         ] },
         { cue: 'Que peut-on y faire dans l’autre sens de Bank ? Complète avec le mot du chapitre pour « argent ».', sentence: 'In der Bank am Marktplatz bekommt man ___.', gaps: [
           { answer: 'Geld', variants: ['Bargeld'], hint: 'Mara travaille dans un établissement bancaire. Qu’est-ce qu’on y retire ?' },
         ] },
         { cue: 'À quelle heure Mara arrive-t-elle au kiosque ?', sentence: 'Mara kommt um ___ zum Kiosk.', gaps: [
           { answer: 'halb drei', variants: ['zwei Uhr dreissig', 'vierzehn Uhr dreissig', '14:30 Uhr', '14:30'], hint: 'Cherche l’heure à la dernière étape du récit, après l’appel.' },
+        ] },
+        { cue: 'Écris le mot interrogatif qui invite à chercher une heure dans le récit.', sentence: '___ kommt Mara zum Kiosk? Um halb drei.', gaps: [
+          { answer: 'Wann', hint: 'Choisis le mot qui demande quand un événement a lieu.' },
         ] },
       ],
     },
@@ -277,6 +335,25 @@ export const chapterTwoPractice: ChapterPart[] = [
     kursbuch: 'ex. 8–9 p. 21',
     arbeitsbuch: 'ex. 18 p. 21',
     objective: 'Tu complètes une description de lieu de vie en indiquant ce qu’on y trouve et ce qu’on peut y faire.',
+    rule: {
+      title: 'Trois débuts pour décrire son lieu de vie',
+      explanation: 'Commence par Ich wohne in pour nommer le lieu où tu vis. Pour présenter un endroit, commence par Hier ou par un lieu précis, puis utilise gibt es ou kann man.',
+      examples: [{
+        rows: [
+          { label: 'Où j’habite', cells: [
+            { text: 'Ich', tone: 'nominative' }, { text: 'wohne', tone: 'verb' }, 'in Bercher.',
+          ] },
+          { label: 'Ce qu’il y a', cells: [
+            { text: 'Hier', tone: 'tail' }, { text: 'gibt', tone: 'verb' }, { text: 'es', tone: 'nominative' }, 'eine Bäckerei.',
+          ] },
+          { label: 'Ce qu’on y fait', cells: [
+            { text: 'Im Park', tone: 'tail' }, { text: 'kann', tone: 'verb' }, { text: 'man', tone: 'nominative' },
+            'Freunde', { text: 'treffen.', tone: 'verb' },
+          ] },
+        ],
+      }],
+      links: [{ label: 'La place du verbe', href: '/theorie/syntaxe/la-place-du-verbe-principal/' }],
+    },
     exercise: {
       title: 'La carte de visite d’Auenwil',
       instruction: 'Utilise la fiche pour compléter la description de Noor.',
@@ -292,8 +369,8 @@ export const chapterTwoPractice: ChapterPart[] = [
         { cue: 'Elle décrit la taille de son lieu de vie.', sentence: 'Der Ort ist ___ und alles ist ganz nah.', gaps: [
           { answer: 'klein', hint: 'Cherche l’adjectif de la première ligne de la fiche.' },
         ] },
-        { cue: 'Elle annonce un bâtiment du centre. Utilise le verbe geben.', sentence: 'Im Zentrum ___ es ein Rathaus.', gaps: [
-          { answer: 'gibt', hint: 'Dans la tournure « il y a », le verbe se place avant es après Im Zentrum.' },
+        { cue: 'Elle annonce un bâtiment du centre. Utilise geben et es.', sentence: 'Im Zentrum ___ ein Rathaus.', gaps: [
+          { answer: 'gibt es', hint: 'Dans la tournure « il y a », le verbe se place avant es après Im Zentrum.' },
         ] },
         { cue: 'Elle indique où se trouve le kiosque.', sentence: 'Der Kiosk ist ___ Rathaus.', gaps: [
           { answer: 'vor dem', hint: 'Repère l’emplacement du kiosque. Rathaus est neutre.' },

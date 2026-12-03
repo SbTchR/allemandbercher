@@ -8,6 +8,7 @@ type ChapterGap = {
 type RuleCell = string | {
   text: string;
   label?: string;
+  lang?: 'de' | 'fr';
   tone?: 'nominative' | 'verb' | 'dative' | 'preposition' | 'tail' | 'time';
   omit?: true;
 };
@@ -15,7 +16,7 @@ type RuleCell = string | {
 export type ChapterRule = {
   title: string;
   explanation: string;
-  links: { label: string; href: string }[];
+  links?: { label: string; href: string }[];
   examples?: {
     label?: string;
     rows: { label: string; cells: RuleCell[] }[];
@@ -42,6 +43,7 @@ export type ChapterPart = {
     title: string;
     instruction: string;
     context?: { label: string; text: string }[];
+    supportImage?: { src: string; alt: string; caption: string; width: number; height: number };
     map?: {
       name: string;
       note: string;

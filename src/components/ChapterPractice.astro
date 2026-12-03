@@ -47,12 +47,26 @@ const { parts } = Astro.props;
         <form class="chapter-exercise" aria-labelledby={`${part.id}-exercise`} data-chapter-exercise>
           <h3 id={`${part.id}-exercise`}>{part.exercise.title}</h3>
           <p>{part.exercise.instruction}</p>
-          {part.exercise.context && (
-            <dl class="chapter-context" lang="de">
-              {part.exercise.context.map((row) => (
-                <div><dt>{row.label}</dt><dd>{row.text}</dd></div>
-              ))}
-            </dl>
+          {(part.exercise.context || part.exercise.supportImage) && (
+            <div class:list={['chapter-materials', {
+              'chapter-materials-illustrated': part.exercise.context && part.exercise.supportImage,
+            }]}>
+              {part.exercise.supportImage && (
+                <figure class="chapter-support">
+                  <img src={withBase(part.exercise.supportImage.src)} alt={part.exercise.supportImage.alt}
+                    width={part.exercise.supportImage.width} height={part.exercise.supportImage.height}
+                    loading="lazy" decoding="async" />
+                  <figcaption>{part.exercise.supportImage.caption}</figcaption>
+                </figure>
+              )}
+              {part.exercise.context && (
+                <dl class="chapter-context" lang="de">
+                  {part.exercise.context.map((row) => (
+                    <div><dt>{row.label}</dt><dd>{row.text}</dd></div>
+                  ))}
+                </dl>
+              )}
+            </div>
           )}
           {part.exercise.map && (
             <figure class="chapter-map">
@@ -73,64 +87,73 @@ const { parts } = Astro.props;
               </table>
             </figure>
           )}
-          <ol class="chapter-items">
-            {part.exercise.items.map((item, itemIndex) => {
-              const itemId = `${part.id}-phrase-${itemIndex + 1}`;
-              const fragments = item.sentence.split('___');
-              return (
-                <li>
-                  <p class="chapter-cue" id={`${itemId}-cue`}>{item.cue}</p>
-                  <span class="chapter-sr-only" id={`${itemId}-sentence`} lang="de">{fragments.join('…')}</span>
-                  <p class="chapter-sentence" lang="de">
-                    {fragments.map((fragment, gapIndex) => (
-                      <>
-                        {fragment}
-                        {item.gaps[gapIndex] && (
-                          <span class:list={['chapter-gap', {
-                            'chapter-gap-long': [item.gaps[gapIndex].answer, ...(item.gaps[gapIndex].variants ?? [])]
-                              .some((answer) => answer.includes(' ') || answer.length > 12),
-                          }]}>
-                            <input
-                              type="text"
-                              autocomplete="off"
-                              autocapitalize="none"
-                              spellcheck="false"
-                              aria-label={`Phrase ${itemIndex + 1}, réponse ${gapIndex + 1}`}
-                              aria-describedby={`${itemId}-cue ${itemId}-sentence ${itemId}-indice-${gapIndex}`}
-                              data-answers={JSON.stringify([item.gaps[gapIndex].answer, ...(item.gaps[gapIndex].variants ?? [])])}
-                              data-hint={item.gaps[gapIndex].hint}
-                              data-feedback={`${itemId}-retour-${gapIndex}`}
-                              data-gap-number={item.gaps.length > 1 ? gapIndex + 1 : undefined}
-                              data-case-sensitive={item.gaps[gapIndex].caseSensitive || undefined}
-                            />
-                            <span class="chapter-gap-mark" aria-hidden="true" data-gap-mark></span>
-                          </span>
-                        )}
-                      </>
+          <div class="chapter-carousel">
+            <ol class="chapter-items" role="list">
+              {part.exercise.items.map((item, itemIndex) => {
+                const itemId = `${part.id}-phrase-${itemIndex + 1}`;
+                const fragments = item.sentence.split('___');
+                return (
+                  <li data-chapter-item>
+                    <p class="chapter-cue" id={`${itemId}-cue`} tabindex="-1">{item.cue}</p>
+                    <span class="chapter-sr-only" id={`${itemId}-sentence`} lang="de">{fragments.join('…')}</span>
+                    <p class="chapter-sentence" lang="de">
+                      {fragments.map((fragment, gapIndex) => (
+                        <>
+                          {fragment}
+                          {item.gaps[gapIndex] && (
+                            <span class:list={['chapter-gap', {
+                              'chapter-gap-long': [item.gaps[gapIndex].answer, ...(item.gaps[gapIndex].variants ?? [])]
+                                .some((answer) => answer.includes(' ') || answer.length > 12),
+                            }]}>
+                              <input
+                                type="text"
+                                autocomplete="off"
+                                autocapitalize="none"
+                                spellcheck="false"
+                                aria-label={`Phrase ${itemIndex + 1}, réponse ${gapIndex + 1}`}
+                                aria-describedby={`${itemId}-cue ${itemId}-sentence ${itemId}-indice-${gapIndex}`}
+                                data-answers={JSON.stringify([item.gaps[gapIndex].answer, ...(item.gaps[gapIndex].variants ?? [])])}
+                                data-hint={item.gaps[gapIndex].hint}
+                                data-feedback={`${itemId}-retour-${gapIndex}`}
+                                data-gap-number={item.gaps.length > 1 ? gapIndex + 1 : undefined}
+                                data-case-sensitive={item.gaps[gapIndex].caseSensitive || undefined}
+                              />
+                              <span class="chapter-gap-mark" aria-hidden="true" data-gap-mark></span>
+                            </span>
+                          )}
+                        </>
+                      ))}
+                    </p>
+                    {item.gaps.map((_, gapIndex) => (
+                      <div class="chapter-gap-review" id={`${itemId}-retour-${gapIndex}`} hidden>
+                        <p class="chapter-gap-feedback" id={`${itemId}-indice-${gapIndex}`} data-gap-feedback hidden></p>
+                        <button type="button" class="chapter-reveal" data-gap-reveal hidden aria-expanded="false"
+                          aria-controls={`${itemId}-corrige-${gapIndex}`}>
+                          <span data-reveal-label>Voir le corrigé</span>
+                          <span class="chapter-sr-only"> de la phrase {itemIndex + 1}, trou {gapIndex + 1}</span>
+                        </button>
+                        <p class="chapter-solution" id={`${itemId}-corrige-${gapIndex}`} data-gap-solution hidden>
+                          Réponse attendue <strong lang="de"></strong>
+                        </p>
+                      </div>
                     ))}
-                  </p>
-                  {item.gaps.map((_, gapIndex) => (
-                    <div class="chapter-gap-review" id={`${itemId}-retour-${gapIndex}`} hidden>
-                      <p class="chapter-gap-feedback" id={`${itemId}-indice-${gapIndex}`} data-gap-feedback hidden></p>
-                      <button type="button" class="chapter-reveal" data-gap-reveal hidden aria-expanded="false"
-                        aria-controls={`${itemId}-corrige-${gapIndex}`}>
-                        <span data-reveal-label>Voir le corrigé</span>
-                        <span class="chapter-sr-only"> de la phrase {itemIndex + 1}, trou {gapIndex + 1}</span>
-                      </button>
-                      <p class="chapter-solution" id={`${itemId}-corrige-${gapIndex}`} data-gap-solution hidden>
-                        Réponse attendue <strong lang="de"></strong>
-                      </p>
-                    </div>
-                  ))}
-                </li>
-              );
-            })}
-          </ol>
-          <div class="chapter-exercise-actions">
-            <button type="submit" class="quest-launch-button">Vérifier</button>
-            <button type="reset" class="chapter-reset">Recommencer</button>
+                    <output class="chapter-result" aria-live="polite"></output>
+                  </li>
+                );
+              })}
+            </ol>
+            <div class="chapter-exercise-actions">
+              <button type="submit" class="quest-launch-button">Vérifier</button>
+              <button type="reset" class="chapter-reset">Recommencer</button>
+            </div>
+            <div class="chapter-pager" role="group" aria-label="Navigation entre les phrases" data-chapter-pager hidden>
+              <button type="button" data-phrase-previous><span aria-hidden="true">←</span> Précédente</button>
+              <span class="chapter-position" aria-live="polite" aria-atomic="true" data-phrase-position>
+                Phrase 1 sur {part.exercise.items.length}
+              </span>
+              <button type="button" data-phrase-next>Suivante <span aria-hidden="true">→</span></button>
+            </div>
           </div>
-          <output class="chapter-result" aria-live="polite"></output>
         </form>
 
         <nav class="chapter-part-nav" aria-label="Partie précédente ou suivante">
@@ -197,10 +220,36 @@ const { parts } = Astro.props;
 
     parts.forEach((part, index) => {
       const form = part.querySelector<HTMLFormElement>('[data-chapter-exercise]');
-      const result = form?.querySelector<HTMLOutputElement>('output');
       const progressLink = links[index];
       const done = progressLink?.querySelector<HTMLElement>('[data-complete-label]');
-      if (!form || !result || !progressLink || !done) return;
+      if (!form || !progressLink || !done) return;
+
+      const slides = Array.from(form.querySelectorAll<HTMLElement>('[data-chapter-item]'));
+      const pager = form.querySelector<HTMLElement>('[data-chapter-pager]');
+      const previous = pager?.querySelector<HTMLButtonElement>('[data-phrase-previous]');
+      const next = pager?.querySelector<HTMLButtonElement>('[data-phrase-next]');
+      const position = pager?.querySelector<HTMLElement>('[data-phrase-position]');
+      let activeSlide = 0;
+
+      function showSlide(selected: number, moveFocus = false) {
+        activeSlide = selected;
+        slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== selected; });
+        if (previous) previous.disabled = selected === 0;
+        if (next) next.disabled = selected === slides.length - 1;
+        if (position) position.textContent = `Phrase ${selected + 1} sur ${slides.length}`;
+        if (!moveFocus) return;
+        const cue = slides[selected]?.querySelector<HTMLElement>('.chapter-cue');
+        if (!cue) return;
+        cue.focus({ preventScroll: true });
+        const bounds = cue.getBoundingClientRect();
+        const top = Number.parseFloat(getComputedStyle(cue).scrollMarginTop);
+        if (bounds.top < top || bounds.bottom > window.innerHeight) cue.scrollIntoView({ block: 'start' });
+      }
+
+      if (slides.length > 0) showSlide(0);
+      if (pager) pager.hidden = slides.length < 2;
+      previous?.addEventListener('click', () => showSlide(activeSlide - 1, true));
+      next?.addEventListener('click', () => showSlide(activeSlide + 1, true));
 
       const gaps = Array.from(form.querySelectorAll<HTMLInputElement>('input[data-answers]'), (input) => {
         const caseSensitive = input.hasAttribute('data-case-sensitive');
@@ -223,6 +272,7 @@ const { parts } = Astro.props;
           solution,
           solutionText: solution?.querySelector('strong'),
           mark: input.parentElement?.querySelector<HTMLElement>('[data-gap-mark]'),
+          result: input.closest('[data-chapter-item]')?.querySelector('output'),
         };
       });
 
@@ -257,14 +307,14 @@ const { parts } = Astro.props;
             const count = Math.min(gap.attempts.size, attemptsBeforeCorrection);
             const prefix = gap.number ? `Trou ${gap.number} · ` : '';
             gap.feedback.textContent = `${prefix}Essai ${count} sur ${attemptsBeforeCorrection}. ${gap.hint}`;
-          }
+          } else gap.feedback.textContent = '';
         }
       }
 
       for (const gap of gaps) {
         gap.input.addEventListener('input', () => {
           updateGap(gap, 'idle');
-          result.textContent = '';
+          if (gap.result) gap.result.textContent = '';
           setDone(false);
         });
         gap.reveal?.addEventListener('click', () => {
@@ -275,10 +325,15 @@ const { parts } = Astro.props;
 
       form.addEventListener('submit', (event) => {
         event.preventDefault();
+        const slide = slides[activeSlide];
+        if (!slide) return;
+        const result = slide.querySelector('output');
+        if (!result) return;
+        const currentGaps = gaps.filter((gap) => slide.contains(gap.input));
         let correctCount = 0;
         let emptyCount = 0;
 
-        for (const gap of gaps) {
+        for (const gap of currentGaps) {
           const answer = normalizeAnswer(gap.input.value, gap.caseSensitive);
           if (!answer) {
             emptyCount += 1;
@@ -292,16 +347,13 @@ const { parts } = Astro.props;
           }
         }
 
-        const complete = correctCount === gaps.length;
-        setDone(complete);
-        const score = `${correctCount} / ${gaps.length} réponses correctes.`;
-        if (complete) result.textContent = 'Bravo, toutes les réponses sont correctes !';
-        else if (emptyCount === gaps.length) result.textContent = 'Saisis au moins une réponse avant de vérifier.';
+        setDone(gaps.every((gap) => gap.input.classList.contains('is-correct')));
+        if (correctCount === currentGaps.length) result.textContent = 'Phrase réussie !';
+        else if (emptyCount === currentGaps.length) result.textContent = 'Saisis au moins une réponse avant de vérifier.';
         else {
+          const score = `${correctCount} / ${currentGaps.length} · `;
           const advice = emptyCount ? 'Pense aux réponses manquantes.' : 'Relis les indices puis réessaie.';
-          const hasCorrection = gaps.some((gap) => gap.reveal && !gap.reveal.hidden);
-          const correction = hasCorrection ? ' Les boutons de corrigé apparaissent près des trous concernés.' : '';
-          result.textContent = `${score} ${advice}${correction}`;
+          result.textContent = currentGaps.length > 1 ? `${score}${advice}` : advice;
         }
       });
 
@@ -310,8 +362,9 @@ const { parts } = Astro.props;
           gap.attempts.clear();
           updateGap(gap, 'idle');
         });
-        result.textContent = '';
+        form.querySelectorAll('output').forEach((result) => { result.textContent = ''; });
         setDone(false);
+        if (slides.length > 0) showSlide(0, true);
       });
     });
   });
@@ -454,6 +507,8 @@ const { parts } = Astro.props;
     display: block;
     width: min(100%, 190px);
     height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
     user-select: none;
   }
 
@@ -471,10 +526,33 @@ const { parts } = Astro.props;
     line-height: 1.2;
   }
 
+  .chapter-exercise > p { margin: 0 0 15px; }
+
+  .chapter-materials { margin-bottom: 18px; }
+
+  .chapter-materials-illustrated {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+
+  .chapter-support {
+    max-width: 37rem;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-top);
+  }
+
+  .chapter-support img { display: block; width: 100%; height: auto; border-radius: 7px; }
+  .chapter-support figcaption { margin-top: 7px; color: var(--muted); font-size: 0.93rem; line-height: 1.4; }
+
   .chapter-context {
     display: grid;
     gap: 1px;
-    margin: 0 0 18px;
+    margin: 0;
     padding: 10px 14px;
     border-radius: 8px;
     background: var(--bg);
@@ -489,6 +567,12 @@ const { parts } = Astro.props;
 
   .chapter-context dt { color: var(--ink); font-weight: 800; }
   .chapter-context dd { margin: 0; }
+
+  .chapter-materials-illustrated .chapter-context > div {
+    grid-template-columns: 1fr;
+    gap: 1px;
+    padding-block: 5px;
+  }
 
   .chapter-map { max-width: 36rem; margin: 0 0 18px; }
   .chapter-map figcaption { line-height: 1.4; }
@@ -517,30 +601,48 @@ const { parts } = Astro.props;
   .chapter-map td[lang]:not(:last-child)::after { top: 50%; left: calc(100% + 1px); width: 8px; height: 2px; }
   .chapter-map tbody tr:not(:last-child) td[lang]::before { top: calc(100% + 1px); left: 50%; width: 2px; height: 8px; }
 
-  .chapter-items {
-    margin: 0 0 18px;
-    padding-left: 1.6rem;
+  .chapter-carousel {
+    --carousel-padding: clamp(13px, 2.5vw, 24px);
+    overflow-wrap: anywhere;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel-strong);
   }
 
-  .chapter-items li { padding: 12px 0; border-top: 1px solid var(--border); }
-  .chapter-items li::marker { color: var(--link); font-weight: 800; }
-  .chapter-cue { margin: 0 0 5px; color: var(--muted); font-size: 0.95rem; }
-  .chapter-sentence { margin: 0; color: var(--ink); font-weight: 700; line-height: 1.6; }
+  .chapter-items { margin: 0; padding: var(--carousel-padding) var(--carousel-padding) 0; list-style: none; }
+  .chapter-items li:not([hidden]) + li:not([hidden]) { padding-top: 18px; }
+
+  .chapter-cue {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: clamp(1.1rem, 2.2vw, 1.28rem);
+    font-weight: 700;
+    line-height: 1.4;
+    scroll-margin-top: 100px;
+  }
+
+  .chapter-sentence {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.32rem, 3.2vw, 1.8rem);
+    font-weight: 750;
+    line-height: 1.55;
+  }
 
   .chapter-gap {
     position: relative;
     display: inline-block;
-    width: min(100%, 8.5rem);
+    width: min(100%, 10rem);
     margin: 2px 0;
     vertical-align: middle;
   }
 
-  .chapter-gap-long { width: min(100%, 16rem); }
+  .chapter-gap-long { width: min(100%, 21rem); }
 
   .chapter-gap input {
     width: 100%;
-    min-height: 44px;
-    padding: 5px 28px 5px 9px;
+    min-height: 48px;
+    padding: 5px 32px 5px 10px;
     border: 1px solid var(--answer-line);
     border-radius: 7px;
     background: var(--bg);
@@ -591,6 +693,7 @@ const { parts } = Astro.props;
   }
 
   .chapter-exercise-actions .quest-launch-button { width: auto; }
+  .chapter-exercise-actions { padding: 12px var(--carousel-padding); }
 
   .chapter-reset {
     min-height: 44px;
@@ -605,8 +708,46 @@ const { parts } = Astro.props;
   }
 
   .chapter-reset:hover { background: var(--accent-soft); }
-  .chapter-result { display: block; margin-top: 8px; font-weight: 800; }
-  .chapter-result:empty { display: none; }
+  .chapter-result { display: block; font-weight: 800; }
+  .chapter-result:not(:empty) { margin-top: 8px; }
+
+  .chapter-pager {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px var(--carousel-padding);
+    border-top: 1px solid var(--border);
+    background: var(--bg-top);
+    border-radius: 0 0 calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px);
+  }
+
+  .chapter-position { color: var(--text); font-size: 0.95rem; font-weight: 800; text-align: center; }
+
+  .chapter-pager button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 5px 12px;
+    border: 1px solid var(--ink);
+    border-radius: 8px;
+    background: white;
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color 150ms, border-color 150ms;
+  }
+
+  .chapter-pager [data-phrase-previous] { justify-self: start; }
+  .chapter-pager [data-phrase-next] { justify-self: end; background: var(--ink); color: white; }
+  .chapter-pager button:enabled:is(:hover, :focus-visible) { border-color: var(--link); background: var(--accent-soft); color: var(--link); }
+  .chapter-pager button:enabled:active { background: var(--accent-2); color: var(--ink); }
+  .chapter-pager button:disabled { border-color: var(--border); background: var(--bg); color: var(--muted); cursor: default; }
+
   .chapter-part-nav { padding-top: 14px; border-top: 1px solid var(--border); }
   .chapter-part-nav a { min-height: 44px; gap: 8px; }
   .chapter-part-nav a[data-chapter-jump="next"] { margin-left: auto; }
@@ -622,6 +763,8 @@ const { parts } = Astro.props;
 
   @media (max-width: 760px) {
     .chapter-menu, .chapter-part { scroll-margin-top: 12px; }
+    .chapter-cue { scroll-margin-top: 16px; }
+    .chapter-materials-illustrated { grid-template-columns: minmax(0, 1fr); }
   }
 
   @media (max-width: 520px) {
@@ -632,6 +775,12 @@ const { parts } = Astro.props;
     .chapter-objective { font-size: 0.95rem; }
     .chapter-context > div { grid-template-columns: 1fr; gap: 0; }
     .chapter-map td[lang] { font-size: 0.88rem; }
+    .chapter-pager button { padding-inline: 7px; font-size: 0.87rem; }
+  }
+
+  @media (max-width: 440px) {
+    .chapter-pager { grid-template-columns: 1fr 1fr; }
+    .chapter-position { grid-column: 1 / -1; grid-row: 1; }
   }
 
   @media (max-width: 360px) {
@@ -640,5 +789,6 @@ const { parts } = Astro.props;
 
   @media (prefers-reduced-motion: reduce) {
     .chapter-menu a:active { transform: none; }
+    .chapter-pager button { transition: none; }
   }
 </style>

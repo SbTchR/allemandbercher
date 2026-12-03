@@ -12,6 +12,23 @@ export const chapterOnePractice: ChapterPart[] = [
     kursbuch: 'ex. 1 p. 7',
     arbeitsbuch: 'ex. 1–2 p. 7',
     objective: 'Tu retrouves les mots des loisirs et tu dis quand ces activités ont lieu.',
+    rule: {
+      title: 'Commencer par la personne ou par le jour',
+      explanation: 'Pour indiquer un jour, emploie am. Tu peux commencer par le jour pour le mettre en avant. Le verbe reste en deuxième position et ich vient alors juste après.',
+      examples: [{
+        rows: [
+          { label: 'La personne d’abord', cells: [
+            { text: 'Ich', label: 'Sujet', tone: 'nominative' }, { text: 'spiele', label: 'Verbe', tone: 'verb' },
+            { text: 'am Mittwoch', label: 'Jour', tone: 'time' }, 'Karten.',
+          ] },
+          { label: 'Le jour d’abord', cells: [
+            { text: 'Am Mittwoch', label: 'Jour', tone: 'time' }, { text: 'spiele', label: 'Verbe', tone: 'verb' },
+            { text: 'ich', label: 'Sujet', tone: 'nominative' }, 'Karten.',
+          ] },
+        ],
+      }],
+      links: [{ label: 'La place du verbe', href: '/theorie/syntaxe/la-place-du-verbe-principal/' }],
+    },
     exercise: {
       title: 'Une semaine bien remplie',
       instruction: 'Complète l’agenda d’Ari avec les mots du chapitre.',
@@ -19,8 +36,8 @@ export const chapterOnePractice: ChapterPart[] = [
         { cue: 'Lundi · jouer au football', sentence: 'Am ___ spiele ich Fussball.', gaps: [
           { answer: 'Montag', hint: 'Cherche le jour entre Sonntag et Dienstag.' },
         ] },
-        { cue: 'Mardi · nager', sentence: 'Am Dienstag ___ ich.', gaps: [
-          { answer: 'schwimme', hint: 'Conjugue schwimmen avec ich.' },
+        { cue: 'Mardi · nager. Écris le verbe et le sujet.', sentence: 'Am Dienstag ___.', gaps: [
+          { answer: 'schwimme ich', hint: 'Le jour est au début. Place schwimmen conjugué avant ich.' },
         ] },
         { cue: 'Mercredi · lire', sentence: 'Am ___ lese ich ein Buch.', gaps: [
           { answer: 'Mittwoch', hint: 'Cherche le jour du milieu de la semaine de classe.' },
@@ -31,8 +48,8 @@ export const chapterOnePractice: ChapterPart[] = [
         { cue: 'Vendredi · écouter de la musique', sentence: 'Am Freitag ___ ich Musik.', gaps: [
           { answer: 'höre', hint: 'Le verbe de l’écoute est hören. Quelle forme va avec ich ?' },
         ] },
-        { cue: 'Après l’école · retrouver des amis', sentence: 'Nach der Schule ___ ich Freunde.', gaps: [
-          { answer: 'treffe', hint: 'Utilise treffen avec ich.' },
+        { cue: 'Après l’école · retrouver des amis. Écris le verbe et le sujet.', sentence: 'Nach der Schule ___ Freunde.', gaps: [
+          { answer: 'treffe ich', hint: 'Nach der Schule occupe la première place. Utilise treffen avec ich.' },
         ] },
         { cue: 'Samedi · faire du cheval', sentence: 'Am ___ reite ich.', gaps: [
           { answer: 'Samstag', variants: ['Sonnabend'], hint: 'C’est le premier des deux jours du week-end.' },
@@ -142,6 +159,21 @@ export const chapterOnePractice: ChapterPart[] = [
     kursbuch: 'ex. 3 p. 8 et ex. 4–5 p. 9',
     arbeitsbuch: 'ex. 5–6 p. 9',
     objective: 'Tu complètes des phrases-types pour te présenter et présenter une autre personne.',
+    rule: {
+      title: 'Passer de ich à er ou sie',
+      explanation: 'Tu dis ich pour parler de toi. Pour reprendre la fiche de quelqu’un, tu passes à er ou sie et tu adaptes le verbe. Avec wohnen, on passe de -e à -t. Les formes bin et ist se retiennent ensemble.',
+      examples: [
+        { label: 'Je me présente', rows: [
+          { label: 'Domicile', cells: [{ text: 'Ich', tone: 'nominative' }, { text: 'wohne', tone: 'verb' }, 'in Basel.'] },
+          { label: 'Âge', cells: [{ text: 'Ich', tone: 'nominative' }, { text: 'bin', tone: 'verb' }, '12 Jahre alt.'] },
+        ] },
+        { label: 'Je présente une personne', rows: [
+          { label: 'Domicile', cells: [{ text: 'Sie', tone: 'nominative' }, { text: 'wohnt', tone: 'verb' }, 'in Basel.'] },
+          { label: 'Âge', cells: [{ text: 'Sie', tone: 'nominative' }, { text: 'ist', tone: 'verb' }, '12 Jahre alt.'] },
+        ] },
+      ],
+      links: [{ label: 'Le présent', href: '/theorie/conjugaison/present/' }],
+    },
     exercise: {
       title: 'Deux élèves font connaissance',
       instruction: 'Lis les fiches et complète les phrases.',
@@ -280,11 +312,18 @@ export const chapterOnePractice: ChapterPart[] = [
     },
     exercise: {
       title: 'Où se passe cette activité ?',
-      instruction: 'Complète à l’aide du plan. Les deux salles de chaque ligne sont voisines.',
+      instruction: 'Repère la salle et son étage sur le plan, puis complète.',
+      supportImage: {
+        src: `${illustrations}/salles-plan.webp`,
+        alt: 'École vue en coupe. En haut, salle de gym et salle de classe. Au milieu, bibliothèque et salle informatique. En bas, secrétariat et atelier.',
+        caption: 'Plan de l’école · les salles sont listées de gauche à droite pour chaque étage.',
+        width: 900,
+        height: 600,
+      },
       context: [
-        { label: 'Erdgeschoss', text: 'das Sekretariat · der Werkraum' },
-        { label: '1. Stock', text: 'die Bibliothek · der Computerraum' },
         { label: '2. Stock', text: 'die Turnhalle · das Klassenzimmer' },
+        { label: '1. Stock', text: 'die Bibliothek · der Computerraum' },
+        { label: 'Erdgeschoss', text: 'das Sekretariat · der Werkraum' },
       ],
       items: [
         { cue: 'Le secrétariat est au rez-de-chaussée, près de son voisin.', sentence: 'Das Sekretariat ist ___ Erdgeschoss, neben ___ Werkraum.', gaps: [
@@ -314,7 +353,7 @@ export const chapterOnePractice: ChapterPart[] = [
           { answer: 'im Klassenzimmer', hint: 'Cherche la salle de classe sur le plan. Son article est das.' },
         ] },
         { cue: 'Où est l’atelier ? Donne l’étage en allemand.', sentence: 'Der Werkraum ist ___.', gaps: [
-          { answer: 'im Erdgeschoss', hint: 'Regarde la première ligne du plan. Ajoute le petit mot qui veut dire « au ».' },
+          { answer: 'im Erdgeschoss', hint: 'Regarde l’étage du bas. Ajoute le petit mot qui veut dire « au ».' },
         ] },
       ],
     },
@@ -392,6 +431,22 @@ export const chapterOnePractice: ChapterPart[] = [
     kursbuch: 'ex. 11 p. 13',
     arbeitsbuch: 'ex. 12–13 p. 13',
     objective: 'Tu lis un horaire de classe et tu retrouves le thème de groupes de mots.',
+    rule: {
+      title: 'Lire l’heure et classer les mots',
+      explanation: 'Utilise am devant un jour et um devant une heure. Pour retenir plusieurs mots, donne-leur un titre commun et range-les sous ce titre.',
+      examples: [
+        { label: 'Lire l’horaire', rows: [
+          { label: 'Le jour', cells: [{ text: 'am Mittwoch', tone: 'time' }] },
+          { label: '07 h 15', cells: [{ text: 'um Viertel nach sieben', tone: 'time' }] },
+          { label: '07 h 30', cells: [{ text: 'um halb acht', tone: 'time' }] },
+          { label: '07 h 45', cells: [{ text: 'um Viertel vor acht', tone: 'time' }] },
+        ], note: 'Avec halb, annonce l’heure entière qui vient ensuite. À 07 h 30, on dit halb acht.' },
+        { label: 'Regrouper le lexique', rows: [
+          { label: 'Jours', cells: ['Montag', 'Mittwoch', 'Freitag'] },
+          { label: 'Langues', cells: ['Deutsch', 'Französisch', 'Englisch'] },
+        ], note: 'Pour trouver le titre, demande-toi ce que les mots ont en commun.' },
+      ],
+    },
     exercise: {
       title: 'Le défi de l’emploi du temps',
       instruction: 'Complète avec l’horaire ou le thème des mots. Écris les heures en lettres.',

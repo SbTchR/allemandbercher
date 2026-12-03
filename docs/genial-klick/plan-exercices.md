@@ -6,11 +6,19 @@ Traiter un chapitre à la fois. Terminer l’analyse des sources, la création d
 
 1. Ouvrir le **Kursbuch**, l’**Arbeitsbuch** et le **Wortschatzheft** dans le dossier de la méthode. Relever, dans l’ordre du chapitre, les exercices et les pages, les champs lexicaux, les phrases-types des encadrés bleus et les points de grammaire, de syntaxe ou de conjugaison réellement travaillés. Repérer le vocabulaire commun aux niveaux dans le Wortschatzheft. Les synthèses servent à s’orienter avant de vérifier les références dans les trois supports. [9H](./progression-9h.md) · [10H](./progression-10h.md) · [11H](./progression-11h.md)
 2. Créer **un bloc par partie** dans l’ordre du chapitre. Afficher un seul bloc à la fois. Le menu de progression donne accès à chacun des blocs et indique celui qui est ouvert. Réutiliser le composant `src/components/ChapterPractice.astro` pour les parcours à trous et placer les données du chapitre dans `src/data/chapter-practice/`.
-3. Mettre dans chaque bloc un titre évocateur en allemand et en français, une illustration originale **générée sur fond transparent**, des repères comme « Kursbuch ex. 2 p. 8 » et « Arbeitsbuch ex. 3–4 p. 8 », et un objectif en une phrase. Donner aux illustrations un style jeu vidéo adapté à des adolescents. Une illustration peut s’inspirer d’un objet ou d’une situation du Kursbuch. Générer chaque scène à partir d’une description textuelle et garder les ressources originales de la méthode en local.
-4. Ajouter un rappel et un lien vers la théorie complète uniquement si la partie travaille une règle identifiable. Limiter le rappel aux formes du chapitre et le détailler quand un contraste ou une transformation mérite d’être expliqué. Selon le cas, utiliser un schéma annoté, un tableau court ou des exemples entre lesquels l’élève peut basculer. Reprendre les couleurs grammaticales du site et garder des libellés compréhensibles à côté des couleurs.
-5. Écrire **un exercice autocorrectif substantiel** par bloc. Donner une consigne courte et proposer des phrases ou un texte à trous, avec ou sans banque de mots, ou des mots à remettre en ordre si l’ordre est l’apprentissage visé. Mobiliser surtout le lexique du chapitre, dans des situations originales. Éviter les choix fermés à deux ou trois options. Prévoir les variantes correctes et un indice lié à chaque erreur, puis laisser l’élève réessayer. Après trois réponses différentes, non vides et incorrectes pour un même trou, afficher à cet endroit le bouton « Voir le corrigé ». Le bouton révèle la réponse de ce seul trou.
-6. Les boutons de compréhension écrite et orale autocorrigées seront ajoutés après la sélection des ressources par l’enseignant. Les tâches de production orale et écrite sont reportées.
-7. Vérifier la page depuis l’index des exercices sous `/allemandbercher`. Essayer le menu, les rappels interactifs, le clavier et le mobile. Tester une réussite, les variantes, puis le déblocage après trois erreurs pour un seul trou et la remise à zéro. Relire les solutions comme un élève du niveau visé. Vérifier qu’une réponse juste témoigne bien de l’apprentissage attendu, que la consigne fixe les réponses possibles et que le lexique du support reste abordable. Construire avec `npm run build` et vérifier les nouveaux liens.
+3. Mettre dans chaque bloc un titre évocateur en allemand et en français, une illustration originale **générée sur fond transparent**, des repères comme « Kursbuch ex. 2 p. 8 » et « Arbeitsbuch ex. 3–4 p. 8 », et un objectif en une phrase. Donner aux illustrations un style jeu vidéo adapté à des adolescents. Générer les supports visuels d’exercice avec ImageGen. Vérifier chaque détail utilisé dans les questions et proposer un équivalent textuel. Garder les ressources originales de la méthode en local.
+4. Ajouter un rappel si la partie travaille une règle, une structure de phrase ou une stratégie de compréhension ou de mémorisation. Limiter le rappel à ce qui est utilisé dans le chapitre. Quand une stratégie est expliquée, l’exercice la fait appliquer en même temps qu’il reprend le lexique ou les phrases-types. Réutiliser le panneau de rappel, ses schémas annotés, tableaux courts ou exemples interactifs. Reprendre les couleurs grammaticales du site avec des libellés explicites. Si une fiche de théorie correspond, y renvoyer par un bouton.
+5. Écrire **un exercice autocorrectif substantiel** par bloc. Donner une consigne courte. Afficher les phrases à trous en grands caractères, une à la fois dans le carrousel, et garder le support de lecture ou le plan visible dans le bloc. Des mots à remettre en ordre peuvent servir si l’ordre est l’apprentissage visé. Mobiliser surtout le lexique du chapitre, dans des situations originales. Éviter les choix fermés à deux ou trois options. Prévoir les variantes correctes et un indice lié à chaque erreur, puis laisser l’élève réessayer. Changer de phrase conserve les réponses et les essais. Après trois réponses différentes, non vides et incorrectes pour un même trou, afficher à cet endroit le bouton « Voir le corrigé ». Le bouton révèle la réponse de ce seul trou.
+6. Conserver le bouton **« Lancer le défi phrases »** en haut de chaque chapitre. Garder le bloc `primaryAction` dans les métadonnées Markdown avec le fichier HTML du chapitre dans `public/embeds/exercices/`. Le composant `ResourcePage.astro` ouvre ce défi dans une fenêtre au-dessus du parcours.
+7. Les boutons de compréhension écrite et orale autocorrigées seront ajoutés après la sélection des ressources par l’enseignant. Les tâches de production orale et écrite sont reportées.
+8. Vérifier la page depuis l’index des exercices sous `/allemandbercher`. Tester l’ouverture et la fermeture du défi phrases et vérifier qu’il charge l’exercice du bon chapitre. Essayer le menu, les rappels interactifs et le carrousel au clavier et sur mobile. Tester une réussite, les variantes, le retour à la phrase précédente, le déblocage après trois erreurs pour un seul trou et la remise à zéro. Relire les solutions comme un élève du niveau visé. Vérifier qu’une réponse juste témoigne bien de l’apprentissage attendu, que la consigne fixe les réponses possibles et que le lexique du support reste abordable. Construire avec `npm run build` et vérifier les nouveaux liens.
+
+## Organisation des prochaines reprises
+
+- Préparer un seul tableau de travail par chapitre avec les pages et numéros d’exercices, la structure ou la stratégie, le lexique utile et le support visuel. Partir de la progression existante, puis ouvrir les passages concernés dans les trois supports. Réutiliser le tableau pour rédiger, illustrer et relire les exercices.
+- Une fois les exercices définis, lancer ensemble les illustrations indépendantes du chapitre. Vérifier les plans et les autres supports directement avec les questions qui les utilisent.
+- Garder la relecture pédagogique et l’inspection sur ordinateur et mobile pour chaque chapitre. Reprendre les composants existants et le même scénario navigateur pour contrôler le défi phrases, la navigation et le corrigé.
+- Quand plusieurs chapitres sont demandés ensemble, les traiter dans l’ordre. Une demande couvrant deux chapitres permet de mutualiser le repérage des sources et de lancer une compilation finale et un contrôle des liens pour le lot.
 
 ## 9H K1 · Die neue Schule
 
@@ -18,15 +26,15 @@ Sources locales consultées dans `9H livres/` du dossier de la méthode. Le Kurs
 
 | Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
 | --- | --- | --- | --- |
-| Hobbys und Wochentage | Ex. 1 p. 7 | Ex. 1–2 p. 7 | Retrouver les jours et les activités dans un agenda fictif. |
+| Hobbys und Wochentage | Ex. 1 p. 7 | Ex. 1–2 p. 7 | Retrouver les jours et les activités dans un agenda fictif et placer le verbe avant le sujet après un repère de temps. |
 | Klassensprache | Ex. 2 p. 8 | Ex. 3–4 p. 8 | Transformer les verbes en consignes pour la classe, dont des verbes à particule séparable, dans le contexte des matières. |
 | Steckbriefe | Ex. 3 p. 8 et ex. 4–5 p. 9 | Ex. 5–6 p. 9 | Passer de `ich` à `er/sie` et utiliser les données de deux fiches. |
 | Fragen zum Schulstart | Ex. 6 et 7a–b p. 10 | Ex. 7 p. 10 | Choisir le mot interrogatif et placer le verbe selon le type de question. |
-| Räume in der Schule | Ex. 7d et 8 p. 11 | Ex. 8–9 p. 11 | Associer activité, salle et étage, puis construire les groupes avec `im`, `in der` ou `neben`. |
+| Räume in der Schule | Ex. 7d et 8 p. 11 | Ex. 8–9 p. 11 | Associer activité, salle et étage sur un plan illustré, puis construire les groupes avec `im`, `in der` ou `neben`. |
 | Wer arbeitet hier? | Ex. 9–10 p. 12 | Ex. 10–11 p. 12 | Déduire un métier de son activité et distinguer une question avec `du` d’une question avec `Sie`. |
 | Stundenplan und Lerntricks | Ex. 11 p. 13 | Ex. 12–13 p. 13 | Lire les jours et les heures d’un horaire, puis regrouper le vocabulaire par thème. |
 
-Les sept illustrations ont été créées avec ImageGen et optimisées en WebP avec transparence dans `public/assets/exercices/9h-k1/`. La consigne visuelle commune demandait des objets de jeu d’aventure en 3D stylisée, au contour bleu nuit, aux accents rouges et jaunes, lisibles en petit et isolés sur fond transparent. Les scènes demandées étaient des patins avec une crosse et un palet, un livre ouvert devant un tableau, une fiche de personnage avec un petit clavier, un sac avec un réveil et un point d’interrogation, une bibliothèque et une salle de gym en coupe, un concierge devant une chaise à réparer, puis un dé avec une horloge et un emploi du temps.
+Les sept illustrations ont été créées avec ImageGen et optimisées en WebP avec transparence dans `public/assets/exercices/9h-k1/`. La consigne visuelle commune demandait des objets de jeu d’aventure en 3D stylisée, au contour bleu nuit, aux accents rouges et jaunes, lisibles en petit et isolés sur fond transparent. Le plan d’école de l’exercice « Salles » est une image ImageGen distincte dont les six salles concordent avec les trois étages de la légende et les phrases.
 
 ## 9H K2 · Meine Stadt
 
@@ -34,22 +42,55 @@ Sources locales consultées dans `9H livres/` du dossier de la méthode. Le Kurs
 
 | Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
 | --- | --- | --- | --- |
-| Orte in der Stadt | Ex. 1–2 p. 15 | Ex. 1–2 p. 15 | Déduire un lieu ou un objet de l’activité et du contexte. |
-| Eine Geschichte in der Stadt | Ex. 3 p. 16–17 | Ex. 3–9 p. 16–17 | Suivre un récit original et distinguer le banc de la banque grâce aux indices. |
+| Orte in der Stadt | Ex. 1–2 p. 15 | Ex. 1–2 p. 15 | Déduire un lieu ou un objet du contexte et employer `kann man` ou `gibt es` après un groupe de lieu. |
+| Eine Geschichte in der Stadt | Ex. 3 p. 16–17 | Ex. 3–9 p. 16–17 | Suivre un récit original à l’aide de questions repères et distinguer le banc de la banque grâce aux mots voisins. |
 | Wo ist das? | Ex. 4 p. 18 et ex. 5–6 p. 19 | Ex. 10–11 p. 18 et ex. 12–14 p. 19 | Construire un groupe de lieu à partir du sens, du genre du nom et du datif singulier. |
 | Mein Schulweg | Ex. 7 p. 20 | Ex. 15–16 p. 20 et ex. 17 p. 21 | Lire le plan fictif de Lindenfeld, prendre le sens de déplacement comme repère et employer l’impératif avec `du`. |
 | Hier wohne ich | Ex. 8–9 p. 21 | Ex. 18 p. 21 | Compléter la description d’un lieu de vie à partir d’une fiche, avec des tournures comme `es gibt` et `man kann`. |
 
 Les cinq images ImageGen sont enregistrées en WebP transparent dans `public/assets/exercices/9h-k2/`. La consigne visuelle reprend le rendu 3D stylisé de K1. Les scènes sont trois façades avec un repère de carte, un banc avec un porte-monnaie, des affaires d’école, un carrefour avec un feu et un hôtel de ville miniature.
 
+## 9H K3 · Meine Familie
+
+Sources locales consultées dans `9H livres/`. Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 23–30. Le Wortschatzheft `Voc 9H.pdf` donne le vocabulaire et les phrases-types aux p. 19–22, puis des exercices aux p. 23–24. Le bilan des manuels p. 30 réunit les acquis des différentes parties.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Familienfotos | Ex. 1 p. 23 et ex. 2–3 p. 24 | Ex. 1 p. 23 et ex. 2–3 p. 24 | Déduire des liens de parenté à partir d’une famille fictive. |
+| Wem gehört das? | Ex. 4–5 p. 25 | Ex. 4 p. 24–25 | Identifier le possesseur et choisir la forme du possessif au nominatif. |
+| Zu Hause | Ex. 6 p. 26 | Ex. 5 p. 26 | Situer des activités dans les pièces d’un plan et raconter la visite avec le verbe à la deuxième place. |
+| Unregelmässige Verben | Ex. 7–8 p. 27 | Ex. 6–7 p. 27 | Conjuguer les verbes à voyelle changeante au présent avec des sujets variés. |
+| Wer macht was? | Ex. 9–11 p. 28 | Ex. 8–10 p. 28 | Associer un métier à des actions et employer les noms au masculin et au féminin. |
+| Was für ein Morgen! | Ex. 12 p. 29 et bilan p. 30 | Ex. 11 p. 29 et ex. 4 p. 30 | Raconter un matin à partir d’un horaire et s’appuyer sur des mots proches du français dans un contexte de cirque. |
+
+Les six illustrations de partie et les deux supports de lecture ont été générés avec ImageGen et optimisés en WebP dans `public/assets/exercices/9h-k3/`. Les portraits suivent l’ordre des prénoms dans la légende. Les objets du plan de maison indiquent chaque pièce utilisée dans les phrases.
+
+## 9H K4 · Alles Gute!
+
+Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 31–38. Le Wortschatzheft `Voc 9H.pdf` donne les mots et phrases-types aux p. 25–28, avec des entraînements aux p. 29–30. Les exercices reprennent aussi la stratégie de la p. 28 du Wortschatzheft pour structurer un échange et celle du bilan p. 38 de l’Arbeitsbuch pour construire des questions à partir d’un texte.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Gute Wünsche | Ex. 1 p. 31 | Ex. 1 p. 31 | Déduire une occasion à partir d’une scène ou de mots-clés et formuler un vœu adapté. |
+| Wann hast du Geburtstag? | Ex. 2–3 p. 32 | Ex. 2–4 p. 32 | Lire un calendrier, distinguer `am` et `im`, puis retrouver les personnes et activités associées. |
+| Kommst du zur Party? | Ex. 4–5 p. 33 | Ex. 5–6 p. 33 | Donner les détails d’une invitation, répondre et employer des verbes à particule séparable. |
+| Auf der Geburtstagsparty | Ex. 6 p. 34 | Ex. 7 p. 34 | Suivre le fil d’un récit et reconnaître le problème et son issue. |
+| Was war los? | Ex. 7–9 p. 35 | Ex. 8–9 p. 35 | Choisir et conjuguer `sein` ou `haben` au prétérit pour parler d’un lieu, d’un état ou d’un symptôme. |
+| Was darf ich? | Ex. 10–11 p. 36 | Ex. 10–11 p. 36 | Distinguer permission, obligation et capacité, puis conjuguer le modal et placer l’infinitif. |
+| Wer? Wo? Was? Wann? | Ex. 12–13 p. 37 | Ex. 12–13 p. 37 | Formuler des questions sur un programme et retrouver les réponses dans le message. |
+
+Les sept illustrations de partie et la planche des trois situations de vœux ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/9h-k4/`. Le défi phrases d’origine reste accessible en haut de la page.
+
 ## Suivi
 
 | Chapitre | État |
 | --- | --- |
-| 9H K1 | Sept blocs reconstruits et relus. Rappels enrichis et corrigé par trou vérifiés sur ordinateur et mobile. 64 phrases et 75 champs testés. |
-| 9H K2 | Cinq blocs reconstruits. 49 phrases et 59 champs testés. Itinéraire sur plan et corrigé par trou vérifiés sur ordinateur et mobile. |
-| 9H K3–K8, 10H K1–K8 et 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 9H K1 | Sept blocs. Rappels enrichis, plan de l’école ajouté et 64 phrases intégrées au carrousel. |
+| 9H K2 | Cinq blocs. Rappels et exercices enrichis sur les structures de phrase et les stratégies de lecture. 53 phrases. |
+| 9H K3 | Six blocs reconstruits à partir des trois supports. 64 phrases. |
+| 9H K4 | Sept blocs reconstruits à partir des trois supports. 72 phrases. |
+| 9H K5–K8, 10H K1–K8 et 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
-> Reconstruis la page d’exercices de **[année, chapitre]** selon `docs/genial-klick/plan-exercices.md`. Consulte les trois supports, crée les blocs et leurs illustrations transparentes, puis vérifie les exercices et le parcours dans le navigateur. Renseigne les références et le suivi du chapitre.
+> Reconstruis la page d’exercices de **[année, chapitre]** selon `docs/genial-klick/plan-exercices.md`. Consulte les trois supports, crée les blocs et leurs illustrations, puis vérifie le carrousel et la cohérence entre les rappels, les supports et les réponses. Renseigne les références et le suivi du chapitre.

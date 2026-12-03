@@ -18,9 +18,11 @@ const examples = rule.examples ?? [];
       <tbody>
         {rule.table.rows.map(([first, ...cells]) => (
           <tr>
-            <th scope="row" lang="de">{typeof first === 'string' ? first : first.text}</th>
+            <th scope="row" lang={typeof first === 'string' ? 'de' : (first.lang ?? 'de')}>
+              {typeof first === 'string' ? first : first.text}
+            </th>
             {cells.map((cell) => (
-              <td lang="de">
+              <td lang={typeof cell === 'string' ? 'de' : (cell.lang ?? 'de')}>
                 {typeof cell === 'string' ? cell : (
                   <span class:list={['case-chip', cell.tone && `case-chip-${cell.tone}`]}>{cell.text}</span>
                 )}
@@ -53,7 +55,7 @@ const examples = rule.examples ?? [];
                     typeof cell === 'string' ? <span lang="de">{cell}</span> : (
                       <span class:list={['case-chip', cell.tone && `case-chip-${cell.tone}`]}>
                         {cell.label && <small>{cell.label}</small>}
-                        {cell.omit ? <del lang="de">{cell.text}</del> : <strong lang="de">{cell.text}</strong>}
+                        {cell.omit ? <del lang={cell.lang ?? 'de'}>{cell.text}</del> : <strong lang={cell.lang ?? 'de'}>{cell.text}</strong>}
                       </span>
                     )
                   ))}
@@ -67,9 +69,13 @@ const examples = rule.examples ?? [];
     </div>
   )}
 
-  <ul aria-label="Théorie complète">
-    {rule.links.map((link) => <li><a href={withBase(link.href)}>{link.label}</a></li>)}
-  </ul>
+  {rule.links && rule.links.length > 0 && (
+    <ul aria-label="Théorie complète">
+      {rule.links.map((link) => (
+        <li><a class="text-link" href={withBase(link.href)}>{link.label} <span aria-hidden="true">→</span></a></li>
+      ))}
+    </ul>
+  )}
 </aside>
 
 <script>
@@ -94,9 +100,23 @@ const examples = rule.examples ?? [];
   [hidden] { display: none !important; }
 
   .chapter-rule {
-    padding: 14px 16px;
-    border-left: 4px solid var(--accent-2);
-    background: var(--bg);
+    padding: clamp(14px, 2.3vw, 24px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--bg-top), var(--bg) 74%);
+    transition: border-color 180ms, box-shadow 180ms;
+  }
+
+  .chapter-rule:focus-within {
+    border-color: color-mix(in srgb, var(--ink) 35%, transparent);
+    box-shadow: var(--shadow);
+  }
+
+  @media (hover: hover) {
+    .chapter-rule:hover {
+      border-color: color-mix(in srgb, var(--ink) 35%, transparent);
+      box-shadow: var(--shadow);
+    }
   }
 
   .chapter-rule h3 {
@@ -153,12 +173,16 @@ const examples = rule.examples ?? [];
   .case-chip-tail { background: var(--grammar-tail-soft); color: var(--grammar-tail); }
   table .case-chip { border-width: 0; padding: 3px 5px; line-height: 1.3; }
   .example-note { margin-top: 8px; font-size: 0.93rem; }
-  .chapter-rule ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 3px 0 0; padding: 0; list-style: none; }
-  .chapter-rule a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-weight: 700; text-underline-offset: 3px; }
+  .chapter-rule ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 0; padding: 0; list-style: none; }
+  .chapter-rule .text-link { min-height: 44px; gap: 8px; }
 
   @media (max-width: 520px) {
     .diagram-row { grid-template-columns: 1fr; gap: 4px; }
     th, td { padding: 4px; }
     table { font-size: 0.86rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chapter-rule, .example-picker button { transition: none; }
   }
 </style>

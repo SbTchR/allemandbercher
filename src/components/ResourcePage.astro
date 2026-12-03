@@ -29,6 +29,8 @@ import VerbPositionPracticeSuite from './VerbPositionPracticeSuite.astro';
 import ChapterPractice from './ChapterPractice.astro';
 import { chapterOnePractice } from '../data/chapter-practice/9h-k1';
 import { chapterTwoPractice } from '../data/chapter-practice/9h-k2';
+import { chapterThreePractice } from '../data/chapter-practice/9h-k3';
+import { chapterFourPractice } from '../data/chapter-practice/9h-k4';
 import { grammarTheoryPageSlugs, type GrammarTheoryPageSlug } from '../data/grammarTheory';
 import { lessonResources } from '../data/lessonResources';
 import { withBase } from '../lib/paths';
@@ -103,6 +105,8 @@ const isExerciseChapter = entry.collection === 'exercices' && entry.data.pageTyp
 const chapterPractices = new Map([
   ['9H/kap-1-die-neue-schule', chapterOnePractice],
   ['9H/kap-2-meine-stadt', chapterTwoPractice],
+  ['9H/kap-3-meine-familie', chapterThreePractice],
+  ['9H/kap-4-alles-gute', chapterFourPractice],
 ]);
 const chapterPractice = entry.collection === 'exercices'
   ? chapterPractices.get(`${entry.data.level}/${slug}`)
