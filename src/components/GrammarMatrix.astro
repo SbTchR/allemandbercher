@@ -4,9 +4,10 @@ import type { GrammarTable, GrammarTableCell, GrammarTone } from '../data/gramma
 type Props = {
   table: GrammarTable;
   compact?: boolean;
+  practice?: boolean;
 };
 
-const { table, compact = false } = Astro.props;
+const { table, compact = false, practice = false } = Astro.props;
 const captionId = `grammar-matrix-${table.title
   .normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '')
@@ -27,13 +28,26 @@ const getCellTone = (
   table.tone;
 ---
 
-<figure class:list={['grammar-matrix-card', { 'grammar-matrix-card-compact': compact }]}>
+<figure
+  class:list={['grammar-matrix-card', { 'grammar-matrix-card-compact': compact, 'grammar-matrix-card-practice': practice }]}
+  data-matrix-practice={practice ? '' : undefined}
+>
   <figcaption id={captionId}>
     <strong>{table.title}</strong>
     {table.note && <span>{table.note}</span>}
   </figcaption>
+  {practice && (
+    <div class="matrix-practice-tools" data-matrix-tools hidden>
+      <div class="matrix-practice-actions">
+        <button type="button" data-matrix-toggle aria-controls={`${captionId}-table`} aria-pressed="false">Je me teste</button>
+        <button type="button" data-matrix-reset hidden>Remasquer les cases</button>
+      </div>
+      <p data-matrix-help hidden>Dis la forme dans ta tête, puis touche la case pour vérifier.</p>
+      <span class="matrix-status" role="status" data-matrix-status></span>
+    </div>
+  )}
   <div class="grammar-matrix-scroll" role="region" tabindex="0" aria-labelledby={captionId}>
-    <table class="grammar-matrix" data-source-image-replacement={table.title} aria-labelledby={captionId}>
+    <table id={practice ? `${captionId}-table` : undefined} class="grammar-matrix" data-source-image-replacement={table.title} aria-labelledby={captionId}>
       <colgroup>
         {
           table.columns.map((_, columnIndex) => {
@@ -74,7 +88,22 @@ const getCellTone = (
                     </th>
                   ) : (
                     <td class={cellClass} data-label={table.columns[columnIndex]} data-case={tone}>
-                      {content}
+                      {practice ? (
+                        <>
+                          <span data-matrix-answer>
+                            {content}
+                          </span>
+                          <button
+                            type="button"
+                            class="matrix-reveal"
+                            data-matrix-reveal
+                            aria-label={`Révéler : ${getCellText(row[0])}, ${table.columns[columnIndex]}`}
+                            hidden
+                          >
+                            <span aria-hidden="true">?</span>
+                          </button>
+                        </>
+                      ) : content}
                     </td>
                   );
                 })}
@@ -86,3 +115,95 @@ const getCellTone = (
     </table>
   </div>
 </figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-matrix-practice]').forEach((figure) => {
+    const tools = figure.querySelector<HTMLElement>('[data-matrix-tools]');
+    const toggle = figure.querySelector<HTMLButtonElement>('[data-matrix-toggle]');
+    const reset = figure.querySelector<HTMLButtonElement>('[data-matrix-reset]');
+    const help = figure.querySelector<HTMLElement>('[data-matrix-help]');
+    const status = figure.querySelector<HTMLElement>('[data-matrix-status]');
+    if (!tools || !toggle || !reset || !help || !status) return;
+
+    const cells = Array.from(figure.querySelectorAll<HTMLButtonElement>('[data-matrix-reveal]')).flatMap((button) => {
+      const answer = button.parentElement?.querySelector<HTMLElement>('[data-matrix-answer]');
+      const label = button.getAttribute('aria-label');
+      return answer && label ? [{ button, answer, label }] : [];
+    });
+    if (!cells.length) return;
+
+    function showPractice(active: boolean, announcement: string) {
+      figure.toggleAttribute('data-practice-active', active);
+      toggle!.setAttribute('aria-pressed', String(active));
+      reset!.hidden = !active;
+      help!.hidden = !active;
+      for (const { button, answer, label } of cells) {
+        answer.hidden = active;
+        button.hidden = !active;
+        button.textContent = '?';
+        button.setAttribute('aria-label', label);
+        button.removeAttribute('data-revealed');
+      }
+      status!.textContent = announcement;
+    }
+
+    toggle.addEventListener('click', () => {
+      const next = toggle.getAttribute('aria-pressed') !== 'true';
+      showPractice(next, next ? 'Mode entraînement activé. Les réponses sont masquées.' : 'Toutes les réponses sont visibles.');
+    });
+    reset.addEventListener('click', () => showPractice(true, 'Les réponses sont de nouveau masquées.'));
+
+    for (const { button, answer, label } of cells) {
+      button.addEventListener('click', () => {
+        if (button.hasAttribute('data-revealed')) return;
+        const value = answer.textContent?.trim() ?? '';
+        button.replaceChildren(...Array.from(answer.childNodes, (node) => node.cloneNode(true)));
+        button.setAttribute('data-revealed', '');
+        button.setAttribute('aria-label', `${label.replace('Révéler : ', '')} : ${value}`);
+        status.textContent = `${label.replace('Révéler : ', '')} : ${value}`;
+      });
+    }
+    tools.hidden = false;
+  });
+</script>
+
+<style>
+  .grammar-matrix-card-practice [hidden] { display: none !important; }
+  .matrix-practice-tools { display: grid; gap: .4rem; }
+  .matrix-practice-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .matrix-practice-actions button {
+    border: 1px solid var(--link);
+    border-radius: .65rem;
+    color: var(--link);
+    background: white;
+    min-height: 44px;
+    padding: .35rem .7rem;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .matrix-practice-actions button[aria-pressed="true"] { background: var(--link); color: white; }
+  .matrix-practice-tools p { margin: 0; font-size: .88rem; }
+  .matrix-status { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; }
+  .grammar-matrix-card-practice .grammar-matrix { width: 100%; min-width: 308px; }
+  .grammar-matrix-card-practice col:first-child { width: clamp(76px, 20%, 170px); }
+  .grammar-matrix-card-practice :is(th, td) { padding: .45rem .4rem; vertical-align: middle; }
+  .grammar-matrix-card-practice thead th { font-size: clamp(.66rem, 1.5vw, .82rem); text-transform: none; }
+  .grammar-matrix-card-practice tbody th { font-size: clamp(.7rem, 1.6vw, .92rem); }
+  .matrix-reveal {
+    width: 100%;
+    min-height: 44px;
+    border: 1px dashed currentColor;
+    border-radius: .55rem;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .matrix-reveal[data-revealed] { border-style: solid; cursor: default; }
+  .matrix-reveal:hover,
+  .matrix-reveal[data-revealed] { background: rgba(255, 255, 255, .76); }
+  .grammar-matrix-card-practice button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+</style>
