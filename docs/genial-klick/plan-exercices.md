@@ -115,6 +115,25 @@ Le Kursbuch couvre le chapitre aux p. 37–46 et l’Arbeitsbuch aux p. 31–38.
 
 Les huit illustrations de partie et la planche de six vêtements ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/10h-k4/`. Elles reprennent une esthétique de revue, avec un grain de papier, des traits de graphite et des couleurs sourdes. La disposition et les couleurs de la planche correspondent aux questions sur les vêtements et les accords.
 
+## 10H K5 · Schmeckt’s?
+
+Le Kursbuch couvre le chapitre aux p. 53–62 et l’Arbeitsbuch aux p. 45–52. Le Wortschatzheft `Voc 10H.pdf` donne le lexique et les phrases-types aux p. 30–34, les conseils pour l’affiche à la p. 34 et les exercices aux p. 35–36.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Was liegt auf dem Buffet? | Ex. 1–2 p. 53 | Ex. 1 p. 45 | Reconnaître les produits de la planche, les classer et déduire leur goût d’un indice. |
+| Das schmeckt mir! | Ex. 3 p. 54 | Ex. 2 p. 46 | Distinguer `ich mag` de `mir schmeckt/schmecken` et exprimer un refus ou une préférence. |
+| Bei wem und mit wem? | Ex. 4 p. 54–55 et ex. 5 p. 55 | Ex. 3–4 p. 46, ex. 5–7 p. 47 et ex. 8 p. 48 | Repérer le datif, choisir le possessif et accorder sa terminaison avec le nom. |
+| Ist das gesund? | Ex. 6–7 p. 56 | Ex. 9 p. 48 | Comparer des portions sur un critère précis et lire les fréquences d’une légende. |
+| Mittagspause in der Schule | Ex. 8 p. 57 | Ex. 9 p. 48 et ex. 13 p. 50 | Rapporter un avis avec `dass`, l’appuyer avec `weil` et y répondre poliment. |
+| Das nehme ich! | Ex. 9 p. 57 | Ex. 10 p. 48 et ex. 11 p. 49 | Comparer les produits de l’étal et accorder l’adjectif après l’article défini. |
+| Was gibt es zum Frühstück? | Ex. 10 p. 58 | Ex. 12 p. 49 et ex. 13 p. 50 | Croiser quatre témoignages et réutiliser `bei uns gibt es` et `zum Frühstück`. |
+| Apfelpfannkuchen für alle | Ex. 11–12 p. 59 | Ex. 14 p. 50 et ex. 15 p. 51 | Vérifier les quantités, interpréter une condition et employer les verbes de la recette. |
+| Essen mit Tradition | Ex. 13 p. 60 | Ex. 16–17 p. 51 | Associer une fête à un plat et comprendre des mots régionaux en s’appuyant sur le contexte. |
+| Kann man das Plakat gut lesen? | Ex. 14 p. 61 | Ex. 3 et 5 p. 52 (réinvestissement) | Relire le brouillon d’une affiche selon son thème, sa lisibilité et l’ordre des rubriques. |
+
+Les dix illustrations et les deux planches d’exercice ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/10h-k5/`. Les planches du buffet et de l’étal permettent d’identifier les produits et de justifier les choix. Le bloc sur l’affiche applique les conseils du Kursbuch et du Wortschatzheft. Les exercices 3 et 5 du bilan de l’Arbeitsbuch servent de référence pour la réutilisation des habitudes et le classement des idées.
+
 ## 10H K6 · Lies mal wieder!
 
 Le Kursbuch couvre le chapitre aux p. 63–72 et l’Arbeitsbuch aux p. 53–60. Le Wortschatzheft `Voc 10H.pdf` présente le lexique et les phrases-types aux p. 37–40, puis les exercices aux p. 41–42. Une enquête originale au musée permet d’appliquer les stratégies avant, pendant et après la lecture.
@@ -142,8 +161,9 @@ Les huit illustrations et les deux supports de lecture ont été générés avec
 | 9H K4 | Sept blocs reconstruits à partir des trois supports. 72 phrases. |
 | 9H K5 | Sept blocs reconstruits à partir des trois supports. 73 phrases. |
 | 10H K4 | Huit blocs reconstruits à partir des trois supports. 85 phrases. |
+| 10H K5 | Dix blocs reconstruits à partir des trois supports. 106 phrases. |
 | 10H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
-| 9H K6–K8, 10H K1–K3, K5 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 9H K6–K8, 10H K1–K3 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
