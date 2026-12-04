@@ -145,6 +145,12 @@ const hasChapterDashboard =
             !chapterPractice && entry.data.description && <p class="lead">{entry.data.description}</p>
           )
         }
+        {hasPerfectSentenceLesson && (
+          <div class="category-example-board">
+            <p lang="de"><span class="mark-time">Am Montag</span> <strong class="mark-verb">hat</strong> Lina das Museum <strong class="mark-verbal-tail">besucht</strong>.</p>
+            <small>Lundi, Lina a visité le musée.</small>
+          </div>
+        )}
       </div>
 
       {hasObjectives && <ObjectiveBox title={isExerciseChapter ? 'Objectifs du chapitre' : 'Objectifs'} objectives={entry.data.objectives} />}
