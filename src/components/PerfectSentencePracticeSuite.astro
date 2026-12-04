@@ -1,171 +1,473 @@
 ---
-const items = [
+type Answer = {
+  value: string;
+  hint: string;
+  explanation: string;
+  variants?: string[];
+};
+
+type Item = {
+  cue: string;
+  sentence: string;
+  words?: string;
+  options?: string[];
+  write?: boolean;
+  answers: Answer[];
+};
+
+type Step = {
+  id: string;
+  label: string;
+  title: string;
+  level: '9H' | '10H';
+  instruction: string;
+  items: Item[];
+};
+
+const steps: Step[] = [
   {
-    prompt: 'Lundi, j’ai rangé ma chambre.',
-    options: [
-      'Am Montag habe ich mein Zimmer aufgeräumt.',
-      'Am Montag ich habe mein Zimmer aufgeräumt.',
-      'Am Montag habe aufgeräumt ich mein Zimmer.',
+    id: 'perfekt-placer', label: 'Placer', title: 'Placer les deux verbes', level: '9H',
+    instruction: 'Écris une des deux formes données dans chaque blanc. Regarde comment commence la phrase.',
+    items: [
+      {
+        cue: 'Raconte l’arrivée de Mia et Leon.',
+        words: 'angekommen · sind',
+        sentence: 'Mia und Leon ___ heute Morgen in Basel ___.',
+        answers: [
+          { value: 'sind', hint: 'Quel est l’auxiliaire conjugué avec Mia und Leon ?', explanation: 'Sind suit le premier groupe, Mia und Leon.' },
+          { value: 'angekommen', hint: 'Quel mot indique l’action d’arriver ?', explanation: 'Le participe angekommen ferme cette affirmation.' },
+        ],
+      },
+      {
+        cue: 'Pour raconter le rendez-vous, commence par indiquer l’heure.',
+        words: 'haben · getroffen',
+        sentence: 'Um acht Uhr ___ wir uns am Bahnhof ___.',
+        answers: [
+          { value: 'haben', hint: 'Um acht Uhr occupe la première position. Place la forme conjuguée juste après.', explanation: 'Um acht Uhr compte comme un groupe. Haben vient juste après, avant wir.' },
+          { value: 'getroffen', hint: 'Dans une affirmation, quelle forme garde-t-on pour la fin ?', explanation: 'Getroffen est le participe passé de treffen.' },
+        ],
+      },
+      {
+        cue: 'Demande à Lina si elle a visité le musée.',
+        words: 'besucht · hast',
+        sentence: '___ du das Museum ___?',
+        answers: [
+          { value: 'Hast', hint: 'On peut répondre par oui ou non. Ouvre la question avec l’auxiliaire.', explanation: 'Hast est en première position dans cette question oui/non.' },
+          { value: 'besucht', hint: 'Le participe passé vient juste avant le point d’interrogation.', explanation: 'Besucht clôt la question, comme dans l’affirmation.' },
+        ],
+      },
+      {
+        cue: 'Demande à Mia et Leon quand ils sont arrivés à Bâle.',
+        words: 'seid · angekommen',
+        sentence: 'Wann ___ ihr in Basel ___?',
+        answers: [
+          { value: 'seid', hint: 'Wann est déjà en première position. Quel mot conjugué vient ensuite ?', explanation: 'Seid suit le mot interrogatif, puis vient le sujet ihr.' },
+          { value: 'angekommen', hint: 'Quelle forme exprime l’action sans changer avec le sujet ?', explanation: 'Angekommen est le participe passé. Il reste à la fin.' },
+        ],
+      },
     ],
-    answer: 0,
-    hint: 'Am Montag occupe la 1re position. L’auxiliaire habe doit venir juste après.',
-    solution:
-      '<span class="mark-time">Am Montag</span> <span class="mark-verb">habe</span> <span class="mark-subject">ich</span> mein Zimmer <span class="mark-verbal-tail">aufgeräumt</span>.',
   },
   {
-    prompt: 'Hier, nous sommes allés à Berne.',
-    options: [
-      'Gestern wir sind nach Bern gefahren.',
-      'Gestern sind gefahren wir nach Bern.',
-      'Gestern sind wir nach Bern gefahren.',
+    id: 'perfekt-completer', label: 'Compléter', title: 'Compléter le reportage', level: '9H',
+    instruction: 'Choisis l’auxiliaire pour le trajet. Pour la suite, forme le passé composé avec les verbes indiqués.',
+    items: [
+      {
+        cue: 'Le trajet en train.',
+        sentence: 'Wir ___ mit dem Zug nach Basel gefahren.',
+        options: ['haben', 'seid', 'sind'],
+        answers: [
+          { value: 'sind', hint: 'Fahren indique ici un trajet vers Bâle. Quelle forme de sein va avec wir ?', explanation: 'Fahren prend sein pour ce trajet. Avec wir, on écrit sind.' },
+        ],
+      },
+      {
+        cue: 'La légende de la photo prise au musée.',
+        words: 'besuchen',
+        sentence: 'Am Nachmittag ___ Mia und Leon das Museum ___.',
+        answers: [
+          { value: 'haben', hint: 'Besuchen se construit avec haben. Quel est le sujet après le groupe de temps ?', explanation: 'Mia und Leon est un sujet pluriel. Haben suit Am Nachmittag.' },
+          { value: 'besucht', hint: 'Besuchen est un verbe régulier avec le préfixe be-, qui ne prend pas ge-.', explanation: 'Besucht garde be- et se termine par -t.' },
+        ],
+      },
+      {
+        cue: 'Demande à Mia si elle a pris des photos. Transforme la phrase donnée en question avec du.',
+        sentence: 'Mia hat im Museum Fotos gemacht.',
+        write: true,
+        answers: [
+          {
+            value: 'Hast du im Museum Fotos gemacht?',
+            variants: ['Hast du Fotos im Museum gemacht?'],
+            hint: 'Utilise la forme de haben qui va avec du. Place-la au début de la question et garde gemacht à la fin.',
+            explanation: 'Avec du, hat devient hast. Dans une question oui/non, hast précède le sujet et gemacht reste à la fin.',
+          },
+        ],
+      },
+      {
+        cue: 'Écris une phrase entière sur la pause au parc. Commence par Nach dem Besuch et utilise tous les groupes donnés.',
+        sentence: 'Nach dem Besuch · im Park · wir · spielen',
+        write: true,
+        answers: [
+          { value: 'Nach dem Besuch haben wir im Park gespielt.', hint: 'Le groupe de temps ouvre la phrase. Place ensuite la forme de haben avec wir. Où va le participe de spielen ?', explanation: 'Haben suit Nach dem Besuch, le premier groupe. Gespielt ferme la phrase.' },
+        ],
+      },
     ],
-    answer: 2,
-    hint: 'L’auxiliaire sind vient en 2e position ; gefahren ferme la phrase.',
-    solution:
-      '<span class="mark-time">Gestern</span> <span class="mark-verb">sind</span> <span class="mark-subject">wir</span> nach Bern <span class="mark-verbal-tail">gefahren</span>.',
   },
   {
-    prompt: 'Mia a mangé une pomme.',
-    options: [
-      'Mia einen Apfel hat gegessen.',
-      'Mia hat einen Apfel gegessen.',
-      'Mia hat gegessen einen Apfel.',
+    id: 'perfekt-relier', label: 'Relier', title: 'Relier les phrases du reportage', level: '10H',
+    instruction: 'Raconte les imprévus avec le mot de liaison indiqué. Garde les mots des phrases données.',
+    items: [
+      {
+        cue: 'Relie les deux phrases avec aber. Commence par Es hat geregnet.',
+        sentence: 'Es hat geregnet. Wir haben draussen gegessen.',
+        write: true,
+        answers: [
+          {
+            value: 'Es hat geregnet, aber wir haben draussen gegessen.',
+            variants: ['Es hat geregnet, aber draussen haben wir gegessen.'],
+            hint: 'Mets une virgule avant aber. Recommence à compter après aber et place haben en deuxième position.',
+            explanation: 'Après aber, la deuxième proposition garde l’ordre d’une affirmation. Haben occupe la deuxième position, gegessen la dernière.',
+          },
+        ],
+      },
+      {
+        cue: 'Le bus était plein. Réécris seulement la deuxième phrase en commençant par Deshalb.',
+        sentence: 'Der Bus war voll. Wir sind zu Fuss gegangen.',
+        write: true,
+        answers: [
+          { value: 'Deshalb sind wir zu Fuss gegangen.', hint: 'Deshalb occupe la première position. Quel mot conjugué vient juste après ?', explanation: 'Sind suit deshalb. Le sujet wir passe après l’auxiliaire et gegangen ferme la phrase.' },
+        ],
+      },
+      {
+        cue: 'Relie les deux phrases avec weil pour expliquer la fatigue de Lina. Commence par Lina ist müde.',
+        sentence: 'Lina ist müde. Sie ist früh aufgestanden.',
+        write: true,
+        answers: [
+          { value: 'Lina ist müde, weil sie früh aufgestanden ist.', hint: 'Mets une virgule avant weil. Regroupe le participe et l’auxiliaire à la fin, dans cet ordre.', explanation: 'Dans la proposition avec weil, aufgestanden vient avant ist, qui est tout à la fin.' },
+        ],
+      },
     ],
-    answer: 1,
-    hint: 'Avec le sujet en premier, hat vient en 2e position et gegessen à la fin.',
-    solution:
-      '<span class="mark-subject">Mia</span> <span class="mark-verb">hat</span> einen Apfel <span class="mark-verbal-tail">gegessen</span>.',
   },
 ];
 ---
 
-<section
-  class="content-band theory-practice-suite"
-  aria-labelledby="perfect-sentence-practice-title"
-  data-perfect-sentence-practice
->
-  <div class="theory-practice-hero">
-    <div>
-      <p class="home-section-label">Exercice intégré</p>
-      <h2 id="perfect-sentence-practice-title">Construis le cadre du passé</h2>
-      <p>Une seule activité courte pour vérifier la place de l’auxiliaire et du participe passé.</p>
-    </div>
-    <span>9H</span>
-  </div>
+<section class="content-band perfect-practice" aria-labelledby="perfect-practice-title" data-perfect-practice>
+  <h2 id="perfect-practice-title">Un reportage sur la sortie à Bâle</h2>
+  <p>Place d’abord les formes données, puis écris tes propres phrases. La dernière étape reprend les mots de liaison dès la 10H.</p>
 
-  <article class="theory-activity">
-    <div class="theory-activity-head">
-      <div>
-        <p class="theory-activity-kicker">Choix guidé</p>
-        <h3>Choisis la phrase bien construite</h3>
-        <p>Choisis la phrase correcte. Observe surtout la place de l’auxiliaire et du participe passé.</p>
-      </div>
-      <output data-perfect-score aria-live="polite">0 / {items.length}</output>
-    </div>
+  <nav class="lesson-shortcuts perfect-steps" aria-label="Étapes du reportage">
+    {steps.map((step, index) => (
+      <a href={'#' + step.id} aria-controls={step.id} data-perfect-step-link>{index + 1}. {step.label}</a>
+    ))}
+  </nav>
 
-    <div class="theory-item-grid">
-      {
-        items.map((item, itemIndex) => (
-          <section
-            class="theory-practice-item"
-            data-perfect-item
-            data-answer={item.answer}
-            data-hint={item.hint}
-          >
-            <p class="theory-item-prompt">
-              <strong>{itemIndex + 1}.</strong> {item.prompt}
-            </p>
-            <div class="theory-choice-row" role="group" aria-label={`Réponses pour la phrase ${itemIndex + 1}`}>
-              {
-                item.options.map((option, optionIndex) => (
-                  <button type="button" lang="de" data-perfect-choice={optionIndex} aria-pressed="false">
-                    {option}
-                  </button>
-                ))
-              }
-            </div>
-            <div class="theory-feedback-row">
-              <button class="text-link" type="button" data-show-perfect-solution hidden>Voir le corrigé</button>
-              <p data-perfect-feedback aria-live="polite"></p>
-            </div>
-            <p class="theory-built-sentence" lang="de" data-perfect-solution hidden set:html={item.solution}></p>
-          </section>
-        ))
-      }
-    </div>
-
-    <div class="theory-action-row theory-suite-actions">
-      <button class="text-link" type="button" data-reset-perfect-practice>Recommencer</button>
-    </div>
-  </article>
+  {steps.map((step, stepIndex) => (
+    <section id={step.id} class="perfect-step" aria-labelledby={step.id + '-titre'} data-perfect-step>
+      <h3 id={step.id + '-titre'} tabindex="-1">{step.title} <small>· {step.level}</small></h3>
+      <p>{step.instruction}</p>
+      <form autocomplete="off" aria-labelledby={step.id + '-titre'}>
+        <ol class="perfect-items">
+          {step.items.map((item, index) => {
+            const itemId = step.id + '-' + (index + 1);
+            const cueId = itemId + '-consigne';
+            const sentenceId = itemId + '-phrase';
+            return (
+              <li tabindex="-1">
+                <p class="perfect-cue" id={cueId}>
+                  {item.cue} {item.words && <strong lang="de">{item.words}</strong>}
+                </p>
+                {item.write ? (
+                  <>
+                    <p id={sentenceId} class="perfect-sentence" lang="de">{item.sentence}</p>
+                    <label class="perfect-write">
+                      <span>Ta phrase</span>
+                      <textarea name={itemId + '-1'} lang="de" rows="2" spellcheck="false"
+                        aria-describedby={[cueId, sentenceId, itemId + '-1-retour'].join(' ')}></textarea>
+                    </label>
+                  </>
+                ) : item.options ? (
+                  <>
+                    <p id={sentenceId} class="perfect-sentence" lang="de">{item.sentence.replace('___', '…')}</p>
+                    <fieldset class="perfect-choices" aria-describedby={[cueId, sentenceId, itemId + '-1-retour'].join(' ')}>
+                      <legend class="perfect-sr-only">Auxiliaire pour la phrase {index + 1}</legend>
+                      {item.options.map((choice) => (
+                        <label lang="de"><input type="radio" name={itemId + '-1'} value={choice} /> {choice}</label>
+                      ))}
+                    </fieldset>
+                  </>
+                ) : (
+                  <>
+                    <span id={sentenceId} class="perfect-sr-only" lang="de">{item.sentence.replaceAll('___', '…')}</span>
+                    <p class="theory-gap-sentence" lang="de">
+                      {item.sentence.split('___').map((text, gapIndex) => (
+                        <>{text}{gapIndex < item.answers.length && (
+                          <input type="text" name={itemId + '-' + (gapIndex + 1)} autocapitalize="none" spellcheck="false"
+                            aria-label={'Phrase ' + (index + 1) + ', blanc ' + (gapIndex + 1)}
+                            aria-describedby={[cueId, sentenceId, itemId + '-' + (gapIndex + 1) + '-retour'].join(' ')} />
+                        )}</>
+                      ))}
+                    </p>
+                  </>
+                )}
+                {item.answers.map((answer, gapIndex) => {
+                  const name = itemId + '-' + (gapIndex + 1);
+                  return (
+                    <div class="perfect-review" data-perfect-answer={name}
+                      data-accepted={JSON.stringify([answer.value, ...(answer.variants ?? [])])}
+                      data-hint={answer.hint} data-explanation={answer.explanation}
+                      data-blank={item.answers.length > 1 ? gapIndex + 1 : undefined} hidden>
+                      <p id={name + '-retour'} data-perfect-feedback></p>
+                      <button class="text-link" type="button" aria-controls={name + '-corrige'} aria-expanded="false" data-perfect-reveal hidden>
+                        <span data-perfect-reveal-label>Voir le corrigé</span>
+                        <span class="perfect-sr-only">
+                          {' de la phrase ' + (index + 1) + (item.answers.length > 1 ? ', blanc ' + (gapIndex + 1) : '')}
+                        </span>
+                      </button>
+                      <div class="perfect-solution" id={name + '-corrige'} data-perfect-solution hidden>
+                        <p lang="de"><strong>{answer.value}</strong></p>
+                        <p>{answer.explanation}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+                <noscript>
+                  {item.answers.map((answer) => <p><strong lang="de">{answer.value}</strong> {answer.explanation}</p>)}
+                </noscript>
+              </li>
+            );
+          })}
+        </ol>
+        <div class="perfect-actions" data-perfect-controls hidden>
+          <button class="quest-launch-button" type="submit">Vérifier</button>
+          <button class="text-link" type="reset">Recommencer</button>
+        </div>
+        <output class="perfect-result" aria-live="polite"></output>
+      </form>
+      {steps[stepIndex + 1] && (
+        <a class="text-link perfect-next" href={'#' + steps[stepIndex + 1].id}>
+          {steps[stepIndex + 1].title} <span aria-hidden="true">→</span>
+        </a>
+      )}
+    </section>
+  ))}
 </section>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-perfect-sentence-practice]').forEach((practice) => {
-    const items = Array.from(practice.querySelectorAll<HTMLElement>('[data-perfect-item]'));
-    const score = practice.querySelector<HTMLOutputElement>('[data-perfect-score]');
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+  type State = 'idle' | 'correct' | 'retry';
+  const attemptsBeforeCorrection = 3;
 
-    const updateScore = () => {
-      const correct = items.filter((item) => item.dataset.state === 'correct').length;
-      if (score) score.textContent = `${correct} / ${items.length}`;
-    };
+  function normalizeAnswer(value: string) {
+    return value.normalize('NFC').trim().toLowerCase()
+      .replace(/[.?!]$/, '').trimEnd().replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ')
+      .replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue').replaceAll('ß', 'ss');
+  }
 
-    items.forEach((item) => {
-      const answer = Number(item.dataset.answer ?? -1);
-      const choices = Array.from(item.querySelectorAll<HTMLButtonElement>('[data-perfect-choice]'));
-      const feedback = item.querySelector<HTMLElement>('[data-perfect-feedback]');
-      const revealButton = item.querySelector<HTMLButtonElement>('[data-show-perfect-solution]');
-      const solution = item.querySelector<HTMLElement>('[data-perfect-solution]');
+  const practice = document.querySelector<HTMLElement>('[data-perfect-practice]');
+  if (practice) {
+    const steps = Array.from(practice.querySelectorAll<HTMLElement>('[data-perfect-step]'));
+    const menu = practice.querySelector<HTMLElement>('.perfect-steps')!;
+    const links = menu.querySelectorAll<HTMLAnchorElement>('[data-perfect-step-link]');
 
-      choices.forEach((button) => {
-        button.addEventListener('click', () => {
-          const isCorrect = Number(button.dataset.perfectChoice ?? -1) === answer;
-
-          choices.forEach((choice) => {
-            choice.classList.remove('is-correct', 'is-wrong');
-            choice.setAttribute('aria-pressed', String(choice === button));
-          });
-          button.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
-          item.dataset.state = isCorrect ? 'correct' : 'wrong';
-
-          if (feedback) {
-            feedback.textContent = isCorrect ? 'Correct : l’auxiliaire ouvre et le participe ferme la pince verbale.' : item.dataset.hint ?? 'Réessaie.';
-            feedback.classList.toggle('is-correct', isCorrect);
-            feedback.classList.toggle('is-wrong', !isCorrect);
-          }
-          if (revealButton) revealButton.hidden = false;
-          if (solution) solution.hidden = true;
-          updateScore();
-        });
+    function showStep(step: HTMLElement, moveFocus: boolean) {
+      steps.forEach((element) => { element.hidden = element !== step; });
+      links.forEach((link) => {
+        if (link.hash === '#' + step.id) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
       });
+      if (moveFocus) {
+        step.querySelector('h3')?.focus({ preventScroll: true });
+        menu.scrollIntoView({ block: 'start' });
+      }
+    }
 
-      revealButton?.addEventListener('click', () => {
-        if (solution) solution.hidden = false;
-        revealButton.hidden = true;
-      });
+    const stepFromHash = (hash: string) => steps.find((step) => '#' + step.id === hash);
+    const initialStep = stepFromHash(location.hash);
+    showStep(initialStep ?? steps[0], Boolean(initialStep));
+    window.addEventListener('hashchange', () => {
+      const step = stepFromHash(location.hash);
+      if (step) showStep(step, true);
     });
 
-    practice.querySelector('[data-reset-perfect-practice]')?.addEventListener('click', () => {
-      items.forEach((item) => {
-        item.removeAttribute('data-state');
-        item.querySelectorAll<HTMLButtonElement>('[data-perfect-choice]').forEach((choice) => {
-          choice.classList.remove('is-correct', 'is-wrong');
-          choice.setAttribute('aria-pressed', 'false');
-        });
-        const feedback = item.querySelector<HTMLElement>('[data-perfect-feedback]');
-        const revealButton = item.querySelector<HTMLButtonElement>('[data-show-perfect-solution]');
-        const solution = item.querySelector<HTMLElement>('[data-perfect-solution]');
-        if (feedback) {
-          feedback.textContent = '';
-          feedback.classList.remove('is-correct', 'is-wrong');
+    practice.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest<HTMLAnchorElement>('a');
+      const step = link && stepFromHash(link.hash);
+      if (!step) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      showStep(step, true);
+    });
+
+    for (const step of steps) {
+      const form = step.querySelector<HTMLFormElement>('form')!;
+      const result = form.querySelector<HTMLOutputElement>('output')!;
+      const answers = Array.from(form.querySelectorAll<HTMLElement>('[data-perfect-answer]'), (review) => {
+        const fields = Array.from(form.querySelectorAll<Field>('[name="' + review.dataset.perfectAnswer + '"]'));
+        return {
+          fields,
+          isChoice: fields[0].matches('[type="radio"]'),
+          accepted: (JSON.parse(review.dataset.accepted!) as string[]).map(normalizeAnswer),
+          attempts: new Set<string>(),
+          review,
+          feedback: review.querySelector<HTMLElement>('[data-perfect-feedback]')!,
+          reveal: review.querySelector<HTMLButtonElement>('[data-perfect-reveal]')!,
+          revealLabel: review.querySelector<HTMLElement>('[data-perfect-reveal-label]')!,
+          solution: review.querySelector<HTMLElement>('[data-perfect-solution]')!,
+        };
+      });
+
+      function showCorrection(answer: typeof answers[number], open: boolean) {
+        answer.solution.hidden = !open;
+        answer.reveal.setAttribute('aria-expanded', String(open));
+        answer.revealLabel.textContent = open ? 'Masquer le corrigé' : 'Voir le corrigé';
+      }
+
+      function showFeedback(answer: typeof answers[number], state: State) {
+        const { review, feedback, attempts, fields } = answer;
+        const canReveal = !answer.isChoice && state !== 'correct' && attempts.size >= attemptsBeforeCorrection;
+        for (const field of fields) {
+          field.classList.toggle('is-correct', state === 'correct');
+          field.classList.toggle('is-wrong', state === 'retry');
+          if (state === 'retry') field.setAttribute('aria-invalid', 'true');
+          else field.removeAttribute('aria-invalid');
         }
-        if (revealButton) revealButton.hidden = true;
-        if (solution) solution.hidden = true;
-      });
-      updateScore();
-      practice.querySelector<HTMLButtonElement>('[data-perfect-choice]')?.focus();
-    });
+        review.dataset.state = state;
+        review.hidden = state === 'idle' && !canReveal;
+        answer.reveal.hidden = !canReveal;
+        if (!canReveal || state === 'idle') showCorrection(answer, false);
+        const prefix = review.dataset.blank ? 'Blanc ' + review.dataset.blank + ' · ' : '';
+        feedback.hidden = state === 'idle';
+        if (state === 'correct') feedback.textContent = prefix + 'Juste. ' + review.dataset.explanation;
+        else if (state === 'retry') {
+          const progress = answer.isChoice || canReveal ? 'À revoir. ' :
+            'Essai ' + attempts.size + ' sur ' + attemptsBeforeCorrection + '. ';
+          feedback.textContent = prefix + progress + review.dataset.hint;
+        } else feedback.textContent = '';
+      }
 
-    updateScore();
-  });
+      for (const answer of answers) {
+        for (const field of answer.fields) {
+          field.addEventListener('input', () => {
+            showFeedback(answer, 'idle');
+            result.textContent = '';
+          });
+        }
+        answer.reveal.addEventListener('click', () => showCorrection(answer, answer.solution.hidden));
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        let correctCount = 0;
+        let emptyCount = 0;
+        let firstError: HTMLElement | null = null;
+        for (const answer of answers) {
+          const field = answer.isChoice ? answer.fields.find((control) => control.matches(':checked')) : answer.fields[0];
+          const value = normalizeAnswer(field?.value ?? '');
+          if (!value) {
+            emptyCount += 1;
+            showFeedback(answer, 'idle');
+          } else if (answer.accepted.includes(value)) {
+            correctCount += 1;
+            showFeedback(answer, 'correct');
+          } else {
+            answer.attempts.add(value);
+            showFeedback(answer, 'retry');
+            firstError ??= answer.review.closest('li');
+          }
+        }
+
+        if (emptyCount === answers.length) result.textContent = 'Saisis au moins une réponse.';
+        else if (correctCount === answers.length) result.textContent = 'Tout est juste !';
+        else {
+          const count = correctCount + ' / ' + answers.length + ' réponses justes. ';
+          result.textContent = count + (emptyCount ? 'Complète les réponses manquantes.' : 'Relis les indices pour réessayer.');
+        }
+        if (firstError) {
+          firstError.focus({ preventScroll: true });
+          firstError.scrollIntoView({ block: 'center' });
+        }
+      });
+
+      form.addEventListener('reset', () => {
+        for (const answer of answers) {
+          answer.attempts.clear();
+          showFeedback(answer, 'idle');
+        }
+        result.textContent = '';
+        answers[0]?.fields[0]?.focus();
+      });
+      form.querySelector<HTMLElement>('[data-perfect-controls]')!.hidden = false;
+    }
+  }
 </script>
+
+<style>
+  .perfect-practice > h2 { margin: 0; }
+  .perfect-practice > p, .perfect-step > p { margin-block: .5rem 1rem; }
+  .perfect-practice .perfect-steps { gap: .5rem; margin-bottom: 1.1rem; scroll-margin-top: 120px; }
+  .perfect-steps a { padding-inline: .7rem; }
+  .perfect-steps a[aria-current="step"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--link);
+  }
+  .perfect-step { scroll-margin-top: 120px; }
+  .perfect-step > h3 { margin: 0; }
+  .perfect-step > h3 small { font-size: .82rem; color: var(--muted); }
+  .perfect-items { margin-block: 0 1.1rem; padding-inline-start: 1.25rem; }
+  .perfect-items > li { padding-block: .75rem; }
+  .perfect-items > li + li { border-top: 1px solid var(--border); }
+  .perfect-items > li::marker { font-weight: 800; color: var(--muted); }
+  .perfect-cue { margin: 0; }
+  .perfect-cue strong { display: inline-block; margin-inline-start: .25rem; }
+  .perfect-sentence { margin-block: .5rem; color: var(--ink); font-size: 1.08rem; font-weight: 800; }
+  .perfect-step .theory-gap-sentence { margin-block: .45rem 0 !important; line-height: 2.8; }
+  .perfect-step .theory-gap-sentence input { width: 15ch; max-width: 100%; min-height: 44px; line-height: 1.3; }
+  .perfect-choices { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; border: 0; }
+  .perfect-choices label {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 44px;
+    padding: .3rem .65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-weight: 750;
+    cursor: pointer;
+  }
+  .perfect-choices input { accent-color: var(--link); }
+  .perfect-choices label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .perfect-write { display: grid; gap: .2rem; max-width: 66ch; }
+  .perfect-write span { font-size: .9rem; color: var(--muted); }
+  .perfect-write textarea {
+    width: 100%;
+    min-height: 68px;
+    padding: .5rem .65rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--ink);
+    background: white;
+    font: inherit;
+    resize: vertical;
+  }
+  .perfect-write textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .perfect-write textarea.is-correct { border-color: var(--grammar-dative); }
+  .perfect-write textarea.is-wrong { border-color: var(--link); }
+  .perfect-review { margin-block: .35rem; font-size: .94rem; }
+  .perfect-review p { margin: .25rem 0; }
+  .perfect-review[data-state="correct"] > [data-perfect-feedback] { color: var(--grammar-dative); }
+  .perfect-review[data-state="retry"] > [data-perfect-feedback] { color: var(--link); }
+  .perfect-solution { padding: .45rem .65rem; border-left: 3px solid var(--accent-2); background: var(--panel-strong); }
+  .perfect-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .perfect-step .text-link { min-height: 44px; gap: .35rem; }
+  .perfect-result { display: block; margin-top: .5rem; font-weight: 750; }
+  .perfect-next { margin-top: .75rem; }
+  .perfect-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+</style>

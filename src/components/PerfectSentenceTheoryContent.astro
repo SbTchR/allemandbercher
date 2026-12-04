@@ -1,91 +1,199 @@
 ---
 import { withBase } from '../lib/paths';
+
+const groups = [
+  {
+    level: 'Dès la 9H · Affirmer et poser une question',
+    rows: [
+      {
+        id: 'affirmation', title: 'Affirmation',
+        auxiliary: '2e, après le premier groupe', participle: 'À la fin',
+        example: 'Lina <strong class="mark-verb">hat</strong> das Museum <strong class="mark-verbal-tail">besucht</strong>.',
+      },
+      {
+        id: 'oui-non', title: 'Question oui/non',
+        auxiliary: '1re, avant le sujet', participle: 'À la fin',
+        example: '<strong class="mark-verb">Hat</strong> Lina das Museum <strong class="mark-verbal-tail">besucht</strong>?',
+      },
+      {
+        id: 'mot-interrogatif', title: 'Question avec un mot interrogatif', markers: 'wann, wo …',
+        auxiliary: '2e, après le mot interrogatif', participle: 'À la fin',
+        example: 'Wann <strong class="mark-verb">hat</strong> Lina das Museum <strong class="mark-verbal-tail">besucht</strong>?',
+      },
+    ],
+  },
+  {
+    level: 'Dès la 10H · Relier deux idées',
+    rows: [
+      {
+        id: 'aber', title: '« Rien de spécial »', markers: 'aber, und, oder, denn',
+        auxiliary: '2e. On recommence à compter après aber.', participle: 'À la fin',
+        example: 'Es hat geregnet, aber Leo <strong class="mark-verb">hat</strong> draussen <strong class="mark-verbal-tail">gespielt</strong>.',
+      },
+      {
+        id: 'deshalb', title: '« Inversion sujet-verbe »', markers: 'deshalb, trotzdem, also',
+        auxiliary: '2e. Après deshalb et avant le sujet.', participle: 'À la fin',
+        example: 'Es hat geregnet. Deshalb <strong class="mark-verb">sind</strong> wir im Museum <strong class="mark-verbal-tail">geblieben</strong>.',
+      },
+      {
+        id: 'weil', title: '« Verbe à la fin »', markers: 'weil, dass, wenn',
+        auxiliary: 'Dernier, après le participe', participle: 'Juste avant l’auxiliaire',
+        example: 'Wir sind im Museum geblieben, weil es <strong class="mark-verbal-tail">geregnet</strong> <strong class="mark-verb">hat</strong>.',
+      },
+    ],
+  },
+];
 ---
 
-<section class="chapter-dashboard" aria-label="À retenir sur les phrases au passé composé">
-  <article>
-    <strong>En 2e position</strong>
-    <p class="dashboard-rule">
-      <span class="dashboard-rule-line"><span class="mark-verb">haben / sein conjugué</span></span>
-      <span class="dashboard-example-line" lang="de">Ich <span class="mark-verb">habe</span> mein Zimmer aufgeräumt.</span>
-    </p>
-  </article>
+<div class="perfect-roles">
+  <p><strong class="mark-verb">L’auxiliaire</strong> est la forme de <i lang="de">haben</i> ou <i lang="de">sein</i> que tu conjugues avec le sujet.</p>
+  <p><strong class="mark-verbal-tail">Le participe passé</strong> garde la même forme quand le sujet change.</p>
+</div>
+<p>
+  Dans l’exemple, <strong lang="de">Am Montag</strong> compte comme un seul groupe. <strong lang="de">Hat</strong> est donc
+  en deuxième position. Avec <i lang="de">wir</i>, <i lang="de">hat</i> devient <i lang="de">haben</i> et <i lang="de">besucht</i> reste identique.
+</p>
 
-  <article>
-    <strong>À la fin</strong>
-    <p class="dashboard-rule">
-      <span class="dashboard-rule-line"><span class="mark-verbal-tail">participe passé</span></span>
-      <span class="dashboard-example-line" lang="de">Ich habe mein Zimmer <span class="mark-verbal-tail">aufgeräumt</span>.</span>
-    </p>
-  </article>
-
-  <article>
-    <strong>Une pince verbale</strong>
-    <p>L’auxiliaire et le participe passé encadrent le reste de la phrase.</p>
-  </article>
+<section class="perfect-reference" id="perfekt-tableau" aria-labelledby="perfekt-tableau-titre" data-perfect-reference>
+  <h2 id="perfekt-tableau-titre">Où placer les deux verbes ?</h2>
+  <p>Repère le type de phrase ou le mot de liaison, puis lis la ligne correspondante. <small>Cahier de grammaire, p. 26.</small></p>
+  <button class="text-link" type="button" aria-pressed="false" aria-controls="perfekt-positions" data-position-test hidden>Je me teste</button>
+  <p data-position-prompt hidden>Dis où se placent les deux verbes. Révèle ensuite la ligne pour vérifier.</p>
+  <span class="perfect-sr-only" role="status" data-position-status></span>
+  <div class="grammar-matrix-scroll">
+    <table id="perfekt-positions" class="grammar-matrix perfect-table" role="table" aria-labelledby="perfekt-tableau-titre">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Type de phrase</th>
+          <th scope="col" role="columnheader"><span class="mark-verb">Auxiliaire</span></th>
+          <th scope="col" role="columnheader"><span class="mark-verbal-tail">Participe passé</span></th>
+          <th scope="col" role="columnheader">Exemple</th>
+        </tr>
+      </thead>
+      {groups.map((group) => (
+        <tbody role="rowgroup">
+          <tr class="perfect-level" role="row"><th scope="rowgroup" role="rowheader" colspan="4">{group.level}</th></tr>
+          {group.rows.map((row) => (
+            <tr data-position-row role="row">
+              <th scope="row" role="rowheader">
+                {row.title}
+                {row.markers && <small lang="de">{row.markers}</small>}
+              </th>
+              <td role="cell" class="perfect-position">
+                <span class="perfect-mobile-label mark-verb" aria-hidden="true">Auxiliaire</span>
+                <span id={row.id + '-auxiliaire'} data-position-value>{row.auxiliary}</span>
+              </td>
+              <td role="cell" class="perfect-position">
+                <span class="perfect-mobile-label mark-verbal-tail" aria-hidden="true">Participe passé</span>
+                <span id={row.id + '-participe'} data-position-value>{row.participle}</span>
+              </td>
+              <td role="cell" class="perfect-example">
+                <span id={row.id + '-exemple'} lang="de" data-position-value set:html={row.example} />
+                <button type="button" class="text-link" data-position-reveal hidden
+                  aria-expanded="false" aria-controls={[row.id + '-auxiliaire', row.id + '-participe', row.id + '-exemple'].join(' ')}>
+                  <span data-position-label>Révéler</span><span class="perfect-sr-only"> · {row.title}</span>
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </div>
 </section>
 
-<div class="grammar-callout">
-  <strong>Le réflexe</strong>
-  <p>
-    Le passé composé allemand s’appelle le <strong>Perfekt</strong>. Conjugue l’auxiliaire avec le sujet,
-    place-le en 2e position, puis garde le participe passé pour la fin.
-  </p>
-</div>
+<p class="perfect-conjugation">
+  Apprends le verbe avec son auxiliaire et son participe, par exemple <strong lang="de">fahren – ist gefahren</strong>.
+  <a href={withBase('/theorie/conjugaison/passe-compose/')}>Revoir le choix de l’auxiliaire et la formation du participe passé</a>
+</p>
 
-<div class="syntax-role-legend" aria-label="Code couleur de la page">
-  <span><span class="role-chip mark-verb">auxiliaire conjugué</span> en 2e position</span>
-  <span><span class="role-chip mark-verbal-tail">participe passé</span> à la fin</span>
-</div>
+<script>
+  const table = document.querySelector<HTMLElement>('[data-perfect-reference]');
+  const testButton = table?.querySelector<HTMLButtonElement>('[data-position-test]');
+  const prompt = table?.querySelector<HTMLElement>('[data-position-prompt]');
+  const status = table?.querySelector<HTMLElement>('[data-position-status]');
 
-<div class="category-example-board" aria-label="Déplacement d’un complément dans la phrase">
-  <p lang="de">
-    <span class="mark-subject">Ich</span> <span class="mark-verb">habe</span> mein Zimmer
-    <span class="mark-verbal-tail">aufgeräumt</span>.
-  </p>
-  <p lang="de">
-    <span class="mark-time">Am Montag</span> <span class="mark-verb">habe</span>
-    <span class="mark-subject">ich</span> mein Zimmer <span class="mark-verbal-tail">aufgeräumt</span>.
-  </p>
-  <small>
-    <strong lang="de">Am Montag</strong> forme un seul groupe en 1re position. L’auxiliaire reste en 2e position et le sujet
-    passe après lui.
-  </small>
-</div>
+  if (table && testButton && prompt && status) {
+    const rows = Array.from(table.querySelectorAll<HTMLElement>('[data-position-row]'), (row) => ({
+      values: Array.from(row.querySelectorAll<HTMLElement>('[data-position-value]')),
+      button: row.querySelector<HTMLButtonElement>('[data-position-reveal]')!,
+      label: row.querySelector<HTMLElement>('[data-position-label]')!,
+    }));
 
-<div class="syntax-two-verb-grid" aria-label="Exemples avec haben et sein">
-  <article>
-    <span>Avec haben</span>
-    <p lang="de">
-      <span class="mark-subject">Mia</span> <span class="mark-verb">hat</span> einen Apfel
-      <span class="mark-verbal-tail">gegessen</span>.
-    </p>
-    <small>Mia a mangé une pomme.</small>
-  </article>
+    function showRow(row: typeof rows[number], visible: boolean) {
+      row.values.forEach((value) => { value.hidden = !visible; });
+      row.button.setAttribute('aria-expanded', String(visible));
+      row.label.textContent = visible ? 'Masquer' : 'Révéler';
+    }
 
-  <article>
-    <span>Avec sein</span>
-    <p lang="de">
-      <span class="mark-time">Gestern</span> <span class="mark-verb">sind</span>
-      <span class="mark-subject">wir</span> nach Bern <span class="mark-verbal-tail">gefahren</span>.
-    </p>
-    <small>Hier, nous sommes allés à Berne.</small>
-  </article>
-</div>
+    for (const row of rows) {
+      row.button.addEventListener('click', () => {
+        const visible = row.button.getAttribute('aria-expanded') === 'false';
+        showRow(row, visible);
+        status.textContent = visible
+          ? 'Auxiliaire. ' + row.values[0].textContent + '. Participe passé. ' + row.values[1].textContent + '.'
+          : 'Réponse masquée.';
+      });
+    }
 
-<details class="lesson-card">
-  <summary>Choisir l’auxiliaire et former le participe</summary>
-  <div class="lesson-card-content">
-    <p>
-      La plupart des verbes se construisent avec <strong>haben</strong>. Dans
-      <em lang="de">Ich bin nach Bern gefahren</em>, <strong lang="de">fahren</strong> exprime un déplacement vers un lieu et se
-      construit avec <strong lang="de">sein</strong>. Les autres verbes à apprendre avec <strong lang="de">sein</strong>, comme
-      <em lang="de">gehen, kommen</em> ou <em lang="de">bleiben</em>, sont regroupés sur la page de conjugaison.
-    </p>
-    <p>
-      Le choix de l’auxiliaire et la formation de <em lang="de">gemacht, gefahren, aufgeräumt…</em> relèvent de la conjugaison.
-      Retrouve les règles et les formes irrégulières sur la page
-      <a href={withBase('/theorie/conjugaison/passe-compose/')}>Passé composé</a>.
-    </p>
-  </div>
-</details>
+    testButton.addEventListener('click', () => {
+      const active = testButton.getAttribute('aria-pressed') === 'false';
+      testButton.setAttribute('aria-pressed', String(active));
+      prompt.hidden = !active;
+      for (const row of rows) {
+        row.button.hidden = !active;
+        showRow(row, !active);
+      }
+      status.textContent = active ? 'Les réponses sont masquées.' : 'Le tableau complet est affiché.';
+    });
+
+    testButton.hidden = false;
+  }
+</script>
+
+<style>
+  .perfect-roles p { margin: .4rem 0; }
+  .perfect-reference { scroll-margin-top: 120px; }
+  .perfect-reference > p { margin-block: .6rem; }
+  .perfect-reference > button { min-height: 44px; margin-bottom: .75rem; }
+  [data-position-test][aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .perfect-table { width: 100%; min-width: 0; }
+  .perfect-table thead th:nth-child(1) { width: 22%; }
+  .perfect-table thead th:nth-child(2) { width: 21%; }
+  .perfect-table thead th:nth-child(3) { width: 18%; }
+  .perfect-table :is(th, td) { padding: .65rem .75rem; }
+  .perfect-table :is(thead th:first-child, tbody th) { position: static; box-shadow: none; }
+  .perfect-table .perfect-level th { background: var(--accent-yellow-soft); color: var(--ink); }
+  .perfect-table tbody + tbody .perfect-level th { border-top: 1px solid var(--border); }
+  .perfect-table th small { display: block; margin-top: .15rem; color: var(--muted); font-size: .88rem; }
+  .perfect-example [data-position-value] { display: block; }
+  .perfect-example button { min-height: 44px; }
+  .perfect-example [data-position-value]:not([hidden]) + button:not([hidden]) { margin-top: .45rem; }
+  .perfect-mobile-label { display: none; }
+  .perfect-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  @media (max-width: 660px) {
+    .grammar-matrix.perfect-table, .perfect-table tbody { display: block !important; }
+    .perfect-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .perfect-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .perfect-table :is(th, .perfect-example) { grid-column: 1 / -1; }
+    .perfect-table tr > :is(th, td) { border: 0; padding: .4rem .65rem; }
+    .perfect-table tr + tr { border-top: 1px solid var(--border); }
+    .perfect-table .perfect-position + .perfect-position { border-left: 1px solid var(--border); }
+    .perfect-mobile-label { display: table; margin-bottom: .15rem; font-size: .81rem; }
+    .perfect-table .perfect-example { padding-block: .55rem; }
+  }
+</style>
