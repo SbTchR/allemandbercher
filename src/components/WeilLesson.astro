@@ -1,0 +1,289 @@
+<section class="weil-lab" data-weil-lab>
+  <section class="weil-card" aria-labelledby="weil-rule-title">
+    <h2 id="weil-rule-title">Donner une raison avec <span lang="de">weil</span></h2>
+    <p><strong lang="de">weil</strong> veut dire « parce que ». Il répond à la question <strong lang="de">Warum?</strong> (« Pourquoi ? »).</p>
+    <div class="clause-demo">
+      <div class="clause main-clause">
+        <span class="clause-label" data-main-label>Première phrase</span>
+        <strong lang="de">Ich bleibe zu Hause<span data-main-end>.</span></strong>
+      </div>
+      <div class="clause reason-clause">
+        <span class="clause-label" data-reason-label>Deuxième phrase : la raison</span>
+        <strong lang="de" data-reason>Ich <span class="mark-verb demo-verb">bin</span> krank.</strong>
+      </div>
+    </div>
+    <div class="weil-controls" data-demo-controls hidden>
+      <button type="button" class="weil-primary" data-join>Relier avec <span lang="de">weil</span></button>
+      <button type="button" data-reset-demo hidden>Revoir les deux phrases</button>
+    </div>
+    <p data-demo-result class="weil-tip" hidden>
+      <span lang="de">Ich bleibe zu Hause, weil ich krank <strong class="mark-verb">bin</strong>.</span><br />
+      Je reste à la maison parce que je suis malade.
+    </p>
+    <p data-demo-status class="weil-sr" role="status"></p>
+    <p class="weil-rule"><strong>Virgule avant <span lang="de">weil</span>, verbe conjugué à la fin de la raison.</strong> Le verbe conjugué change avec le sujet : <span lang="de">ich <strong>bin</strong>, du <strong>bist</strong></span>.</p>
+    <noscript><p lang="de">Ich bleibe zu Hause, weil ich krank <strong>bin</strong>.</p></noscript>
+  </section>
+
+  <section class="weil-training" id="weil-practice" aria-labelledby="weil-practice-title">
+    <h2 id="weil-practice-title">Entraîne-toi en trois étapes</h2>
+    <p>18 phrases, une à la fois. Commence avec les mots à déplacer, puis écris ta propre phrase.</p>
+    <div data-training hidden>
+      <div class="weil-stages" role="group" aria-label="Étapes d’entraînement">
+        <button type="button" data-stage="0" aria-pressed="true">1. La subordonnée</button>
+        <button type="button" data-stage="1" aria-pressed="false">2. La phrase entière</button>
+        <button type="button" data-stage="2" aria-pressed="false">3. À toi d’écrire</button>
+      </div>
+      <div class="weil-card weil-exercise">
+        <p class="weil-counter" data-counter></p>
+        <h3 tabindex="-1" data-exercise-title></h3>
+        <p data-guide></p>
+        <p class="weil-stem" lang="de" data-stem></p>
+        <div data-reorder>
+          <div class="word-lane" role="group" aria-label="Mots à placer" lang="de" data-pool></div>
+          <p class="word-label">Ta réponse <small>(retouche un mot pour le remettre dans la liste)</small></p>
+          <div class="word-lane answer-lane" role="group" aria-label="Ta réponse à remettre en ordre" lang="de" data-picked></div>
+        </div>
+        <div data-write hidden>
+          <label for="weil-answer">Ta phrase en allemand</label>
+          <textarea id="weil-answer" lang="de" rows="2" spellcheck="false" autocapitalize="off"></textarea>
+        </div>
+        <div class="weil-controls">
+          <button type="button" class="weil-primary" data-check>Vérifier</button>
+          <button type="button" data-model>Voir le modèle</button>
+          <button type="button" data-clear>Effacer</button>
+        </div>
+        <p data-feedback class="weil-tip" aria-live="polite" role="status"></p>
+        <div class="weil-controls weil-nav">
+          <button type="button" data-back>Précédente</button>
+          <button type="button" data-next>Suivante</button>
+        </div>
+      </div>
+    </div>
+    <noscript><p>L’entraînement interactif nécessite JavaScript dans ton navigateur.</p></noscript>
+  </section>
+</section>
+
+<style>
+  .weil-lab { display: grid; gap: 1.45rem; }
+  .weil-lab h2, .weil-lab h3 { margin: 0 0 .55rem; }
+  .weil-lab p { margin: 0 0 .7rem; }
+  .weil-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: clamp(.8rem, 2.7vw, 1.3rem); background: #fff; min-width: 0; }
+  .clause-demo { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .9rem; }
+  .clause { border-radius: .6rem; background: var(--bg-top); padding: .6rem .75rem; flex: 1 1 13rem; min-width: 0; }
+  .reason-clause { background: var(--accent-yellow-soft); }
+  .clause-label { display: block; font-size: .78rem; font-weight: 800; color: var(--muted); margin-bottom: .18rem; }
+  .clause strong { font-size: clamp(1rem, 2vw, 1.25rem); }
+  .demo-verb { display: inline-block; position: relative; z-index: 1; }
+  .weil-controls, .weil-stages, .word-lane { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .weil-controls { margin-block: .65rem; }
+  .weil-lab button { min-height: 44px; border-radius: .55rem; border: 1px solid var(--border); padding: .45rem .65rem; color: var(--ink); background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .weil-lab button:hover { background: var(--bg); }
+  .weil-lab button:disabled { opacity: .55; cursor: default; }
+  .weil-lab .weil-primary, .weil-stages button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .weil-lab .weil-primary:hover { background: var(--text); }
+  .weil-lab [hidden] { display: none !important; }
+  .weil-lab .weil-rule { border-inline-start: 3px solid var(--accent); background: var(--bg); padding: .55rem .65rem; margin: .75rem 0 0; }
+  .weil-stages { margin: .75rem 0; }
+  .weil-counter { color: var(--muted); font-size: .85rem; font-weight: 800; }
+  .weil-stem { background: var(--bg-top); border-radius: .55rem; padding: .6rem; font-weight: 750; white-space: pre-line; }
+  .word-lane { min-height: 3rem; align-items: flex-start; }
+  .word-lane :global(.weil-token) { min-height: 44px; padding: .35rem .55rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+  .word-lane :global(.weil-token:hover), .word-lane :global(.weil-token:focus-visible) { background: var(--bg-top); }
+  .word-lane[data-pool]:empty { min-height: 0; }
+  .answer-lane { background: var(--bg-top); border: 1px dashed var(--muted); padding: .35rem; border-radius: .5rem; }
+  .answer-lane:empty::before { content: 'Les mots choisis apparaissent ici.'; color: var(--muted); padding: .3rem; }
+  .word-label { margin-block: .7rem .3rem !important; font-weight: 800; }
+  .word-label small { font-weight: 500; }
+  .weil-exercise textarea { display: block; width: 100%; padding: .5rem; margin-top: .2rem; border: 1px solid var(--muted); border-radius: .5rem; background: #fff; font: inherit; }
+  .weil-tip:not(:empty) { padding: .5rem .65rem; border-radius: .55rem; background: var(--bg); }
+  .weil-tip:empty { margin: 0; }
+  .weil-nav { justify-content: space-between; }
+  .weil-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+</style>
+
+<script>
+  import { weilSets, weilWords, weilNormalize } from '../data/weilPractice';
+
+  for (const lab of document.querySelectorAll<HTMLElement>('[data-weil-lab]')) {
+    const el = <T extends HTMLElement = HTMLElement>(selector: string) => lab.querySelector<T>(selector)!;
+    const reason = el('[data-reason]');
+    const verb = reason.querySelector<HTMLElement>('.demo-verb')!;
+    const join = el<HTMLButtonElement>('[data-join]');
+    const resetDemo = el<HTMLButtonElement>('[data-reset-demo]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let motion: Animation | undefined;
+    function showJoined(on: boolean) {
+      motion?.cancel();
+      const before = verb.getBoundingClientRect();
+      el('[data-main-end]').textContent = on ? ',' : '.';
+      el('[data-main-label]').textContent = on ? 'Phrase principale' : 'Première phrase';
+      el('[data-reason-label]').textContent = on ? 'Subordonnée : la raison' : 'Deuxième phrase : la raison';
+      reason.replaceChildren(on ? 'weil ich krank ' : 'Ich ', verb, on ? '.' : ' krank.');
+      if (!reduced.matches && typeof verb.animate === 'function') {
+        const after = verb.getBoundingClientRect();
+        const x = before.left - after.left;
+        const y = before.top - after.top;
+        motion = verb.animate([
+          { transform: `translate(${x}px, ${y}px)` },
+          { transform: `translate(${x / 2}px, ${y / 2 - 23}px)` },
+          { transform: 'none' },
+        ], { duration: 470, easing: 'ease-in-out' });
+      }
+      el('[data-demo-result]').hidden = !on;
+      el('[data-demo-status]').textContent = on
+        ? 'Les deux phrases sont reliées. Dans la subordonnée, le verbe bin passe à la fin.'
+        : 'Les deux phrases sont de nouveau séparées.';
+      join.hidden = on;
+      resetDemo.hidden = !on;
+      (on ? resetDemo : join).focus({ preventScroll: true });
+    }
+    join.addEventListener('click', () => showJoined(true));
+    resetDemo.addEventListener('click', () => showJoined(false));
+    el('[data-demo-controls]').hidden = false;
+
+    const stageButtons = [...lab.querySelectorAll<HTMLButtonElement>('[data-stage]')];
+    const title = el('[data-exercise-title]');
+    const pool = el('[data-pool]');
+    const answer = el('[data-picked]');
+    const feedback = el('[data-feedback]');
+    const textarea = el<HTMLTextAreaElement>('textarea');
+    const back = el<HTMLButtonElement>('[data-back]');
+    const next = el<HTMLButtonElement>('[data-next]');
+    const check = el<HTMLButtonElement>('[data-check]');
+    let stage = 0;
+    let index = 0;
+    let tokens: { text: string; id: number }[] = [];
+    let chosen: number[] = [];
+    let done = false;
+    const row = () => weilSets[stage].items[index];
+
+    function answers() {
+      const item = row();
+      const reasons = [item.reason, ...('alternatives' in item ? item.alternatives ?? [] : [])];
+      return reasons.map(reason => stage === 0 ? reason : `${item.main}, weil ${reason}.`);
+    }
+
+    function renderWords(focusId?: number) {
+      pool.replaceChildren();
+      answer.replaceChildren();
+      const buttons = new Map<number, HTMLButtonElement>();
+      function makeButton(id: number, placed: boolean) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'weil-token';
+        b.textContent = tokens[id].text;
+        b.setAttribute('aria-label', `${placed ? 'Retirer' : 'Placer'} « ${tokens[id].text} »`);
+        b.addEventListener('click', () => {
+          if (placed) chosen = chosen.filter(other => other !== id);
+          else chosen.push(id);
+          feedback.replaceChildren();
+          renderWords(placed ? id : tokens.find(t => !chosen.includes(t.id))?.id ?? id);
+        });
+        buttons.set(id, b);
+        return b;
+      }
+      const ids = tokens.map(t => t.id);
+      // Odd positions first, then even: deterministic and not the target order.
+      const order = [...ids.filter(i => i % 2 === 1).reverse(), ...ids.filter(i => i % 2 === 0)];
+      order.filter(id => !chosen.includes(id)).forEach(id => pool.append(makeButton(id, false)));
+      chosen.forEach(id => answer.append(makeButton(id, true)));
+      if (focusId !== undefined) (chosen.length === tokens.length ? check : buttons.get(focusId))?.focus();
+    }
+
+    function clear() {
+      chosen = [];
+      textarea.value = '';
+      feedback.replaceChildren();
+      renderWords();
+    }
+
+    function render(focus = false) {
+      done = false;
+      stageButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === stage)));
+      const item = row();
+      title.textContent = weilSets[stage].title;
+      el('[data-counter]').textContent = `Étape ${stage + 1} sur 3 · Phrase ${index + 1} sur ${weilSets[stage].items.length}`;
+      el('[data-guide]').textContent = weilSets[stage].guide;
+      const stem = el('[data-stem]');
+      stem.lang = stage === 1 ? 'fr' : 'de';
+      if (stage === 1) {
+        const first = document.createElement('span');
+        first.lang = 'de';
+        first.textContent = `${item.main.split(' ')[0]}…`;
+        stem.replaceChildren('Commence par : ', first);
+      } else {
+        stem.textContent = stage === 0 ? `${item.main}, weil …` : `${item.main}.\n${'source' in item ? item.source : ''}`;
+      }
+      el('[data-write]').hidden = stage !== 2;
+      el('[data-reorder]').hidden = stage === 2;
+      tokens = stage === 2 ? [] : weilWords(answers()[0]).map((text, id) => ({ text, id }));
+      back.disabled = stage === 0 && index === 0;
+      next.textContent = index === 5 ? (stage === 2 ? 'Terminer' : 'Étape suivante') : 'Suivante';
+      check.textContent = stage === 2 ? 'Comparer ma phrase' : 'Vérifier';
+      clear();
+      if (focus) title.focus();
+    }
+
+    function result(message: string, reveal = false) {
+      feedback.replaceChildren(document.createTextNode(message));
+      if (!reveal) return;
+      const model = document.createElement('strong');
+      model.lang = 'de';
+      model.textContent = stage === 0 ? `${row().main}, weil ${row().reason}.` : answers()[0];
+      feedback.append(document.createElement('br'), model);
+    }
+
+    function verify() {
+      const item = row();
+      const written = stage === 2 ? textarea.value.trim() : chosen.map(id => tokens[id].text).join(' ');
+      if (!written || (stage !== 2 && chosen.length < tokens.length)) {
+        result(stage === 2 ? 'Écris une phrase avant de la comparer.' : 'Place tous les mots avant de vérifier.');
+        return;
+      }
+      if (answers().some(target => weilNormalize(target) === weilNormalize(written))) {
+        result(stage === 2 ? 'Ta phrase correspond au modèle. Vérifie aussi la majuscule et le point final.' : 'Bien joué ! Le verbe conjugué termine la raison.', true);
+        return;
+      }
+      if (stage === 2) {
+        result('Compare avec le modèle : as-tu gardé le sens, mis la virgule avant weil et placé le verbe conjugué à la fin ? Une formulation différente peut être correcte.', true);
+        return;
+      }
+      const last = weilWords(item.reason).at(-1)!;
+      if (!weilNormalize(written).endsWith(' ' + weilNormalize(last))) {
+        result(`Regarde la fin de la raison : la forme conjuguée « ${last} » doit être en dernier. Tu peux replacer les mots et réessayer.`);
+        return;
+      }
+      result('Le verbe final est à la bonne place. Vérifie le début et l’ordre des autres mots. Si ton ordre diffère du modèle, compare les deux formulations.', true);
+    }
+
+    check.addEventListener('click', verify);
+    el('[data-clear]').addEventListener('click', () => {
+      clear();
+      (stage === 2 ? textarea : pool.querySelector('button'))?.focus();
+    });
+    el('[data-model]').addEventListener('click', () => result('Modèle : compare le début de la raison, la virgule et la place du verbe conjugué.', true));
+    textarea.addEventListener('input', () => feedback.replaceChildren());
+    stageButtons.forEach((b, i) => b.addEventListener('click', () => {
+      if (stage === i && !done) return;
+      stage = i;
+      index = 0;
+      render(true);
+    }));
+    next.addEventListener('click', () => {
+      if (done) { stage = 0; index = 0; render(true); return; }
+      if (index < weilSets[stage].items.length - 1) { index += 1; render(true); return; }
+      if (stage < weilSets.length - 1) { stage += 1; index = 0; render(true); return; }
+      done = true;
+      next.textContent = 'Recommencer';
+      result('Tu es arrivé à la fin. Tu peux reprendre une étape ou recommencer les 18 phrases.');
+    });
+    back.addEventListener('click', () => {
+      if (index > 0) index -= 1;
+      else if (stage > 0) { stage -= 1; index = weilSets[stage].items.length - 1; }
+      render(true);
+    });
+    render();
+    el('[data-training]').hidden = false;
+  }
+</script>
