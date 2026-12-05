@@ -1,6 +1,6 @@
 ---
 title: "NAD-Maschine"
-description: "Nominatif, accusatif ou datif ? La machine a la réponse !"
+description: "Vérifie si un groupe va au nominatif, à l’accusatif ou au datif dans ton exercice."
 section: "outils"
 category: "general"
 sourceUrl: "https://www.allemandbercher.ch/nad-maschine"
@@ -8,25 +8,56 @@ pageType: "outils"
 order: 1
 objectives: []
 externalLinks: []
-images:
-  - src: "https://lh3.googleusercontent.com/sitesv/AA5AbUAGimvpxvsbTUojAEwgcW5f4zSl18hWRrsNV-c1LmPJlTb-6BpEfVtElhEzHk3xAbuvHIgIkW5JOwfrYrFz9ZB3zphB9EBNkRVY_yL5JNb2HjEMaJQGFmNdx5_ZmQxyrdSauZxVtNqSmAdGlnrBtJwD3WTORf2IAwZ492dH52XayRy1JVXMALd3KZs=w16383"
-    alt: "NAD-Maschine - capture 1"
-  - src: "https://lh3.googleusercontent.com/sitesv/AA5AbUB6Q-zqZA-Ab820AHQqjtoBW5mopWWFjk3XNBdoyCfJ-sUD_dyOOIQRa1RDJhcsLNmTD6dkNRF4XdNxmkEp0DcC0QJkfP6q_esVm8qIBllhrXbdFVtXnTryti0IjaFpcSrfpQpfFjdb8rvBDSOJY9DiBGcEcavM3GikbG6Uus0oBjXfLmmT6rO2=w16383"
-    alt: "NAD-Maschine - capture 2"
-  - src: "https://lh3.googleusercontent.com/sitesv/AA5AbUCDpQ-TwN4DxMWB9I6943u351tWsMrAw6po3JbACWsSxl9xTeZtHJa26mv5IOVylCpiuu_bX9LDbFbc4Jph0is2qNZjUfvxCxsFIMtg5Sf_YWCakMUVInpdUX0sbNjjn-ug2LIMDROp_YivRr5ABgxqmZ_ShdMBjNRv859eqoD_2UtEsFKoxfZVjTA=w16383"
-    alt: "NAD-Maschine - capture 3"
-  - src: "https://lh3.googleusercontent.com/sitesv/AA5AbUDl2yGf_yTGPSVTsn8Y5LRSCo8cC0eg2LMDcQI-fyY36YYBnBqr9kR5Cp-kbmwBKpYeiWL5I8QxJhSSrs-GXb78NF8pKmj2OAySy1sCLUO6h-438z5s3_c8CwF_mTq_L27ktzrfHyLYbI4o5K7Lekwy4ZpC_VnSyyICRIPfxIsjy6lZzIDxxrZz=w16383"
-    alt: "NAD-Maschine - capture 4"
-  - src: "https://lh3.googleusercontent.com/sitesv/AA5AbUDpOQWHDbU9IZ8yc3M2XArpxIemCS1M5tpacfKLBzgiaTQWWoBqmfAA4jNHgKFQSAAgR2sPSMlOubQt8WFhbuRN0_g_mB2WEJ5EM6apYsodxaQIjVKkaf8TZbgV13wMAV196USpa4JbnUk9eRALWq2ajnliAoVKfhb7r5pYz12ncfWpuaodszWH5t8=w16383"
-    alt: "NAD-Maschine - capture 5"
+images: []
 migrationNotes:
-  - "Images Google Sites conservées temporairement comme sources à récupérer localement si elles deviennent indispensables hors ligne."
+  - "Outil Genially d’origine conservé en accès direct. Les anciennes captures Google Sites ont été remplacées par des étapes écrites ; elles restent référencées dans l’historique du dépôt."
 ---
 
-Nominatif, accusatif ou datif ? La machine a la réponse !
+## Tu bloques sur une déclinaison ?
 
-<iframe class="content-embed tall" src="https://view.genial.ly/6136555f92e16f0db625a84e" title="NAD-Maschine" loading="lazy" allowfullscreen></iframe>
+Dans ton exercice, commence par trouver **le verbe conjugué**, puis entoure **le groupe dont tu veux trouver le cas**. Essaie de nommer son rôle avant de vérifier.
 
-## Ajouter simplement la NAD-Maschine comme application sur un iphone
+<div class="external-button-grid nad-open">
+  <a href="https://view.genial.ly/6136555f92e16f0db625a84e" target="_blank" rel="noopener noreferrer">Ouvrir la NAD-Maschine dans Genially ↗</a>
+</div>
 
-Les captures ci-dessous reprennent les étapes illustrées sur le site original.
+<p class="nad-note">Garde ton exercice à côté. Dans l’outil, commence par « Départ » et réponds aux questions pour le groupe choisi.</p>
+
+<section class="nad-example" aria-labelledby="nad-example-title">
+  <h2 id="nad-example-title">Essaie d’abord sur une phrase</h2>
+  <p lang="de" class="nad-phrase"><strong>Das Mädchen</strong> schickt <strong>einen Brief</strong> <strong>seiner Freundin</strong>.</p>
+  <p>La fille envoie une lettre à son amie. Retrouve les trois rôles avant d’ouvrir la vérification.</p>
+  <details class="external-quest">
+    <summary>Vérifier les trois groupes</summary>
+    <div>
+      <ol>
+        <li><strong>Qui envoie ?</strong> <span lang="de">Das Mädchen</span> : sujet, donc <strong>nominatif</strong>.</li>
+        <li><strong>Elle envoie quoi ?</strong> <span lang="de">einen Brief</span> : complément direct (CVD), ici à l’<strong>accusatif</strong>.</li>
+        <li><strong>Elle l’envoie à qui ?</strong> <span lang="de">seiner Freundin</span> : destinataire, ici au <strong>datif</strong>.</li>
+      </ol>
+    </div>
+  </details>
+  <p class="nad-note">S’il y a une préposition, vérifie quel cas elle demande. Pour une préposition à deux cas comme <span lang="de">in</span>, distingue le lieu où se passe l’action de la destination : on peut bouger sans changer de lieu. En cas de doute, consulte <a href="../../theorie/grammaire/les-cas-theorie-de-base/">la fiche Les cas</a> pour reprendre la démarche.</p>
+</section>
+
+<details class="external-quest">
+  <summary>Garder un raccourci sur ton iPhone</summary>
+  <div>
+    <ol>
+      <li>Ouvre la version Genially dans Safari.</li>
+      <li>Dans le menu de la page, choisis <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong>.</li>
+      <li>Touche <strong>Ajouter</strong>. L’icône te ramènera à l’outil ; il faut une connexion pour le consulter.</li>
+    </ol>
+    <p>Si cette option n’apparaît pas, suis le <a href="https://support.apple.com/fr-ch/guide/iphone/iphea86e5236/ios">guide Safari d’Apple</a>.</p>
+  </div>
+</details>
+
+<style>
+.nad-open { max-width: 27rem; margin-block: .8rem .35rem; }
+.nad-note { color: var(--muted); }
+.nad-example { padding: clamp(.8rem, 3vw, 1.2rem); margin-block: 1.1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: white; }
+.nad-example h2 { margin-top: 0; }
+.nad-phrase { padding: .65rem .75rem; border-radius: .55rem; background: var(--bg-top); }
+.nad-phrase strong { text-decoration: underline .1em; text-underline-offset: .2em; }
+.nad-example .nad-note { margin-top: .85rem; }
+</style>
