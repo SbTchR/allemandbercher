@@ -1,0 +1,264 @@
+---
+const intentions = [
+  ['Je le pense', 'Ich denke', 'Denkst du', 'Tu présentes une pensée.'],
+  ['C’est mon avis', 'Ich finde', 'Findest du', 'Tu donnes ton avis.'],
+  ['Je le crois', 'Ich glaube', 'Glaubst du', 'Tu le crois, sans en être certain.'],
+  ['Je le sais', 'Ich weiss', 'Weisst du', 'Tu présentes l’information comme connue.'],
+] as const;
+---
+<div class="dass-lab" data-dass-lab>
+  <section class="dass-card" aria-labelledby="dass-discover">
+    <h2 id="dass-discover">Dire ce que tu penses avec <span lang="de">dass</span></h2>
+    <p><strong lang="de">dass</strong> veut dire « que » ici. Il introduit <strong>ce que</strong> tu penses, trouves, crois ou sais.</p>
+    <div class="dass-sentence" data-demo aria-live="polite">
+      <span class="dass-chunk"><small>Ce que tu veux dire</small><strong data-opening lang="de">Ich denke,</strong></span>
+      <span class="dass-chunk dass-content"><small>L’idée que tu exprimes</small><strong lang="de">dass Lina nett <b>ist</b><span data-end>.</span></strong></span>
+    </div>
+    <p data-translation>Je pense que Lina est gentille.</p>
+    <div data-discovery hidden>
+      <p>Garde la même idée. Change seulement la façon de la présenter.</p>
+      <div class="dass-controls" role="group" aria-label="Intention">
+        {intentions.map(([label, statement, question, hint], index) => (
+          <button type="button" data-intent data-statement={statement} data-question={question} data-hint={hint} aria-pressed={index === 0}>{label}</button>
+        ))}
+      </div>
+      <div class="dass-controls">
+        <button type="button" class="dass-primary" data-question-toggle aria-pressed="false">Forme interrogative</button>
+      </div>
+      <p class="dass-note" data-discovery-note>Tu présentes une pensée.</p>
+    </div>
+    <p class="dass-rule"><strong>Virgule avant <span lang="de">dass</span>. Verbe conjugué à la fin de la partie avec <span lang="de">dass</span>.</strong> Même quand tu poses une question.</p>
+  </section>
+
+  <section id="dass-practice" aria-labelledby="dass-training-title">
+    <h2 id="dass-training-title">Entraîne-toi en trois étapes</h2>
+    <p>18 phrases, une à la fois. Observe d’abord, reconstruis ensuite, puis écris ta phrase.</p>
+    <div data-training hidden>
+      <div class="dass-controls" role="group" aria-label="Étapes d’entraînement">
+        <button type="button" data-stage="0" aria-pressed="true">1. Repérer</button>
+        <button type="button" data-stage="1" aria-pressed="false">2. Remettre en ordre</button>
+        <button type="button" data-stage="2" aria-pressed="false">3. Écrire</button>
+      </div>
+      <div class="dass-card dass-training">
+        <p class="dass-counter" data-counter></p>
+        <h3 data-task tabindex="-1"></h3>
+        <p class="dass-stem" lang="de" data-stem></p>
+        <div data-tiles class="dass-controls" role="group" aria-label="Mots proposés" lang="de"></div>
+        <div data-order hidden>
+          <p><strong>Ton ordre</strong> <small>(choisis de nouveau un mot pour le retirer)</small></p>
+          <div data-picked class="dass-controls dass-picked" role="group" aria-label="Mots dans ta réponse" lang="de"></div>
+        </div>
+        <div data-write hidden>
+          <label for="dass-answer">Écris la phrase complète en allemand</label>
+          <textarea id="dass-answer" rows="2" lang="de" spellcheck="false" autocapitalize="off"></textarea>
+        </div>
+        <div class="dass-controls">
+          <button class="dass-primary" type="button" data-verify>Vérifier</button>
+          <button type="button" data-model>Voir le modèle</button>
+        </div>
+        <p class="dass-note" role="status" data-feedback></p>
+        <div class="dass-controls dass-nav">
+          <button type="button" data-prev>Précédente</button>
+          <button type="button" data-next>Suivante</button>
+        </div>
+      </div>
+    </div>
+    <noscript><p>Pour utiliser les 18 phrases interactives, ouvre cette fiche dans un navigateur avec JavaScript activé. Les exemples et exercices complémentaires restent disponibles plus bas.</p></noscript>
+  </section>
+</div>
+
+<style>
+  .dass-lab { display: grid; gap: 1.4rem; }
+  .dass-lab h2, .dass-lab h3 { margin: 0 0 .5rem; }
+  .dass-lab p { margin: 0 0 .65rem; }
+  .dass-card { padding: clamp(.8rem, 2.7vw, 1.3rem); background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); min-width: 0; }
+  .dass-sentence { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .8rem; }
+  .dass-chunk { flex: 1 1 12rem; border-radius: .6rem; background: var(--bg-top); padding: .6rem .75rem; }
+  .dass-chunk small { display: block; color: var(--muted); font-weight: 750; }
+  .dass-chunk strong { font-size: clamp(1rem, 2vw, 1.2rem); }
+  .dass-content { background: var(--accent-yellow-soft); }
+  .dass-content b { text-decoration: underline .12em; text-underline-offset: .16em; }
+  .dass-controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .65rem; }
+  .dass-lab button, .dass-controls :global(button.dass-token) { min-height: 44px; border: 1px solid var(--border); border-radius: .55rem; padding: .4rem .65rem; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+  .dass-lab button:hover, .dass-controls :global(button.dass-token:hover) { background: var(--bg-top); }
+  .dass-lab button:disabled { opacity: .55; cursor: default; }
+  .dass-lab button[aria-pressed="true"], .dass-lab .dass-primary { background: var(--ink); color: #fff; }
+  .dass-lab .dass-primary:hover { background: var(--text); }
+  .dass-lab [hidden] { display: none !important; }
+  .dass-lab .dass-rule, .dass-lab .dass-note:not(:empty), .dass-stem { background: var(--bg); padding: .55rem .7rem; border-radius: .5rem; }
+  .dass-lab .dass-rule { border-inline-start: 3px solid var(--accent); margin-bottom: 0; }
+  .dass-lab .dass-note:empty { margin: 0; }
+  .dass-counter { color: var(--muted); font-size: .85rem; font-weight: 750; }
+  .dass-stem { white-space: pre-line; font-weight: 700; }
+  .dass-picked { min-height: 3rem; padding: .35rem; border: 1px dashed var(--muted); border-radius: .5rem; }
+  .dass-picked:empty::before { content: 'Tes mots apparaissent ici.'; padding: .3rem; color: var(--muted); }
+  .dass-nav { justify-content: space-between; margin: .8rem 0 0; }
+  .dass-training textarea { display: block; width: 100%; padding: .5rem; margin: .25rem 0 .7rem; border: 1px solid var(--muted); border-radius: .5rem; background: #fff; font: inherit; }
+</style>
+
+<script>
+  import { dassSpot, dassOrder, dassWrite } from '../data/dassPractice';
+
+  type Item = { opening: string; clause: string; question?: boolean; tip?: string; variants?: string[]; source?: string; task?: string };
+  const sets: Item[][] = [dassSpot, dassOrder, dassWrite];
+  const normalize = (v: string) => v.normalize('NFC').trim().toLocaleLowerCase('de')
+    .replace(/ß/g, 'ss').replace(/[.!?]+$/, '').replace(/\s*,\s*/g, ', ').replace(/\s+/g, ' ');
+  const choices = ['Je pense', 'Je trouve', 'Je crois', 'Je sais'];
+  const asks = ['Penses-tu', 'Trouves-tu', 'Crois-tu', 'Sais-tu'];
+
+  for (const lab of document.querySelectorAll<HTMLElement>('[data-dass-lab]')) {
+    const el = <T extends HTMLElement = HTMLElement>(s: string) => lab.querySelector<T>(s)!;
+    const intents = [...lab.querySelectorAll<HTMLButtonElement>('[data-intent]')];
+    const toggle = el<HTMLButtonElement>('[data-question-toggle]');
+    let intent = 0;
+    let question = false;
+    function showDemo() {
+      intents.forEach((button, i) => button.setAttribute('aria-pressed', String(i === intent)));
+      toggle.setAttribute('aria-pressed', String(question));
+      const current = intents[intent];
+      el('[data-opening]').textContent = (question ? current.dataset.question : current.dataset.statement) + ',';
+      el('[data-end]').textContent = question ? '?' : '.';
+      el('[data-translation]').textContent = (question ? asks[intent] : choices[intent]) + ' que Lina est gentille' + (question ? ' ?' : '.');
+      el('[data-discovery-note]').textContent = question
+        ? 'Le verbe du début passe devant du. La partie avec dass ne change pas.'
+        : (current.dataset.hint ?? '');
+    }
+    intents.forEach((b, i) => b.addEventListener('click', () => { intent = i; showDemo(); }));
+    toggle.addEventListener('click', () => { question = !question; showDemo(); });
+    el('[data-discovery]').hidden = false;
+
+    const stageButtons = [...lab.querySelectorAll<HTMLButtonElement>('[data-stage]')];
+    const task = el('[data-task]');
+    const tiles = el('[data-tiles]');
+    const picked = el('[data-picked]');
+    const feedback = el('[data-feedback]');
+    const verify = el<HTMLButtonElement>('[data-verify]');
+    const prev = el<HTMLButtonElement>('[data-prev]');
+    const next = el<HTMLButtonElement>('[data-next]');
+    const input = el<HTMLTextAreaElement>('textarea');
+    let stage = 0;
+    let index = 0;
+    let finished = false;
+    let selected: number[] = [];
+    const row = () => sets[stage][index];
+    const words = () => row().clause.split(' ');
+    const full = (clause = row().clause) => `${row().opening}, dass ${clause}${row().question ? '?' : '.'}`;
+
+    function result(message: string, model = false) {
+      feedback.replaceChildren(document.createTextNode(message));
+      if (!model) return;
+      const solution = document.createElement('strong');
+      solution.lang = 'de';
+      solution.textContent = full();
+      feedback.append(document.createElement('br'), solution);
+    }
+
+    function renderTiles(focusId?: number) {
+      tiles.replaceChildren();
+      picked.replaceChildren();
+      if (stage === 2) return;
+      const buttons = new Map<number, HTMLButtonElement>();
+      const tokens = words();
+      function button(text: string, label: string, action: () => void) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dass-token';
+        b.textContent = text;
+        b.setAttribute('aria-label', label);
+        b.addEventListener('click', action);
+        return b;
+      }
+      if (stage === 0) {
+        const verb = tokens.at(-1)!;
+        const mainVerb = row().opening.split(' ').at(row().question ? 0 : -1)!;
+        const options = [mainVerb, verb];
+        if (index % 2 === 1) options.reverse();
+        const nonFinite = ['kommen', 'tanzen', 'verpasst'].find(t => tokens.includes(t));
+        if (nonFinite) options.splice(1, 0, nonFinite);
+        options.forEach(w => tiles.append(button(w, w, () => {
+          if (w === verb) result(`Oui : « ${verb} » est le verbe conjugué de la partie avec dass. ${row().tip}`);
+          else if (w === mainVerb) result('Ce verbe appartient au début de la phrase. Cherche après dass.');
+          else result('Cette forme est dans la partie avec dass, mais elle n’est pas conjuguée. Réessaie.');
+        })));
+        return;
+      }
+      const ids = tokens.map((_, i) => i);
+      const shuffled = [...ids.filter(i => i % 2).reverse(), ...ids.filter(i => !(i % 2))];
+      function token(id: number, used: boolean) {
+        const b = button(tokens[id], `${used ? 'Retirer' : 'Placer'} « ${tokens[id]} »`, () => {
+          selected = used ? selected.filter(i => i !== id) : [...selected, id];
+          feedback.replaceChildren();
+          renderTiles(used ? id : shuffled.find(i => !selected.includes(i)) ?? id);
+        });
+        buttons.set(id, b);
+        return b;
+      }
+      shuffled.filter(i => !selected.includes(i)).forEach(i => tiles.append(token(i, false)));
+      selected.forEach(i => picked.append(token(i, true)));
+      if (focusId !== undefined) (selected.length === tokens.length ? verify : buttons.get(focusId))?.focus();
+    }
+
+    function render(focus = false) {
+      finished = false;
+      selected = [];
+      input.value = '';
+      feedback.replaceChildren();
+      stageButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === stage)));
+      el('[data-counter]').textContent = `Étape ${stage + 1} sur 3 · Phrase ${index + 1} sur ${sets[stage].length}`;
+      task.textContent = stage === 0 ? 'Quel verbe est conjugué dans la partie avec dass ?'
+        : stage === 1 ? 'Place les mots après dass dans le bon ordre.' : row().task!;
+      el('[data-stem]').textContent = stage === 0 ? full() : stage === 1 ? `${row().opening}, dass …`
+        : `${row().source}\n${row().opening} …`;
+      el('[data-order]').hidden = stage !== 1;
+      el('[data-write]').hidden = stage !== 2;
+      tiles.hidden = stage === 2;
+      verify.hidden = stage === 0;
+      verify.textContent = stage === 2 ? 'Comparer ma phrase' : 'Vérifier';
+      prev.disabled = stage === 0 && index === 0;
+      next.textContent = index === sets[stage].length - 1 ? (stage === 2 ? 'Terminer' : 'Étape suivante') : 'Suivante';
+      renderTiles();
+      if (focus) task.focus();
+    }
+
+    verify.addEventListener('click', () => {
+      if (stage === 1) {
+        if (selected.length !== words().length) { result('Place tous les mots avant de vérifier.'); return; }
+        const attempt = selected.map(i => words()[i]).join(' ');
+        if ([row().clause, ...row().variants ?? []].includes(attempt)) {
+          result('Oui ! Le verbe conjugué termine la partie avec dass.', true);
+        } else if (selected.at(-1) !== words().length - 1) {
+          result(`Réessaie : la forme conjuguée « ${words().at(-1)} » doit venir à la fin.`);
+        } else {
+          result('Le verbe est à la bonne place. Compare l’ordre des autres mots avec le modèle : certains déplacements sont possibles.', true);
+        }
+      } else if (stage === 2) {
+        if (!input.value.trim()) { result('Écris ta phrase avant de la comparer.'); return; }
+        if (normalize(input.value) === normalize(full())) {
+          result('L’ordre correspond au modèle. Vérifie aussi les majuscules et la ponctuation finale.', true);
+        } else {
+          result('Vérifie le sens, la virgule avant dass et le verbe conjugué à la fin. Une autre formulation peut être correcte.', true);
+        }
+      }
+    });
+    input.addEventListener('input', () => feedback.replaceChildren());
+    el('[data-model]').addEventListener('click', () => result(
+      stage === 0 ? row().tip! : 'Modèle : repère la virgule avant dass et le dernier verbe.', true,
+    ));
+    stageButtons.forEach((b, i) => b.addEventListener('click', () => {
+      if (i !== stage || finished) { stage = i; index = 0; render(true); }
+    }));
+    prev.addEventListener('click', () => {
+      if (index) index--;
+      else if (stage) { stage--; index = sets[stage].length - 1; }
+      render(true);
+    });
+    next.addEventListener('click', () => {
+      if (finished) { stage = 0; index = 0; render(true); }
+      else if (index + 1 < sets[stage].length) { index++; render(true); }
+      else if (stage + 1 < sets.length) { stage++; index = 0; render(true); }
+      else { finished = true; result('Tu es arrivé à la fin des 18 phrases. Reprends une étape si tu veux la retravailler.'); next.textContent = 'Recommencer'; }
+    });
+    render();
+    el('[data-training]').hidden = false;
+  }
+</script>

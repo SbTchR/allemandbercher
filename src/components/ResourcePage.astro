@@ -23,6 +23,7 @@ import SyntaxQuestionsLesson from './SyntaxQuestionsLesson.astro';
 import SyntaxVerbPositionLesson from './SyntaxVerbPositionLesson.astro';
 import TheoryBox from './TheoryBox.astro';
 import TheoryObservation from './TheoryObservation.astro';
+import DassLesson from './DassLesson.astro';
 import WeilLesson from './WeilLesson.astro';
 import LessonSupport from './LessonSupport.astro';
 import TheoryPracticeSuite from './TheoryPracticeSuite.astro';
@@ -53,6 +54,7 @@ const hasAside = entry.data.externalLinks.length > 0;
 const primaryAction = entry.data.primaryAction;
 const slug = entry.id.split('/').pop()?.replace(/\.md$/, '');
 const hasWeilLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'weil';
+const hasDassLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'dass';
 const progressiveSyntax = isLearningPage && entry.data.category === 'syntaxe' && (slug === 'weil' || slug === 'dass');
 const hasComparativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-comparatif';
 const hasSuperlativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-superlatif';
@@ -225,6 +227,15 @@ const hasChapterDashboard =
                   <>
                     <WeilLesson />
                     <Content />
+                  </>
+                ) : hasDassLesson ? (
+                  <>
+                    <DassLesson />
+                    <Content />
+                    <details>
+                      <summary>Explorer deux autres exemples</summary>
+                      <TheoryObservation category={entry.data.category} slug={slug!} />
+                    </details>
                   </>
                 ) : hasQuestionsLesson ? (
                   <SyntaxQuestionsLesson />

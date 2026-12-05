@@ -11,20 +11,9 @@ images: []
 migrationNotes: []
 ---
 <div class="dass-lesson">
-<section class="dass-rule" aria-labelledby="dass-rule-title">
-<h2 id="dass-rule-title">Dire ce que tu penses</h2>
-<p lang="de" class="dass-example">Ich denke<span class="dass-comma">,</span> dass Lina nett <strong class="mark-verb">ist</strong>.</p>
-<p class="dass-translation">Je pense que Lina est gentille.</p>
-<p><strong lang="de">dass</strong> veut dire « que » ici. Il introduit ce que tu penses, crois, trouves ou sais.</p>
-<ul>
-<li>Place une virgule juste avant <strong lang="de">dass</strong>, dans ce modèle.</li>
-<li>Dans la partie qui commence par <strong lang="de">dass</strong>, mets le <strong>verbe conjugué à la fin</strong>.</li>
-</ul>
-</section>
-
 <section aria-labelledby="dass-opinions">
 <h2 id="dass-opinions">Pour parler avec quelqu’un</h2>
-<p><span lang="de"><strong>denken</strong></span> = penser · <span lang="de"><strong>glauben</strong></span> = croire · <span lang="de"><strong>finden</strong></span> = trouver · <span lang="de"><strong>wissen</strong></span> = savoir.</p>
+<p><span lang="de"><strong>denken</strong></span> = penser (aussi <span lang="de">meinen</span>) · <span lang="de"><strong>glauben</strong></span> = croire · <span lang="de"><strong>finden</strong></span> = trouver · <span lang="de"><strong>wissen</strong></span> = savoir.</p>
 <details>
 <summary>Répondre à une question</summary>
 <dl>
@@ -50,22 +39,22 @@ migrationNotes: []
 <section aria-labelledby="dass-two">
 <h2 id="dass-two">Et avec deux formes verbales ?</h2>
 <p>Comme avec <a href="../weil/"><span lang="de">weil</span></a>, le verbe conjugué reste le dernier.</p>
-<details>
-<summary>Au passé composé : participe + auxiliaire</summary>
+<div class="dass-reference">
+<h3>Au passé composé : participe + auxiliaire</h3>
 <p lang="de" class="dass-example">Ich weiss, dass sie <span class="mark-verbal-tail">gekommen</span> <strong class="mark-verb">ist</strong>.</p>
 <p class="dass-translation">Je sais qu’elle est venue.</p>
 <p>Le participe <span lang="de">gekommen</span> vient avant l’auxiliaire <strong lang="de">ist</strong>.</p>
-</details>
-<details>
-<summary>Avec un verbe de modalité : infinitif + verbe conjugué</summary>
+</div>
+<div class="dass-reference">
+<h3>Avec un verbe de modalité : infinitif + verbe conjugué</h3>
 <p lang="de" class="dass-example">Ich glaube, dass sie <span class="mark-verbal-tail">kommen</span> <strong class="mark-verb">kann</strong>.</p>
 <p class="dass-translation">Je crois qu’elle peut venir.</p>
 <p>L’infinitif <span lang="de">kommen</span> vient avant le verbe conjugué <strong lang="de">kann</strong>.</p>
-</details>
+</div>
 </section>
 
-<section aria-labelledby="dass-practice">
-<h2 id="dass-practice">À toi de jouer</h2>
+<details class="dass-extra">
+<summary>Quatre défis bonus, seul ou à deux</summary>
 <p>Réponds à l’oral ou par écrit, puis ouvre le corrigé ou le modèle.</p>
 <ol class="dass-tasks">
 <li>
@@ -109,23 +98,23 @@ migrationNotes: []
 </details>
 </li>
 </ol>
-<p class="syntax-digital"><a href="#practice">Continuer avec la correction automatique</a></p>
-</section>
+<p class="syntax-digital"><a href="#practice">Continuer avec les activités complémentaires</a></p>
+</details>
 </div>
 
 <style>
 .dass-lesson { display: grid; gap: 1.2rem; }
-.dass-lesson .dass-rule { padding: clamp(.9rem, 3vw, 1.35rem); border: 1px solid #cfd7e4; border-radius: .85rem; background: #f5f7fb; }
+.dass-lesson .dass-reference { margin-top: .7rem; padding: .65rem; border: 1px solid #cfd7e4; border-radius: .55rem; background: #f5f7fb; }
 .dass-lesson .syntax-digital { margin-top: .75rem; }
 .dass-lesson h2, .dass-lesson h3 { margin: 0 0 .4rem; }
 .dass-lesson p, .dass-lesson ul { margin: 0 0 .65rem; }
 .dass-lesson .dass-example { padding: .5rem .7rem; border-left: 3px solid var(--accent); background: white; font-weight: 650; }
-.dass-lesson .dass-comma { color: #a80026; font-weight: 800; }
 .dass-lesson .dass-translation { color: var(--muted); }
 .dass-lesson details { margin-block: .4rem; border: 1px solid #cfd7e4; border-radius: .55rem; background: white; }
 .dass-lesson summary { padding: .65rem .75rem; min-height: 44px; cursor: pointer; font-weight: 700; }
 .dass-lesson summary:hover, .dass-lesson summary:focus-visible { background: #f5f7fb; }
 .dass-lesson details > :not(summary) { margin-inline: .75rem; }
+.dass-lesson .dass-extra > p { margin-top: .6rem; }
 .dass-lesson .dass-tasks { margin: 0; padding: 0; list-style-position: inside; display: grid; gap: .7rem; }
 .dass-lesson .dass-tasks li { padding: .8rem; border: 1px solid #cfd7e4; border-radius: .7rem; background: #f5f7fb; }
 .dass-lesson .dass-tasks li::marker { font-weight: 800; }
