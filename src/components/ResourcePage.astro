@@ -51,6 +51,7 @@ const hasObjectives = entry.data.objectives.length > 0;
 const hasAside = entry.data.externalLinks.length > 0;
 const primaryAction = entry.data.primaryAction;
 const slug = entry.id.split('/').pop()?.replace(/\.md$/, '');
+const progressiveSyntax = isLearningPage && entry.data.category === 'syntaxe' && (slug === 'weil' || slug === 'dass');
 const hasComparativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-comparatif';
 const hasSuperlativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-superlatif';
 const hasVerbPositionExercise =
@@ -205,7 +206,7 @@ const hasChapterDashboard =
       )
     }
 
-    {isLearningPage && <LessonSupport />}
+    {isLearningPage && <LessonSupport practiceHref={progressiveSyntax ? `#${slug}-practice` : undefined} />}
     {chapterPractice ? <ChapterPractice parts={chapterPractice} /> : <div id={isLearningPage ? 'lesson' : undefined} class:list={['resource-layout', { 'resource-layout-wide': !hasAside }]}>
       <div class="prose">
         {
@@ -245,8 +246,14 @@ const hasChapterDashboard =
                   </>
                 ) : (
                   <>
-                    {slug && <TheoryObservation category={entry.data.category} slug={slug} />}
+                    {slug && !progressiveSyntax && <TheoryObservation category={entry.data.category} slug={slug} />}
                     <Content />
+                    {slug && progressiveSyntax && (
+                      <details class={`${slug}-lesson`}>
+                        <summary>Explorer deux autres exemples</summary>
+                        <TheoryObservation category={entry.data.category} slug={slug} />
+                      </details>
+                    )}
                   </>
                 )
               }

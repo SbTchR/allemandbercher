@@ -1,6 +1,6 @@
 ---
 title: "Geni@l Klick Kapitel 5"
-description: "Quizlet, Gimkit et Blooket pour réviser le vocabulaire Geni@l Klick Kapitel 5."
+description: "Révise les mots du Kapitel 5 de 9H dans AppVoc, par petits groupes."
 section: "vocabulaire"
 level: "9H"
 category: "general"
@@ -10,29 +10,36 @@ order: 5
 objectives: []
 externalLinks: []
 images: []
-migrationNotes: []
+migrationNotes:
+  - "Gimkit (lien enseignant) : https://www.gimkit.com/view/61e96ec60765fa0023ded075."
+  - "Blooket historique : https://www.blooket.com/set/62b16a0d83ceb40018c20c7a (accès à confirmer avant de proposer aux élèves)."
 ---
 
-[Nouvelle application "faite-maison"](https://sbtchr.github.io/AppVoc/)
+## Révise par petits groupes
 
-## Quizlet intégré
+Commence avec les mots donnés en classe. Il n’est pas nécessaire de réviser toute la liste en une fois.
 
-<iframe class="content-embed tall" src="https://quizlet.com/386408873/learn/embed?i=g2phv&x=1jj1" title="Quizlet - Geni@l Klick Kapitel 5" loading="lazy" allowfullscreen></iframe>
+<div class="external-button-grid" style="max-width: 24rem; margin-bottom: 1rem">
+  <a href="https://sbtchr.github.io/AppVoc/">Ouvrir AppVoc</a>
+</div>
 
-⚠️En cliquant en bas à droite de la fenêtre ci-dessus sur "Choisissez un mode d'apprentissage", vous pouvez choisir différents types de jeux (dictée, test, cartes, etc.) !
+1. Dans **Dossier**, choisis **9H**. Dans **Liste**, choisis **9H - Voc 5**.
+2. Prends **7 ou 8 mots**. Pour les mots à reconnaître, pars de l’allemand. Pour ceux à savoir écrire, pars du français et écris la réponse en allemand avant de la vérifier.
+3. **Reprends les mots qui t’ont posé problème.** Pour les noms à écrire, vérifie aussi l’article et le pluriel si tu dois les apprendre.
 
-## Gimkit
+<details class="external-quest">
+  <summary>Autres façons de réviser (facultatif)</summary>
+  <div>
 
-Ce site est vachement plus fun que Quizlet ! Créé ton compte gratuit sur [www.gimkit.com](http://www.gimkit.com), puis clique sur [ce lien](https://www.gimkit.com/view/61e96ec60765fa0023ded075) pour accéder à la liste de voc.
+### Quizlet
 
-Clique ensuite sur "Play" (à gauche) et choisis un mode de jeu. Lorsque que tu lances le jeu, un code apparaît. Ouvre alors une nouvelle fenêtre internet et va sur [www.gimkit.com/join](http://www.gimkit.com/join). Rentre ton code et commence à jouer.
+[Ouvrir le Kapitel 5 dans Quizlet](https://quizlet.com/386408873/learn/embed?i=g2phv&x=1jj1). Les cartes aident à retrouver le sens ; selon le mode choisi, Quizlet peut demander une connexion.
 
-Tu peux même défier tes copains en direct dans les jeux !
+### Jeu en classe
 
-## Blooket
+Si le jeu sur le vocabulaire du chapitre est lancé en classe, [rejoins la partie Gimkit](https://www.gimkit.com/join) avec le code reçu.
 
-Ce site propose aussi des jeux sympas pour réviser le voc. Utilise-le plutôt pour commencer à apprendre un nouveau voc car il n'y a que des questions à choix multiples. Elles sont pratiques pour voir le voc une première fois mais pas suffisantes pour bien apprendre à écrire les mots.
+Reconnaître la bonne réponse parmi plusieurs choix ne suffit pas pour apprendre à écrire les mots. Pour t’entraîner à écrire, reviens à AppVoc.
 
-Créé ton compte gratuit sur [www.blooket.com](http://www.blooket.com), puis clique sur [ce lien](https://www.blooket.com/set/62b16a0d83ceb40018c20c7a) pour accéder à la liste de voc.
-
-Clique ensuite sur "Solo" si tu veux jouer seul ou sur "Host" pour jouer à plusieurs.
+  </div>
+</details>

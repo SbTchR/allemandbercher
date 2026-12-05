@@ -1,10 +1,10 @@
 ---
-interface Props { methodLabel?: string }
-const { methodLabel = 'Comprendre' } = Astro.props;
+interface Props { methodLabel?: string; practiceHref?: string }
+const { methodLabel = 'Comprendre', practiceHref = '#practice' } = Astro.props;
 ---
 <nav class="lesson-shortcuts" aria-label="Dans cette fiche">
   <a href="#lesson">{methodLabel}</a>
-  <a href="#practice">M’entraîner</a>
+  <a href={practiceHref}>M’entraîner</a>
   <slot />
 </nav>
 <script>
@@ -54,7 +54,7 @@ const { methodLabel = 'Comprendre' } = Astro.props;
   .learning-page .lesson-shortcuts a:hover, .learning-page .lesson-activity-choices button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   .learning-page :is(button, a, input, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   .learning-page [hidden] { display: none !important; }
-  .learning-page :is(#lesson, #practice) { scroll-margin-top: 120px; }
+  .learning-page :is(#lesson, #practice, #weil-practice, #dass-practice) { scroll-margin-top: 120px; }
   .learning-page .prose > :is(p, ul, ol), .learning-page .theory-box > :is(p, ul, ol) { max-width: 76ch; }
   .learning-page .lesson-table-scroll { overflow-x: auto; max-width: 100%; margin-block: 20px; border-radius: var(--radius-md); }
   .learning-page .prose .lesson-table { display: table; width: 100%; margin-block: 0; }
