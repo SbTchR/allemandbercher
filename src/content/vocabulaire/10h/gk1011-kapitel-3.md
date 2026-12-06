@@ -1,6 +1,6 @@
 ---
-title: "GK1011 Kapitel 3"
-description: "Quizlet, Gimkit et Blooket pour réviser le vocabulaire du GK1011 Kapitel 3."
+title: "Geni@l Klick Kapitel 3"
+description: "Révise les mots et les expressions pour dire comment tu vas et parler de tes émotions."
 section: "vocabulaire"
 level: "10H"
 category: "general"
@@ -10,29 +10,43 @@ order: 3
 objectives: []
 externalLinks: []
 images: []
-migrationNotes: []
+migrationNotes:
+  - "Liste Gimkit de l’enseignant : https://www.gimkit.com/view/61e972922d3d4900233b4b9e (l’organisation d’une partie peut demander un compte)."
+  - "Liste Blooket historique : https://www.blooket.com/set/62b16ee039f42a8920c470a4 (accès élève non confirmé)."
 ---
 
-[Nouvelle application "faite-maison"](https://sbtchr.github.io/AppVoc/)
+## Révise « Wie geht’s denn so ? »
 
-## Quizlet intégré
+Prends la partie donnée en classe. Choisis **7 ou 8 mots ou expressions** : inutile de faire tout le chapitre d’un coup.
 
-<iframe class="content-embed tall" src="https://quizlet.com/417188226/learn/embed?i=g2phv&x=1jj1" title="Quizlet - GK1011 Kapitel 3" loading="lazy" allowfullscreen></iframe>
+<div class="external-button-grid" style="max-width: 24rem; margin-bottom: 1rem">
+  <a href="https://sbtchr.github.io/AppVoc/">Ouvrir AppVoc</a>
+</div>
 
-⚠️En cliquant en bas à droite de la fenêtre ci-dessus sur "Choisissez un mode d'apprentissage", vous pouvez choisir différents types de jeux (dictée, test, cartes, etc.) !
+1. Dans **Dossier**, choisis **10H**. Dans **Liste**, choisis **10H - Voc 3**.
+2. **À reconnaître :** lis l’allemand et retrouve le sens. **À savoir écrire :** pars du français et écris en allemand avant de vérifier.
+3. Reprends seulement ce qui t’a posé problème. Pour une expression, essaie de la redire en entier, pas seulement de retrouver le mot principal.
 
-## Gimkit
+### À toi de retrouver l’expression
 
-Ce site est vachement plus fun que Quizlet ! Créé ton compte gratuit sur [www.gimkit.com](http://www.gimkit.com), puis clique sur [ce lien](https://www.gimkit.com/view/61e972922d3d4900233b4b9e) pour accéder à la liste de voc.
+Deux mini-défis : trouve ta réponse avant d’ouvrir le modèle. Utilise le français ou l’allemand selon le sens que tu dois réviser.
 
-Clique ensuite sur "Play" (à gauche) et choisis un mode de jeu. Lorsque que tu lances le jeu, un code apparaît. Ouvre alors une nouvelle fenêtre internet et va sur [www.gimkit.com/join](http://www.gimkit.com/join). Rentre ton code et commence à jouer.
+<details class="external-quest">
+  <summary>Comprendre : <span lang="de">Es geht mir nicht gut.</span></summary>
+  <div>
+    <p><strong>Je ne vais pas bien.</strong> Tu peux apprendre l’expression <span lang="de">Es geht mir …</span> d’un seul bloc.</p>
+  </div>
+</details>
 
-Tu peux même défier tes copains en direct dans les jeux !
+<details class="external-quest">
+  <summary>Écrire : « Je suis content si tu viens. »</summary>
+  <div>
+    <p lang="de"><strong>Ich bin froh, wenn du kommst.</strong></p>
+    <p>Vérifie la virgule et le verbe <span lang="de">kommst</span> à la fin. Tu peux revoir cette règle dans <a href="../../../theorie/syntaxe/wenn/">la fiche <span lang="de">wenn</span></a>.</p>
+  </div>
+</details>
 
-## Blooket
+### En complément
 
-Ce site propose aussi des jeux sympas pour réviser le voc. Utilise-le plutôt pour commencer à apprendre un nouveau voc car il n'y a que des questions à choix multiples. Elles sont pratiques pour voir le voc une première fois mais pas suffisantes pour bien apprendre à écrire les mots.
-
-Créé ton compte gratuit sur [www.blooket.com](http://www.blooket.com), puis clique sur [ce lien](https://www.blooket.com/set/62b16ee039f42a8920c470a4) pour accéder à la liste de voc.
-
-Clique ensuite sur "Solo" si tu veux jouer seul ou sur "Host" pour jouer à plusieurs.
+- [Quizlet : Geni@l Klick 10H Kapitel 3](https://quizlet.com/417188226/learn/embed?i=g2phv&x=1jj1). Selon le mode, une connexion peut être demandée. La liste AppVoc ci-dessus reste le point de départ.
+- Si une partie est lancée en classe, [rejoins Gimkit](https://www.gimkit.com/join) avec le code reçu. Les choix multiples aident à reconnaître les mots, mais ne remplacent pas une réponse écrite sans modèle.
