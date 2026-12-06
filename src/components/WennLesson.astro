@@ -1,0 +1,143 @@
+---
+const stages = [
+  {
+    label: '1. Compléter',
+    instruction: 'Ajoute seulement la forme verbale manquante à la fin de la partie avec wenn.',
+    tasks: [
+      ['Ich gehe schwimmen, wenn es warm ___. (sein)', 'Ich gehe schwimmen, wenn es warm ist.', 'Avec es, sein donne ist.'],
+      ['Ich bin froh, wenn du ___. (kommen)', 'Ich bin froh, wenn du kommst.', 'Le sujet est du : kommst.'],
+      ['Lina ruft mich an, wenn sie Zeit ___. (haben)', 'Lina ruft mich an, wenn sie Zeit hat.', 'Avec sie (Lina), haben donne hat.'],
+      ['Ich bleibe zu Hause, wenn ich krank ___. (sein)', 'Ich bleibe zu Hause, wenn ich krank bin.', 'Le sujet est ich : bin.'],
+      ['Tom spielt draussen, wenn die Sonne ___. (scheinen)', 'Tom spielt draussen, wenn die Sonne scheint.', 'Die Sonne est au singulier : scheint.'],
+    ],
+  },
+  {
+    label: '2. Changer l’ordre',
+    instruction: 'Réécris la phrase en commençant par wenn. Observe ce qui vient après la virgule.',
+    tasks: [
+      ['Ich höre Musik, wenn ich traurig bin.', 'Wenn ich traurig bin, höre ich Musik.', 'Après la virgule : höre ich.'],
+      ['Wir machen ein Picknick, wenn es warm ist.', 'Wenn es warm ist, machen wir ein Picknick.', 'Après la virgule : machen wir.'],
+      ['Mia liest ein Buch, wenn sie müde ist.', 'Wenn sie müde ist, liest Mia ein Buch.', 'Après la virgule : liest Mia.'],
+      ['Ich kann mitkommen, wenn ich Zeit habe.', 'Wenn ich Zeit habe, kann ich mitkommen.', 'Après la virgule : kann ich. Mitkommen reste à la fin de la principale.'],
+      ['Du darfst rausgehen, wenn du deine Hausaufgaben gemacht hast.', 'Wenn du deine Hausaufgaben gemacht hast, darfst du rausgehen.', 'Dans la partie avec wenn : gemacht hast. Après la virgule : darfst du.'],
+    ],
+  },
+  {
+    label: '3. Relier deux phrases',
+    instruction: 'Relie les deux phrases avec wenn. Utilise le début demandé, puis compare ton ordre au modèle.',
+    tasks: [
+      ['Ich bin glücklich. Wir spielen zusammen. · Commence par Ich bin glücklich.', 'Ich bin glücklich, wenn wir zusammen spielen.', 'Dans la partie avec wenn, spielen va à la fin.'],
+      ['Es regnet. Wir bleiben zu Hause. · Commence par Wenn.', 'Wenn es regnet, bleiben wir zu Hause.', 'Regnet termine la partie avec wenn ; bleiben vient juste après la virgule.'],
+      ['Ich habe Zeit. Ich rufe dich an. · Commence par Ich rufe dich an.', 'Ich rufe dich an, wenn ich Zeit habe.', 'An reste dans la principale et habe termine la partie avec wenn.'],
+      ['Du bist fertig. Wir gehen in die Pause. · Commence par Wenn.', 'Wenn du fertig bist, gehen wir in die Pause.', 'Après la virgule : gehen wir.'],
+      ['Ich freue mich. Ich darf mitkommen. · Commence par Ich freue mich.', 'Ich freue mich, wenn ich mitkommen darf.', 'L’infinitif mitkommen précède le verbe conjugué darf.'],
+    ],
+  },
+];
+---
+<div class="wenn-lesson" data-wenn>
+  <h2>Quand ou si ? Les deux peuvent se dire <span lang="de">wenn</span></h2>
+  <p><strong>Quand</strong> pour une habitude, <strong>si</strong> pour une condition. Dans les deux cas, le verbe conjugué va à la fin de la partie avec <span lang="de">wenn</span>. Sépare les deux parties par une virgule.</p>
+  <div class="wenn-box">
+    <h3>Déplace la partie avec <span lang="de">wenn</span></h3>
+    <div class="wenn-controls" data-toggle hidden role="group" aria-label="Ordre des propositions">
+      <button type="button" data-show="0" aria-pressed="true">Commencer par « Ich »</button>
+      <button type="button" data-show="1" aria-pressed="false">Commencer par « Wenn »</button>
+    </div>
+    <div aria-live="polite">
+      <div data-version class="wenn-example">
+        <p lang="de"><span>Ich <b>fahre</b> Rad,</span> <span class="wenn-sub">wenn das Wetter schön <b>ist</b>.</span></p>
+        <p>Je fais du vélo quand il fait beau.</p>
+      </div>
+      <div data-version class="wenn-example">
+        <p lang="de"><span class="wenn-sub">Wenn das Wetter schön <b>ist</b>,</span> <span><b>fahre</b> ich Rad.</span></p>
+        <p>Même idée. La partie avec <span lang="de">wenn</span> vient d’abord : <strong lang="de">fahre ich</strong> juste après la virgule. <strong lang="de">Ist</strong> reste à la fin de la partie colorée.</p>
+      </div>
+    </div>
+  </div>
+  <p><strong>Si tu as deux formes verbales :</strong> l’infinitif ou le participe précède le verbe conjugué.</p>
+  <ul>
+    <li><span lang="de">Ich bin froh, wenn ich <strong>mitkommen darf</strong>.</span> Je suis content quand je peux venir.</li>
+    <li><span lang="de">Du darfst kommen, wenn du deine Hausaufgaben <strong>gemacht hast</strong>.</span> Tu peux venir si tu as fait tes devoirs.</li>
+  </ul>
+  <p><strong>Et dans le passé ?</strong> Pour dire « quand », utilise <span lang="de">als</span> pour une situation unique dans le passé, <span lang="de">wenn</span> si elle se répétait.</p>
+
+  <h2>Entraîne-toi en trois étapes</h2>
+  <p>15 phrases : complète le verbe, change l’ordre, puis relie deux phrases. Écris d’abord ta réponse et ouvre le modèle pour te corriger.</p>
+  <div class="wenn-controls" data-stages hidden role="group" aria-label="Étapes">
+    {stages.map((s,i)=><button type="button" data-stage={i} aria-pressed={i===0}>{s.label}</button>)}
+  </div>
+  {stages.map((s,i)=><section class="wenn-box" data-section data-index={i}>
+    <h3>{s.label}</h3><p>{s.instruction}</p>
+    {s.tasks.map(([prompt,model,hint],j)=><article data-item>
+      <h4 tabindex="-1">Phrase {j+1} sur {s.tasks.length}</h4>
+      <p class="wenn-prompt">{prompt.includes(' · ') ? <><span lang="de">{prompt.split(' · ')[0]}</span><br />{prompt.split(' · ')[1]}</> : <span lang="de">{prompt}</span>}</p>
+      <label hidden data-input>Ta réponse en allemand<textarea rows="2" lang="de" spellcheck="false" autocapitalize="off"></textarea></label>
+      <details class="wenn-model">
+        <summary>Comparer avec le modèle</summary>
+        <p lang="de"><strong>{model}</strong></p>
+        <p>{hint}</p>
+      </details>
+    </article>)}
+    <div class="wenn-controls wenn-nav" data-nav hidden>
+      <button type="button" data-prev>Précédente</button>
+      <button type="button" data-next>Suivante</button>
+    </div>
+  </section>)}
+</div>
+<style>
+  .wenn-lesson { display: grid; gap: .8rem; }
+  .wenn-lesson :is(h2,h3,h4,p,ul) { margin-block: 0 .4rem; }
+  .wenn-lesson [hidden] { display: none !important; }
+  .wenn-box { padding: clamp(.8rem, 2.7vw, 1.25rem); border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; min-width: 0; }
+  .wenn-example p:first-child { background: var(--bg-top); padding: .7rem; border-radius: .5rem; line-height: 1.8; }
+  .wenn-sub { background: var(--accent-yellow-soft); padding: .1em .22em; box-decoration-break: clone; }
+  .wenn-example b { text-decoration: underline; text-underline-offset: .14em; }
+  .wenn-controls { display:flex; flex-wrap:wrap; gap:.45rem; margin-block:.5rem; }
+  .wenn-controls button { min-height:44px; color:var(--ink); background:#fff; border:1px solid var(--border); border-radius:.55rem; padding:.35rem .65rem; font:inherit; font-weight:700; cursor:pointer; }
+  .wenn-controls [aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .wenn-controls button:disabled { opacity:.55; cursor:default; }
+  .wenn-nav { justify-content:space-between; }
+  [data-item] { padding: .55rem 0; border-bottom: 1px solid var(--border); }
+  .wenn-prompt { font-weight:650; }
+  .wenn-model { padding:.35rem .55rem; background:var(--bg-top); border-radius:.5rem; }
+  .wenn-model summary { min-height:44px; align-content:center; cursor:pointer; }
+  .wenn-model p { margin-inline-start:.15rem; }
+  .wenn-lesson textarea { display:block; width:100%; box-sizing:border-box; border:1px solid var(--muted); background:#fff; border-radius:.4rem; padding:.4rem .55rem; margin-bottom:.6rem; font:inherit; }
+</style>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-wenn]')) {
+    const toggles = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-show]'));
+    const versions = Array.from(root.querySelectorAll<HTMLElement>('[data-version]'));
+    const stageButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-stage]'));
+    const sections = Array.from(root.querySelectorAll<HTMLElement>('[data-section]'));
+    for (const controls of root.querySelectorAll<HTMLElement>('[data-toggle], [data-stages], [data-nav], [data-input]')) controls.hidden = false;
+    function showVersion(n: number) {
+      versions.forEach((v,i)=>v.hidden=i!==n);
+      toggles.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+    }
+    toggles.forEach((b,i)=>b.addEventListener('click',()=>showVersion(i)));
+    showVersion(0);
+    function showStage(n: number) {
+      sections.forEach((s,i)=>s.hidden=i!==n);
+      stageButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+    }
+    stageButtons.forEach((b,i)=>b.addEventListener('click',()=>showStage(i)));
+    showStage(0);
+    for (const section of sections) {
+      const items = Array.from(section.querySelectorAll<HTMLElement>('[data-item]'));
+      const prev = section.querySelector<HTMLButtonElement>('[data-prev]')!;
+      const next = section.querySelector<HTMLButtonElement>('[data-next]')!;
+      let index = 0;
+      function update(focus = false) {
+        items.forEach((item,i)=>item.hidden=i!==index);
+        prev.disabled=index===0;
+        next.disabled=index===items.length-1;
+        if (focus) items[index]?.querySelector('h4')?.focus();
+      }
+      prev.addEventListener('click',()=>{index=Math.max(0,index-1);update(true);});
+      next.addEventListener('click',()=>{index=Math.min(items.length-1,index+1);update(true);});
+      update();
+    }
+  }
+</script>
