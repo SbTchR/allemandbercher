@@ -1,274 +1,154 @@
 ---
-const items = [
+type Item = [prompt: string, stem: string, answer: string, why: string, aliases?: string[]];
+const stages: { label: string; instruction: string; items: Item[] }[] = [
   {
-    prompt: 'Dehors, il fait plus froid que dans la maison.',
-    parts: ['Draussen ist es ', ' ', ' im Haus.'],
-    gaps: [
-      { answer: 'kälter', aliases: ['kaelter'] },
-      { answer: 'als', aliases: [] },
+    label: 'Repérer le lien',
+    instruction: 'Choisis le mot qui relie les deux éléments comparés.',
+    items: [
+      ['Lina court plus vite que Tom.', 'Lina läuft schneller ___ Tom.', 'als', 'Une différence : schneller als.'],
+      ['Les cours sont aussi longs que les entraînements.', 'Die Stunden sind so lang ___ die Trainings.', 'wie', 'Une égalité : so lang wie.'],
+      ['Le vélo est aussi cher que le casque.', 'Das Fahrrad ist genauso teuer ___ der Helm.', 'wie', 'Une égalité : genauso teuer wie.'],
+      ['Je préfère jouer au foot plutôt qu’au tennis.', 'Ich spiele lieber Fussball ___ Tennis.', 'als', 'Une préférence : lieber … als.'],
+      ['Le train est moins cher que le bus.', 'Der Zug ist weniger teuer ___ der Bus.', 'als', 'Avec weniger + adjectif, le lien reste als.'],
     ],
   },
   {
-    prompt: 'Ma grand-mère est plus vieille que ma tante.',
-    parts: ['Meine Grossmutter ist ', ' ', ' meine Tante.'],
-    gaps: [
-      { answer: 'älter', aliases: ['aelter'] },
-      { answer: 'als', aliases: [] },
+    label: 'Former la comparaison',
+    instruction: 'Écris tout le groupe comparatif, y compris le mot qui relie.',
+    items: [
+      ['Dehors, il fait plus froid que dans la maison. (kalt)', 'Draussen ist es ___ im Haus.', 'kälter als', 'kalt devient kälter. Une différence : als.', ['kaelter als']],
+      ['Ma grand-mère est plus âgée que ma tante. (alt)', 'Meine Grossmutter ist ___ meine Tante.', 'älter als', 'alt devient älter. Une différence : als.', ['aelter als']],
+      ['Nos vacances d’automne sont aussi courtes que celles de l’année dernière. (kurz)', 'Unsere Herbstferien sind ___ im letzten Jahr.', 'so kurz wie', 'Après so ou genauso, kurz ne change pas.', ['genauso kurz wie']],
+      ['Alex est meilleur en maths que Markus. (gut)', 'Alex ist in Mathe ___ Markus.', 'besser als', 'gut devient besser. Une différence : als.'],
+      ['Lina fait plus de sport que Tom. (viel)', 'Lina macht ___ Sport als Tom.', 'mehr', 'viel devient mehr ; ici, als est déjà donné.'],
     ],
   },
   {
-    prompt: 'Nos vacances d’automne sont aussi courtes que celles de l’année dernière.',
-    parts: ['Unsere Herbstferien sind ', ' ', ' ', ' im letzten Jahr.'],
-    gaps: [
-      { answer: 'so', aliases: ['genauso'] },
-      { answer: 'kurz', aliases: [] },
-      { answer: 'wie', aliases: [] },
-    ],
-  },
-  {
-    prompt: 'Alex est meilleur que Markus en mathématiques.',
-    parts: ['Alex ist ', ' ', ' Markus in Mathematik.'],
-    gaps: [
-      { answer: 'besser', aliases: [] },
-      { answer: 'als', aliases: [] },
-    ],
-  },
-  {
-    prompt: 'Lina fait plus de sport que Tom.',
-    parts: ['Lina macht ', ' Sport ', ' Tom.'],
-    gaps: [
-      { answer: 'mehr', aliases: [] },
-      { answer: 'als', aliases: [] },
+    label: 'Écrire une phrase',
+    instruction: 'Écris la phrase entière. Compare ensuite ta phrase à un modèle : plusieurs formulations peuvent convenir.',
+    items: [
+      ['Léo et Tom courent à la même vitesse. Compare leurs vitesses. (schnell)', '', 'Leo läuft genauso schnell wie Tom.', 'Même vitesse : so ou genauso + schnell + wie.'],
+      ['Mia mesure 1,65 m, Lina 1,55 m. Compare leur taille, en commençant par Mia. (gross)', '', 'Mia ist grösser als Lina.', 'Une différence : gross devient grösser, puis als.'],
+      ['Ce sac coûte 30 francs, l’autre en coûte 50. Dis que celui-ci est moins cher avec weniger teuer.', '', 'Diese Tasche ist weniger teuer als die andere.', 'Avec weniger, garde l’adjectif de base et ajoute als.'],
+      ['Tu aimes les deux boissons, mais tu préfères boire du thé. Compare avec le café. (gern)', '', 'Ich trinke lieber Tee als Kaffee.', 'Pour dire « je préfère boire » : ich trinke lieber … als …'],
+      ['Hier, 18 °C ; aujourd’hui, 23 °C. Compare aujourd’hui à hier. (warm)', '', 'Heute ist es wärmer als gestern.', 'warm devient wärmer. Une différence : als.'],
     ],
   },
 ];
-
-const wordBank = items.flatMap((item) => item.gaps.map((gap) => gap.answer));
-const gapCount = items.reduce((count, item) => count + item.gaps.length, 0);
 ---
-
-<section class="content-band comparative-exercise" aria-labelledby="comparative-exercise-title" data-comparative-exercise>
-  <div class="comparative-exercise-header">
-    <div>
-      <p class="home-section-label">Exercice intégré</p>
-      <h2 id="comparative-exercise-title">Komparativ</h2>
-      <p>Complète les phrases en allemand avec la forme correcte du comparatif.</p>
+<section class="content-band compare-practice" data-compare-practice={JSON.stringify(stages)} aria-labelledby="compare-practice-title">
+  <h2 id="compare-practice-title">15 phrases pour t’entraîner</h2>
+  <p>Du choix de <span lang="de">als</span> ou <span lang="de">wie</span> à une phrase entière.</p>
+  <div data-compare-interactive hidden>
+    <div class="compare-controls" role="group" aria-label="Étape d’entraînement">
+      {stages.map((stage, i) => <button type="button" data-compare-stage={i} aria-pressed={i === 0}>{i+1}. {stage.label}</button>)}
     </div>
-    <output class="comparative-score" data-comparative-score aria-live="polite">0 / {gapCount}</output>
-  </div>
-
-  <div class="comparative-workspace">
-    <div class="comparative-items">
-      {
-        items.map((item, itemIndex) => (
-          <article class="comparative-item">
-            <p class="comparative-prompt">
-              <strong>{itemIndex + 1}.</strong> {item.prompt}
-            </p>
-            <p class="comparative-sentence">
-              {item.parts.map((part, partIndex) => (
-                <>
-                  {part}
-                  {item.gaps[partIndex] && (
-                    <input
-                      class="comparative-gap"
-                      type="text"
-                      inputmode="text"
-                      autocomplete="off"
-                      autocapitalize="off"
-                      spellcheck="false"
-                      aria-label={`Réponse ${itemIndex + 1}.${partIndex + 1}`}
-                      data-answer={[item.gaps[partIndex].answer, ...item.gaps[partIndex].aliases].join('|')}
-                    />
-                  )}
-                </>
-              ))}
-            </p>
-            <div class="comparative-item-footer">
-              <p class="comparative-feedback" data-comparative-feedback aria-live="polite"></p>
-              <button class="text-link comparative-item-reveal" type="button" data-show-item hidden>
-                Afficher la réponse
-              </button>
-            </div>
-          </article>
-        ))
-      }
+    <div class="compare-card">
+      <h3 data-compare-progress tabindex="-1"></h3>
+      <p data-compare-instruction></p>
+      <p data-compare-prompt></p>
+      <p class="compare-stem" data-compare-stem lang="de"></p>
+      <div class="compare-controls" data-compare-options role="group" aria-label="Mot à choisir">
+        <button type="button" data-compare-choice="als" lang="de">als</button>
+        <button type="button" data-compare-choice="wie" lang="de">wie</button>
+      </div>
+      <form data-compare-form>
+        <label for="compare-answer">Ta réponse en allemand</label>
+        <input id="compare-answer" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button type="submit" data-compare-submit>Vérifier</button>
+      </form>
+      <button type="button" data-compare-model>Voir le modèle</button>
+      <div class="compare-feedback" role="status">
+        <p data-compare-note></p>
+        <p data-compare-solution lang="de"></p>
+      </div>
+      <div class="compare-controls">
+        <button type="button" data-compare-back>Précédente</button>
+        <button type="button" data-compare-next>Suivante</button>
+      </div>
     </div>
-
-    <aside class="comparative-side" aria-label="Mots et actions">
-      <div class="comparative-word-bank" aria-label="Mots disponibles">
-        {wordBank.map((word) => <button type="button" data-word={word}>{word}</button>)}
-      </div>
-
-      <div class="comparative-actions">
-        <button class="quest-launch-button comparative-check-button" type="button" data-check-comparative>Vérifier</button>
-        <button class="text-link" type="button" data-reset-comparative>Recommencer</button>
-      </div>
-    </aside>
   </div>
+  <noscript>
+    <p>Fais les exercices sur papier. Les modèles restent consultables.</p>
+    {stages.map(stage => <details><summary>{stage.label}</summary><ol>{stage.items.map(([prompt, stem, answer]) =>
+      <li>{prompt} {stem && <span lang="de">{stem}</span>}
+        <details><summary>Modèle</summary><span lang="de">{stem ? stem.replace('___', answer) : answer}</span></details></li>)}</ol></details>)}
+  </noscript>
 </section>
-
-<script>
-  const exercise = document.querySelector('[data-comparative-exercise]');
-
-  if (exercise instanceof HTMLElement) {
-    const gaps = Array.from(exercise.querySelectorAll<HTMLInputElement>('.comparative-gap'));
-    const wordButtons = Array.from(exercise.querySelectorAll<HTMLButtonElement>('[data-word]'));
-    const score = exercise.querySelector('[data-comparative-score]');
-    let activeGap = gaps[0];
-
-    const normalize = (value: string) =>
-      value
-        .trim()
-        .toLowerCase()
-        .normalize('NFC')
-        .replace(/\s+/g, ' ');
-
-    const acceptedAnswers = (input: HTMLInputElement) => String(input.dataset.answer ?? '').split('|').map(normalize);
-    const primaryAnswer = (input: HTMLInputElement) => String(input.dataset.answer ?? '').split('|')[0] ?? '';
-
-    const updateScore = () => {
-      const correct = gaps.filter((gap) => gap.classList.contains('is-correct')).length;
-      if (score) score.textContent = `${correct} / ${gaps.length}`;
-    };
-
-    const itemIsComplete = (item: Element) => {
-      const itemGaps = Array.from(item.querySelectorAll<HTMLInputElement>('.comparative-gap'));
-      return itemGaps.every((gap) => normalize(gap.value) !== '');
-    };
-
-    const updateRevealButtons = () => {
-      exercise.querySelectorAll('.comparative-item').forEach((item) => {
-        const revealButton = item.querySelector<HTMLButtonElement>('[data-show-item]');
-        if (revealButton) {
-          const hasBeenChecked = item.getAttribute('data-checked') === 'true';
-          revealButton.hidden = !(hasBeenChecked && itemIsComplete(item));
-        }
-      });
-    };
-
-    const updateWordUsage = () => {
-      const usedButtonIndexes = new Set<number>();
-      const filledValues = gaps.map((gap) => normalize(gap.value)).filter(Boolean);
-
-      filledValues.forEach((value) => {
-        const buttonIndex = wordButtons.findIndex((button, index) => {
-          return !usedButtonIndexes.has(index) && normalize(button.dataset.word ?? '') === value;
-        });
-
-        if (buttonIndex >= 0) {
-          usedButtonIndexes.add(buttonIndex);
-        }
-      });
-
-      wordButtons.forEach((button, index) => {
-        button.classList.toggle('is-used', usedButtonIndexes.has(index));
-      });
-    };
-
-    gaps.forEach((gap, index) => {
-      gap.addEventListener('focus', () => {
-        activeGap = gap;
-      });
-
-      gap.addEventListener('input', () => {
-        gap.classList.remove('is-correct', 'is-wrong');
-        const item = gap.closest('.comparative-item');
-        item?.removeAttribute('data-checked');
-        const feedback = item?.querySelector('[data-comparative-feedback]');
-        if (feedback) feedback.textContent = '';
-        updateRevealButtons();
-        updateWordUsage();
-        updateScore();
-      });
-
-      gap.addEventListener('keydown', (event) => {
-        const keyboardEvent = event as KeyboardEvent;
-
-        if (keyboardEvent.key === 'Enter') {
-          event.preventDefault();
-          gaps[index + 1]?.focus();
-        }
-      });
-    });
-
-    exercise.querySelectorAll('[data-word]').forEach((button) => {
-      button.addEventListener('click', () => {
-        if (!(activeGap instanceof HTMLInputElement) || !(button instanceof HTMLButtonElement)) return;
-        activeGap.value = button.dataset.word ?? '';
-        activeGap.dispatchEvent(new Event('input', { bubbles: true }));
-        const nextGap = gaps[gaps.indexOf(activeGap) + 1];
-        if (nextGap instanceof HTMLInputElement) nextGap.focus();
-      });
-    });
-
-    exercise.querySelector('[data-check-comparative]')?.addEventListener('click', () => {
-      exercise.querySelectorAll('.comparative-item').forEach((item) => {
-        const itemGaps = Array.from(item.querySelectorAll<HTMLInputElement>('.comparative-gap'));
-        const feedback = item.querySelector('[data-comparative-feedback]');
-        let itemIsCorrect = true;
-
-        if (itemIsComplete(item)) {
-          item.setAttribute('data-checked', 'true');
-        } else {
-          item.removeAttribute('data-checked');
-        }
-
-        itemGaps.forEach((gap) => {
-          const isCorrect = acceptedAnswers(gap).includes(normalize(gap.value));
-          gap.classList.toggle('is-correct', isCorrect);
-          gap.classList.toggle('is-wrong', !isCorrect);
-          if (!isCorrect) itemIsCorrect = false;
-        });
-
-        if (feedback) feedback.textContent = itemIsCorrect ? 'Correct.' : 'À corriger.';
-      });
-
-      updateRevealButtons();
-      updateWordUsage();
-      updateScore();
-    });
-
-    exercise.querySelector('[data-reset-comparative]')?.addEventListener('click', () => {
-      gaps.forEach((gap) => {
-        gap.value = '';
-        gap.classList.remove('is-correct', 'is-wrong');
-      });
-      exercise.querySelectorAll('[data-comparative-feedback]').forEach((feedback) => {
-        feedback.textContent = '';
-      });
-      exercise.querySelectorAll<HTMLButtonElement>('[data-show-item]').forEach((button) => {
-        button.hidden = true;
-      });
-      exercise.querySelectorAll('.comparative-item').forEach((item) => {
-        item.removeAttribute('data-checked');
-      });
-      updateWordUsage();
-      gaps[0]?.focus();
-      updateScore();
-    });
-
-    exercise.querySelectorAll('[data-show-item]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const item = button.closest('.comparative-item');
-        if (!item) return;
-
-        const itemGaps = Array.from(item.querySelectorAll<HTMLInputElement>('.comparative-gap'));
-        itemGaps.forEach((gap) => {
-          gap.value = primaryAnswer(gap);
-          gap.classList.add('is-correct');
-          gap.classList.remove('is-wrong');
-        });
-
-        const feedback = item.querySelector('[data-comparative-feedback]');
-        if (feedback) feedback.textContent = 'Réponse affichée.';
-        updateRevealButtons();
-        updateWordUsage();
-        updateScore();
-      });
-    });
-
-    updateRevealButtons();
-    updateWordUsage();
+<style>
+  .compare-practice [hidden] {display:none !important}
+  .compare-controls {display:flex;flex-wrap:wrap;gap:.4rem;margin-block:.6rem}
+  .compare-practice button {min-height:44px;border:1px solid var(--border);border-radius:.55rem;background:white;color:var(--ink);font:inherit;font-weight:700;padding:.35rem .7rem;cursor:pointer}
+  .compare-practice button[aria-pressed="true"] {background:var(--ink);color:white}
+  .compare-practice button:disabled {opacity:.58;cursor:default}
+  .compare-practice button:focus-visible,.compare-practice input:focus-visible {outline:3px solid #155eef;outline-offset:2px}
+  .compare-card {border:1px solid var(--border);border-radius:var(--radius-md);padding:clamp(.7rem,3vw,1.2rem);background:white}
+  .compare-card h3,.compare-card p {margin:0 0 .55rem}
+  .compare-stem {font-size:1.12rem;font-weight:750}
+  .compare-card form {display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}
+  .compare-card label {flex-basis:100%;font-weight:650}
+  .compare-card input {flex:1 1 13rem;min-width:0;max-width:100%;border:1px solid var(--border);border-radius:.45rem;font:inherit;padding:.5rem;min-height:44px}
+  .compare-feedback {margin-top:.55rem}
+  .compare-feedback p:empty {display:none}
+  [data-compare-solution] {font-weight:750}
+</style>
+<script is:inline>
+(() => {
+  const root=document.querySelector('[data-compare-practice]');
+  if (!root) return;
+  const stages=JSON.parse(root.dataset.comparePractice);
+  const q=(id)=>root.querySelector('[data-compare-'+id+']');
+  const input=root.querySelector('input');
+  let stage=0,index=0;
+  const saved=stages.map(s=>s.items.map(()=>({value:'',note:'',solution:''})));
+  const item=()=>stages[stage].items[index];
+  const state=()=>saved[stage][index];
+  const normalize=(s)=>s.trim().toLowerCase().normalize('NFC').replace(/\s+/g,' ').replace(/ß/g,'ss');
+  function feedback(){
+    q('note').textContent=state().note;
+    q('solution').textContent=state().solution;
+    root.querySelectorAll('[data-compare-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.compareChoice===state().value)));
   }
+  function render(focus){
+    const [prompt,stem]=item();
+    q('progress').textContent=stages[stage].label+' · '+(index+1)+' / '+stages[stage].items.length;
+    q('instruction').textContent=stage===1&&index===4?'Écris la forme de viel. Le mot als est déjà donné.':stages[stage].instruction;
+    q('prompt').textContent=prompt;
+    q('stem').textContent=stem;
+    q('stem').hidden=!stem;
+    q('options').hidden=stage!==0;
+    q('form').hidden=stage===0;
+    q('submit').hidden=stage===2;
+    q('model').textContent=stage===2?'Comparer au modèle':'Voir le modèle';
+    input.value=state().value;
+    q('back').disabled=index===0;
+    q('next').disabled=index===stages[stage].items.length-1 && stage===stages.length-1;
+    q('next').textContent=index===stages[stage].items.length-1 && stage<stages.length-1?'Étape suivante':'Suivante';
+    root.querySelectorAll('[data-compare-stage]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.compareStage)===stage)));
+    feedback();
+    if(focus) q('progress').focus();
+  }
+  function check(value){
+    const [,stem,answer,why,aliases=[]]=item();
+    state().value=value;
+    const correct=[answer,...aliases].map(normalize).includes(normalize(value));
+    state().note=correct?'Oui. '+why:!value.trim()?'Essaie d’écrire une réponse.':stage===0?'Pas encore. Demande-toi si les deux éléments sont au même degré.':'Pas encore. Vérifie la forme du mot et le lien avec l’autre élément.';
+    state().solution=correct?stem.replace('___',answer):'';
+    feedback();
+  }
+  root.querySelectorAll('[data-compare-stage]').forEach(b=>b.onclick=()=>{stage=Number(b.dataset.compareStage);index=0;render(true)});
+  root.querySelectorAll('[data-compare-choice]').forEach(b=>b.onclick=()=>check(b.dataset.compareChoice));
+  input.addEventListener('input',()=>{Object.assign(state(),{value:input.value,note:'',solution:''});feedback()});
+  q('form').addEventListener('submit',(e)=>{e.preventDefault();if(stage<2)check(input.value);else q('model').click()});
+  q('model').onclick=()=>{
+    const [,stem,answer,why]=item();
+    state().note=stage===2?'Modèle : '+why:why;
+    state().solution=stem?stem.replace('___',answer):answer;
+    feedback();
+  };
+  q('back').onclick=()=>{if(index>0){index--;render(true)}};
+  q('next').onclick=()=>{if(index<stages[stage].items.length-1)index++;else if(stage<stages.length-1){stage++;index=0}else return;render(true)};
+  render(false);
+  q('interactive').hidden=false;
+})();
 </script>

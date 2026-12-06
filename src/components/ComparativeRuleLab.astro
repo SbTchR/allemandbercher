@@ -8,7 +8,7 @@ const scenarios = [
     different: {
       sentence: 'Peter ist grösser als Paul.',
       sentenceHtml: 'Peter ist <span class="mark-adjective">gr<span class="mark-stem-change">ö</span>ss<span class="mark-ending">er</span></span> <span class="mark-difference">als</span> Paul.',
-      formulaHtml: '<span class="mark-adjective">gross</span> + <span class="mark-ending">-er</span> + <span class="mark-difference">als</span>',
+      formulaHtml: '<span class="mark-adjective">gross</span> → <span class="mark-adjective">gröss</span> + <span class="mark-ending">-er</span> + <span class="mark-difference">als</span>',
       meaningHtml: 'Peter est <span class="mark-difference">plus</span> <span class="mark-adjective">grand</span> <span class="mark-difference">que</span> Paul.',
     },
     less: {
@@ -54,22 +54,22 @@ const scenarios = [
     prompt: 'Tee / Kaffee / gern',
     adjectiveFr: 'volontiers',
     different: {
-      sentence: 'Ich mag Tee lieber als Kaffee.',
-      sentenceHtml: 'Ich mag Tee <span class="mark-adjective">lieb<span class="mark-ending">er</span></span> <span class="mark-difference">als</span> Kaffee.',
+      sentence: 'Ich trinke lieber Tee als Kaffee.',
+      sentenceHtml: 'Ich trinke <span class="mark-adjective">lieb<span class="mark-ending">er</span></span> Tee <span class="mark-difference">als</span> Kaffee.',
       formulaHtml: '<span class="mark-adjective">gern</span> -> <span class="mark-adjective">lieb</span><span class="mark-ending">er</span> + <span class="mark-difference">als</span>',
-      meaningHtml: 'J’aime <span class="mark-difference">plus</span> le thé <span class="mark-difference">que</span> le café.',
+      meaningHtml: 'Je <span class="mark-difference">préfère</span> boire du thé plutôt que du café.',
     },
     less: {
-      sentence: 'Ich mag Tee weniger gern als Kaffee.',
-      sentenceHtml: 'Ich mag Tee <span class="mark-difference">weniger</span> <span class="mark-adjective">gern</span> <span class="mark-difference">als</span> Kaffee.',
+      sentence: 'Ich trinke Tee weniger gern als Kaffee.',
+      sentenceHtml: 'Ich trinke Tee <span class="mark-difference">weniger</span> <span class="mark-adjective">gern</span> <span class="mark-difference">als</span> Kaffee.',
       formulaHtml: '<span class="mark-difference">weniger</span> + <span class="mark-adjective">gern</span> + <span class="mark-difference">als</span>',
-      meaningHtml: 'J’aime <span class="mark-difference">moins</span> le thé <span class="mark-difference">que</span> le café.',
+      meaningHtml: 'Je bois du thé <span class="mark-difference">moins volontiers</span> que du café.',
     },
     equal: {
-      sentence: 'Ich mag Tee genauso gern wie Kaffee.',
-      sentenceHtml: 'Ich mag Tee <span class="mark-equality">genauso</span> <span class="mark-adjective">gern</span> <span class="mark-equality">wie</span> Kaffee.',
+      sentence: 'Ich trinke Tee genauso gern wie Kaffee.',
+      sentenceHtml: 'Ich trinke Tee <span class="mark-equality">genauso</span> <span class="mark-adjective">gern</span> <span class="mark-equality">wie</span> Kaffee.',
       formulaHtml: '<span class="mark-equality">genauso</span> + <span class="mark-adjective">gern</span> + <span class="mark-equality">wie</span>',
-      meaningHtml: "J'aime <span class=\"mark-equality\">aussi</span> volontiers le thé <span class=\"mark-equality\">que</span> le café.",
+      meaningHtml: "Je bois du thé <span class=\"mark-equality\">aussi volontiers</span> que du café.",
     },
   },
 ];
@@ -117,7 +117,7 @@ const scenarios = [
     <div class="comparative-lab-result" aria-live="polite">
       <p class="comparative-lab-label">3. Observe le résultat</p>
       <p class="comparative-lab-formula" data-lab-formula set:html={scenarios[0].different.formulaHtml}></p>
-      <p class="comparative-lab-sentence" data-lab-sentence set:html={scenarios[0].different.sentenceHtml}></p>
+      <p class="comparative-lab-sentence" lang="de" data-lab-sentence set:html={scenarios[0].different.sentenceHtml}></p>
       <p class="comparative-lab-meaning" data-lab-meaning set:html={scenarios[0].different.meaningHtml}></p>
     </div>
   </div>

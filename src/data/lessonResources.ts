@@ -2,8 +2,8 @@
 export const lessonResources: Record<string, { label: string; url: string }[]> = {
   "grammaire/le-comparatif": [
     {
-      "label": "Ralf Kinas : comparatif",
-      "url": "http://www.ralf-kinas.de/index.html?http://www.ralf-kinas.de/komp.html"
+      "label": "Ralf Kinas : former le comparatif",
+      "url": "https://www.ralf-kinas.de/komp.html"
     }
   ],
   "grammaire/les-cas-theorie-de-base": [
