@@ -1,0 +1,206 @@
+---
+const scenes = [
+  { caption: 'Lieu de la course', sentence: 'Die Kinder laufen', group: 'im Park', question: 'Wo?', detail: 'Les enfants courent à l’intérieur du parc : c’est le lieu de la course.', grammar: 'Datif : in dem Park → im Park.' },
+  { caption: 'Destination de la course', sentence: 'Die Kinder laufen', group: 'in den Park', question: 'Wohin?', detail: 'Les enfants sont à l’extérieur et courent pour entrer dans le parc : c’est leur destination.', grammar: 'Accusatif : in den Park.' },
+];
+const stages = [
+  ['Repère le sens', 'Choisis la question à poser sur la partie en gras.'],
+  ['Choisis le déterminant', 'Lis la situation, puis complète le groupe.'],
+  ['Écris le groupe', 'Avec la préposition et le nom donnés, écris le groupe entier.'],
+];
+const sets = [
+  [
+    ['Mia wartet <b>vor der Schule</b>.', '', 'Wo?', 'Mia attend devant l’école : le groupe indique le lieu de l’attente.'],
+    ['Leo legt das Heft <b>auf den Tisch</b>.', '', 'Wohin?', 'Le dessus de la table est la destination du cahier.'],
+    ['Der Hund läuft <b>im Garten</b>.', '', 'Wo?', 'Le chien court à l’intérieur du jardin. Il bouge, mais le jardin est le lieu de la course.'],
+    ['Nora geht <b>hinter das Haus</b>.', '', 'Wohin?', 'Nora se dirige vers l’arrière de la maison.'],
+    ['Die Lampe hängt <b>über dem Sofa</b>.', '', 'Wo?', 'Le groupe indique où se trouve la lampe.'],
+  ],
+  [
+    ['La balle se trouve sous le lit. (das Bett)', 'Der Ball liegt unter ___ Bett.', 'dem', 'Lieu : wo? Au datif neutre, das devient dem.', ['das','dem']],
+    ['Lina met son sac à côté de la chaise. (der Stuhl)', 'Lina stellt ihre Tasche neben ___ Stuhl.', 'den', 'Destination : wohin? À l’accusatif masculin, der devient den.', ['dem','den']],
+    ['Les enfants jouent devant l’école. (die Schule)', 'Die Kinder spielen vor ___ Schule.', 'der', 'Lieu : wo? Au datif féminin, die devient der.', ['der','die']],
+    ['Noé accroche une photo au mur. (die Wand)', 'Noé hängt das Foto an ___ Wand.', 'die', 'Destination : wohin? À l’accusatif féminin, die reste die.', ['die','der']],
+    ['Le sac se trouve entre les chaises. (die Stühle)', 'Die Tasche steht zwischen ___ Stühlen.', 'den', 'Lieu : wo? Au datif pluriel, die devient den et Stühle devient Stühlen.', ['die','den']],
+  ],
+  [
+    ['Le chien court à l’intérieur du jardin. (in + der Garten)', 'Der Hund läuft ___.', 'im Garten', 'Il court dans ce lieu : datif, in dem Garten → im Garten.', ['in dem Garten']],
+    ['Le chien entre dans le jardin en courant. (in + der Garten)', 'Der Hund läuft ___.', 'in den Garten', 'Le jardin est sa destination : accusatif, in den Garten.'],
+    ['Le livre se trouve sur le dessus de l’étagère. (auf + das Regal)', 'Das Buch liegt ___.', 'auf dem Regal', 'Lieu : datif, auf dem Regal.'],
+    ['Mia pose le livre sur le dessus de l’étagère. (auf + das Regal)', 'Mia legt das Buch ___.', 'auf das Regal', 'Destination : accusatif, auf das Regal (aussi aufs Regal).', ['aufs Regal']],
+    ['Le vélo est posé contre le mur. (an + die Wand)', 'Das Fahrrad steht ___.', 'an der Wand', 'Lieu : datif, an der Wand.'],
+  ],
+] as [string,string,string,string,string[]?][][];
+---
+<div class="prep-lab" data-prep-lab>
+  <section class="prep-card" aria-labelledby="prep-demo-title">
+    <h2 id="prep-demo-title">Le même verbe, deux cas</h2>
+    <p>Les enfants courent dans les deux scènes. Le parc peut être le <strong>lieu</strong> ou la <strong>destination</strong> de leur course.</p>
+    <div class="prep-controls" data-scenes hidden role="group" aria-label="Comparer les deux scènes">
+      {scenes.map(({caption}, i) => <button type="button" data-scene-choice={i} aria-pressed={i === 0}>{caption}</button>)}
+    </div>
+    {scenes.map((s, i) => (
+      <div class="prep-scene" data-scene={i}>
+        <div class:list={['prep-map', { 'prep-target': i === 1 }]} aria-hidden="true">
+          <span class="prep-park">Parc</span>
+          <span class="prep-path"></span>
+        </div>
+        <p class="prep-sentence"><strong lang="de">{s.question}</strong> <span lang="de">{s.sentence} <mark>{s.group}</mark>.</span></p>
+        <p>{s.detail} <strong>{s.grammar}</strong></p>
+      </div>
+    ))}
+    <p data-scene-status class="prep-sr" role="status"></p>
+    <p class="prep-tip"><strong>Ce n’est pas le mouvement qui décide.</strong> Pour une préposition mixte employée dans l’espace : où se passe l’action (<span lang="de">wo?</span>) ou vers quel endroit va-t-on (<span lang="de">wohin?</span>) ?</p>
+  </section>
+
+  <section id="prepositions-practice" aria-labelledby="prep-practice-title">
+    <h2 id="prep-practice-title">15 phrases pour t’entraîner</h2>
+    <p>Passe du sens à la forme : reconnaître la situation, choisir le déterminant, puis écrire le groupe.</p>
+    <div data-prep-training hidden>
+      <div class="prep-controls" role="group" aria-label="Étapes d’entraînement">
+        {stages.map(([label], i) => <button type="button" data-prep-stage={i} aria-pressed={i === 0}>{i+1}. {label}</button>)}
+      </div>
+      <div class="prep-card">
+        <p class="prep-progress" data-prep-progress></p>
+        <h3 tabindex="-1" data-prep-title></h3>
+        <p data-prep-instruction></p>
+        <p class="prep-sentence" data-prep-stem lang="de"></p>
+        <div class="prep-controls" data-prep-options role="group" aria-label="Réponses possibles"></div>
+        <form data-prep-form hidden>
+          <label for="prep-response">Ton groupe en allemand</label>
+          <input id="prep-response" type="text" lang="de" autocapitalize="off" spellcheck="false" />
+          <button type="submit">Vérifier</button>
+        </form>
+        <div class="prep-controls">
+          <button type="button" data-prep-model>Voir le modèle</button>
+        </div>
+        <p data-prep-feedback class="prep-feedback" role="status"></p>
+        <div class="prep-controls prep-nav">
+          <button type="button" data-prep-back>Précédente</button>
+          <button type="button" data-prep-next>Suivante</button>
+        </div>
+      </div>
+    </div>
+    <noscript><p>Active JavaScript pour faire les exercices interactifs ; les deux scènes et les tableaux restent visibles sans lui.</p></noscript>
+  </section>
+</div>
+
+<style>
+  .prep-lab { display: grid; gap: 1.2rem; margin-bottom: 1.35rem; }
+  .prep-lab [hidden] { display: none !important; }
+  .prep-card { padding: clamp(.75rem,3vw,1.25rem); border: 1px solid var(--border); border-radius: var(--radius-md); background: white; min-width: 0; }
+  .prep-lab h2,.prep-lab h3 { margin: 0 0 .5rem; }
+  .prep-lab p { margin: 0 0 .65rem; }
+  .prep-controls { display:flex; flex-wrap:wrap; gap:.4rem; margin-block:.65rem; }
+  .prep-lab button,.prep-controls :global(button) { min-height:44px; border:1px solid var(--border); border-radius:.5rem; background:white; color:var(--ink); font:inherit; font-weight:700; padding:.4rem .65rem; cursor:pointer; }
+  .prep-lab button:hover,.prep-controls :global(button:hover) { background:var(--bg-top); }
+  .prep-lab button[aria-pressed="true"] { background:var(--ink); color:white; }
+  .prep-lab button:disabled { opacity:.55; cursor:default; }
+  .prep-map { position:relative; background:var(--bg-top); border-radius:.55rem; height:4.4rem; margin-block:.7rem; }
+  .prep-park { position:absolute; inset:.45rem .75rem .45rem 38%; border:2px dashed #456b46; border-radius:.55rem; padding:.15rem .5rem; color:#254c2c; background:#eef8ed; font-weight:750; }
+  .prep-path { position:absolute; left:50%; right:15%; top:70%; height:.2rem; background:#233d68; }
+  .prep-path::after { content:""; display:block; position:absolute; right:0; top:-.25rem; border-left:.65rem solid #233d68; border-top:.35rem solid transparent; border-bottom:.35rem solid transparent; }
+  .prep-target .prep-path { left:10%; right:25%; }
+  .prep-sentence,.prep-tip,.prep-feedback:not(:empty) { padding:.55rem .7rem; border-radius:.45rem; background:var(--bg-top); }
+  .prep-sentence > strong { margin-inline-end:.45rem; }
+  .prep-sentence mark { background:var(--accent-yellow-soft); color:var(--ink); padding:.04rem .18rem; }
+  .prep-tip { border-inline-start:3px solid var(--accent); }
+  .prep-progress { color:var(--muted); font-size:.84rem; font-weight:750; }
+  .prep-nav { justify-content:space-between; margin-bottom:0; }
+  .prep-lab input { display:block; width:100%; min-height:44px; border-radius:.5rem; border:1px solid var(--muted); font:inherit; padding:.4rem; margin:.25rem 0 .55rem; }
+  .prep-sr { position:absolute; overflow:hidden; width:1px; height:1px; clip-path:inset(50%); white-space:nowrap; }
+</style>
+
+<script is:inline define:vars={{sets, stages, scenes}}>
+  for (const lab of document.querySelectorAll('[data-prep-lab]')) {
+    const el = s => lab.querySelector(s);
+    const demos = [...lab.querySelectorAll('[data-scene]')];
+    const toggles = [...lab.querySelectorAll('[data-scene-choice]')];
+    const stageButtons = [...lab.querySelectorAll('[data-prep-stage]')];
+    const opts = el('[data-prep-options]');
+    const stem = el('[data-prep-stem]');
+    const title = el('[data-prep-title]');
+    const input = el('input');
+    const form = el('form');
+    const back = el('[data-prep-back]');
+    const next = el('[data-prep-next]');
+    let stage = 0, i = 0, done = false;
+    const row = () => sets[stage][i];
+    const norm = x => x.normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, '');
+    function changeScene(selected) {
+      demos.forEach((s,j) => s.hidden = j !== selected);
+      toggles.forEach((b,j) => b.setAttribute('aria-pressed', String(j === selected)));
+      el('[data-scene-status]').textContent = scenes[selected].grammar;
+    }
+    toggles.forEach((b,j) => b.addEventListener('click', () => changeScene(j)));
+    el('[data-scenes]').hidden = false;
+    changeScene(0);
+
+    function report(msg, show = false) {
+      const box = el('[data-prep-feedback]');
+      box.replaceChildren(document.createTextNode(msg));
+      if (!show) return;
+      const model = document.createElement('span');
+      model.lang = 'de';
+      model.textContent = stage === 0 ? row()[2] : row()[1].replace('___', row()[2]);
+      box.append(document.createElement('br'), model);
+    }
+    function check(given) {
+      if (!given.trim()) { report('Écris un groupe avant de vérifier.'); return; }
+      const [, , answer, explanation, variants] = row();
+      const good = norm(given) === norm(answer) || stage === 2 && (variants || []).some(a => norm(a) === norm(given));
+      if (good) report('Oui. ' + explanation, true);
+      else if (stage === 0) report('Demande-toi si ce groupe dit où l’action se passe, ou vers quel endroit elle mène.');
+      else report('Relis la situation, distingue lieu et destination, puis vérifie le cas et le genre du nom. Tu peux réessayer.');
+    }
+    function render(focus = false) {
+      done = false;
+      const [cue, sentence, , , alternatives] = row();
+      el('[data-prep-progress]').textContent = `Étape ${stage + 1} sur 3 · Phrase ${i + 1} sur ${sets[stage].length}`;
+      title.textContent = stages[stage][0];
+      el('[data-prep-instruction]').textContent = stage === 0 ? stages[stage][1] : cue;
+      // Build the only allowed emphasis from the hard-coded sentence, without HTML injection.
+      stem.replaceChildren();
+      if (stage === 0) {
+        const [a, mid, z] = cue.split(/<\/?b>/);
+        const strong = document.createElement('strong');
+        strong.textContent = mid;
+        stem.append(a, strong, z);
+      } else stem.textContent = sentence;
+      opts.replaceChildren();
+      (stage === 0 ? ['Wo?', 'Wohin?'] : stage === 1 ? alternatives : []).forEach(value => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.lang = 'de';
+        b.textContent = value;
+        b.addEventListener('click', () => check(value));
+        opts.append(b);
+      });
+      opts.hidden = stage === 2;
+      form.hidden = stage !== 2;
+      input.value = '';
+      el('[data-prep-feedback]').replaceChildren();
+      stageButtons.forEach((b,j) => b.setAttribute('aria-pressed', String(j === stage)));
+      back.disabled = stage === 0 && i === 0;
+      next.textContent = i === sets[stage].length - 1 ? (stage === 2 ? 'Terminer' : 'Étape suivante') : 'Suivante';
+      if (focus) title.focus();
+    }
+    stageButtons.forEach((b,j) => b.addEventListener('click', () => { if (stage !== j || done) { stage = j; i = 0; render(true); } }));
+    el('[data-prep-model]').addEventListener('click', () => report(row()[3], true));
+    back.addEventListener('click', () => {
+      if (i) i--;
+      else if (stage) { stage--; i = sets[stage].length - 1; }
+      render(true);
+    });
+    next.addEventListener('click', () => {
+      if (done) { stage = 0; i = 0; render(true); }
+      else if (i + 1 < sets[stage].length) { i++; render(true); }
+      else if (stage + 1 < sets.length) { stage++; i = 0; render(true); }
+      else { done = true; next.textContent = 'Recommencer'; report('Tu es arrivé à la dernière phrase. Reprends une étape pour revoir les formes.'); }
+    });
+    form.addEventListener('submit', e => { e.preventDefault(); check(input.value); });
+    input.addEventListener('input', () => el('[data-prep-feedback]').replaceChildren());
+    render();
+    el('[data-prep-training]').hidden = false;
+  }
+</script>

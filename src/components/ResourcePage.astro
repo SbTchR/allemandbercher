@@ -210,7 +210,7 @@ const hasChapterDashboard =
       )
     }
 
-    {isLearningPage && <LessonSupport practiceHref={progressiveSyntax ? `#${slug}-practice` : undefined} />}
+    {isLearningPage && <LessonSupport practiceHref={progressiveSyntax ? `#${slug}-practice` : customGrammarSlug === 'les-prepositions' ? '#prepositions-practice' : undefined} />}
     {chapterPractice ? <ChapterPractice parts={chapterPractice} /> : <div id={isLearningPage ? 'lesson' : undefined} class:list={['resource-layout', { 'resource-layout-wide': !hasAside }]}>
       <div class="prose">
         {

@@ -499,34 +499,11 @@ export const externalLinkGroups = {
   'tableaux-de-declinaisons': [],
   'les-prepositions': [
     {
-      title: 'Datif après les prépositions de lieu',
+      title: 'Pour travailler la question à poser',
       links: [
         {
-          label: 'Lehrerlenz : Wechselpräpositionen',
-          url: 'http://www.lehrerlenz.de/lektion_16_wechselprpositionen.html',
-        },
-        {
-          label: 'Schubert : Zuhause',
-          url: 'https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap7_zuhause.htm',
-        },
-      ],
-    },
-    {
-      title: 'Position ou mouvement',
-      links: [
-
-        {
-          label: 'Mein Deutschbuch',
-          url: 'https://mein-deutschbuch.de/grammatikuebungen-wechselpraepositionen.html',
-        },
-
-        {
-          label: 'Schubert XG 03',
+          label: 'Schubert-Verlag A1 · choisir Wo ou Wohin',
           url: 'https://www.schubert-verlag.de/aufgaben/xg/xg03_08.htm',
-        },
-        {
-          label: 'Deutsch Perfekt',
-          url: 'https://www.deutsch-perfekt.com/deutsch-ueben/die-praepositionen-testen-sie-sich',
         },
       ],
     },

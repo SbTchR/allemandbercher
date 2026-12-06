@@ -10,6 +10,7 @@ externalLinks: []
 images: []
 migrationNotes:
   - "Les tableaux en image du site source ont été reconstruits dans le composant grammatical de la page."
+  - "Liste des liens du site historique conservée dans l’historique Git. Ne promouvoir que les exercices vérifiés, sans demande de compte et adaptés à l’objectif."
 ---
 
 Les autres prépositions sont mixtes, c’est-à-dire qu’elles sont parfois suivies du datif et parfois de l’accusatif.
@@ -50,7 +51,7 @@ Peter hängt das Poster an die Wand.
 
 Peter suspend le poster contre le mur.
 
-Elles sont suivies du datif quand elles sont utilisées avec un verbe de position .
+Elles sont suivies du datif quand elles indiquent le lieu où l’action se déroule ou où se trouve quelque chose.
 
 ## Exemples :
 
@@ -76,30 +77,12 @@ Le poster est suspendu contre le mur.
 
 connaître par cœur la liste des prépositions + Acc. et celle des prépositions + Dat.
 
-être capable de définir si un verbe implique un déplacement ou non.
+être capable de distinguer le lieu de l’action de sa destination (le déplacement seul ne suffit pas).
 
 connaître le genre et le nombre des mots qui sont utilisés (féminin, masculin, neutre, pluriel).
 
 avoir en tête les tableaux de déclinaisons des déterminants et adjectifs (à partir de 10H) --> les savoir par cœur !
 
-Exercices en ligne pour entraîner le datif après les prépositions de lieu.
+## Pour continuer
 
-<div class="external-button-grid">
-<a href="http://www.lehrerlenz.de/lektion_16_wechselprpositionen.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 1</a>
-<a href="https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap7_zuhause.htm" target="_blank" rel="noreferrer">Schubert · exercice 2</a>
-</div>
-Quelques exercices pour entraîner les groupes prépositionnels avec verbes de position et de mouvement .
-
-
-<div class="external-button-grid">
-<a href="https://mein-deutschbuch.de/grammatikuebungen-wechselpraepositionen.html" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 1</a>
-<a href="http://www.lehrerlenz.de/das_haus_von_familie_simpson.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 2</a>
-<a href="http://www.lehrerlenz.de/grammatikbungen11.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 3</a>
-<a href="http://www.lehrerlenz.de/im_haus_von_frau_bolte.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 4</a>
-<a href="https://www.schubert-verlag.de/aufgaben/xg/xg03_08.htm" target="_blank" rel="noreferrer">Schubert · exercice 5</a>
-<a href="https://courseware.nus.edu.sg/e-daf/cwm/la2201gr/prp/prpex4.htm" target="_blank" rel="noreferrer">courseware.nus.edu.sg · exercice 6</a>
-<a href="http://www.lehrerlenz.de/bildgeschichte_der_kluge_hund.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 7</a>
-<a href="http://www.lehrerlenz.de/auf_dem_weg_zum_millionr.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 8</a>
-<a href="https://www.deutsch-perfekt.com/deutsch-ueben/die-praepositionen-testen-sie-sich" target="_blank" rel="noreferrer">deutsch-perfekt.com · exercice 9</a>
-<a href="http://www.lehrerlenz.de/unser_haus_3.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 10</a>
-</div>
+[Schubert-Verlag A1 : choisir Wo ou Wohin](https://www.schubert-verlag.de/aufgaben/xg/xg03_08.htm).

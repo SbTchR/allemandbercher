@@ -8,6 +8,7 @@ import {
 } from '../data/grammarTheory';
 import { withBase } from '../lib/paths';
 import GrammarMatrix from './GrammarMatrix.astro';
+import PrepositionLab from './PrepositionLab.astro';
 
 type Props = {
   slug: GrammarTheoryPageSlug;
@@ -220,6 +221,7 @@ const isGenitive = slug === 'le-genitif';
   {
     isPrepositions && (
       <>
+        <PrepositionLab />
         <section
           class="chapter-dashboard grammar-dashboard"
           aria-label="Les trois familles de prépositions étudiées"
