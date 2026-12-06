@@ -1,6 +1,6 @@
 ---
 title: "Geni@l Klick Kapitel 4"
-description: "Quizlet, Gimkit et Blooket pour réviser le vocabulaire Geni@l Klick Kapitel 4."
+description: "Révise les souhaits, les invitations et les expressions pour parler d’une fête."
 section: "vocabulaire"
 level: "9H"
 category: "general"
@@ -10,29 +10,44 @@ order: 4
 objectives: []
 externalLinks: []
 images: []
-migrationNotes: []
+migrationNotes:
+  - "Liste Gimkit de l’enseignant : https://www.gimkit.com/view/61e96443f5896c002340bb19."
+  - "Liste Blooket historique : https://www.blooket.com/set/62b169b883ceb40018c20c54."
 ---
 
-[Nouvelle application "faite-maison"](https://sbtchr.github.io/AppVoc/)
+## Révise les souhaits et les invitations
 
-## Quizlet intégré
+Prends la partie donnée en classe. Choisis **7 ou 8 mots ou expressions** et retrouve-les sans modèle avant de vérifier.
 
-<iframe class="content-embed tall" src="https://quizlet.com/358990829/learn/embed?i=g2phv&x=1jj1" title="Quizlet - Geni@l Klick Kapitel 4" loading="lazy" allowfullscreen></iframe>
+<div class="external-button-grid" style="max-width: 24rem; margin-bottom: 1rem">
+  <a href="https://sbtchr.github.io/AppVoc/">Ouvrir AppVoc</a>
+</div>
 
-⚠️En cliquant en bas à droite de la fenêtre ci-dessus sur "Choisissez un mode d'apprentissage", vous pouvez choisir différents types de jeux (dictée, test, cartes, etc.) !
+1. Dans **Dossier**, sélectionne **9H**, puis choisis **9H - Voc 4** dans **Liste**.
+2. Pour les expressions **à reconnaître**, retrouve leur sens en français. Pour celles **à savoir écrire**, pars du français.
+3. À la fin du bloc, reteste-toi sur les expressions que tu n’as pas retrouvées du premier coup.
 
-## Gimkit
+### Petit entraînement à l’oral
 
-Ce site est vachement plus fun que Quizlet ! Créé ton compte gratuit sur [www.gimkit.com](http://www.gimkit.com), puis clique sur [ce lien](https://www.gimkit.com/view/61e96443f5896c002340bb19) pour accéder à la liste de voc.
+Lis la situation, dis ta réponse à voix haute, puis compare avec le modèle.
 
-Clique ensuite sur "Play" (à gauche) et choisis un mode de jeu. Lorsque que tu lances le jeu, un code apparaît. Ouvre alors une nouvelle fenêtre internet et va sur [www.gimkit.com/join](http://www.gimkit.com/join). Rentre ton code et commence à jouer.
+<details class="external-quest">
+  <summary>1. Ton ami te dit qu’il est malade. Que lui souhaites-tu ?</summary>
+  <div>
+    <p lang="de"><strong>Gute Besserung!</strong></p>
+    <p>C’est la formule pour souhaiter un bon rétablissement.</p>
+  </div>
+</details>
 
-Tu peux même défier tes copains en direct dans les jeux !
+<details class="external-quest">
+  <summary>2. Tu as invité un ami. Dis-lui de venir un peu plus tard.</summary>
+  <div>
+    <p lang="de"><strong>Komm doch später!</strong></p>
+    <p>À deux : l’un joue la personne qui invite, l’autre répond. Puis inversez les rôles.</p>
+  </div>
+</details>
 
-## Blooket
+### En complément
 
-Ce site propose aussi des jeux sympas pour réviser le voc. Utilise-le plutôt pour commencer à apprendre un nouveau voc car il n'y a que des questions à choix multiples. Elles sont pratiques pour voir le voc une première fois mais pas suffisantes pour bien apprendre à écrire les mots.
-
-Créé ton compte gratuit sur [www.blooket.com](http://www.blooket.com), puis clique sur [ce lien](https://www.blooket.com/set/62b169b883ceb40018c20c54) pour accéder à la liste de voc.
-
-Clique ensuite sur "Solo" si tu veux jouer seul ou sur "Host" pour jouer à plusieurs.
+- [Quizlet : Geni@l Klick 9H Kapitel 4](https://quizlet.com/358990829/learn/embed?i=g2phv&x=1jj1). Selon le mode, une connexion peut être demandée.
+- Si une partie est lancée en classe, [rejoins Gimkit](https://www.gimkit.com/join) avec le code reçu. Les choix multiples servent à reconnaître les mots ; pour vérifier que tu sais les dire ou les écrire, réponds aussi sans choix proposés.
