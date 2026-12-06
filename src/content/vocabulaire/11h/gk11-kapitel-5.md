@@ -1,6 +1,6 @@
 ---
 title: "Kapitel 5"
-description: "Quizlet, Gimkit et Blooket pour réviser le vocabulaire du Kapitel 5."
+description: "Révise les souhaits, les cadeaux et les achats du Kapitel 5 de 11H."
 section: "vocabulaire"
 level: "11H"
 category: "general"
@@ -10,31 +10,37 @@ order: 5
 objectives: []
 externalLinks: []
 images: []
-migrationNotes: []
+migrationNotes:
+  - "Liste Gimkit à lancer en classe : https://www.gimkit.com/view/61e9168f05584800236604f6."
+  - "Blooket d’origine (QCM) : https://www.blooket.com/set/62b1728e4f941d8a369bf7ab ; accès élève non confirmé."
 ---
 
-## Wortschatz - 11H
+## Révise les souhaits, les cadeaux et les achats
 
-[Nouvelle application "faite-maison"](https://sbtchr.github.io/AppVoc/)
+Prends la partie donnée en classe. Travaille par petits groupes de **7 ou 8 mots**, puis recommence avec ceux qui t’ont fait hésiter.
 
-## Quizlet intégré
+<div class="external-button-grid" style="max-width: 24rem; margin-bottom: 1rem">
+  <a href="https://sbtchr.github.io/AppVoc/">Ouvrir AppVoc</a>
+</div>
 
-<iframe class="content-embed tall" src="https://quizlet.com/607347598/learn/embed?i=g2phv&x=1jj1" title="Quizlet - Kapitel 5" loading="lazy" allowfullscreen></iframe>
+1. Dans **Dossier**, choisis **11H**. Dans **Liste**, choisis **11H - Voc 5**.
+2. **À reconnaître** : lis l’allemand et retrouve le sens. **À savoir écrire** : pars du français et essaie d’écrire en allemand avant de vérifier.
+3. Pour un nom à écrire, vérifie aussi l’article et le pluriel si tu dois les apprendre. Pour une expression, essaie de la redire en entier.
 
-⚠️En cliquant en bas à droite des fenêtres ci-dessous sur "Choisissez un mode d'apprentissage", vous pouvez choisir différents types de jeux (dictée, test, cartes, etc.) !
+### Réemploie une expression
 
-## Gimkit
+Choisis l’une de ces deux missions : dis ce que tu aimerais recevoir ou pour quoi tu économises. Dis ta phrase avant de regarder les exemples.
 
-Ce site est vachement plus fun que Quizlet ! Créé ton compte gratuit sur [www.gimkit.com](http://www.gimkit.com), puis clique sur [ce lien](https://www.gimkit.com/view/61e9168f05584800236604f6) pour accéder à la liste de voc.
+<details class="external-quest">
+  <summary>Voir deux phrases modèles</summary>
+  <div>
+    <p lang="de">Ich wünsche mir einen Gutschein.</p>
+    <p lang="de">Ich spare für ein neues Fahrrad.</p>
+    <p>Pour t’entraîner, change le cadeau ou ce pour quoi tu économises.</p>
+  </div>
+</details>
 
-Clique ensuite sur "Play" (à gauche) et choisis un mode de jeu. Lorsque que tu lances le jeu, un code apparaît. Ouvre alors une nouvelle fenêtre internet et va sur [www.gimkit.com/join](http://www.gimkit.com/join). Rentre ton code et commence à jouer.
+### Autres façons de réviser
 
-Tu peux même défier tes copains en direct dans les jeux !
-
-## Blooket
-
-Ce site propose aussi des jeux sympas pour réviser le voc. Utilise-le plutôt pour commencer à apprendre un nouveau voc car il n'y a que des questions à choix multiples. Elles sont pratiques pour voir le voc une première fois mais pas suffisantes pour bien apprendre à écrire les mots.
-
-Créé ton compte gratuit sur [www.blooket.com](http://www.blooket.com), puis clique sur [ce lien](https://www.blooket.com/set/62b1728e4f941d8a369bf7ab) pour accéder à la liste de voc.
-
-Clique ensuite sur "Solo" si tu veux jouer seul ou sur "Host" pour jouer à plusieurs.
+- [Ouvrir la liste du Kapitel 5 sur Quizlet](https://quizlet.com/607347598/learn/embed?i=g2phv&x=1jj1). Essaie de retrouver le sens avant de retourner la carte. Certains modes peuvent demander une connexion.
+- [Rejoindre une partie Gimkit](https://www.gimkit.com/join) si tu as reçu un code en classe. Les choix multiples entraînent surtout à reconnaître les mots. Reteste-toi sans choix sur les mots que tu dois savoir écrire.
