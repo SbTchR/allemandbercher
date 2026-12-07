@@ -57,7 +57,7 @@ const slug = entry.id.split('/').pop()?.replace(/\.md$/, '');
 const hasWeilLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'weil';
 const hasWennLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'wenn';
 const hasDassLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'dass';
-const progressiveSyntax = isLearningPage && entry.data.category === 'syntaxe' && (slug === 'weil' || slug === 'dass');
+const progressiveSyntax = isLearningPage && entry.data.category === 'syntaxe' && (slug === 'weil' || slug === 'dass' || hasWennLesson);
 const hasComparativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-comparatif';
 const hasSuperlativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-superlatif';
 const hasVerbPositionExercise =
@@ -105,6 +105,7 @@ const hasDedicatedTheoryPractice =
   hasVerbPositionExercise ||
   hasModalSentenceLesson ||
   hasPerfectSentenceLesson ||
+  hasWennLesson ||
   customGrammarSlug === 'les-cas-theorie-de-base';
 const theoryCategoryLabels = {
   grammaire: 'Grammaire',
