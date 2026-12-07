@@ -1,6 +1,6 @@
 ---
-title: "GK1011 Kapitel 2"
-description: "Quizlet, Gimkit et Blooket pour réviser le vocabulaire du GK1011 Kapitel 2."
+title: "Geni@l Klick Kapitel 2"
+description: "Révise les mots pour parler des sports, du matériel et des habitudes."
 section: "vocabulaire"
 level: "10H"
 category: "general"
@@ -10,29 +10,50 @@ order: 2
 objectives: []
 externalLinks: []
 images: []
-migrationNotes: []
+migrationNotes:
+  - "Liste Gimkit de l’enseignant : https://www.gimkit.com/view/61e972216bd8c80023f20fa8."
+  - "Liste Blooket historique : https://www.blooket.com/set/62b16e1939f42a8920c47041 (accès élève non confirmé)."
 ---
 
-[Nouvelle application "faite-maison"](https://sbtchr.github.io/AppVoc/)
+## Parler de sport
 
-## Quizlet intégré
+Prends la partie donnée en classe. Choisis quelques mots d’un même thème : **le sport**, **le matériel** ou **les habitudes**.
 
-<iframe class="content-embed tall" src="https://quizlet.com/417188134/learn/embed?i=g2phv&x=1jj1" title="Quizlet - GK1011 Kapitel 2" loading="lazy" allowfullscreen></iframe>
+<div class="external-button-grid" style="max-width: 24rem; margin-bottom: 1rem">
+  <a href="https://sbtchr.github.io/AppVoc/">Ouvrir AppVoc</a>
+</div>
 
-⚠️En cliquant en bas à droite de la fenêtre ci-dessus sur "Choisissez un mode d'apprentissage", vous pouvez choisir différents types de jeux (dictée, test, cartes, etc.) !
+1. Choisis **10H** dans **Dossier**, puis **10H - Voc 2** dans **Liste**.
+2. **À reconnaître :** pars de l’allemand et retrouve le sens. **À savoir écrire :** pars du français et écris en allemand avant de vérifier.
+3. Reprends les mots qui t’ont posé problème. Pour les activités, retiens le groupe entier : <span lang="de">Tennis spielen</span>, <span lang="de">Ski fahren</span>.
 
-## Gimkit
+### Trois défis, de la compréhension à l’oral
 
-Ce site est vachement plus fun que Quizlet ! Créé ton compte gratuit sur [www.gimkit.com](http://www.gimkit.com), puis clique sur [ce lien](https://www.gimkit.com/view/61e972216bd8c80023f20fa8) pour accéder à la liste de voc.
+<details class="external-quest">
+  <summary><span>1. Comprendre : <span lang="de">Sie spielt Tennis im Verein.</span></span></summary>
+  <div>
+    <p><strong>Elle joue au tennis dans un club.</strong> Ici, <span lang="de">der Verein</span> désigne le club, pas l’équipe.</p>
+  </div>
+</details>
 
-Clique ensuite sur "Play" (à gauche) et choisis un mode de jeu. Lorsque que tu lances le jeu, un code apparaît. Ouvre alors une nouvelle fenêtre internet et va sur [www.gimkit.com/join](http://www.gimkit.com/join). Rentre ton code et commence à jouer.
+<details class="external-quest">
+  <summary>2. Écrire : « Pour jouer au foot, il faut un ballon. »</summary>
+  <div>
+    <p lang="de"><strong>Zum Fussballspielen braucht man einen Ball.</strong></p>
+    <p>Retrouve le groupe <span lang="de">braucht man</span> (« il faut »). Après <span lang="de">brauchen</span>, <span lang="de">ein Ball</span> devient <span lang="de">einen Ball</span>.</p>
+  </div>
+</details>
 
-Tu peux même défier tes copains en direct dans les jeux !
+<details class="external-quest">
+  <summary>3. Parler : quel sport fais-tu, et à quelle fréquence ?</summary>
+  <div>
+    <p>Choisis ton propre sport et une fréquence. Dis une phrase entière, puis compare-la à ce modèle.</p>
+    <p lang="de"><strong>Ich spiele zweimal pro Woche Volleyball.</strong></p>
+    <p><span lang="de">zweimal pro Woche</span> signifie « deux fois par semaine ».</p>
+  </div>
+</details>
 
-## Blooket
+### En complément
 
-Ce site propose aussi des jeux sympas pour réviser le voc. Utilise-le plutôt pour commencer à apprendre un nouveau voc car il n'y a que des questions à choix multiples. Elles sont pratiques pour voir le voc une première fois mais pas suffisantes pour bien apprendre à écrire les mots.
-
-Créé ton compte gratuit sur [www.blooket.com](http://www.blooket.com), puis clique sur [ce lien](https://www.blooket.com/set/62b16e1939f42a8920c47041) pour accéder à la liste de voc.
-
-Clique ensuite sur "Solo" si tu veux jouer seul ou sur "Host" pour jouer à plusieurs.
+- [Quizlet : liste du Kapitel 2](https://quizlet.com/417188134/learn/embed?i=g2phv&x=1jj1). Une connexion peut être demandée selon le mode.
+- [Rejoindre une partie Gimkit](https://www.gimkit.com/join) avec le code donné en classe. Repérer la bonne réponse est un bon début ; retrouve-la ensuite sans choix proposés.
