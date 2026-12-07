@@ -1,6 +1,6 @@
 ---
-title: "Kapitel 6"
-description: "Quizlet, Gimkit et Blooket pour réviser le vocabulaire du Kapitel 6."
+title: "Geni@l Klick Kapitel 6"
+description: "Révise les mots pour parler d’entraide et d’engagement."
 section: "vocabulaire"
 level: "11H"
 category: "general"
@@ -10,31 +10,37 @@ order: 6
 objectives: []
 externalLinks: []
 images: []
-migrationNotes: []
+migrationNotes:
+  - "Liste Gimkit de l’enseignant : https://www.gimkit.com/view/61e97a7bf723fc00236e2701."
+  - "Liste Blooket historique : https://www.blooket.com/set/62b172af83ceb40018c211bd (accès élève non confirmé)."
 ---
 
-## Wortschatz - 11H
+## Révise « Wir tun was! »
 
-[Nouvelle application "faite-maison"](https://sbtchr.github.io/AppVoc/)
+Prends la partie donnée en classe et choisis **7 ou 8 mots ou expressions**. Travaille en priorité celles que tu ne retrouves pas sans modèle.
 
-## Quizlet intégré
+<div class="external-button-grid" style="max-width: 24rem; margin-bottom: 1rem">
+  <a href="https://sbtchr.github.io/AppVoc/">Ouvrir AppVoc</a>
+</div>
 
-<iframe class="content-embed tall" src="https://quizlet.com/607347709/learn/embed?i=g2phv&x=1jj1" title="Quizlet - Kapitel 6" loading="lazy" allowfullscreen></iframe>
+1. Choisis **11H** dans **Dossier**, puis **11H - Voc 6** dans **Liste**.
+2. Pour **reconnaître**, pars de l’allemand et retrouve le sens. Pour **savoir écrire**, pars du français.
+3. Pour retenir une expression, apprends les mots qui vont ensemble, comme <span lang="de">Unterschriften sammeln</span> (récolter des signatures).
 
-⚠️En cliquant en bas à droite des fenêtres ci-dessous sur "Choisissez un mode d'apprentissage", vous pouvez choisir différents types de jeux (dictée, test, cartes, etc.) !
+### Comprendre qui fait quoi
 
-## Gimkit
+Lis la phrase. Qu’est-ce que le groupe a fait, et pour quelle cause ? Réponds avant d’ouvrir le modèle. Pour reprendre cet exercice à l’oral à deux, l’autre personne lit la phrase et tu réponds sans la regarder.
 
-Ce site est vachement plus fun que Quizlet ! Créé ton compte gratuit sur [www.gimkit.com](http://www.gimkit.com), puis clique sur [ce lien](https://www.gimkit.com/view/61e97a7bf723fc00236e2701) pour accéder à la liste de voc.
+<details class="external-quest">
+  <summary><span lang="de">Wir haben Unterschriften für den Tierschutz gesammelt.</span></summary>
+  <div>
+    <p><strong>Qu’a fait le groupe ?</strong> Il a récolté des signatures.</p>
+    <p><strong>Pour quelle cause ?</strong> Pour la protection des animaux.</p>
+    <p><span lang="de">Unterschriften</span> = signatures ; <span lang="de">für den Tierschutz</span> = pour la protection des animaux.</p>
+  </div>
+</details>
 
-Clique ensuite sur "Play" (à gauche) et choisis un mode de jeu. Lorsque que tu lances le jeu, un code apparaît. Ouvre alors une nouvelle fenêtre internet et va sur [www.gimkit.com/join](http://www.gimkit.com/join). Rentre ton code et commence à jouer.
+### En complément
 
-Tu peux même défier tes copains en direct dans les jeux !
-
-## Blooket
-
-Ce site propose aussi des jeux sympas pour réviser le voc. Utilise-le plutôt pour commencer à apprendre un nouveau voc car il n'y a que des questions à choix multiples. Elles sont pratiques pour voir le voc une première fois mais pas suffisantes pour bien apprendre à écrire les mots.
-
-Créé ton compte gratuit sur [www.blooket.com](http://www.blooket.com), puis clique sur [ce lien](https://www.blooket.com/set/62b172af83ceb40018c211bd) pour accéder à la liste de voc.
-
-Clique ensuite sur "Solo" si tu veux jouer seul ou sur "Host" pour jouer à plusieurs.
+- [Quizlet : Wir tun was!](https://quizlet.com/607347709/learn/embed?i=g2phv&x=1jj1). Selon le mode, une connexion peut être demandée.
+- Si une partie est lancée en classe, [rejoins Gimkit](https://www.gimkit.com/join) avec le code reçu. Les choix multiples sont utiles pour reconnaître les mots ; essaie aussi de les retrouver sans choix proposés.
