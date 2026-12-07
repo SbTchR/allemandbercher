@@ -525,15 +525,40 @@ export const theoryPracticePages: Record<string, TheoryPracticePage> = {
     },
   },
   'syntaxe/trotzdem-deshalb': {
-    title: 'Connecteurs avec inversion',
-    intro: 'Après trotzdem, deshalb ou also, le verbe arrive juste après le connecteur.',
+    title: 'Choisis le lien et construis la phrase',
+    intro: 'Trouve le sens, place le verbe, puis écris la suite.',
     level: '10H',
-    order: {
-      title: 'Place le connecteur',
-      intro: 'Construis la deuxième phrase.',
+    choices: {
+      title: '1. Conséquence ou surprise ?',
+      intro: 'Les choix portent sur le sens. « Deshalb » et « also » peuvent tous les deux introduire une conséquence.',
       items: [
-        { prompt: 'Il pleut, pourtant nous jouons dehors.', tokens: ['spielen', 'wir', 'trotzdem', 'draussen'], answer: 'Trotzdem spielen wir draussen', hint: 'Après trotzdem, le verbe vient tout de suite.' },
-        { prompt: 'Je suis fatigué, c’est pourquoi je dors.', tokens: ['deshalb', 'schlafe', 'ich'], answer: 'Deshalb schlafe ich', hint: 'deshalb prend la première position.' },
+        { prompt: 'Il pleut. … je reste à la maison.', sentence: 'Es regnet. … bleibe ich zu Hause.', choices: ['Conséquence', 'Surprise'], answer: 'Conséquence', hint: 'La pluie explique pourquoi je reste.', feedback: 'Deshalb bleibe ich zu Hause. La deuxième idée découle de la première.' },
+        { prompt: 'Le livre est cher. … je l’achète.', sentence: 'Das Buch ist teuer. … kaufe ich es.', choices: ['Conséquence', 'Surprise'], answer: 'Surprise', hint: 'On pourrait s’attendre à ce que je ne l’achète pas.', feedback: 'Trotzdem kaufe ich es. Je l’achète malgré son prix.' },
+        { prompt: 'Le bus est en retard. … nous attendons.', sentence: 'Der Bus hat Verspätung. … warten wir.', choices: ['Conséquence', 'Surprise'], answer: 'Conséquence', hint: 'Le retard est la raison de l’attente.', feedback: 'Also warten wir. Nous attendons à cause du retard.' },
+        { prompt: 'Il fait froid. … nous jouons dehors.', sentence: 'Es ist kalt. … spielen wir draussen.', choices: ['Conséquence', 'Surprise'], answer: 'Surprise', hint: 'Le froid ne nous empêche pas de sortir.', feedback: 'Trotzdem spielen wir draussen. Nous jouons dehors quand même.' },
+        { prompt: 'J’ai faim. … je mange une pomme.', sentence: 'Ich habe Hunger. … esse ich einen Apfel.', choices: ['Conséquence', 'Surprise'], answer: 'Conséquence', hint: 'La faim explique mon choix.', feedback: 'Deshalb esse ich einen Apfel. Je mange une pomme parce que j’ai faim.' },
+      ],
+    },
+    order: {
+      title: '2. Place le verbe en deuxième position',
+      intro: 'Commence par le connecteur donné. Construis la deuxième phrase.',
+      items: [
+        { prompt: 'Il pleut. Pourtant, nous jouons dehors.', tokens: ['spielen', 'wir', 'Trotzdem', 'draussen'], answer: 'Trotzdem spielen wir draussen', hint: 'Après trotzdem, le verbe vient tout de suite.' },
+        { prompt: 'Je suis fatigué. C’est pourquoi je dors.', tokens: ['Deshalb', 'schlafe', 'ich'], answer: 'Deshalb schlafe ich', hint: 'deshalb prend la première position.' },
+        { prompt: 'Nous avons soif. Donc nous buvons de l’eau.', tokens: ['Wasser', 'wir', 'Also', 'trinken'], answer: 'Also trinken wir Wasser', hint: 'trinken juste après also.' },
+        { prompt: 'Lina est malade. Pourtant, elle travaille.', tokens: ['sie', 'arbeitet', 'Trotzdem'], answer: 'Trotzdem arbeitet sie', hint: 'La forme conjuguée est arbeitet.' },
+        { prompt: 'Le train part bientôt. C’est pourquoi nous courons.', tokens: ['rennen', 'Deshalb', 'wir'], answer: 'Deshalb rennen wir', hint: 'rennen reste en deuxième position.' },
+      ],
+    },
+    gaps: {
+      title: '3. Écris la suite',
+      intro: 'Utilise les mots entre parenthèses dans la deuxième phrase. Le connecteur est déjà à sa place.',
+      items: [
+        { prompt: 'Je n’ai plus de pain. Donc j’en achète. (ich / kaufen / Brot)', parts: ['Ich habe kein Brot mehr. Also ', '.'], gaps: [{answer:'kaufe ich Brot'}], hint: 'Écris d’abord la forme conjuguée de kaufen.' },
+        { prompt: 'Nous sommes fatigués. Pourtant nous apprenons l’allemand. (wir / lernen / Deutsch)', parts: ['Wir sind müde. Trotzdem ', '.'], gaps: [{answer:'lernen wir Deutsch'}], hint: 'Le sujet vient après le verbe.' },
+        { prompt: 'J’ai une question. C’est pourquoi je demande à Lina. (ich / fragen / Lina)', parts: ['Ich habe eine Frage. Deshalb ', '.'], gaps: [{answer:'frage ich Lina'}], hint: 'Avec ich : frage.' },
+        { prompt: 'Max a du temps. Donc il vient aussi. (er / kommen / auch)', parts: ['Max hat Zeit. Also ', '.'], gaps: [{answer:'kommt er auch'}], hint: 'Conjugue kommen avec er.' },
+        { prompt: 'Les chaussures sont chères. Pourtant je les achète. (ich / kaufen / sie)', parts: ['Die Schuhe sind teuer. Trotzdem ', '.'], gaps: [{answer:'kaufe ich sie'}], hint: 'sie remplace les chaussures et se place à la fin de ce court exemple.' },
       ],
     },
   },

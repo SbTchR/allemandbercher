@@ -25,6 +25,7 @@ import SyntaxVerbPositionLesson from './SyntaxVerbPositionLesson.astro';
 import TheoryBox from './TheoryBox.astro';
 import TheoryObservation from './TheoryObservation.astro';
 import DassLesson from './DassLesson.astro';
+import InversionLesson from './InversionLesson.astro';
 import WennLesson from './WennLesson.astro';
 import WeilLesson from './WeilLesson.astro';
 import LessonSupport from './LessonSupport.astro';
@@ -57,6 +58,7 @@ const primaryAction = entry.data.primaryAction;
 const slug = entry.id.split('/').pop()?.replace(/\.md$/, '');
 const hasWeilLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'weil';
 const hasWennLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'wenn';
+const hasInversionLesson = isLearningPage && entry.data.category === 'syntaxe' && slug === 'trotzdem-deshalb';
 const hasConnectorsLesson = isLearningPage && entry.data.category === 'syntaxe' && slug === 'und-oder-aber-denn-also';
 const hasDassLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'dass';
 const progressiveSyntax = isLearningPage && entry.data.category === 'syntaxe' && (slug === 'weil' || slug === 'dass' || hasWennLesson);
@@ -232,6 +234,14 @@ const hasChapterDashboard =
                   <>
                     <WeilLesson />
                     <Content />
+                  </>
+                ) : hasInversionLesson ? (
+                  <>
+                    <InversionLesson />
+                    <details class="lesson-card">
+                      <summary>Fiche mémo : les trois connecteurs</summary>
+                      <Content />
+                    </details>
                   </>
                 ) : hasConnectorsLesson ? (
                   <>

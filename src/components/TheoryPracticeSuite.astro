@@ -11,11 +11,15 @@ const practiceKey = `${category}/${slug}`;
 const practice = theoryPracticePages[practiceKey];
 const sectionId = `theory-practice-${practiceKey.replace(/[^a-z0-9]+/gi, '-')}`;
 const sortActivity = practice?.sort;
+const guidedPractice = practiceKey === 'syntaxe/trotzdem-deshalb';
+const activitySequence = guidedPractice
+  ? ['choices', 'order', 'gaps', 'sort']
+  : ['choices', 'gaps', 'sort', 'order'];
 ---
 
 {
   practice && (
-    <section class="content-band theory-practice-suite" id={sectionId} data-theory-practice>
+    <section class="content-band theory-practice-suite" id={sectionId} data-theory-practice data-guided={guidedPractice ? "true" : undefined}>
       <div class="theory-practice-hero">
         <div>
           <p class="home-section-label">Exercices intégrés</p>
@@ -51,7 +55,9 @@ const sortActivity = practice?.sort;
         </article>
       )}
 
-      {practice.choices && (
+      {activitySequence.map(kind => (
+        <>
+      {kind === 'choices' && practice.choices && (
         <article class="theory-activity theory-choice-activity" data-theory-choice>
           <div class="theory-activity-head">
             <div>
@@ -85,7 +91,7 @@ const sortActivity = practice?.sort;
         </article>
       )}
 
-      {practice.gaps && (
+      {kind === 'gaps' && practice.gaps && (
         <article class="theory-activity theory-gap-activity" data-theory-gaps>
           <div class="theory-activity-head">
             <div>
@@ -131,7 +137,7 @@ const sortActivity = practice?.sort;
         </article>
       )}
 
-      {sortActivity && (
+      {kind === 'sort' && sortActivity && (
         <article class="theory-activity theory-sort-activity" data-theory-sort>
           <div class="theory-activity-head">
             <div>
@@ -160,7 +166,7 @@ const sortActivity = practice?.sort;
         </article>
       )}
 
-      {practice.order && (
+      {kind === 'order' && practice.order && (
         <article class="theory-activity theory-order-activity" data-theory-order>
           <div class="theory-activity-head">
             <div>
@@ -195,6 +201,8 @@ const sortActivity = practice?.sort;
         </article>
       )}
 
+        </>
+      ))}
       <div class="theory-action-row theory-suite-actions">
         <button class="text-link" type="button" data-reset-theory-practice>Recommencer les exercices de cette page</button>
       </div>

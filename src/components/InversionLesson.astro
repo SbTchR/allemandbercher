@@ -1,0 +1,130 @@
+---
+import SentenceRole from './SentenceRole.astro';
+---
+<section class="inversion-guide" data-inversion-guide aria-labelledby="inversion-guide-title">
+  <h2 id="inversion-guide-title">Relie deux idées : conséquence ou surprise ?</h2>
+  <p data-inversion-progress hidden></p>
+  <article data-inversion-step>
+    <h3 tabindex="-1">Une même situation, deux suites</h3>
+    <p class="model">Il pleut. Je reste à la maison.</p>
+    <p>Je reste à la maison <strong>à cause de</strong> la pluie. Maintenant, imagine que je sorte <strong>quand même</strong> : le lien entre les deux idées change.</p>
+  </article>
+  <article data-inversion-step>
+    <h3 tabindex="-1">Une conséquence : « deshalb »</h3>
+    <p class="model" lang="de">Es regnet. <mark>Deshalb</mark>
+      <SentenceRole role="verb" label="bleibe" initial>bleibe</SentenceRole>
+      <SentenceRole role="subject" label="ich">ich</SentenceRole> zu Hause.</p>
+    <p>Il pleut. <strong>C’est pourquoi</strong> je reste à la maison. <strong lang="de">Also</strong> (« donc ») peut jouer le même rôle : <span lang="de">Also bleibe ich zu Hause.</span></p>
+  </article>
+  <article data-inversion-step>
+    <h3 tabindex="-1">Une suite inattendue : « trotzdem »</h3>
+    <p class="model" lang="de">Es regnet. <mark>Trotzdem</mark>
+      <SentenceRole role="verb" label="gehe" initial>gehe</SentenceRole>
+      <SentenceRole role="subject" label="ich">ich</SentenceRole> spazieren.</p>
+    <p>Il pleut. <strong>Pourtant</strong>, je vais me promener. Le sens change, mais le verbe est toujours en deuxième position.</p>
+  </article>
+  <article data-inversion-step>
+    <h3 tabindex="-1">Observe ce qui change à la première place</h3>
+    <div class="paired">
+      <p class="model" lang="de"><SentenceRole role="subject" label="ich">Ich</SentenceRole>
+        <SentenceRole role="verb" label="gehe" initial>gehe</SentenceRole> spazieren.</p>
+      <p class="model" lang="de"><mark>Trotzdem</mark>
+        <SentenceRole role="verb" label="gehe" initial>gehe</SentenceRole>
+        <SentenceRole role="subject" label="ich">ich</SentenceRole> spazieren.</p>
+    </div>
+    <p>Si le connecteur prend la place 1, le verbe reste en 2 et le sujet passe après. Clique sur le sujet ou le verbe pour montrer ou masquer son rôle.</p>
+  </article>
+  <article data-inversion-step>
+    <h3 tabindex="-1">Et quand « trotzdem » est au milieu ?</h3>
+    <p class="model" lang="de">Es regnet, aber <SentenceRole role="subject" label="ich">ich</SentenceRole>
+      <SentenceRole role="verb" label="gehe" initial>gehe</SentenceRole> <mark>trotzdem</mark> spazieren.</p>
+    <p>Ici <strong lang="de">trotzdem</strong> signifie « quand même ». Il n’est pas en tête : le sujet peut rester devant le verbe. Tu peux aussi relier les deux idées par une virgule : <span lang="de">Es regnet, trotzdem gehe ich spazieren.</span></p>
+    <a href="#practice">Passer aux 15 exercices</a>
+  </article>
+  <div class="controls" data-inversion-controls hidden>
+    <button type="button" data-inversion-back>Précédent</button>
+    <button type="button" data-inversion-next>Voir la conséquence</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-inversion-guide]').forEach(root => {
+    const frames = Array.from(root.querySelectorAll<HTMLElement>('[data-inversion-step]'));
+    const controls = root.querySelector<HTMLElement>('[data-inversion-controls]');
+    const progress = root.querySelector<HTMLElement>('[data-inversion-progress]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-inversion-back]');
+    const next = root.querySelector<HTMLButtonElement>('[data-inversion-next]');
+    if (!controls || !progress || !prev || !next) return;
+    const captions = ['Voir la conséquence', 'Voir la surprise', 'Comparer les deux ordres', 'Voir trotzdem au milieu', 'Recommencer'];
+    let index = 0;
+    function show(focus: boolean) {
+      frames.forEach((frame, i) => { frame.hidden = i !== index; });
+      progress!.textContent = `Étape ${index + 1} sur ${frames.length}`;
+      prev!.disabled = index === 0;
+      next!.textContent = captions[index];
+      if (focus) frames[index].querySelector('h3')?.focus({ preventScroll: true });
+    }
+    prev.addEventListener('click', () => { if (index > 0) { index--; show(true); } });
+    next.addEventListener('click', () => { index = (index + 1) % frames.length; show(true); });
+    controls.hidden = progress.hidden = false;
+    show(false);
+  });
+  document.querySelectorAll<HTMLElement>('[data-theory-practice][data-guided] .theory-activity').forEach(activity => {
+    const items = Array.from(activity.querySelectorAll<HTMLElement>('.theory-practice-item'));
+    if (items.length < 2) return;
+    const nav = document.createElement('div');
+    nav.className = 'theory-action-row';
+    nav.style.marginTop = '0.75rem';
+    const label = document.createElement('span');
+    label.setAttribute('aria-live', 'polite');
+    const prev = document.createElement('button');
+    const next = document.createElement('button');
+    for (const [button, caption] of [[prev, 'Phrase précédente'], [next, 'Phrase suivante']] as const) {
+      button.type = 'button';
+      button.textContent = caption;
+      button.className = 'text-link';
+    }
+    nav.append(prev, label, next);
+    activity.append(nav);
+    let index = 0;
+    function show(focus = false) {
+      items.forEach((item, i) => {
+        item.hidden = i !== index;
+        // Preserve the grid's layout without letting its display rule override hidden.
+        item.style.display = i === index ? '' : 'none';
+      });
+      label.textContent = `Phrase ${index + 1} sur ${items.length}`;
+      prev.disabled = index === 0;
+      next.disabled = index === items.length - 1;
+      if (focus) {
+        const prompt = items[index].querySelector<HTMLElement>('.theory-item-prompt');
+        if (prompt) {
+          prompt.tabIndex = -1;
+          prompt.focus();
+        }
+      }
+    }
+    prev.addEventListener('click', () => { if (index > 0) { index--; show(true); } });
+    next.addEventListener('click', () => { if (index < items.length - 1) { index++; show(true); } });
+    activity.closest('[data-theory-practice]')?.querySelector('[data-reset-theory-practice]')
+      ?.addEventListener('click', () => { index = 0; show(); });
+    show();
+  });
+</script>
+
+<style>
+  .inversion-guide { border: 1px solid #c8d5e5; border-radius: 1rem; padding: clamp(.75rem, 3vw, 1.6rem); margin-block: 1rem; background: #fff; }
+  .inversion-guide h2, .inversion-guide h3, .inversion-guide p { margin-block: .25rem .65rem; }
+  [data-inversion-progress] { font-size: .83rem; font-weight: 800; color: #344e70; }
+  article { background: #f1f6fb; border-radius: .75rem; padding: clamp(.65rem, 2vw, 1.25rem); margin-block: .55rem; }
+  .model { font-size: clamp(1.16rem, 2.5vw, 1.75rem); line-height: 1.6; font-weight: 780; }
+  mark { background: #ffe398; color: #3b2f17; border-radius: .3rem; padding: .08em .18em; }
+  dl, .paired { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .5rem; }
+  dl div, .paired p { background: white; border-radius: .5rem; padding: .5rem; margin: 0; }
+  dt { font-weight: 800; }
+  dd { margin-inline-start: 0; }
+  .controls:not([hidden]) { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .controls button { border-radius: .5rem; background: #1e4169; color: #fff; font: inherit; font-weight: 750; padding: .55rem .75rem; border: 1px solid #1e4169; min-block-size: 2.75rem; cursor: pointer; }
+  button[data-inversion-back] { background: #fff; color: #1e4169; }
+  button:disabled { opacity: .55; cursor: default; }
+</style>
