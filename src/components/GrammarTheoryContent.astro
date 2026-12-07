@@ -245,8 +245,8 @@ const isGenitive = slug === 'le-genitif';
           <h2 id="fixed-prepositions-title">Les prépositions à cas fixe</h2>
           <p>Pour cette leçon, retiens d’abord ces listes prioritaires : la préposition impose le cas.</p>
           <div class="grammar-table-stack">
-            <GrammarMatrix table={prepositionTables.accusative} />
-            <GrammarMatrix table={prepositionTables.dative} />
+            <GrammarMatrix table={prepositionTables.accusative} testColumns={[1]} testHint="Retrouve le sens en français, puis affiche la réponse pour vérifier." />
+            <GrammarMatrix table={prepositionTables.dative} testColumns={[1]} testHint="Retrouve le sens en français, puis affiche la réponse pour vérifier." />
           </div>
         </section>
 
@@ -270,7 +270,7 @@ const isGenitive = slug === 'le-genitif';
             </article>
           </div>
 
-          <GrammarMatrix table={prepositionTables.mixed} />
+          <GrammarMatrix table={prepositionTables.mixed} testColumns={[1, 2]} testHint="Retrouve la forme après la préposition, puis affiche-la pour vérifier." />
 
           <div class="grammar-callout">
             <strong>Le mouvement ne suffit pas.</strong>

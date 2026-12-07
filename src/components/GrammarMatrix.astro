@@ -4,9 +4,11 @@ import type { GrammarTable, GrammarTableCell, GrammarTone } from '../data/gramma
 type Props = {
   table: GrammarTable;
   compact?: boolean;
+  testColumns?: number[];
+  testHint?: string;
 };
 
-const { table, compact = false } = Astro.props;
+const { table, compact = false, testColumns, testHint } = Astro.props;
 const captionId = `grammar-matrix-${table.title
   .normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '')
@@ -27,11 +29,17 @@ const getCellTone = (
   table.tone;
 ---
 
-<figure class:list={['grammar-matrix-card', { 'grammar-matrix-card-compact': compact }]}>
+<figure data-matrix-test={testColumns ? "" : undefined} class:list={['grammar-matrix-card', { 'grammar-matrix-card-compact': compact }]}>
   <figcaption id={captionId}>
     <strong>{table.title}</strong>
     {table.note && <span>{table.note}</span>}
   </figcaption>
+  {testColumns && (
+    <div data-matrix-controls hidden>
+      <button type="button" data-matrix-toggle aria-pressed="false">Je me teste</button>
+      <span data-matrix-hint hidden>{testHint}</span>
+    </div>
+  )}
   <div class="grammar-matrix-scroll" role="region" tabindex="0" aria-labelledby={captionId}>
     <table class="grammar-matrix" data-source-image-replacement={table.title} aria-labelledby={captionId}>
       <colgroup>
@@ -74,7 +82,14 @@ const getCellTone = (
                     </th>
                   ) : (
                     <td class={cellClass} data-label={table.columns[columnIndex]} data-case={tone}>
-                      {content}
+                      {testColumns?.includes(columnIndex) ? (
+                        <>
+                          <span data-matrix-answer>{content}</span>
+                          <button type="button" data-matrix-reveal hidden
+                            aria-label={`Afficher : ${getCellText(row[0])}, ${table.columns[columnIndex]}`}
+                          >Afficher</button>
+                        </>
+                      ) : content}
                     </td>
                   );
                 })}
@@ -86,3 +101,95 @@ const getCellTone = (
     </table>
   </div>
 </figure>
+
+<script>
+  function initMatrixTests() {
+    document.querySelectorAll<HTMLElement>('[data-matrix-test]').forEach((matrix) => {
+      const toggle = matrix.querySelector<HTMLButtonElement>('[data-matrix-toggle]');
+      const controls = matrix.querySelector<HTMLElement>('[data-matrix-controls]');
+      const hint = matrix.querySelector<HTMLElement>('[data-matrix-hint]');
+      if (!toggle || !controls || !hint || !controls.hidden) return;
+      const reveals = matrix.querySelectorAll<HTMLButtonElement>('[data-matrix-reveal]');
+      controls.hidden = false;
+
+      const setRevealed = (button: HTMLButtonElement, revealed: boolean, inTest: boolean) => {
+        const answer = button.previousElementSibling as HTMLElement | null;
+        if (!answer) return;
+        answer.hidden = inTest && !revealed;
+        button.hidden = !inTest;
+        button.textContent = revealed ? 'Masquer' : 'Afficher';
+        button.setAttribute('aria-label', (revealed ? 'Masquer : ' : 'Afficher : ') + (button.dataset.prompt ?? ''));
+      };
+
+      reveals.forEach((button) => {
+        button.dataset.prompt = button.getAttribute('aria-label')?.replace(/^Afficher : /, '') ?? '';
+        button.addEventListener('click', () => {
+          setRevealed(button, (button.previousElementSibling as HTMLElement)?.hidden, true);
+        });
+      });
+      toggle.addEventListener('click', () => {
+        const inTest = toggle.getAttribute('aria-pressed') !== 'true';
+        toggle.setAttribute('aria-pressed', String(inTest));
+        hint.hidden = !inTest;
+        reveals.forEach((button) => setRevealed(button, false, inTest));
+      });
+    });
+  }
+  initMatrixTests();
+  document.addEventListener('astro:page-load', initMatrixTests);
+</script>
+
+<style>
+  [data-matrix-test] .grammar-matrix {
+    width: 100%;
+    min-width: 0;
+  }
+  [data-matrix-test] col:first-child {
+    width: 27%;
+  }
+  @media (max-width: 560px) {
+    [data-matrix-test] .grammar-matrix :is(th, td) {
+      padding: .45rem .35rem;
+      font-size: .78rem;
+    }
+    [data-matrix-test] .grammar-matrix th {
+      position: static;
+      box-shadow: none;
+    }
+    [data-matrix-test] [data-matrix-reveal] {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      padding-inline: .3rem;
+    }
+  }
+  [data-matrix-controls]:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: .5rem 1rem;
+  }
+  [data-matrix-toggle], [data-matrix-reveal] {
+    font: inherit;
+    line-height: 1.2;
+    min-block-size: 2.75rem;
+    padding: .4rem .65rem;
+    border: 1px solid currentColor;
+    border-radius: .5rem;
+    cursor: pointer;
+    color: #1e3a5f;
+    background: #fff;
+  }
+  [data-matrix-toggle][aria-pressed="true"] {
+    background: #1e3a5f;
+    color: #fff;
+  }
+  [data-matrix-answer]:not([hidden]) + [data-matrix-reveal]:not([hidden]) {
+    display: block;
+    margin-block-start: .25rem;
+  }
+  button:focus-visible {
+    outline: 2px solid #1e3a5f;
+    outline-offset: 2px;
+  }
+</style>
