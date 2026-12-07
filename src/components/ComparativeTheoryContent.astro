@@ -1,4 +1,5 @@
 ---
+import ComparativeDiscovery from "./ComparativeDiscovery.astro";
 const frequentForms = [
   ['klein', 'kleiner'],
   ['alt', 'älter'],
@@ -9,6 +10,11 @@ const frequentForms = [
 ];
 ---
 
+<ComparativeDiscovery />
+
+<details class="lesson-card">
+  <summary>Fiche mémo : règles et autres exemples</summary>
+  <div class="lesson-card-content">
 <section class="chapter-dashboard" aria-label="Les deux constructions du comparatif">
   <article>
     <strong>Une différence</strong>
@@ -76,9 +82,8 @@ const frequentForms = [
   </article>
 </div>
 
-<details class="lesson-card">
-  <summary>Formes fréquentes et compléments utiles</summary>
-  <div class="lesson-card-content">
+<div class="grammar-callout">
+  <strong>Formes fréquentes et compléments utiles</strong>
     <p>
       Certains adjectifs courts changent de voyelle ; quelques mots ont une forme irrégulière.
       Apprends surtout ceux que tu rencontres souvent.
@@ -98,6 +103,7 @@ const frequentForms = [
       <strong> weniger schwierig als</strong> signifie « moins difficile que » et
       <strong> lieber als</strong> sert à exprimer une préférence.
     </p>
+</div>
   </div>
 </details>
 

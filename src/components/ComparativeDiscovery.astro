@@ -1,0 +1,102 @@
+---
+import SentenceRole from './SentenceRole.astro';
+const titles = ['Partir du français', 'Voir la phrase allemande', 'Former « plus grand »', 'Relier avec als', 'Dire « aussi grand »', 'Retenir les deux modèles'];
+---
+<section class="discovery" data-compare-discovery aria-labelledby="comparative-discovery-title">
+  <h2 id="comparative-discovery-title">Découvre le comparatif</h2>
+  <p class="progress" data-discovery-progress hidden></p>
+  <div class="frames">
+    <article data-discovery-frame>
+      <h3 tabindex="-1">{titles[0]}</h3>
+      <p class="example">Pierre est <mark>plus grand que</mark> Paul.</p>
+      <p>On compare deux personnes sur un point : leur taille.</p>
+    </article>
+    <article data-discovery-frame>
+      <h3 tabindex="-1">{titles[1]}</h3>
+      <p class="example annotated" lang="de">
+        <SentenceRole role="subject" label="Pierre">Pierre</SentenceRole>
+        <SentenceRole role="verb" label="ist">ist</SentenceRole>
+        <SentenceRole role="predicate" label="grösser als Paul" initial>grösser als Paul</SentenceRole>.
+      </p>
+      <p>« Plus grand que Paul » devient <strong lang="de">grösser als Paul</strong>. Tu peux toucher un groupe pour voir ou masquer son rôle.</p>
+    </article>
+    <article data-discovery-frame>
+      <h3 tabindex="-1">{titles[2]}</h3>
+      <p class="example" lang="de">gross → gr<span class="mark-stem-change">ö</span>ss<span class="mark-ending">er</span></p>
+      <p><strong>-er</strong> marque le comparatif. Certains adjectifs changent aussi de voyelle : ici, <strong>o → ö</strong>.</p>
+      <p class="aside">En Suisse, on écrit <span lang="de">grösser</span> ; tu peux aussi rencontrer <span lang="de">größer</span>.</p>
+    </article>
+    <article data-discovery-frame>
+      <h3 tabindex="-1">{titles[3]}</h3>
+      <p class="example" lang="de">Pierre ist grösser <span class="mark-difference">als</span> Paul.</p>
+      <p>Après <span lang="de">grösser</span>, on met <strong lang="de">als</strong> pour introduire la personne à laquelle on compare Pierre.</p>
+    </article>
+    <article data-discovery-frame>
+      <h3 tabindex="-1">{titles[4]}</h3>
+      <p class="example" lang="de">Pierre ist <span class="mark-equality">genauso</span> gross <span class="mark-equality">wie</span> Paul.</p>
+      <p>Pour « aussi grand que », garde <strong lang="de">gross</strong> sans <strong>-er</strong> et encadre-le avec <strong lang="de">genauso… wie</strong> ou <strong lang="de">so… wie</strong>.</p>
+    </article>
+    <article data-discovery-frame>
+      <h3 tabindex="-1">{titles[5]}</h3>
+      <dl class="recap">
+        <div><dt>Plus… que</dt><dd>Adjectif + <strong>-er</strong> + <strong lang="de">als</strong></dd></div>
+        <div><dt>Aussi… que</dt><dd><strong lang="de">so</strong> + adjectif inchangé + <strong lang="de">wie</strong></dd></div>
+      </dl>
+      <a class="go-practice" href="#compare-practice-title">Passer aux 15 exercices</a>
+    </article>
+  </div>
+  <div class="controls" data-discovery-controls hidden>
+    <button type="button" data-discovery-prev>Précédent</button>
+    <button type="button" data-discovery-next>Voir la phrase allemande</button>
+  </div>
+</section>
+
+<script>
+  function initComparativeDiscovery() {
+    document.querySelectorAll<HTMLElement>('[data-compare-discovery]').forEach((root) => {
+      const controls = root.querySelector<HTMLElement>('[data-discovery-controls]');
+      const progress = root.querySelector<HTMLElement>('[data-discovery-progress]');
+      const prev = root.querySelector<HTMLButtonElement>('[data-discovery-prev]');
+      const next = root.querySelector<HTMLButtonElement>('[data-discovery-next]');
+      const frames = Array.from(root.querySelectorAll<HTMLElement>('[data-discovery-frame]'));
+      if (!controls?.hidden || !progress || !prev || !next || !frames.length) return;
+      const captions = ['Voir la phrase allemande', 'Observer -er', 'Observer als', 'Comparer avec « aussi… que »', 'Voir le résumé', 'Recommencer'];
+      let index = 0;
+      function show(focus: boolean) {
+        frames.forEach((frame, i) => { frame.hidden = i !== index; });
+        progress!.textContent = `Étape ${index + 1} sur ${frames.length}`;
+        next!.textContent = captions[index];
+        prev!.disabled = index === 0;
+        if (focus) frames[index].querySelector('h3')?.focus({ preventScroll: true });
+      }
+      prev.addEventListener('click', () => { if (index > 0) { index--; show(true); } });
+      next.addEventListener('click', () => { index = (index + 1) % frames.length; show(true); });
+      progress.hidden = controls.hidden = false;
+      show(false);
+    });
+  }
+  initComparativeDiscovery();
+  document.addEventListener('astro:page-load', initComparativeDiscovery);
+</script>
+
+<style>
+  .discovery { border: 1px solid #c8d5e5; border-radius: 1rem; padding: clamp(.75rem, 3vw, 1.6rem); margin-block: 1rem; background: #fff; }
+  .discovery h2, .discovery h3 { margin-block: 0 .4rem; overflow-wrap: anywhere; }
+  .progress { font-size: .83rem; font-weight: 800; color: #344e70; margin-block: .2rem .7rem; }
+  .frames article { border-radius: .75rem; padding: clamp(.65rem, 2vw, 1.25rem); background: #f1f6fb; }
+  .frames article + article { margin-block-start: .75rem; }
+  .frames p { margin-block: .5rem 0; }
+  .frames .example { font-size: clamp(1.22rem, 3vw, 2rem); line-height: 1.45; font-weight: 780; overflow-wrap: anywhere; }
+  mark { background: #ffe398; color: #3b2f17; border-radius: .3rem; padding: .08em .19em; }
+  .aside { font-size: .84rem; }
+  .controls:not([hidden]) { display: flex; gap: .5rem; flex-wrap: wrap; margin-block-start: .8rem; }
+  button, .go-practice { border-radius: .5rem; background: #1e4169; color: #fff; font: inherit; font-weight: 750; padding: .6rem .85rem; border: 1px solid #1e4169; min-block-size: 2.75rem; cursor: pointer; }
+  .go-practice { display: inline-block; text-decoration: none; }
+  button[data-discovery-prev] { background: #fff; color: #1e4169; }
+  button:disabled { opacity: .55; cursor: default; }
+  :is(button, a, h3):focus-visible { outline: 2px solid #1e4169; outline-offset: 3px; }
+  dl.recap { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 13rem),1fr)); gap: .5rem; }
+  .recap div { background: #fff; border-radius: .5rem; padding: .5rem; }
+  .recap dt { font-weight: 800; }
+  .recap dd { margin-inline-start: 0; }
+</style>
