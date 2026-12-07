@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import ConnectorsLesson from './ConnectorsLesson.astro';
 import ComparativeExercise from './ComparativeExercise.astro';
 import ComparativeRuleLab from './ComparativeRuleLab.astro';
 import ComparativeTheoryContent from './ComparativeTheoryContent.astro';
@@ -56,6 +57,7 @@ const primaryAction = entry.data.primaryAction;
 const slug = entry.id.split('/').pop()?.replace(/\.md$/, '');
 const hasWeilLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'weil';
 const hasWennLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'wenn';
+const hasConnectorsLesson = isLearningPage && entry.data.category === 'syntaxe' && slug === 'und-oder-aber-denn-also';
 const hasDassLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'dass';
 const progressiveSyntax = isLearningPage && entry.data.category === 'syntaxe' && (slug === 'weil' || slug === 'dass' || hasWennLesson);
 const hasComparativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-comparatif';
@@ -230,6 +232,14 @@ const hasChapterDashboard =
                   <>
                     <WeilLesson />
                     <Content />
+                  </>
+                ) : hasConnectorsLesson ? (
+                  <>
+                    <ConnectorsLesson />
+                    <details class="lesson-card">
+                      <summary>Fiche mémo : les quatre mots et les virgules</summary>
+                      <Content />
+                    </details>
                   </>
                 ) : hasWennLesson ? (
                   <>

@@ -29,8 +29,10 @@ Ces mots se placent **entre** les propositions. Ils ne comptent pas comme une pl
 
 ### Éviter une répétition
 
-Eva spielt gern Fussball, aber **(sie)** spielt nicht gern Tennis.
+Eva spielt gern Fussball, aber sie spielt nicht gern Tennis.
 
-Le même sujet peut être sous-entendu dans la deuxième proposition.
+Eva spielt gern Fussball, aber nicht gern Tennis.
 
-**Attention à also (= donc) :** il entraîne une inversion. [Voir trotzdem, deshalb et also](../trotzdem-deshalb/).
+Ici, on peut éviter de répéter le sujet et le verbe : on relie alors deux parties qui dépendent de la même phrase.
+
+**Attention à also (= donc) :** s’il ouvre la proposition, il occupe la première place ; le verbe conjugué vient alors en deuxième position. [Voir trotzdem, deshalb et also](../trotzdem-deshalb/).

@@ -1,0 +1,90 @@
+---
+import SentenceRole from './SentenceRole.astro';
+---
+<section class="connectors-guide" data-connectors-guide aria-labelledby="connectors-guide-title">
+  <h2 id="connectors-guide-title">Relie deux idées sans déplacer le verbe</h2>
+  <p data-connectors-progress hidden></p>
+  <article data-connectors-step>
+    <h3 tabindex="-1">Deux phrases, une raison</h3>
+    <p class="model">Je reste à la maison. Je suis malade.</p>
+    <p>La deuxième phrase explique la première. En français, on peut les relier avec <strong>car</strong>.</p>
+  </article>
+  <article data-connectors-step>
+    <h3 tabindex="-1">Relie-les avec « denn »</h3>
+    <p class="model" lang="de">Ich bleibe zu Hause, <mark>denn</mark>
+      <SentenceRole role="subject" label="ich">ich</SentenceRole>
+      <SentenceRole role="verb" label="bin" initial>bin</SentenceRole> krank.</p>
+    <p>Après <strong lang="de">denn</strong>, <strong lang="de">ich bin</strong> garde son ordre. Clique sur <strong lang="de">ich</strong> ou <strong lang="de">bin</strong> pour montrer ou masquer son rôle.</p>
+  </article>
+  <article data-connectors-step>
+    <h3 tabindex="-1">Compare avec « weil »</h3>
+    <div class="paired">
+      <p class="model" lang="de">…, <mark>denn</mark> <SentenceRole role="subject" label="ich">ich</SentenceRole>
+        <SentenceRole role="verb" label="bin" initial>bin</SentenceRole> krank.</p>
+      <p class="model" lang="de">…, <mark>weil</mark> <SentenceRole role="subject" label="ich">ich</SentenceRole>
+        krank <SentenceRole role="verb" label="bin" initial>bin</SentenceRole>.</p>
+    </div>
+    <p>Les deux donnent la raison. Avec <strong lang="de">denn</strong>, le verbe garde sa place ; avec <strong lang="de">weil</strong>, il va à la fin de cette partie.</p>
+  </article>
+  <article data-connectors-step>
+    <h3 tabindex="-1">Trois autres mots gardent aussi l’ordre</h3>
+    <dl>
+      <div><dt><span lang="de">und</span> = et</dt><dd>Ajoute une idée.</dd></div>
+      <div><dt><span lang="de">oder</span> = ou</dt><dd>Donne un choix.</dd></div>
+      <div><dt><span lang="de">aber</span> = mais</dt><dd>Marque un contraste.</dd></div>
+    </dl>
+    <p>Imagine un point : la phrase qui suit garde l’ordre qu’elle aurait toute seule.</p>
+  </article>
+  <article data-connectors-step>
+    <h3 tabindex="-1">Vérifie avec une question</h3>
+    <p class="model" lang="de">Trinkst du Tee <mark>oder</mark> <SentenceRole role="verb" label="trinkst" initial>trinkst</SentenceRole>
+      <SentenceRole role="subject" label="du">du</SentenceRole> Wasser?</p>
+    <p>Une question oui/non commence par le verbe. Après <strong lang="de">oder</strong>, la deuxième question garde cet ordre.</p>
+    <a href="#practice">Passer aux 15 exercices</a>
+  </article>
+  <div class="controls" data-connectors-controls hidden>
+    <button type="button" data-connectors-back>Précédent</button>
+    <button type="button" data-connectors-next>Relier en allemand</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-connectors-guide]').forEach(root => {
+    const frames = Array.from(root.querySelectorAll<HTMLElement>('[data-connectors-step]'));
+    const controls = root.querySelector<HTMLElement>('[data-connectors-controls]');
+    const progress = root.querySelector<HTMLElement>('[data-connectors-progress]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-connectors-back]');
+    const next = root.querySelector<HTMLButtonElement>('[data-connectors-next]');
+    if (!controls || !progress || !prev || !next) return;
+    const captions = ['Relier en allemand', 'Comparer avec weil', 'Découvrir les trois autres mots', 'Voir une question', 'Recommencer'];
+    let index = 0;
+    function show(focus: boolean) {
+      frames.forEach((frame, i) => { frame.hidden = i !== index; });
+      progress!.textContent = `Étape ${index + 1} sur ${frames.length}`;
+      prev!.disabled = index === 0;
+      next!.textContent = captions[index];
+      if (focus) frames[index].querySelector('h3')?.focus({ preventScroll: true });
+    }
+    prev.addEventListener('click', () => { if (index > 0) { index--; show(true); } });
+    next.addEventListener('click', () => { index = (index + 1) % frames.length; show(true); });
+    controls.hidden = progress.hidden = false;
+    show(false);
+  });
+</script>
+
+<style>
+  .connectors-guide { border: 1px solid #c8d5e5; border-radius: 1rem; padding: clamp(.75rem, 3vw, 1.6rem); margin-block: 1rem; background: #fff; }
+  .connectors-guide h2, .connectors-guide h3, .connectors-guide p { margin-block: .25rem .65rem; }
+  [data-connectors-progress] { font-size: .83rem; font-weight: 800; color: #344e70; }
+  article { background: #f1f6fb; border-radius: .75rem; padding: clamp(.65rem, 2vw, 1.25rem); margin-block: .55rem; }
+  .model { font-size: clamp(1.16rem, 2.5vw, 1.75rem); line-height: 1.6; font-weight: 780; }
+  mark { background: #ffe398; color: #3b2f17; border-radius: .3rem; padding: .08em .18em; }
+  dl, .paired { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .5rem; }
+  dl div, .paired p { background: white; border-radius: .5rem; padding: .5rem; margin: 0; }
+  dt { font-weight: 800; }
+  dd { margin-inline-start: 0; }
+  .controls:not([hidden]) { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .controls button { border-radius: .5rem; background: #1e4169; color: #fff; font: inherit; font-weight: 750; padding: .55rem .75rem; border: 1px solid #1e4169; min-block-size: 2.75rem; cursor: pointer; }
+  button[data-connectors-back] { background: #fff; color: #1e4169; }
+  button:disabled { opacity: .55; cursor: default; }
+</style>

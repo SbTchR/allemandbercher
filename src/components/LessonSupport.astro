@@ -24,6 +24,13 @@ const { methodLabel = 'Comprendre', practiceHref = '#practice' } = Astro.props;
   document.querySelectorAll<HTMLElement>('.learning-page [data-theory-practice]').forEach(root => {
     const activities = [...root.querySelectorAll<HTMLElement>(':scope > .theory-activity')];
     if (activities.length < 2) return;
+    if (root.id === 'theory-practice-syntaxe-und-oder-aber-denn-also') {
+      const order = ['theory-choice', 'theory-order', 'theory-gaps'];
+      const rank = (node: HTMLElement) => order.findIndex(kind => node.hasAttribute(`data-${kind}`));
+      activities.sort((a, b) => rank(a) - rank(b));
+      const start = root.querySelector('.theory-practice-hero');
+      start?.after(...activities);
+    }
     const nav = document.createElement('div');
     nav.className = 'lesson-activity-choices';
     nav.setAttribute('role', 'group');
