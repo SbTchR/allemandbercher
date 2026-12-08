@@ -14,7 +14,8 @@ type ToolCard = {
   summary: string;
   details: string[];
   actions: ToolAction[];
-
+  primaryCount?: number;
+  guideLabel?: string;
 };
 
 const toolCards: ToolCard[] = [
@@ -49,7 +50,8 @@ const toolCards: ToolCard[] = [
     ],
     actions: [
       { label: 'Geni@l Klick 9H', href: 'https://quizlet.com/Sbovat/folders/genil-klick-9h?x=1xqt&i=g2phv' },
-      { label: 'Geni@l Klick 10H', href: 'https://quizlet.com/Sbovat/folders/genil-klick-10-11h?x=1xqt&i=g2phv' },
+      // The old 10H Quizlet folder returns 404; offer our chapter index instead.
+      { label: '10H : choisir un chapitre', href: withBase('/vocabulaire/10h/') },
       { label: 'Geni@l Klick 11H', href: 'https://quizlet.com/Sbovat/folders/genil-klick-11h/sets' },
     ],
   },
@@ -61,21 +63,23 @@ const toolCards: ToolCard[] = [
       'Utile pour travailler un peu chaque jour.',
       'À utiliser comme complément au cours, pas comme remplacement des exercices de chapitre.',
     ],
-    actions: [{ label: 'Ouvrir Duolingo', href: 'http://www.duolingo.com/' }],
+    actions: [{ label: 'Ouvrir Duolingo', href: 'https://www.duolingo.com/' }],
   },
   {
     kicker: 'Vidéo',
     title: 'Nicos Weg',
     goal: 'Écouter de l’allemand',
-    summary: 'Suis une histoire en vidéo et vérifie ce que tu as compris.',
+    summary: 'Regarde un épisode, puis vérifie ce que tu as compris. Consignes en français en A1 et A2.',
+    primaryCount: 2,
+    guideLabel: 'Premier épisode et niveau B1',
     details: [
       'Si tu débutes, ouvre « Hallo! » : tu y entendras comment les personnages se saluent. Regarde la vidéo, puis essaie les exercices.',
-      'Regarde les épisodes dans l’ordre pour suivre l’histoire. Les consignes sont en français en A1 et A2.',
+      'Regarde les épisodes dans l’ordre pour suivre l’histoire.',
     ],
     actions: [
-      { label: 'Commencer en A1 (en français)', href: 'https://learngerman.dw.com/fr/nicos-weg/c-47994036' },
+      { label: 'Cours A1', href: 'https://learngerman.dw.com/fr/nicos-weg/c-47994036' },
+      { label: 'Cours A2', href: 'https://learngerman.dw.com/fr/nicos-weg/c-47994035' },
       { label: 'Essayer le premier épisode', href: 'https://learngerman.dw.com/fr/hallo/l-49552961' },
-      { label: 'Continuer en A2 (en français)', href: 'https://learngerman.dw.com/fr/nicos-weg/c-47994035' },
       { label: 'Aller plus loin (B1, en allemand)', href: 'https://learngerman.dw.com/de/nicos-weg/c-36519718' },
     ],
   },
@@ -130,18 +134,18 @@ const smartphoneApps = [
       {toolCards.filter((tool) => tool.goal).map((tool) => (
         <article class="resource-card">
           <span class="card-kicker">{tool.title}</span>
-          <h3>{tool.goal}</h3>
+          <h2>{tool.goal}</h2>
           <p>{tool.summary}</p>
           <div class="tool-actions">
-            {tool.actions.slice(0, 1).map((action) => <a class="text-link" href={action.href}>{action.label}</a>)}
+            {tool.actions.slice(0, tool.primaryCount ?? 1).map((action) => <a class="text-link" href={action.href}>{action.label}</a>)}
           </div>
-          {(tool.details.length > 0 || tool.actions.length > 1) && (
+          {(tool.details.length > 0 || tool.actions.length > (tool.primaryCount ?? 1)) && (
             <details class="tool-guide">
-              <summary>{tool.actions.length > 1 ? 'Conseils et autres niveaux' : 'Comment trouver mon chapitre ?'}</summary>
+              <summary>{tool.guideLabel ?? 'Comment trouver mon chapitre ?'}</summary>
               <ul>{tool.details.map((detail) => <li>{detail}</li>)}</ul>
-              {tool.actions.length > 1 && (
+              {tool.actions.length > (tool.primaryCount ?? 1) && (
                 <div class="tool-actions">
-                  {tool.actions.slice(1).map((action) => <a class="text-link" href={action.href}>{action.label}</a>)}
+                  {tool.actions.slice(tool.primaryCount ?? 1).map((action) => <a class="text-link" href={action.href}>{action.label}</a>)}
                 </div>
               )}
             </details>
@@ -231,8 +235,8 @@ const smartphoneApps = [
     border: 1px solid var(--border); border-radius: 1rem;
     padding: clamp(.85rem, 2.2vw, 1.25rem); background: #fff;
   }
-  .resource-card h3, .resource-card p { margin: 0; }
-  .resource-card h3 { font-size: 1.12rem; }
+  .resource-card h2, .resource-card h3, .resource-card p { margin: 0; }
+  .resource-card h2, .resource-card h3 { font-size: 1.12rem; }
   .resource-card p { font-weight: 600; }
   .resource-card > .card-kicker { align-self: flex-start; }
   .tool-actions { display: flex; flex-wrap: wrap; gap: .4rem .85rem; }
