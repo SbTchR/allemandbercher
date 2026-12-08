@@ -719,31 +719,40 @@ export const theoryPracticePages: Record<string, TheoryPracticePage> = {
     },
   },
   'syntaxe/les-questions-indirectes': {
-    title: 'Questions indirectes',
-    intro: 'On garde le mot interrogatif et on met le verbe conjugué à la fin.',
+    title: 'Intègre une question à une phrase',
+    intro: 'Repère le bon mot, place le verbe, puis écris la partie après la virgule.',
     level: '10H',
-    lab: {
-      title: 'Question directe ou indirecte',
-      intro: 'Observe la place du verbe.',
-      options: [
-        {
-          label: 'Directe',
-          sentenceHtml: 'Wo <span class="mark-verb">wohnst</span> du?',
-          note: 'Dans la question directe, le verbe vient juste après le mot interrogatif.',
-        },
-        {
-          label: 'Indirecte',
-          sentenceHtml: 'Ich weiss nicht, wo du <span class="mark-verb">wohnst</span>.',
-          note: 'Dans la question indirecte, le verbe va à la fin.',
-        },
+    choices: {
+      title: '1. Trouve le premier mot',
+      intro: 'Choisis le mot qui vient juste après la virgule.',
+      items: [
+        { prompt: 'Wo wohnt Mia?', sentence: 'Ich möchte wissen, … Mia wohnt.', choices: ['wo', 'ob'], answer: 'wo', hint: 'La question demande un lieu.', feedback: 'Garde wo : où.' },
+        { prompt: 'Kommt Mia heute?', sentence: 'Ich frage, … Mia heute kommt.', choices: ['wann', 'ob'], answer: 'ob', hint: 'On peut répondre par oui ou non.', feedback: 'Ajoute ob pour introduire une question oui/non.' },
+        { prompt: 'Wann beginnt der Film?', sentence: 'Weisst du, … der Film beginnt?', choices: ['wann', 'ob'], answer: 'wann', hint: 'La question demande à quel moment.', feedback: 'Garde wann : quand.' },
+        { prompt: 'Was liest du?', sentence: 'Ich möchte wissen, … du liest.', choices: ['wer', 'was'], answer: 'was', hint: 'La question porte sur ce que tu lis.', feedback: 'Garde was : quoi.' },
+        { prompt: 'Hat Leo Zeit?', sentence: 'Weisst du, … Leo Zeit hat?', choices: ['ob', 'wenn'], answer: 'ob', hint: 'Tu veux savoir s’il a du temps, ce n’est pas une condition.', feedback: 'Une question oui/non intégrée commence par ob.' },
       ],
     },
     order: {
-      title: 'Transforme en question indirecte',
-      intro: 'Construis seulement la partie après la virgule.',
+      title: '2. Remets les mots en ordre',
+      intro: 'Construis seulement la partie qui vient après la virgule.',
       items: [
-        { prompt: 'Où habites-tu ?', tokens: ['du', 'wo', 'wohnst'], answer: 'wo du wohnst', hint: 'Mot interrogatif, sujet, verbe final.' },
-        { prompt: 'Quand vient-il ?', tokens: ['er', 'wann', 'kommt'], answer: 'wann er kommt', hint: 'Le verbe vient à la fin.' },
+        { prompt: 'Wo wohnst du? → Ich möchte wissen, …', tokens: ['du', 'wo', 'wohnst'], answer: 'wo du wohnst', hint: 'Commence par wo. Place wohnst à la fin.' },
+        { prompt: 'Wann kommt er? → Weisst du, …?', tokens: ['er', 'wann', 'kommt'], answer: 'wann er kommt', hint: 'Le verbe vient à la fin.' },
+        { prompt: 'Spielst du Tennis? → Ich frage, …', tokens: ['Tennis', 'ob', 'spielst', 'du'], answer: 'ob du Tennis spielst', hint: 'Commence par ob, finis par spielst.' },
+        { prompt: 'Was kauft Lina? → Ich frage, …', tokens: ['kauft', 'Lina', 'was'], answer: 'was Lina kauft', hint: 'Garde was.' },
+        { prompt: 'Ist der Zug pünktlich? → Weisst du, …?', tokens: ['der Zug', 'pünktlich', 'ob', 'ist'], answer: 'ob der Zug pünktlich ist', hint: 'Le sujet der Zug reste ensemble ; ist termine la partie.' },
+      ],
+    },
+    gaps: {
+      title: '3. Écris la partie qui manque',
+      intro: 'Transforme la question donnée sans changer son sens. La virgule est déjà placée.',
+      items: [
+        { prompt: 'Wo ist die Post?', parts: ['Können Sie mir sagen, ', '?'], gaps: [{answer:'wo die Post ist'}], hint: 'Garde wo. Termine par ist.' },
+        { prompt: 'Hat Nina Hunger?', parts: ['Ich frage, ', '.'], gaps: [{answer:'ob Nina Hunger hat'}], hint: 'Oui/non : commence par ob. Termine par hat.' },
+        { prompt: 'Wie geht es dir?', parts: ['Ich möchte wissen, ', '.'], gaps: [{answer:'wie es dir geht'}], hint: 'Garde wie, puis es dir. Place geht à la fin.' },
+        { prompt: 'Wann fährt der Bus ab?', parts: ['Weisst du, ', '?'], gaps: [{answer:'wann der Bus abfährt'}], hint: 'Le préfixe séparable ab rejoint le verbe à la fin : abfährt.' },
+        { prompt: 'Kommst du? (Tu poses la question à Max. Parle ensuite de lui : er.)', parts: ['Ich frage Max, ', '.'], gaps: [{answer:'ob er kommt'}], hint: 'du devient er. Commence par ob et adapte la forme du verbe.' },
       ],
     },
   },

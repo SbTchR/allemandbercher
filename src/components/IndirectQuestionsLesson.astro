@@ -1,0 +1,93 @@
+---
+import SentenceRole from './SentenceRole.astro';
+---
+<section class="indirect-guide" data-indirect-guide aria-labelledby="indirect-guide-title">
+  <h2 id="indirect-guide-title">Glisse une question dans une phrase</h2>
+  <p data-indirect-progress hidden></p>
+  <article data-indirect-step>
+    <h3 tabindex="-1">De la question à la demande polie</h3>
+    <p class="model">Où est la gare ?</p>
+    <p class="model">Pouvez-vous me dire <mark>où est la gare</mark> ?</p>
+    <p>Le renseignement demandé ne change pas. Cette fois, la question est intégrée à une autre phrase.</p>
+  </article>
+  <article data-indirect-step>
+    <h3 tabindex="-1">Garde « wo » et déplace le verbe</h3>
+    <div class="paired">
+      <p class="model" lang="de"><mark>Wo</mark> <SentenceRole role="verb" label="ist" initial>ist</SentenceRole>
+        <span class="keep-punctuation"><SentenceRole role="subject" label="der Bahnhof">der Bahnhof</SentenceRole>?</span></p>
+      <p class="model" lang="de">Er fragt, <mark>wo</mark> <SentenceRole role="subject" label="der Bahnhof">der Bahnhof</SentenceRole>
+        <span class="keep-punctuation"><SentenceRole role="verb" label="ist" initial>ist</SentenceRole>.</span></p>
+    </div>
+    <p>Ajoute une virgule avant <strong lang="de">wo</strong> et place le verbe de la question intégrée à la fin. Clique sur le sujet ou le verbe pour montrer ou masquer son rôle.</p>
+  </article>
+  <article data-indirect-step>
+    <h3 tabindex="-1">Si la réponse est oui ou non, ajoute « ob »</h3>
+    <p class="model" lang="de"><SentenceRole role="verb" label="kommt" initial>Kommt</SentenceRole>
+      <span class="keep-punctuation"><SentenceRole role="subject" label="Lina">Lina</SentenceRole>?</span></p>
+    <p class="model" lang="de">Ich weiss nicht, <mark>ob</mark> <SentenceRole role="subject" label="Lina">Lina</SentenceRole>
+      <span class="keep-punctuation"><SentenceRole role="verb" label="kommt" initial>kommt</SentenceRole>.</span></p>
+    <p>Il n’y a pas de mot comme <span lang="de">wo</span> ou <span lang="de">wann</span> dans la question de départ. <strong lang="de">ob</strong> veut dire « si » ici : je ne sais pas si Lina vient.</p>
+  </article>
+  <article data-indirect-step>
+    <h3 tabindex="-1">Point ou point d’interrogation ?</h3>
+    <div class="paired">
+      <p class="model" lang="de">Ich weiss nicht, <mark>ob</mark> Lina <span class="keep-punctuation"><SentenceRole role="verb" label="kommt" initial>kommt</SentenceRole>.</span></p>
+      <p class="model" lang="de">Weisst du, <mark>ob</mark> Lina <span class="keep-punctuation"><SentenceRole role="verb" label="kommt" initial>kommt</SentenceRole>?</span></p>
+    </div>
+    <p>La partie après la virgule ne change pas. Le point d’interrogation vient du début : « Sais-tu… ? »</p>
+  </article>
+  <article data-indirect-step>
+    <h3 tabindex="-1">Deux « si » différents</h3>
+    <p class="model" lang="de">Ich weiss nicht, <mark>ob</mark> Lina <span class="keep-punctuation"><SentenceRole role="verb" label="kommt" initial>kommt</SentenceRole>.</span></p>
+    <p>Question cachée : « Lina vient-elle ? »</p>
+    <p class="model" lang="de">Ich bleibe hier, <mark>wenn</mark> Lina <span class="keep-punctuation"><SentenceRole role="verb" label="kommt" initial>kommt</SentenceRole>.</span></p>
+    <p>Condition : je reste ici <strong>à condition</strong> que Lina vienne.</p>
+    <a href="#practice">Passer aux 15 exercices</a>
+  </article>
+  <div class="controls" data-indirect-controls hidden>
+    <button type="button" data-indirect-back>Précédent</button>
+    <button type="button" data-indirect-next>Voir la transformation</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-indirect-guide]').forEach(root => {
+    const frames = Array.from(root.querySelectorAll<HTMLElement>('[data-indirect-step]'));
+    const controls = root.querySelector<HTMLElement>('[data-indirect-controls]');
+    const progress = root.querySelector<HTMLElement>('[data-indirect-progress]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-indirect-back]');
+    const next = root.querySelector<HTMLButtonElement>('[data-indirect-next]');
+    if (!controls || !progress || !prev || !next) return;
+    const captions = ['Voir la transformation', 'Transformer une question oui/non', 'Choisir la ponctuation', 'Distinguer ob et wenn', 'Recommencer'];
+    let index = 0;
+    function show(focus: boolean) {
+      frames.forEach((frame, i) => { frame.hidden = i !== index; });
+      progress!.textContent = `Étape ${index + 1} sur ${frames.length}`;
+      prev!.disabled = index === 0;
+      next!.textContent = captions[index];
+      if (focus) frames[index].querySelector('h3')?.focus({ preventScroll: true });
+    }
+    prev.addEventListener('click', () => { if (index > 0) { index--; show(true); } });
+    next.addEventListener('click', () => { index = (index + 1) % frames.length; show(true); });
+    controls.hidden = progress.hidden = false;
+    show(false);
+  });
+</script>
+
+<style>
+  .indirect-guide { border: 1px solid #c8d5e5; border-radius: 1rem; padding: clamp(.75rem, 3vw, 1.6rem); margin-block: 1rem; background: #fff; }
+  .indirect-guide h2, .indirect-guide h3, .indirect-guide p { margin-block: .25rem .65rem; }
+  [data-indirect-progress] { font-size: .83rem; font-weight: 800; color: #344e70; }
+  article { background: #f1f6fb; border-radius: .75rem; padding: clamp(.65rem, 2vw, 1.25rem); margin-block: .55rem; }
+  .keep-punctuation { white-space: nowrap; }
+  .model { font-size: clamp(1.16rem, 2.5vw, 1.75rem); line-height: 1.6; font-weight: 780; }
+  mark { background: #ffe398; color: #3b2f17; border-radius: .3rem; padding: .08em .18em; }
+  dl, .paired { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .5rem; }
+  dl div, .paired p { background: white; border-radius: .5rem; padding: .5rem; margin: 0; }
+  dt { font-weight: 800; }
+  dd { margin-inline-start: 0; }
+  .controls:not([hidden]) { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .controls button { border-radius: .5rem; background: #1e4169; color: #fff; font: inherit; font-weight: 750; padding: .55rem .75rem; border: 1px solid #1e4169; min-block-size: 2.75rem; cursor: pointer; }
+  button[data-indirect-back] { background: #fff; color: #1e4169; }
+  button:disabled { opacity: .55; cursor: default; }
+</style>

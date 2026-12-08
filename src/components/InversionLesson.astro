@@ -69,47 +69,6 @@ import SentenceRole from './SentenceRole.astro';
     controls.hidden = progress.hidden = false;
     show(false);
   });
-  document.querySelectorAll<HTMLElement>('[data-theory-practice][data-guided] .theory-activity').forEach(activity => {
-    const items = Array.from(activity.querySelectorAll<HTMLElement>('.theory-practice-item'));
-    if (items.length < 2) return;
-    const nav = document.createElement('div');
-    nav.className = 'theory-action-row';
-    nav.style.marginTop = '0.75rem';
-    const label = document.createElement('span');
-    label.setAttribute('aria-live', 'polite');
-    const prev = document.createElement('button');
-    const next = document.createElement('button');
-    for (const [button, caption] of [[prev, 'Phrase précédente'], [next, 'Phrase suivante']] as const) {
-      button.type = 'button';
-      button.textContent = caption;
-      button.className = 'text-link';
-    }
-    nav.append(prev, label, next);
-    activity.append(nav);
-    let index = 0;
-    function show(focus = false) {
-      items.forEach((item, i) => {
-        item.hidden = i !== index;
-        // Preserve the grid's layout without letting its display rule override hidden.
-        item.style.display = i === index ? '' : 'none';
-      });
-      label.textContent = `Phrase ${index + 1} sur ${items.length}`;
-      prev.disabled = index === 0;
-      next.disabled = index === items.length - 1;
-      if (focus) {
-        const prompt = items[index].querySelector<HTMLElement>('.theory-item-prompt');
-        if (prompt) {
-          prompt.tabIndex = -1;
-          prompt.focus();
-        }
-      }
-    }
-    prev.addEventListener('click', () => { if (index > 0) { index--; show(true); } });
-    next.addEventListener('click', () => { if (index < items.length - 1) { index++; show(true); } });
-    activity.closest('[data-theory-practice]')?.querySelector('[data-reset-theory-practice]')
-      ?.addEventListener('click', () => { index = 0; show(); });
-    show();
-  });
 </script>
 
 <style>

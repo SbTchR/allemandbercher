@@ -25,6 +25,7 @@ import SyntaxVerbPositionLesson from './SyntaxVerbPositionLesson.astro';
 import TheoryBox from './TheoryBox.astro';
 import TheoryObservation from './TheoryObservation.astro';
 import DassLesson from './DassLesson.astro';
+import IndirectQuestionsLesson from './IndirectQuestionsLesson.astro';
 import InversionLesson from './InversionLesson.astro';
 import WennLesson from './WennLesson.astro';
 import WeilLesson from './WeilLesson.astro';
@@ -58,6 +59,7 @@ const primaryAction = entry.data.primaryAction;
 const slug = entry.id.split('/').pop()?.replace(/\.md$/, '');
 const hasWeilLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'weil';
 const hasWennLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'wenn';
+const hasIndirectQuestionsLesson = isLearningPage && entry.data.category === 'syntaxe' && slug === 'les-questions-indirectes';
 const hasInversionLesson = isLearningPage && entry.data.category === 'syntaxe' && slug === 'trotzdem-deshalb';
 const hasConnectorsLesson = isLearningPage && entry.data.category === 'syntaxe' && slug === 'und-oder-aber-denn-also';
 const hasDassLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'dass';
@@ -234,6 +236,14 @@ const hasChapterDashboard =
                   <>
                     <WeilLesson />
                     <Content />
+                  </>
+                ) : hasIndirectQuestionsLesson ? (
+                  <>
+                    <IndirectQuestionsLesson />
+                    <details class="lesson-card">
+                      <summary>Fiche mémo : questions directes et indirectes</summary>
+                      <Content />
+                    </details>
                   </>
                 ) : hasInversionLesson ? (
                   <>

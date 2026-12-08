@@ -29,7 +29,7 @@ migrationNotes: []
 | --- | --- |
 | Demander poliment | Können Sie mir sagen, wo der Bahnhof <span class="mark-verb">ist</span>? |
 | Demander ce que quelqu’un sait | Weisst du, wo der Bahnhof <span class="mark-verb">ist</span>? |
-| Rapporter une question | Er fragte, wo der Bahnhof <span class="mark-verb">ist</span>. |
+| Rapporter une question | Er fragte, wo der Bahnhof <span class="mark-verb">war</span>. |
 
 La principale garde sa propre construction : **Er fragt…** (affirmation) ou **Weisst du…?** (question).
 

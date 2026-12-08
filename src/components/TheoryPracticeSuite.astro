@@ -1,4 +1,5 @@
 ---
+import GuidedPracticePager from './GuidedPracticePager.astro';
 import { theoryPracticePages } from '../data/theoryPractice';
 
 type Props = {
@@ -11,7 +12,7 @@ const practiceKey = `${category}/${slug}`;
 const practice = theoryPracticePages[practiceKey];
 const sectionId = `theory-practice-${practiceKey.replace(/[^a-z0-9]+/gi, '-')}`;
 const sortActivity = practice?.sort;
-const guidedPractice = practiceKey === 'syntaxe/trotzdem-deshalb';
+const guidedPractice = category === 'syntaxe' && ['trotzdem-deshalb', 'les-questions-indirectes'].includes(slug);
 const activitySequence = guidedPractice
   ? ['choices', 'order', 'gaps', 'sort']
   : ['choices', 'gaps', 'sort', 'order'];
@@ -534,3 +535,5 @@ const activitySequence = guidedPractice
     </script>
   )
 }
+
+{guidedPractice && <GuidedPracticePager />}
