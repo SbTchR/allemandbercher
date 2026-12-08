@@ -81,6 +81,11 @@ body::before {
   content: "";
 }
 
+body[data-background-map="dach"]::before {
+  background-size: min(1400px, 115vw) auto;
+  background-repeat: no-repeat;
+}
+
 body::after {
   content: none;
 }
@@ -245,6 +250,17 @@ a {
     var(--map-image) 47% 28% / 670px auto,
     var(--bg-top);
   pointer-events: none;
+}
+
+body[data-background-map="dach"] .home-map {
+  background:
+    linear-gradient(120deg, transparent, rgba(255, 201, 40, 0.15)),
+    var(--map-image) 66% center / auto 105% no-repeat,
+    #fff;
+}
+
+body[data-background-map="dach"] .home-map::after {
+  content: none;
 }
 
 .home-map::before {
@@ -6695,6 +6711,11 @@ h2 {
     height: 48px;
     clip-path: none;
     border-top: 3px solid var(--accent-2);
+  }
+
+  body[data-background-map="dach"] .home-map {
+    background-position: center, center 64%, center;
+    background-size: auto, 220px auto, auto;
   }
 
   .home-map::before {

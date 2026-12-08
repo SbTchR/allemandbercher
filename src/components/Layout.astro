@@ -10,6 +10,30 @@ type Props = {
 
 const { title, description = 'Ressources pour apprendre et enseigner l’allemand à Bercher.' } = Astro.props;
 const pageTitle = title === 'Accueil' ? 'Allemand Bercher' : `${title} | Allemand Bercher`;
+
+const siteBase = withBase('/');
+const route = Astro.url.pathname.startsWith(siteBase)
+  ? Astro.url.pathname.slice(siteBase.length)
+  : Astro.url.pathname.replace(/^\/+/, '');
+const [section, group] = route.split('/');
+// Artwork: Perilous Shores (https://watabou.github.io/realm.html); D-A-CH uses Natural Earth and Mapzen.
+const backgrounds: Record<string, string> = {
+  '': 'dach',
+  'conseils': 'lac',
+  'outils-en-ligne': 'archipel',
+  'theorie/grammaire': 'vallee',
+  'theorie/conjugaison': 'fjord',
+  'exercices/9h': 'vallee',
+  'exercices/10h': 'cote',
+  'exercices/11h': 'fjord',
+  'vocabulaire/9h': 'lac',
+  'vocabulaire/10h': 'cote',
+  'vocabulaire/11h': 'vallee',
+};
+const backgroundMap = backgrounds[`${section}/${group || ''}`] ?? backgrounds[section];
+const backgroundStyle = backgroundMap
+  ? `--map-image:url('${withBase(`/maps/${backgroundMap}.webp`)}')`
+  : undefined;
 ---
 
 <!doctype html>
@@ -21,7 +45,7 @@ const pageTitle = title === 'Accueil' ? 'Allemand Bercher' : `${title} | Alleman
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <title>{pageTitle}</title>
   </head>
-  <body>
+  <body data-background-map={backgroundMap} style={backgroundStyle}>
     <Nav />
     <main class="page-shell">
       <slot />
