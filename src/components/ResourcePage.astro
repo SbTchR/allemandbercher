@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import ComparativeExercise from './ComparativeExercise.astro';
-import ComparativeRuleLab from './ComparativeRuleLab.astro';
 import ComparativeTheoryContent from './ComparativeTheoryContent.astro';
 import CasesPracticeSuite from './CasesPracticeSuite.astro';
 import ConjugationAdvancedTheory from './ConjugationAdvancedTheory.astro';
@@ -291,7 +290,6 @@ const hasChapterDashboard =
     </div>}
 
     <div id={isLearningPage && !hasWeilLesson && !hasDassLesson && !hasWennLesson ? "practice" : undefined}>
-    {hasComparativeExercise && <ComparativeRuleLab />}
     {hasComparativeExercise && <ComparativeExercise />}
     {hasSuperlativeExercise && <SuperlativeRuleLab />}
     {hasSuperlativeExercise && <SuperlativePracticeSuite />}

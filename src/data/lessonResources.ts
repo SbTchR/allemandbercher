@@ -1,11 +1,5 @@
 // Additional working resources from the original site, checked on 6 September 2026.
 export const lessonResources: Record<string, { label: string; url: string }[]> = {
-  "grammaire/le-comparatif": [
-    {
-      "label": "Ralf Kinas : comparatif",
-      "url": "http://www.ralf-kinas.de/index.html?http://www.ralf-kinas.de/komp.html"
-    }
-  ],
   "grammaire/les-cas-theorie-de-base": [
     {
       "label": "Hueber : choisir le cas",

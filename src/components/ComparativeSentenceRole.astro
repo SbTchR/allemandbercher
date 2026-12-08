@@ -1,0 +1,81 @@
+---
+type Role = 'subject' | 'verb' | 'comparison' | 'adjective' | 'ending' | 'difference' | 'equality' | 'reference';
+type Props = { role: Role; label: string; initial?: boolean; identify?: boolean; punctuation?: string };
+const { role, label, initial = false, identify = false, punctuation } = Astro.props;
+const roles: Record<Role, string> = {
+  subject: 'Sujet',
+  verb: 'Verbe conjugué',
+  comparison: 'Groupe comparatif',
+  adjective: 'Adjectif de base',
+  ending: 'Terminaison -er',
+  difference: 'Lien de différence',
+  equality: 'Égalité',
+  reference: 'Élément de référence',
+};
+---
+
+<span class="comp-role" data-comp-role={role} data-active={String(initial)} data-identify={identify || undefined}>
+  <span class="comp-role-text"><slot>{label}</slot>{punctuation}</span>
+  <button type="button" data-comp-role-toggle hidden aria-pressed={initial} aria-label={label}
+    aria-description={initial ? roles[role] : undefined}></button>
+  <span class="comp-role-label" aria-hidden="true">{roles[role]}</span>
+</span>
+
+<style>
+  .comp-role {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    max-inline-size: 100%;
+    padding: .1rem .3rem;
+    border-radius: .4rem;
+    --role-ink: var(--grammar-preposition);
+    --role-soft: var(--grammar-preposition-soft);
+  }
+  [data-comp-role="subject"] { --role-ink: var(--grammar-nominative); --role-soft: var(--grammar-nominative-soft); }
+  [data-comp-role="verb"] { --role-ink: var(--grammar-verb); --role-soft: var(--grammar-verb-soft); }
+  :is([data-comp-role="comparison"], [data-comp-role="difference"]) {
+    --role-ink: var(--grammar-difference);
+    --role-soft: var(--grammar-difference-soft);
+  }
+  [data-comp-role="equality"] { --role-ink: var(--grammar-equality); --role-soft: var(--grammar-equality-soft); }
+  [data-comp-role="adjective"] { --role-ink: #6b4f3f; --role-soft: color-mix(in srgb, var(--role-ink) 12%, transparent); }
+  [data-comp-role="ending"] { --role-ink: var(--grammar-ending); --role-soft: var(--grammar-ending-soft); }
+  [data-active="true"] { background: var(--role-soft); color: var(--role-ink); }
+  [data-active="false"] .comp-role-label {
+    visibility: hidden;
+    inline-size: 0;
+    block-size: 1.25em;
+    overflow: hidden;
+  }
+  [data-comp-role="ending"][data-active="true"] .comp-role-text { color: var(--ink); }
+  [data-comp-role="ending"][data-active="true"] :global([data-comp-ending]) {
+    color: var(--grammar-ending);
+    text-decoration: underline;
+    text-underline-offset: .13em;
+  }
+  .comp-role-label {
+    font-size: clamp(.68rem, 1.15vw, .84rem);
+    font-weight: 750;
+    line-height: 1.25;
+    text-align: center;
+  }
+  button:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .comp-role:has(button:hover) .comp-role-text { text-decoration: underline; }
+  }
+</style>

@@ -1,4 +1,6 @@
 ---
+import ComparativeRuleLab from './ComparativeRuleLab.astro';
+
 const frequentForms = [
   ['klein', 'kleiner'],
   ['alt', 'älter'],
@@ -6,120 +8,33 @@ const frequentForms = [
   ['gross', 'grösser'],
   ['gut', 'besser'],
   ['viel', 'mehr'],
+  ['gern', 'lieber'],
 ];
 ---
 
-<section class="chapter-dashboard" aria-label="Les deux constructions du comparatif">
-  <article>
-    <strong>Une différence</strong>
-    <p class="dashboard-rule">
-      <span class="dashboard-rule-line">
-        <span class="mark-adjective">adjectif</span> + <span class="mark-ending">-er</span> +
-        <span class="mark-difference">als</span>
-      </span>
-      <span class="dashboard-example-line">
-        Peter ist <span class="mark-adjective">klein</span><span class="mark-ending">er</span>
-        <span class="mark-difference">als</span> Paul.
-      </span>
-    </p>
-  </article>
+<ComparativeRuleLab />
 
-  <article>
-    <strong>La même intensité</strong>
-    <p class="dashboard-rule">
-      <span class="dashboard-rule-line">
-        <span class="mark-equality">so / genauso</span> + <span class="mark-adjective">adjectif</span> +
-        <span class="mark-equality">wie</span>
-      </span>
-      <span class="dashboard-example-line">
-        Lea ist <span class="mark-equality">so</span> <span class="mark-adjective">sportlich</span>
-        <span class="mark-equality">wie</span> Mia.
-      </span>
-    </p>
-  </article>
-
-  <article>
-    <strong>Le bon réflexe</strong>
-    <p><span class="mark-difference">als</span> marque une différence ; <span class="mark-equality">wie</span> marque une égalité.</p>
-  </article>
-</section>
-
-<div class="grammar-callout">
-  <strong>À retenir</strong>
-  <p>
-    On ajoute généralement <span class="mark-ending">-er</span> à l’adjectif pour dire « plus… que ».
-    Pour dire « aussi… que », l’adjectif ne change pas.
-  </p>
-</div>
-
-<div class="mini-table-grid" aria-label="Exemples analysés">
-  <article>
-    <strong>Plus grand que</strong>
-    <p>
-      Peter ist <span class="mark-adjective">gr<span class="mark-stem-change">ö</span>ss</span><span class="mark-ending">er</span>
-      <span class="mark-difference">als</span> Paul.
-    </p>
-  </article>
-  <article>
-    <strong>Aussi grand que</strong>
-    <p>
-      Peter ist <span class="mark-equality">genauso</span> <span class="mark-adjective">gross</span>
-      <span class="mark-equality">wie</span> Paul.
-    </p>
-  </article>
-  <article>
-    <strong>Plus froid que</strong>
-    <p>
-      Draussen ist es <span class="mark-adjective">k<span class="mark-stem-change">ä</span>lt</span><span class="mark-ending">er</span>
-      <span class="mark-difference">als</span> im Haus.
-    </p>
-  </article>
-</div>
-
-<details class="lesson-card">
-  <summary>Formes fréquentes et compléments utiles</summary>
-  <div class="lesson-card-content">
-    <p>
-      Certains adjectifs courts changent de voyelle ; quelques mots ont une forme irrégulière.
-      Apprends surtout ceux que tu rencontres souvent.
-    </p>
-    <div class="word-map" aria-label="Formes fréquentes du comparatif">
-      {
-        frequentForms.map(([base, comparative]) => (
-          <span>
-            <strong>{base}</strong>
-            {comparative}
-          </span>
-        ))
-      }
-    </div>
-    <p>
-      Deux compléments pratiques :
-      <strong> weniger schwierig als</strong> signifie « moins difficile que » et
-      <strong> lieber als</strong> sert à exprimer une préférence.
-    </p>
-  </div>
+<details class="comp-reference">
+  <summary>Formes utiles, « moins » et préférences</summary>
+  <p>Apprends les formes que tu rencontres le plus souvent. Pour « aussi … que », garde le mot de départ.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Mot de départ</th><th scope="col">Comparatif</th></tr>
+    </thead>
+    <tbody>
+      {frequentForms.map(([base, comparative]) => (
+        <tr><td lang="de">{base}</td><td lang="de"><strong>{comparative}</strong></td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p><strong>Moins difficile que</strong> se dit <i lang="de">weniger schwierig als</i>.</p>
+  <p lang="de">Die zweite Aufgabe ist weniger schwierig als die erste.</p>
+  <p><strong>Pour dire ce que tu préfères</strong>, tu peux utiliser <i lang="de">lieber … als</i>.</p>
+  <p lang="de">Ich trinke lieber Tee als Kaffee.</p>
 </details>
 
-<details class="external-quest">
-  <summary>S’entraîner sur d’autres sites</summary>
-  <div class="external-button-grid">
-    <a href="https://www.schubert-verlag.de/aufgaben/xg/xg07_06.htm" target="_blank" rel="noreferrer">
-      Schubert : Komparativ
-    </a>
-    <a
-      href="https://www.schubert-verlag.de/aufgaben/uebungen_a2/a2_kap6_komparativ.htm"
-      target="_blank"
-      rel="noreferrer"
-    >
-      Schubert A2 : comparatif
-    </a>
-    <a
-      href="https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap7_alles_ist_besser.htm"
-      target="_blank"
-      rel="noreferrer"
-    >
-      Alles ist besser
-    </a>
-  </div>
-</details>
+<style>
+  .comp-reference { margin-block: .9rem 0; padding-top: .45rem; border-top: 1px solid var(--border); }
+  .comp-reference summary { width: fit-content; min-height: 44px; padding-block: .55rem; color: var(--link); font-weight: 800; cursor: pointer; }
+  .comp-reference table { width: min(100%, 24rem); }
+</style>

@@ -1,178 +1,207 @@
 ---
-const scenarios = [
-  {
-    key: 'size',
-    label: 'Taille',
-    prompt: 'Peter / Paul / gross',
-    adjectiveFr: 'grand',
-    different: {
-      sentence: 'Peter ist grösser als Paul.',
-      sentenceHtml: 'Peter ist <span class="mark-adjective">gr<span class="mark-stem-change">ö</span>ss<span class="mark-ending">er</span></span> <span class="mark-difference">als</span> Paul.',
-      formulaHtml: '<span class="mark-adjective">gross</span> + <span class="mark-ending">-er</span> + <span class="mark-difference">als</span>',
-      meaningHtml: 'Peter est <span class="mark-difference">plus</span> <span class="mark-adjective">grand</span> <span class="mark-difference">que</span> Paul.',
-    },
-    less: {
-      sentence: 'Peter ist weniger gross als Paul.',
-      sentenceHtml: 'Peter ist <span class="mark-difference">weniger</span> <span class="mark-adjective">gross</span> <span class="mark-difference">als</span> Paul.',
-      formulaHtml: '<span class="mark-difference">weniger</span> + <span class="mark-adjective">gross</span> + <span class="mark-difference">als</span>',
-      meaningHtml: 'Peter est <span class="mark-difference">moins</span> <span class="mark-adjective">grand</span> <span class="mark-difference">que</span> Paul.',
-    },
-    equal: {
-      sentence: 'Peter ist genauso gross wie Paul.',
-      sentenceHtml: 'Peter ist <span class="mark-equality">genauso</span> <span class="mark-adjective">gross</span> <span class="mark-equality">wie</span> Paul.',
-      formulaHtml: '<span class="mark-equality">genauso</span> + <span class="mark-adjective">gross</span> + <span class="mark-equality">wie</span>',
-      meaningHtml: 'Peter est <span class="mark-equality">aussi</span> <span class="mark-adjective">grand</span> <span class="mark-equality">que</span> Paul.',
-    },
-  },
-  {
-    key: 'weather',
-    label: 'Température',
-    prompt: 'draussen / im Haus / kalt',
-    adjectiveFr: 'froid',
-    different: {
-      sentence: 'Draussen ist es kälter als im Haus.',
-      sentenceHtml: 'Draussen ist es <span class="mark-adjective">k<span class="mark-stem-change">ä</span>lt<span class="mark-ending">er</span></span> <span class="mark-difference">als</span> im Haus.',
-      formulaHtml: '<span class="mark-adjective">kalt</span> -> <span class="mark-adjective">k<span class="mark-stem-change">ä</span>lt</span><span class="mark-ending">er</span> + <span class="mark-difference">als</span>',
-      meaningHtml: 'Dehors, il fait <span class="mark-difference">plus</span> <span class="mark-adjective">froid</span> <span class="mark-difference">que</span> dans la maison.',
-    },
-    less: {
-      sentence: 'Draussen ist es weniger kalt als im Haus.',
-      sentenceHtml: 'Draussen ist es <span class="mark-difference">weniger</span> <span class="mark-adjective">kalt</span> <span class="mark-difference">als</span> im Haus.',
-      formulaHtml: '<span class="mark-difference">weniger</span> + <span class="mark-adjective">kalt</span> + <span class="mark-difference">als</span>',
-      meaningHtml: 'Dehors, il fait <span class="mark-difference">moins</span> <span class="mark-adjective">froid</span> <span class="mark-difference">que</span> dans la maison.',
-    },
-    equal: {
-      sentence: 'Draussen ist es genauso kalt wie im Haus.',
-      sentenceHtml: 'Draussen ist es <span class="mark-equality">genauso</span> <span class="mark-adjective">kalt</span> <span class="mark-equality">wie</span> im Haus.',
-      formulaHtml: '<span class="mark-equality">genauso</span> + <span class="mark-adjective">kalt</span> + <span class="mark-equality">wie</span>',
-      meaningHtml: 'Dehors, il fait <span class="mark-equality">aussi</span> <span class="mark-adjective">froid</span> <span class="mark-equality">que</span> dans la maison.',
-    },
-  },
-  {
-    key: 'preference',
-    label: 'Préférence',
-    prompt: 'Tee / Kaffee / gern',
-    adjectiveFr: 'volontiers',
-    different: {
-      sentence: 'Ich mag Tee lieber als Kaffee.',
-      sentenceHtml: 'Ich mag Tee <span class="mark-adjective">lieb<span class="mark-ending">er</span></span> <span class="mark-difference">als</span> Kaffee.',
-      formulaHtml: '<span class="mark-adjective">gern</span> -> <span class="mark-adjective">lieb</span><span class="mark-ending">er</span> + <span class="mark-difference">als</span>',
-      meaningHtml: 'J’aime <span class="mark-difference">plus</span> le thé <span class="mark-difference">que</span> le café.',
-    },
-    less: {
-      sentence: 'Ich mag Tee weniger gern als Kaffee.',
-      sentenceHtml: 'Ich mag Tee <span class="mark-difference">weniger</span> <span class="mark-adjective">gern</span> <span class="mark-difference">als</span> Kaffee.',
-      formulaHtml: '<span class="mark-difference">weniger</span> + <span class="mark-adjective">gern</span> + <span class="mark-difference">als</span>',
-      meaningHtml: 'J’aime <span class="mark-difference">moins</span> le thé <span class="mark-difference">que</span> le café.',
-    },
-    equal: {
-      sentence: 'Ich mag Tee genauso gern wie Kaffee.',
-      sentenceHtml: 'Ich mag Tee <span class="mark-equality">genauso</span> <span class="mark-adjective">gern</span> <span class="mark-equality">wie</span> Kaffee.',
-      formulaHtml: '<span class="mark-equality">genauso</span> + <span class="mark-adjective">gern</span> + <span class="mark-equality">wie</span>',
-      meaningHtml: "J'aime <span class=\"mark-equality\">aussi</span> volontiers le thé <span class=\"mark-equality\">que</span> le café.",
-    },
-  },
+import ComparativeSentenceRole from './ComparativeSentenceRole.astro';
+
+const nextLabels = [
+  'Voir la phrase en allemand',
+  'Observer la terminaison -er',
+  'Observer als',
+  'Dire « aussi grand que »',
+  'Comparer les deux modèles',
+  'Revoir depuis le début',
 ];
 ---
 
-<section class="content-band comparative-lab" aria-labelledby="comparative-lab-title" data-comparative-lab>
-  <div class="comparative-lab-header">
-    <div>
-      <p class="home-section-label">Mini-labo</p>
-      <h2 id="comparative-lab-title">Choisis la bonne comparaison</h2>
-      <p>Change la situation et observe comment la phrase allemande se construit.</p>
-    </div>
+<section class="comp-discovery" data-comp-discovery aria-labelledby="comp-discovery-title">
+  <h2 id="comp-discovery-title">Découvre le comparatif</h2>
+
+  <p class="comp-progress" data-comp-progress hidden></p>
+  <div class="comp-frames">
+    <section data-comp-frame>
+      <h3 tabindex="-1">Repère la comparaison</h3>
+      <p data-comp-fr-prompt hidden>Active le groupe de mots qui indique une différence de taille.</p>
+      <p class="comp-example" lang="fr">
+        <ComparativeSentenceRole role="subject" label="Pierre" />
+        <ComparativeSentenceRole role="verb" label="est" />
+        <ComparativeSentenceRole role="comparison" label="plus grand que" identify />
+        <ComparativeSentenceRole role="reference" label="Paul" punctuation="." />
+      </p>
+      <p data-comp-identified hidden role="status">« Plus grand que » dit que Pierre dépasse Paul en taille.</p>
+      <noscript><p>« Plus grand que » indique une différence de taille.</p></noscript>
+    </section>
+
+    <section data-comp-frame hidden>
+      <h3 tabindex="-1">Lis la phrase allemande</h3>
+      <p class="comp-example" lang="de">
+        <ComparativeSentenceRole role="subject" label="Pierre" />
+        <ComparativeSentenceRole role="verb" label="ist" />
+        <ComparativeSentenceRole role="comparison" label="größer als Paul" punctuation="." initial />
+      </p>
+      <p>Le groupe « plus grand que Paul » devient <i lang="de">größer als Paul</i>.</p>
+    </section>
+
+    <section data-comp-frame hidden>
+      <h3 tabindex="-1">Trouve la terminaison -er</h3>
+      <p class="comp-example" lang="de">
+        <ComparativeSentenceRole role="adjective" label="groß" />
+        <span class="comp-arrow" aria-hidden="true">→</span>
+        <ComparativeSentenceRole role="ending" label="größer" initial>größ<span data-comp-ending>er</span></ComparativeSentenceRole>
+      </p>
+      <p>Pour exprimer « plus », on ajoute souvent <strong>-er</strong>. Dans <i lang="de">größer</i>, le <strong>o devient ö</strong>. Dans <span lang="de">klein → kleiner</span>, la voyelle reste la même.</p>
+      <p class="comp-note">En Suisse, on écrit <span lang="de">gross</span> et <span lang="de">grösser</span>.</p>
+    </section>
+
+    <section data-comp-frame hidden>
+      <h3 tabindex="-1">Relie les deux éléments avec <span lang="de">als</span></h3>
+      <p class="comp-example" lang="de">
+        <ComparativeSentenceRole role="subject" label="Pierre" />
+        <ComparativeSentenceRole role="verb" label="ist" />
+        <ComparativeSentenceRole role="comparison" label="größer" />
+        <ComparativeSentenceRole role="difference" label="als" initial />
+        <ComparativeSentenceRole role="reference" label="Paul" punctuation="." />
+      </p>
+      <p><strong lang="de">Als</strong> introduit la personne à laquelle on compare Pierre. Ici, il se place juste avant <i lang="de">Paul</i>.</p>
+    </section>
+
+    <section data-comp-frame hidden>
+      <h3 tabindex="-1">Dis « aussi grand que »</h3>
+      <p>Imagine maintenant que Pierre et Paul ont la même taille.</p>
+      <p class="comp-example" lang="de">
+        <ComparativeSentenceRole role="subject" label="Pierre" />
+        <ComparativeSentenceRole role="verb" label="ist" />
+        <span class="comp-equal-group">
+          <ComparativeSentenceRole role="equality" label="so" initial />
+          <ComparativeSentenceRole role="adjective" label="groß" />
+          <ComparativeSentenceRole role="equality" label="wie" initial />
+          <ComparativeSentenceRole role="reference" label="Paul" punctuation="." />
+        </span>
+      </p>
+      <p>Entre <strong lang="de">so</strong> et <strong lang="de">wie</strong>, garde l’adjectif de base. Tu peux aussi dire <span lang="de">genauso groß wie</span>.</p>
+    </section>
+
+    <section data-comp-frame hidden>
+      <h3 tabindex="-1">Choisis le modèle selon le sens</h3>
+      <dl class="comp-summary">
+        <div>
+          <dt>Une différence de taille</dt>
+          <dd lang="de">Pierre ist <strong class="mark-difference">größer als</strong> Paul.</dd>
+        </div>
+        <div>
+          <dt>La même taille</dt>
+          <dd lang="de">Pierre ist <strong class="mark-equality">so groß wie</strong> Paul.</dd>
+        </div>
+      </dl>
+      <p><a href="#practice">Passer aux exercices</a></p>
+    </section>
   </div>
+  <noscript>
+    <p lang="de">Pierre ist <strong>größer als</strong> Paul.</p>
+    <p>Pour exprimer « plus grand que », <i lang="de">groß</i> devient <i lang="de">größer</i> et le lien est <i lang="de">als</i>.</p>
+    <p lang="de">Pierre ist <strong>so groß wie</strong> Paul.</p>
+    <p>Pour « aussi grand que », garde l’adjectif de base entre <i lang="de">so</i> et <i lang="de">wie</i>.</p>
+  </noscript>
 
-  <div class="comparative-lab-grid">
-    <div class="comparative-lab-panel" aria-label="Situations">
-      <p class="comparative-lab-label">1. Choisis une situation</p>
-      <div class="comparative-lab-options">
-        {
-          scenarios.map((scenario, index) => (
-            <button
-              class:list={['comparative-lab-card', { 'is-selected': index === 0 }]}
-              type="button"
-              data-scenario={index}
-              aria-pressed={index === 0 ? 'true' : 'false'}
-            >
-              <strong>{scenario.label}</strong>
-              <span>{scenario.prompt}</span>
-            </button>
-          ))
-        }
-      </div>
-    </div>
-
-    <div class="comparative-lab-panel" aria-label="Type de comparaison">
-      <p class="comparative-lab-label">2. Choisis le type</p>
-      <div class="comparative-lab-toggle">
-        <button class="is-selected" type="button" data-mode="different" aria-pressed="true">Plus</button>
-        <button type="button" data-mode="equal" aria-pressed="false">Aussi</button>
-        <button type="button" data-mode="less" aria-pressed="false">Moins</button>
-      </div>
-      <p class="comparative-lab-hint" data-lab-hint>plus <span>grand</span> que</p>
-    </div>
-
-    <div class="comparative-lab-result" aria-live="polite">
-      <p class="comparative-lab-label">3. Observe le résultat</p>
-      <p class="comparative-lab-formula" data-lab-formula set:html={scenarios[0].different.formulaHtml}></p>
-      <p class="comparative-lab-sentence" data-lab-sentence set:html={scenarios[0].different.sentenceHtml}></p>
-      <p class="comparative-lab-meaning" data-lab-meaning set:html={scenarios[0].different.meaningHtml}></p>
-    </div>
+  <div class="comp-controls" data-comp-controls hidden>
+    {nextLabels.map((label, i) => <span hidden data-comp-next-label={i}>{label}</span>)}
+    <button type="button" class="comp-primary" data-comp-next>{nextLabels[0]}</button>
+    <button type="button" data-comp-back disabled>Étape précédente</button>
   </div>
+  <p class="comp-note" data-comp-legend hidden>Active un groupe pour afficher ou masquer son rôle.</p>
 </section>
 
-<script define:vars={{ scenarios }} is:inline>
-  const lab = document.querySelector('[data-comparative-lab]');
+<script>
+  function prepareComparison() {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-comp-discovery]')) {
+      const controls = root.querySelector<HTMLElement>('[data-comp-controls]');
+      if (!controls?.hidden) continue;
+      const frames = [...root.querySelectorAll<HTMLElement>('[data-comp-frame]')];
+      const nextLabels = [...root.querySelectorAll<HTMLElement>('[data-comp-next-label]')];
+      const next = root.querySelector<HTMLButtonElement>('[data-comp-next]')!;
+      const back = root.querySelector<HTMLButtonElement>('[data-comp-back]')!;
+      const progress = root.querySelector<HTMLElement>('[data-comp-progress]')!;
+      const identified = root.querySelector<HTMLElement>('[data-comp-identified]')!;
+      const legend = root.querySelector<HTMLElement>('[data-comp-legend]')!;
+      let step = 0;
 
-  if (lab instanceof HTMLElement) {
-    const scenarioButtons = Array.from(lab.querySelectorAll('[data-scenario]'));
-    const modeButtons = Array.from(lab.querySelectorAll('[data-mode]'));
-    const sentence = lab.querySelector('[data-lab-sentence]');
-    const formula = lab.querySelector('[data-lab-formula]');
-    const meaning = lab.querySelector('[data-lab-meaning]');
-    const hint = lab.querySelector('[data-lab-hint]');
-    let selectedScenario = 0;
-    let selectedMode = 'different';
-
-    const update = () => {
-      const current = scenarios[selectedScenario][selectedMode];
-      if (sentence) sentence.innerHTML = current.sentenceHtml;
-      if (formula) formula.innerHTML = current.formulaHtml;
-      if (meaning) meaning.innerHTML = current.meaningHtml;
-      if (hint) {
-        const adjective = scenarios[selectedScenario].adjectiveFr ?? 'grand';
-        const signal = selectedMode === 'different' ? 'plus' : selectedMode === 'less' ? 'moins' : 'aussi';
-        const signalClass = selectedMode === 'equal' ? 'mark-equality' : 'mark-difference';
-        hint.innerHTML = `<span class="${signalClass}">${signal}</span> <span class="mark-adjective">${adjective}</span> <span class="${signalClass}">que</span>`;
+      function render(focus = false) {
+        frames.forEach((frame, i) => { frame.hidden = i !== step; });
+        progress.textContent = 'Étape ' + (step + 1) + ' sur ' + frames.length;
+        next.textContent = nextLabels[step].textContent;
+        back.disabled = step === 0;
+        legend.hidden = step === 0 || step === frames.length - 1;
+        if (focus) frames[step].querySelector('h3')?.focus();
       }
 
-      scenarioButtons.forEach((button, index) => {
-        const isSelected = index === selectedScenario;
-        button.classList.toggle('is-selected', isSelected);
-        button.setAttribute('aria-pressed', String(isSelected));
-      });
+      for (const button of root.querySelectorAll<HTMLButtonElement>('[data-comp-role-toggle]')) {
+        const group = button.closest<HTMLElement>('[data-comp-role]')!;
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          const active = group.dataset.active !== 'true';
+          group.dataset.active = String(active);
+          button.setAttribute('aria-pressed', String(active));
+          if (active) button.setAttribute('aria-description', group.querySelector('.comp-role-label')!.textContent ?? '');
+          else button.removeAttribute('aria-description');
+          if (group.hasAttribute('data-identify')) identified.hidden = !active;
+        });
+      }
 
-      modeButtons.forEach((button) => {
-        const isSelected = button.dataset.mode === selectedMode;
-        button.classList.toggle('is-selected', isSelected);
-        button.setAttribute('aria-pressed', String(isSelected));
+      next.addEventListener('click', () => {
+        step = (step + 1) % frames.length;
+        render(true);
       });
-    };
-
-    scenarioButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        selectedScenario = Number(button.dataset.scenario ?? 0);
-        update();
+      back.addEventListener('click', () => {
+        step -= 1;
+        render(true);
       });
-    });
-
-    modeButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        selectedMode = button.dataset.mode === 'less' ? 'less' : button.dataset.mode === 'equal' ? 'equal' : 'different';
-        update();
-      });
-    });
+      controls.hidden = progress.hidden = false;
+      root.querySelector<HTMLElement>('[data-comp-fr-prompt]')!.hidden = false;
+      render();
+    }
   }
+  prepareComparison();
+  document.addEventListener('astro:page-load', prepareComparison);
 </script>
+
+<style>
+  .comp-progress, .comp-note { color: var(--muted); font-size: .92rem; }
+  .comp-progress { font-weight: 750; }
+  .comp-frames [data-comp-frame] {
+    padding: clamp(.65rem, 2.1vw, 1.15rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel-strong);
+  }
+  .comp-frames h3 { margin-block: 0 .5rem; scroll-margin-top: 106px; }
+  .comp-frames h3:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .comp-frames p { margin-block: .45rem; }
+  .comp-frames .comp-example {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem;
+    font-size: clamp(1.15rem, 2.45vw, 2rem);
+    line-height: 1.35;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .comp-equal-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem; max-inline-size: 100%; }
+  .comp-arrow { align-self: flex-start; }
+  .comp-controls:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .75rem .45rem; }
+  .comp-controls button {
+    min-block-size: 44px;
+    padding: .45rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--ink);
+    background: var(--panel);
+    font: inherit;
+    font-weight: 780;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .comp-controls .comp-primary { background: var(--link); color: white; }
+  .comp-controls button:disabled { opacity: .55; cursor: default; }
+  .comp-summary { display: flex; flex-wrap: wrap; gap: .65rem 2rem; margin: .55rem 0; }
+  .comp-summary dt { color: var(--muted); font-weight: 750; }
+  .comp-summary dd { margin-inline-start: 0; font-weight: 800; font-size: clamp(1.05rem, 2vw, 1.35rem); }
+</style>
