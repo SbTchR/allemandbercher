@@ -18,13 +18,19 @@ import { comparisonStages } from '../data/comparativePractice';
       <p data-comp-question></p>
       <p data-comp-cue hidden><span data-comp-cue-label></span> <i lang="de"></i></p>
       <p class="comp-stem" lang="de" data-comp-stem hidden></p>
-      <div class="comp-words" lang="de" role="group" aria-label="Groupes de la phrase" data-comp-words></div>
-      <form data-comp-form hidden>
-        <label for="comp-answer">Ta réponse en allemand</label>
-        <textarea id="comp-answer" lang="de" rows="2" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="comp-feedback"></textarea>
+      <form>
+        <div data-comp-selection hidden>
+          <div class="comp-words" lang="de" role="group" aria-label="Mots proposés" data-comp-words></div>
+          <p class="comp-answer-label">Ta réponse</p>
+          <div class="comp-words comp-picked" lang="de" role="group" aria-label="Mots choisis dans l’ordre" data-comp-picked></div>
+        </div>
+        <div data-comp-writing hidden>
+          <label for="comp-answer">Ta réponse en allemand</label>
+          <textarea id="comp-answer" lang="de" rows="2" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="comp-feedback"></textarea>
+        </div>
         <div class="comp-actions">
           <button class="comp-submit" type="submit">Vérifier</button>
-          <button type="button" data-comp-clear>Recommencer la réponse</button>
+          <button type="button" data-comp-clear>Effacer ma réponse</button>
         </div>
       </form>
 
@@ -48,14 +54,14 @@ import { comparisonStages } from '../data/comparativePractice';
 
   type State = 'idle' | 'correct' | 'retry' | 'compare';
   type Attempt = {
-    choice?: number;
+    picked: number[];
     text: string;
-    wrong: Set<string>;
+    validations: number;
     state: State;
     message: string;
     expanded: boolean;
   };
-  const newAttempt = (): Attempt => ({ text: '', wrong: new Set(), state: 'idle', message: '', expanded: false });
+  const newAttempt = (): Attempt => ({ picked: [], text: '', validations: 0, state: 'idle', message: '', expanded: false });
 
   function initPractice() {
     for (const root of document.querySelectorAll<HTMLElement>('[data-comp-practice]')) {
@@ -64,6 +70,7 @@ import { comparisonStages } from '../data/comparativePractice';
       if (!training.hidden) continue;
       const stageButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-comp-stage]')];
       const words = element('[data-comp-words]');
+      const picked = element('[data-comp-picked]');
       const counter = element('[data-comp-counter]');
       const form = element<HTMLFormElement>('form');
       const input = element<HTMLTextAreaElement>('textarea');
@@ -83,30 +90,79 @@ import { comparisonStages } from '../data/comparativePractice';
         const current = attempt();
         feedback.textContent = current.message;
         feedback.dataset.state = current.state;
-        if (current.state === 'retry' && stage().mode !== 'find') input.setAttribute('aria-invalid', 'true');
+        if (current.state === 'retry' && stage().mode !== 'choose') input.setAttribute('aria-invalid', 'true');
         else input.removeAttribute('aria-invalid');
 
-        reveal.hidden = current.wrong.size < threshold || current.state === 'correct';
+        reveal.hidden = current.validations < threshold;
         solution.hidden = reveal.hidden || !current.expanded;
         reveal.setAttribute('aria-expanded', String(!solution.hidden));
         reveal.textContent = solution.hidden ? 'Voir le corrigé' : 'Masquer le corrigé';
-        [...words.querySelectorAll('button')].forEach((button, i) => {
-          button.setAttribute('aria-pressed', String(current.choice === i));
-        });
       }
 
-      function report(state: State, message: string, answerKey = '') {
+      function report(state: State, message: string, validated = false) {
         const current = attempt();
         current.state = state;
         current.message = message;
         current.expanded = false;
-        if (state === 'retry') {
-          current.wrong.add(answerKey);
-          if (current.wrong.size < threshold) {
-            current.message = 'Essai ' + current.wrong.size + ' sur ' + threshold + '. ' + message;
+        if (validated) {
+          current.validations += 1;
+          if (current.validations === threshold) {
+            current.message += ' Tu peux maintenant afficher le corrigé.';
+          } else if (current.validations < threshold && state !== 'correct') {
+            current.message = 'Essai ' + current.validations + ' sur ' + threshold + '. ' + message;
           }
         }
         showFeedback();
+      }
+
+      function renderWordBank(options: string[], limit: number) {
+        const current = attempt();
+        const buttons = options.map((word, i) => {
+          const button = document.createElement('button');
+          button.className = 'comp-word';
+          button.type = 'button';
+          button.textContent = word;
+          button.addEventListener('click', () => {
+            if (current.picked.includes(i)) {
+              current.picked = current.picked.filter(id => id !== i);
+            } else if (current.picked.length < limit) {
+              current.picked.push(i);
+            } else {
+              report('idle', 'Retire un mot de ta réponse avant d’en ajouter un autre.');
+              return;
+            }
+            report('idle', '');
+            showPicked();
+          });
+          return button;
+        });
+
+        function showPicked() {
+          buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(current.picked.includes(i))));
+          const chosen = current.picked.map(i => {
+            const button = document.createElement('button');
+            button.className = 'comp-word';
+            button.type = 'button';
+            button.textContent = options[i];
+            button.setAttribute('aria-label', 'Retirer « ' + options[i] + ' »');
+            button.addEventListener('click', () => {
+              buttons[i].click();
+              buttons[i].focus();
+            });
+            return button;
+          });
+          const empty = Array.from({ length: limit - chosen.length }, () => {
+            const slot = document.createElement('span');
+            slot.className = 'comp-slot';
+            slot.setAttribute('aria-hidden', 'true');
+            slot.textContent = '…';
+            return slot;
+          });
+          picked.replaceChildren(...chosen, ...empty);
+        }
+
+        words.replaceChildren(...buttons);
+        showPicked();
       }
 
       function render(focus = false) {
@@ -115,43 +171,34 @@ import { comparisonStages } from '../data/comparativePractice';
         const stem = element('[data-comp-stem]');
         stageButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === stageIndex)));
         counter.textContent = 'Phrase ' + (index + 1) + ' sur ' + set.items.length;
-        element('[data-comp-guide]').textContent = set.guide;
+        const guide = element('[data-comp-guide]');
         element('[data-comp-question]').textContent = set.items[index].prompt;
-        const isFind = set.mode === 'find';
+        const choosing = set.mode === 'choose';
 
-        cue.hidden = isFind;
-        words.hidden = !isFind;
-        form.hidden = isFind;
-        stem.hidden = set.mode !== 'build';
-        const model = element('[data-comp-model]');
-        if (set.mode === 'find') {
+        cue.hidden = choosing;
+        element('[data-comp-selection]').hidden = !choosing;
+        element('[data-comp-writing]').hidden = choosing;
+        stem.hidden = set.mode === 'write';
+        const item = set.items[index];
+        stem.textContent = item.start + ' … ' + item.end;
+        if (set.mode === 'choose') {
           const item = set.items[index];
-          const buttons = item.groups.map((text, i) => {
-            const button = document.createElement('button');
-            button.className = 'comp-word';
-            button.type = 'button';
-            button.textContent = text + (i === item.groups.length - 1 ? '.' : '');
-            button.addEventListener('click', () => {
-              attempt().choice = i;
-              if (i === item.answer) report('correct', 'Juste. ' + item.explanation);
-              else report('retry', item.hint, String(i));
-            });
-            return button;
-          });
-          words.replaceChildren(...buttons);
-          model.textContent = item.groups.join(' ') + '.';
+          const count = item.answer.split(' ').length;
+          guide.textContent = 'Choisis ' + count + ' mots dans l’ordre, puis vérifie.';
+          renderWordBank(item.words, count);
         } else {
           const item = set.items[index];
           words.replaceChildren();
+          picked.replaceChildren();
+          guide.textContent = set.guide;
           element('[data-comp-cue-label]').textContent = item.cue + ' ·';
           cue.querySelector('i')!.textContent = item.base;
-          stem.textContent = set.mode === 'build' ? item.start + ' … ' + item.end : '';
           input.rows = set.mode === 'write' ? 2 : 1;
           input.value = attempt().text;
-          model.textContent = comparisonModel(item);
         }
 
-        element('[data-comp-explanation]').textContent = set.items[index].explanation;
+        element('[data-comp-model]').textContent = comparisonModel(item);
+        element('[data-comp-explanation]').textContent = item.explanation;
         previous.disabled = stageIndex === 0 && index === 0;
         forward.disabled = stageIndex === comparisonStages.length - 1 && index === set.items.length - 1;
         forward.textContent = index < set.items.length - 1 ? 'Suivante' : forward.disabled ? 'Fin de l’entraînement' : 'Étape suivante';
@@ -162,23 +209,37 @@ import { comparisonStages } from '../data/comparativePractice';
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         const set = stage();
-        if (set.mode === 'find') return;
-        const key = normalizeComparison(input.value);
-        if (!key) {
+        if (set.mode === 'choose') {
+          const item = set.items[index];
+          const chosen = attempt().picked;
+          const count = item.answer.split(' ').length;
+          if (chosen.length !== count) {
+            report('idle', 'Choisis ' + count + ' mots avant de vérifier.');
+            return;
+          }
+          const result = checkComparisonText(item, chosen.map(i => item.words[i]).join(' '), false);
+          if (result.state === 'compare') report('retry', item.hint, true);
+          else report(result.state, result.message, true);
+          return;
+        }
+        if (!normalizeComparison(input.value)) {
           report('idle', 'Écris une réponse avant de vérifier.');
           return;
         }
         const result = checkComparisonText(set.items[index], input.value, set.mode === 'write');
-        report(result.state, result.message, key);
+        report(result.state, result.message, true);
       });
       input.addEventListener('input', () => {
         attempt().text = input.value;
         report('idle', '');
       });
       element('[data-comp-clear]').addEventListener('click', () => {
-        attempts[stageIndex][index] = newAttempt();
+        const current = attempt();
+        current.picked = [];
+        current.text = '';
+        report('idle', '');
         render();
-        input.focus();
+        (stage().mode === 'choose' ? words.querySelector('button') : input)?.focus();
       });
       reveal.addEventListener('click', () => {
         attempt().expanded = solution.hidden;
@@ -220,7 +281,7 @@ import { comparisonStages } from '../data/comparativePractice';
 </script>
 
 <style>
-  .comp-actions, .comp-words:not([hidden]) { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+  .comp-actions, .comp-words { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
   .comp-actions { margin-block: .65rem; }
   .comp-practice button,
   .comp-words :global(.comp-word) {
@@ -250,6 +311,18 @@ import { comparisonStages } from '../data/comparativePractice';
   .comp-practice p { margin: .45rem 0; }
   [data-comp-cue] { color: var(--muted); }
   .comp-stem, .comp-words { font-size: clamp(1.04rem, 2vw, 1.34rem); font-weight: 790; color: var(--ink); }
+  .comp-answer-label { font-weight: 760; }
+  .comp-picked { min-height: 52px; }
+  .comp-picked :global(.comp-word) { background: var(--accent-soft); }
+  .comp-picked :global(.comp-slot) {
+    display: grid;
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+    border: 1px dashed var(--muted);
+    border-radius: var(--radius-md);
+    color: var(--muted);
+  }
   textarea {
     display: block;
     width: min(100%, 62ch);

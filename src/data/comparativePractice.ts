@@ -1,14 +1,5 @@
-export type FindComparison = {
+type Comparison = {
   prompt: string;
-  groups: string[];
-  answer: number;
-  hint: string;
-  explanation: string;
-};
-
-export type BuildComparison = {
-  prompt: string;
-  cue: string;
   start: string;
   end: string;
   answer: string;
@@ -20,48 +11,61 @@ export type BuildComparison = {
   explanation: string;
 };
 
-export const comparisonFind: FindComparison[] = [
+type ChooseComparison = Comparison & {
+  words: string[];
+  hint: string;
+};
+
+export type BuildComparison = Comparison & { cue: string };
+
+export const comparisonChoose: ChooseComparison[] = [
   {
-    prompt: 'Quel mot introduit le deuxième objet dont on compare le prix ?',
-    groups: ['Der Ball', 'ist', 'billiger', 'als', 'das Spiel'],
-    answer: 3,
-    hint: 'Repère le petit mot juste avant das Spiel.',
-    explanation: 'Als introduit das Spiel. Billiger als veut dire « moins cher que ».',
+    prompt: 'Le sac bleu est plus petit que le rouge.',
+    start: 'Die blaue Tasche ist', end: 'die rote.',
+    base: 'klein', relation: 'plus', answer: 'kleiner als',
+    words: ['klein', 'kleiner', 'kalt', 'kälter', 'so', 'als', 'wie'],
+    hint: 'Cherche d’abord la forme de klein qui veut dire « plus petit ».',
+    explanation: 'Klein devient kleiner. On relie les deux sacs avec als.',
   },
   {
-    prompt: 'Quel mot placé avant dick annonce la même épaisseur ?',
-    groups: ['Das rote Heft', 'ist', 'so', 'dick', 'wie', 'das blaue Heft'],
-    answer: 2,
-    hint: 'Pour « aussi épais que », cherche le petit mot qui précède l’adjectif.',
-    explanation: 'So précède dick et wie introduit le deuxième cahier.',
+    prompt: 'Le train roule plus vite que le bus.',
+    start: 'Der Zug fährt', end: 'der Bus.',
+    base: 'schnell', relation: 'plus', answer: 'schneller als',
+    words: ['langsam', 'wie', 'schnell', 'als', 'langsamer', 'schneller', 'so'],
+    hint: 'Pars de schnell pour exprimer une vitesse plus grande.',
+    explanation: 'Schneller signifie « plus vite ». Als introduit le bus.',
   },
   {
-    prompt: 'Repère le mot qui veut dire « plus vite ».',
-    groups: ['Lea', 'läuft', 'schneller', 'als', 'ihr Bruder'],
-    answer: 2,
-    hint: 'Cherche la forme de schnell qui indique une différence de vitesse.',
-    explanation: 'Schnell devient schneller avec la terminaison -er.',
+    prompt: 'Ma chambre est aussi grande que la tienne.',
+    start: 'Mein Zimmer ist', end: 'dein Zimmer.',
+    base: 'gross', relation: 'equal', comparative: 'grösser', answer: 'so gross wie',
+    words: ['gross', 'wie', 'alt', 'als', 'grösser', 'so', 'älter'],
+    hint: 'Les deux chambres ont la même taille. Quels mots encadrent l’adjectif dans le modèle d’égalité ?',
+    explanation: 'On garde gross et on le place entre so et wie.',
   },
   {
-    prompt: 'Lina et Ben dessinent aussi bien l’un que l’autre. Quel mot introduit Ben ?',
-    groups: ['Lina', 'zeichnet', 'genauso', 'gut', 'wie', 'Ben'],
-    answer: 4,
-    hint: 'Cherche le lien qui vient après genauso gut.',
-    explanation: 'Avec genauso gut, on utilise wie pour introduire Ben.',
+    prompt: 'Le deuxième exercice est plus difficile que le premier.',
+    start: 'Die zweite Aufgabe ist', end: 'die erste.',
+    base: 'schwierig', relation: 'plus', answer: 'schwieriger als',
+    words: ['so', 'schwierig', 'leichter', 'als', 'schwieriger', 'leicht', 'wie'],
+    hint: 'Schwierig veut dire « difficile ». Quelle forme veut dire « plus difficile » ?',
+    explanation: 'On ajoute -er à schwierig, puis als introduit le premier exercice.',
   },
   {
-    prompt: 'Quel mot montre que tu préfères lire des BD ?',
-    groups: ['Ich', 'lese', 'lieber', 'Comics', 'als', 'Romane'],
-    answer: 2,
-    hint: 'Pour dire « je préfère lire », cherche le mot qui complète ich lese.',
-    explanation: 'Lieber est le comparatif de gern. Ich lese lieber veut dire « je préfère lire ».',
+    prompt: 'Le vélo rouge coûte aussi cher que le bleu.',
+    start: 'Das rote Velo ist', end: 'das blaue.',
+    base: 'teuer', relation: 'equal', comparative: 'teurer', answer: 'so teuer wie',
+    words: ['teurer', 'klein', 'so', 'als', 'teuer', 'kleiner', 'wie'],
+    hint: 'Les deux vélos ont le même prix. Garde la forme de départ de teuer.',
+    explanation: 'So teuer wie indique que les deux vélos coûtent le même prix.',
   },
   {
-    prompt: 'Repère le mot qui veut dire « moins ».',
-    groups: ['Die zweite Aufgabe', 'ist', 'weniger', 'schwierig', 'als', 'die erste'],
-    answer: 2,
-    hint: 'Le mot qui indique « moins » se place devant schwierig.',
-    explanation: 'Weniger schwierig als signifie « moins difficile que ».',
+    prompt: 'Ce film est meilleur que le livre.',
+    start: 'Dieser Film ist', end: 'das Buch.',
+    base: 'gut', relation: 'plus', answer: 'besser als',
+    words: ['gut', 'wie', 'besser', 'interessant', 'als', 'so', 'interessanter'],
+    hint: 'Gut a une forme particulière pour dire « meilleur ». Cherche-la dans les mots proposés.',
+    explanation: 'Besser est le comparatif de gut. Als introduit le livre.',
   },
 ];
 
@@ -89,9 +93,9 @@ export const comparisonBuild: BuildComparison[] = [
     explanation: 'Pour le même âge, alt garde sa forme de base. On peut dire so alt wie ou genauso alt wie.',
   },
   {
-    prompt: 'À l’entraînement, Noé joue mieux que Tom.',
+    prompt: 'Noé nage mieux que Tom.',
     cue: 'Mot de départ', base: 'gut',
-    start: 'Noé spielt im Training', end: 'Tom.',
+    start: 'Noé schwimmt', end: 'Tom.',
     relation: 'plus', answer: 'besser als',
     explanation: 'Gut a une forme particulière au comparatif, besser. Als introduit Tom.',
   },
@@ -155,27 +159,27 @@ export const comparisonWrite: BuildComparison[] = [
     explanation: 'Jung devient jünger avec ü et -er. Als introduit Anna.',
   },
   {
-    prompt: 'Le sac à dos bleu et le vert pèsent chacun 4 kg. Compare leur poids en commençant par Der blaue Rucksack.',
-    cue: 'Adjectif de départ', base: 'schwer',
-    start: 'Der blaue Rucksack ist', end: 'der grüne Rucksack.',
-    relation: 'equal', comparative: 'schwerer', answer: 'so schwer wie',
-    alternatives: ['genauso schwer wie', 'ebenso schwer wie'],
+    prompt: 'Le livre rouge et le bleu font chacun 2 cm d’épaisseur. Commence par Das rote Buch.',
+    cue: 'Adjectif de départ', base: 'dick',
+    start: 'Das rote Buch ist', end: 'das blaue Buch.',
+    relation: 'equal', comparative: 'dicker', answer: 'so dick wie',
+    alternatives: ['genauso dick wie', 'ebenso dick wie'],
     alternativeSentences: [
-      'Der blaue Rucksack ist so schwer wie der grüne.',
-      'Der blaue Rucksack ist genauso schwer wie der grüne.',
-      'Der blaue Rucksack ist ebenso schwer wie der grüne.',
+      'Das rote Buch ist so dick wie das blaue.',
+      'Das rote Buch ist genauso dick wie das blaue.',
+      'Das rote Buch ist ebenso dick wie das blaue.',
     ],
-    explanation: 'Pour le même poids, on garde schwer. On peut reprendre der grüne Rucksack ou dire simplement der grüne.',
+    explanation: 'Pour la même épaisseur, on garde dick entre so et wie. On peut dire das blaue Buch ou simplement das blaue.',
   },
 ];
 
 export const comparisonStages = [
-  { mode: 'find', title: 'Repérer', guide: 'Sélectionne le mot demandé dans la phrase.', items: comparisonFind },
+  { mode: 'choose', title: 'Choisir les mots', items: comparisonChoose },
   { mode: 'build', title: 'Compléter', guide: 'Écris ce qui manque dans la phrase.', items: comparisonBuild },
   { mode: 'write', title: 'Écrire une phrase', guide: 'Écris en allemand la phrase entière, avec la comparaison.', items: comparisonWrite },
 ] as const;
 
-export function comparisonModel(item: BuildComparison) {
+export function comparisonModel(item: Comparison) {
   return [item.start, item.answer, item.end].join(' ');
 }
 
@@ -184,13 +188,13 @@ export function normalizeComparison(text: string) {
     .replace(/\s+/g, ' ').replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue').replaceAll('ß', 'ss');
 }
 
-function constructionHint(item: BuildComparison, key: string) {
+function constructionHint(item: Comparison, key: string) {
   const base = normalizeComparison(item.base);
   switch (item.relation) {
     case 'plus': {
       const adjective = normalizeComparison(item.answer).split(' ')[0];
       if (key === adjective || key === adjective + ' wie') return 'Après le comparatif, cherche le mot qui introduit le deuxième élément.';
-      if (key === base + ' als' || key === base + 'er als') return 'Vérifie le comparatif de ' + item.base + '. Certains mots ont une forme particulière.';
+      if (key === base + ' als' || key === base + 'er als') return 'Pars de ' + item.base + ' et vérifie sa forme au comparatif.';
       break;
     }
     case 'equal': {
@@ -213,7 +217,7 @@ function constructionHint(item: BuildComparison, key: string) {
   }
 }
 
-export function checkComparisonText(item: BuildComparison, answer: string, fullSentence: boolean) {
+export function checkComparisonText(item: Comparison, answer: string, fullSentence: boolean) {
   const text = normalizeComparison(answer);
   const start = normalizeComparison(item.start) + ' ';
   const end = ' ' + normalizeComparison(item.end);
