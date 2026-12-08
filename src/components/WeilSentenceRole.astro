@@ -1,0 +1,65 @@
+---
+type Role = 'subject' | 'verb' | 'direct-object' | 'indirect-object' | 'predicate' | 'connector' | 'participle' | 'infinitive';
+type Props = { role: Role; initial?: boolean; label: string };
+const { role, initial = false, label } = Astro.props;
+const names: Record<Role, string> = {
+  subject: 'Sujet',
+  verb: 'Verbe conjugué',
+  'direct-object': 'CVD',
+  'indirect-object': 'CVI',
+  predicate: 'Groupe comparatif',
+  connector: 'Mot de liaison',
+  participle: 'Participe passé',
+  infinitive: 'Infinitif',
+};
+---
+<span class="sentence-role" data-sentence-role={role} data-initial={String(initial)} data-active={String(initial)}>
+  <span data-role-text><slot /></span>
+  <button type="button" hidden aria-pressed={initial} aria-label={`${label} : ${names[role]}`}></button>
+  <span class="role-status" aria-hidden="true">{names[role]}</span>
+</span>
+
+<script>
+  function prepareRoles() {
+    document.querySelectorAll<HTMLElement>('[data-sentence-role]').forEach((root) => {
+      const button = root.querySelector<HTMLButtonElement>('button');
+      if (!button || !button.hidden) return;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const active = String(root.dataset.active !== 'true');
+        root.dataset.active = active;
+        button.setAttribute('aria-pressed', active);
+      });
+    });
+  }
+  prepareRoles();
+  document.addEventListener('astro:page-load', prepareRoles);
+</script>
+
+<style>
+  .sentence-role {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: .15rem .32rem;
+    border-radius: .35rem;
+    vertical-align: top;
+    --role-ink: #43367c;
+    --role-soft: #eeeaff;
+  }
+  [data-sentence-role="subject"] { --role-ink: var(--grammar-nominative); --role-soft: var(--grammar-nominative-soft); }
+  [data-sentence-role="verb"] { --role-ink: var(--grammar-verb); --role-soft: var(--grammar-verb-soft); }
+  [data-sentence-role="direct-object"] { --role-ink: var(--grammar-accusative); --role-soft: var(--grammar-accusative-soft); }
+  [data-sentence-role="indirect-object"] { --role-ink: var(--grammar-dative); --role-soft: var(--grammar-dative-soft); }
+  [data-sentence-role="connector"] { --role-ink: var(--ink); --role-soft: var(--accent-yellow-soft); }
+  :is([data-sentence-role="participle"], [data-sentence-role="infinitive"]) {
+    --role-ink: var(--grammar-tail);
+    --role-soft: var(--grammar-tail-soft);
+  }
+  [data-active="true"] { color: var(--role-ink); background: var(--role-soft); }
+  [data-active="false"] .role-status { visibility: hidden; }
+  .role-status { display: block; font-size: .64rem; font-weight: 700; line-height: 1.15; color: var(--role-ink); }
+  button:not([hidden]) { position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer; border-radius: inherit; }
+  button:focus-visible { outline: 2px solid #263f64; outline-offset: 2px; }
+</style>

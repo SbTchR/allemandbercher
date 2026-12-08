@@ -22,6 +22,7 @@ import SuperlativeTheoryContent from './SuperlativeTheoryContent.astro';
 import SyntaxQuestionsLesson from './SyntaxQuestionsLesson.astro';
 import SyntaxVerbPositionLesson from './SyntaxVerbPositionLesson.astro';
 import TheoryBox from './TheoryBox.astro';
+import WeilLesson from './WeilLesson.astro';
 import TheoryObservation from './TheoryObservation.astro';
 import LessonSupport from './LessonSupport.astro';
 import TheoryPracticeSuite from './TheoryPracticeSuite.astro';
@@ -51,6 +52,7 @@ const hasObjectives = entry.data.objectives.length > 0;
 const hasAside = entry.data.externalLinks.length > 0;
 const primaryAction = entry.data.primaryAction;
 const slug = entry.id.split('/').pop()?.replace(/\.md$/, '');
+const hasWeilLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'weil';
 const hasComparativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-comparatif';
 const hasSuperlativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-superlatif';
 const hasVerbPositionExercise =
@@ -93,6 +95,7 @@ const customAdvancedConjugationSlug =
 const extraResources = entry.collection === 'theorie' ? lessonResources[`${entry.data.category}/${slug}`] ?? [] : [];
 const hasHeaderCallout = hasObjectives;
 const hasDedicatedTheoryPractice =
+  hasWeilLesson ||
   hasComparativeExercise ||
   hasSuperlativeExercise ||
   hasVerbPositionExercise ||
@@ -222,6 +225,11 @@ const hasChapterDashboard =
                   <SyntaxQuestionsLesson />
                 ) : hasModalSentenceLesson ? (
                   <ModalSentenceTheoryContent />
+                ) : hasWeilLesson ? (
+                  <>
+                    <WeilLesson />
+                    <Content />
+                  </>
                 ) : hasPerfectSentenceLesson ? (
                   <PerfectSentenceTheoryContent />
                 ) : customCoreConjugationSlug ? (
@@ -266,7 +274,7 @@ const hasChapterDashboard =
       }
     </div>}
 
-    <div id={isLearningPage ? "practice" : undefined}>
+    <div id={isLearningPage && !hasWeilLesson ? "practice" : undefined}>
     {hasComparativeExercise && <ComparativeRuleLab />}
     {hasComparativeExercise && <ComparativeExercise />}
     {hasSuperlativeExercise && <SuperlativeRuleLab />}
