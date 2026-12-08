@@ -1,0 +1,403 @@
+---
+import DassSentenceRole from './DassSentenceRole.astro';
+import { dassSets } from '../data/dassPractice';
+---
+
+<div class="dass-lab" data-dass-lab>
+  <section aria-labelledby="dass-discover">
+    <h2 id="dass-discover">Rapporter les paroles de Nora</h2>
+    <p>Nora dit qu’elle aime le film. Observe ce qui change quand tu racontes son avis à quelqu’un.</p>
+    <div id="dass-demonstration" class="dass-demo">
+      <div data-direct>
+        <strong class="dass-clause-label">Les mots de Nora</strong>
+        <p class="dass-model" lang="de">
+          <DassSentenceRole role="subject" label="ich" initial>Ich</DassSentenceRole>
+          <DassSentenceRole role="verb" label="mag" initial>mag</DassSentenceRole>
+          <DassSentenceRole role="direct-object" label="den Film">den Film.</DassSentenceRole>
+        </p>
+      </div>
+      <div data-reported hidden>
+        <strong class="dass-clause-label">L’avis rapporté</strong>
+        <p class="dass-model" lang="de">
+          <DassSentenceRole role="subject" label="Nora">Nora</DassSentenceRole>
+          <DassSentenceRole role="verb" label="sagt">sagt,</DassSentenceRole>
+          <DassSentenceRole role="connector" label="dass" initial>dass</DassSentenceRole>
+          <DassSentenceRole role="subject" label="sie" initial>sie</DassSentenceRole>
+          <DassSentenceRole role="direct-object" label="den Film">den Film</DassSentenceRole>
+          <DassSentenceRole role="verb" label="mag" initial>mag.</DassSentenceRole>
+        </p>
+      </div>
+    </div>
+    <div class="dass-controls" data-demo-controls hidden>
+      <button type="button" class="dass-primary" data-report aria-controls="dass-demonstration">Rapporter les paroles</button>
+    </div>
+    <div class="dass-rule" data-rule hidden>
+      <p><strong>Qui parle de qui ?</strong> Quand Nora parle d’elle-même, elle dit <span lang="de">ich</span>. Quand tu parles de Nora, tu dis <span lang="de">sie</span>. Le verbe peut aussi changer de forme, comme <span lang="de">ich bin → sie ist</span>.</p>
+      <p><strong>Où va le verbe ?</strong> Ajoute une virgule avant <span lang="de">dass</span>. La forme conjuguée <span lang="de">mag</span> passe à la fin de la subordonnée.</p>
+    </div>
+    <p class="dass-annotation-hint" data-annotation-hint hidden>Clique ou touche un groupe, ou appuie sur Entrée pour afficher ou masquer sa fonction.</p>
+    <span data-demo-status class="dass-sr" role="status"></span>
+    <noscript><p lang="de">Nora sagt, dass sie den Film mag.</p><p>Pour parler de Nora, ich devient sie. On place la virgule avant dass et le verbe conjugué à la fin.</p></noscript>
+
+    <h3>Donner ton avis ou expliquer pourquoi</h3>
+    <dl class="dass-contrast">
+      <div><dt>Qu’est-ce que tu trouves ?</dt><dd lang="de">Ich finde, <strong>dass</strong> der Film spannend ist.</dd></div>
+      <div><dt>Pourquoi aimes-tu le film ?</dt><dd lang="de">Ich mag den Film, <strong>weil</strong> er spannend ist.</dd></div>
+    </dl>
+
+    <details class="dass-extra">
+      <summary>Poser une question et employer deux verbes</summary>
+      <p lang="de">Findest du, dass der Film spannend ist?</p>
+      <p>Dans la principale, <i lang="de">findest</i> passe devant <i lang="de">du</i>. La partie après <i lang="de">dass</i> garde le même ordre.</p>
+      <p><span lang="de">Ja, bestimmt.</span> (Oui, certainement.) · <span lang="de">Nein, ich finde nicht.</span> (Non, je ne trouve pas.) · <span lang="de">Vielleicht.</span> (Peut-être.)</p>
+      <p>Quand il y a deux formes verbales, la forme conjuguée vient en dernier.</p>
+      <ul>
+        <li>Participe puis auxiliaire. <span lang="de">Ich weiss, dass sie gekommen <strong>ist</strong>.</span></li>
+        <li>Infinitif puis verbe de modalité. <span lang="de">Ich glaube, dass sie kommen <strong>kann</strong>.</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="dass-training" id="practice" aria-labelledby="dass-practice-title">
+    <h2 id="dass-practice-title">Entraîne-toi en trois étapes</h2>
+    <div data-training hidden>
+      <div class="dass-controls dass-stages" role="group" aria-label="Étapes d’entraînement">
+        {dassSets.map((set, index) => (
+          <button type="button" data-stage={index} aria-controls="dass-exercice" aria-pressed={index === 0}>
+            {index + 1}. {set.title}
+          </button>
+        ))}
+      </div>
+      <div id="dass-exercice">
+        <h3 class="dass-counter" tabindex="-1" data-exercise-title></h3>
+        <p data-guide></p>
+        <p class="dass-cue" data-cue></p>
+        <p class="dass-stem" data-stem></p>
+        <form>
+          <div data-reorder>
+            <div class="dass-word-lane" role="group" aria-label="Groupes à placer" lang="de" data-pool></div>
+            <p class="dass-answer-label">Ta réponse</p>
+            <div class="dass-word-lane dass-answer-lane" role="group" aria-label="Groupes placés. Active un groupe pour le remettre dans la liste." lang="de" data-picked></div>
+          </div>
+          <div data-write hidden>
+            <label for="dass-answer">Ta phrase en allemand</label>
+            <textarea id="dass-answer" lang="de" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="dass-feedback"></textarea>
+          </div>
+          <div class="dass-controls">
+            <button type="submit" class="dass-primary">Vérifier</button>
+            <button type="button" data-clear>Recommencer la phrase</button>
+          </div>
+          <p id="dass-feedback" data-feedback role="status"></p>
+          <button type="button" data-open-solution aria-controls="dass-solution" aria-expanded="false" hidden>Voir le corrigé</button>
+          <div class="dass-solution" id="dass-solution" data-solution hidden>
+            <p lang="de" data-model-sentence></p>
+            <p data-model-explanation></p>
+          </div>
+        </form>
+        <nav class="dass-controls dass-nav" aria-label="Naviguer entre les phrases">
+          <button type="button" data-back>Précédente</button>
+          <button type="button" data-next>Suivante</button>
+        </nav>
+      </div>
+    </div>
+    <noscript><p>Pour les exercices autocorrigés, active JavaScript dans ton navigateur.</p></noscript>
+  </section>
+</div>
+
+<script>
+  import { checkDass, dassNormalize, dassSets } from '../data/dassPractice';
+
+  type Attempt = {
+    picked: number[];
+    written: string;
+    wrong: Set<string>;
+    feedback: string;
+    state: 'idle' | 'correct' | 'retry' | 'compare';
+    revealed: boolean;
+  };
+
+  function newAttempt(): Attempt {
+    return { picked: [], written: '', wrong: new Set(), feedback: '', state: 'idle', revealed: false };
+  }
+
+  for (const lab of document.querySelectorAll<HTMLElement>('[data-dass-lab]')) {
+    const el = <T extends HTMLElement = HTMLElement>(selector: string) => lab.querySelector<T>(selector)!;
+
+    const report = el<HTMLButtonElement>('[data-report]');
+    report.addEventListener('click', () => {
+      const reported = el('[data-reported]').hidden;
+      el('[data-direct]').hidden = reported;
+      el('[data-reported]').hidden = !reported;
+      el('[data-rule]').hidden = !reported;
+      report.textContent = reported ? 'Revoir les mots de Nora' : 'Rapporter les paroles';
+      el('[data-demo-status]').textContent = reported
+        ? 'Nora sagt, dass sie den Film mag. Ich devient sie et mag vient à la fin.'
+        : 'Les mots de Nora. Ich mag den Film.';
+    });
+    el('[data-demo-controls]').hidden = false;
+    el('[data-annotation-hint]').hidden = false;
+
+    const stageButtons = [...lab.querySelectorAll<HTMLButtonElement>('[data-stage]')];
+    const title = el('[data-exercise-title]');
+    const pool = el('[data-pool]');
+    const answer = el('[data-picked]');
+    const feedback = el('[data-feedback]');
+    const textarea = el<HTMLTextAreaElement>('textarea');
+    const back = el<HTMLButtonElement>('[data-back]');
+    const next = el<HTMLButtonElement>('[data-next]');
+    const form = el<HTMLFormElement>('form');
+    const check = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const reveal = el<HTMLButtonElement>('[data-open-solution]');
+    const correction = el('[data-solution]');
+    const attempts = dassSets.map(({items}) => items.map(newAttempt));
+    const correctionThreshold = 3;
+    let stage = 0;
+    let index = 0;
+    let finished = false;
+    let tokens: string[] = [];
+    const set = () => dassSets[stage];
+    const item = () => set().items[index];
+    const attempt = () => attempts[stage][index];
+
+    function showFeedback() {
+      const current = attempt();
+      feedback.textContent = current.feedback;
+      feedback.dataset.state = current.state;
+      if (set().mode === 'write' && current.state === 'retry') textarea.setAttribute('aria-invalid', 'true');
+      else textarea.removeAttribute('aria-invalid');
+      reveal.hidden = current.wrong.size < correctionThreshold || current.state === 'correct';
+      correction.hidden = reveal.hidden || !current.revealed;
+      reveal.setAttribute('aria-expanded', String(!correction.hidden));
+      reveal.textContent = correction.hidden ? 'Voir le corrigé' : 'Masquer le corrigé';
+    }
+
+    function edit() {
+      const current = attempt();
+      current.feedback = '';
+      current.state = 'idle';
+      current.revealed = false;
+      showFeedback();
+    }
+
+    function renderWords(focusId?: number) {
+      const current = attempt();
+      const buttons = new Map<number, HTMLButtonElement>();
+      const order = tokens.map((_, id) => id);
+      // Keep the tile order stable when the pupil moves between sentences.
+      const scrambled = [...order.filter(id => id % 2 === 1).reverse(), ...order.filter(id => id % 2 === 0)];
+
+      function tile(id: number, placed: boolean) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'dass-token';
+        button.textContent = tokens[id];
+        const word = tokens[id] === ',' ? 'la virgule' : '« ' + tokens[id] + ' »';
+        button.setAttribute('aria-label', (placed ? 'Retirer ' : 'Placer ') + word);
+        button.dataset.token = tokens[id];
+        button.addEventListener('click', () => {
+          if (placed) current.picked = current.picked.filter(tileId => tileId !== id);
+          else current.picked.push(id);
+          edit();
+          const nextId = placed ? id : scrambled.find(tileId => !current.picked.includes(tileId));
+          renderWords(nextId);
+          if (nextId === undefined) check.focus();
+        });
+        buttons.set(id, button);
+        return button;
+      }
+
+      pool.replaceChildren(...scrambled.filter(id => !current.picked.includes(id)).map(id => tile(id, false)));
+      answer.replaceChildren(...current.picked.map(id => tile(id, true)));
+      if (focusId !== undefined) buttons.get(focusId)?.focus();
+    }
+
+    function modelSentence() {
+      return item().main.join(' ') + ', dass ' + item().reason.join(' ') + (item().question ? '?' : '.');
+    }
+
+    function render(focus = false) {
+      finished = false;
+      const { mode, guide, items } = set();
+      const current = item();
+      stageButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === stage)));
+      title.textContent = 'Phrase ' + (index + 1) + ' sur ' + items.length;
+      el('[data-guide]').textContent = guide;
+      el('[data-cue]').textContent = current.cue;
+
+      const stem = el('[data-stem]');
+      const main = current.main.join(' ');
+      stem.lang = mode === 'sentence' ? 'fr' : 'de';
+      if (mode === 'sentence') {
+        const first = document.createElement('strong');
+        first.lang = 'de';
+        first.textContent = current.main[0] + ' …';
+        stem.replaceChildren('Commence par ', first);
+      } else {
+        stem.textContent = mode === 'write' ? current.source + '\n' + main + ' …' : main + ', dass …';
+        stem.lang = 'de';
+      }
+
+      tokens = mode === 'clause' ? current.reason : [...current.main, ',', 'dass', ...current.reason];
+      el('[data-write]').hidden = mode !== 'write';
+      el('[data-reorder]').hidden = mode === 'write';
+      textarea.value = attempt().written;
+      back.disabled = stage === 0 && index === 0;
+      next.textContent = index < items.length - 1 ? 'Suivante' : stage === dassSets.length - 1 ? 'Terminer' : 'Étape suivante';
+      el('[data-model-sentence]').textContent = modelSentence();
+      el('[data-model-explanation]').textContent = current.explanation;
+      renderWords();
+      showFeedback();
+      if (focus) title.focus();
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const current = attempt();
+      const mode = set().mode;
+      const written = mode === 'write' ? current.written.trim() : current.picked.map(id => tokens[id]).join(' ');
+      if (!dassNormalize(written) || (mode !== 'write' && current.picked.length !== tokens.length)) {
+        current.state = 'idle';
+        current.feedback = mode === 'write' ? 'Écris une phrase avant de vérifier.' : 'Place tous les groupes avant de vérifier.';
+        showFeedback();
+        return;
+      }
+      const verdict = checkDass(item(), mode, written);
+      current.state = verdict.state;
+      current.feedback = verdict.message;
+      if (verdict.state === 'retry') {
+        current.wrong.add(dassNormalize(written));
+        if (current.wrong.size < correctionThreshold) {
+          current.feedback = 'Essai ' + current.wrong.size + ' sur ' + correctionThreshold + '. ' + verdict.message;
+        }
+      }
+      showFeedback();
+    });
+    textarea.addEventListener('input', () => {
+      attempt().written = textarea.value;
+      edit();
+    });
+    reveal.addEventListener('click', () => {
+      attempt().revealed = correction.hidden;
+      showFeedback();
+    });
+    el('[data-clear]').addEventListener('click', () => {
+      attempts[stage][index] = newAttempt();
+      render();
+      (set().mode === 'write' ? textarea : pool.querySelector('button'))?.focus();
+    });
+
+    stageButtons.forEach((button, i) => button.addEventListener('click', () => {
+      if (stage !== i) { stage = i; index = 0; }
+      render(true);
+    }));
+    next.addEventListener('click', () => {
+      if (finished) {
+        attempts.forEach((group) => group.forEach((_, i) => { group[i] = newAttempt(); }));
+        stage = 0;
+        index = 0;
+      } else if (index < set().items.length - 1) {
+        index += 1;
+      } else if (stage < dassSets.length - 1) {
+        stage += 1;
+        index = 0;
+      } else {
+        finished = true;
+        next.textContent = 'Recommencer le parcours';
+        feedback.textContent = 'Tu es arrivé à la dernière phrase. Tu peux revenir à un exercice ou recommencer.';
+        return;
+      }
+      render(true);
+    });
+    back.addEventListener('click', () => {
+      if (index > 0) index -= 1;
+      else if (stage > 0) { stage -= 1; index = set().items.length - 1; }
+      render(true);
+    });
+
+    render();
+    el('[data-training]').hidden = false;
+  }
+</script>
+
+<style>
+  .dass-lab > section + section { margin-top: 2rem; }
+  .dass-lab > section:first-child > h2 { margin-top: .4rem; }
+  .dass-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .95rem 1.5rem;
+    margin-block: .9rem;
+    padding: .75rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel-strong);
+  }
+  .dass-demo > div { min-width: 0; }
+  .dass-clause-label { color: var(--muted); font-size: 1rem; }
+  .dass-lab .dass-model {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    align-items: flex-start;
+    max-width: none;
+    margin: .3rem 0;
+    color: var(--ink);
+    font-size: clamp(1.05rem, 2vw, 1.45rem);
+    font-weight: 800;
+  }
+  .dass-model :global(.sentence-role) { min-height: 44px; min-width: 44px; justify-content: center; }
+  .dass-model :global(.role-status) { font-size: .69rem; }
+  @media (hover: hover) and (pointer: fine) {
+    .dass-model :global(.sentence-role:has(button:hover) [data-role-text]) { text-decoration: underline; }
+  }
+  .dass-rule { border-inline-start: 3px solid var(--accent); padding-inline-start: .8rem; }
+  .dass-rule p { margin: .4rem 0; }
+  .dass-annotation-hint { color: var(--muted); font-size: .9rem; }
+  .dass-extra { margin-block: 1rem; padding-top: .35rem; border-top: 1px solid var(--border); }
+  .dass-extra summary { width: fit-content; min-height: 44px; padding: .6rem 0; cursor: pointer; color: var(--link); font-weight: 800; }
+  .dass-extra summary:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .dass-controls, .dass-word-lane { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+  .dass-controls { margin-block: .65rem; }
+  .dass-lab :is(.dass-controls button, [data-open-solution]),
+  .dass-word-lane :global(.dass-token) {
+    min-height: 44px;
+    padding: .43rem .63rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 760;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .dass-lab :is(.dass-controls button, [data-open-solution]):hover,
+  .dass-word-lane :global(.dass-token:hover) { border-color: var(--focus); }
+  .dass-word-lane :global(.dass-token) { min-width: 44px; }
+  .dass-controls button:disabled { opacity: .55; cursor: default; }
+  .dass-lab .dass-controls .dass-primary { background: var(--link); color: white; }
+  .dass-lab .dass-controls .dass-primary:hover { background: var(--accent); }
+  .dass-lab .dass-stages button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--link); }
+  .dass-counter { margin: .9rem 0 .4rem; scroll-margin-top: 120px; }
+  .dass-cue { margin: .45rem 0; }
+  .dass-stem { margin: .45rem 0 .65rem; font-weight: 820; color: var(--ink); white-space: pre-line; }
+  .dass-stem[lang="de"] { font-size: clamp(1.08rem, 2vw, 1.35rem); }
+  .dass-lab .dass-answer-label { margin: .65rem 0 .25rem; font-weight: 800; }
+  .dass-answer-lane { min-height: 3rem; padding: .35rem; border: 1px dashed var(--muted); border-radius: var(--radius-md); }
+  .dass-training textarea { display: block; width: min(100%, 68ch); min-height: 70px; padding: .5rem; border: 1px solid var(--muted); border-radius: var(--radius-md); background: white; color: var(--ink); font: inherit; }
+  .dass-training textarea[aria-invalid="true"] { border-color: var(--accent); }
+  [data-feedback] { margin: .45rem 0; }
+  [data-feedback]:empty { margin: 0; }
+  [data-feedback][data-state="retry"] { color: var(--link); }
+  [data-feedback][data-state="correct"] { color: var(--grammar-dative); font-weight: 750; }
+  .dass-solution { margin-block: .5rem; border-inline-start: 3px solid var(--accent-2); padding-left: .65rem; }
+  .dass-solution p { margin: .3rem 0; }
+  .dass-solution [lang="de"] { font-weight: 850; color: var(--ink); }
+  .dass-nav { justify-content: space-between; margin-block: .9rem 0; }
+  .dass-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+  .dass-contrast { margin-block: .6rem 1rem; }
+  .dass-contrast > div + div { margin-top: .6rem; }
+  .dass-contrast dt { font-weight: 750; }
+  .dass-contrast dd { margin: .15rem 0; }
+</style>
