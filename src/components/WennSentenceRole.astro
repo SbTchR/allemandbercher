@@ -1,0 +1,78 @@
+---
+type Role = 'subject' | 'verb' | 'place' | 'time' | 'connector' | 'participle' | 'infinitive';
+type Props = { role: Role; initial?: boolean; label: string; punctuation?: string };
+const { role, initial = false, label, punctuation } = Astro.props;
+const names: Record<Role, string> = {
+  subject: 'Sujet',
+  verb: 'Verbe conjugué',
+  place: 'Lieu',
+  time: 'Temps',
+  connector: 'Mot de liaison',
+  participle: 'Participe passé',
+  infinitive: 'Infinitif',
+};
+---
+<span class="wenn-role" data-wenn-role={role} data-active={String(initial)}>
+  <span>{label}{punctuation}</span>
+  <button type="button" hidden aria-pressed={initial} aria-label={`${label} : ${names[role]}`}></button>
+  <span class="wenn-role-label" aria-hidden="true">{names[role]}</span>
+</span>
+
+<script>
+  function prepareRoles() {
+    for (const group of document.querySelectorAll<HTMLElement>('[data-wenn-role]')) {
+      const button = group.querySelector<HTMLButtonElement>('button');
+      if (!button?.hidden) continue;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const active = String(group.dataset.active !== 'true');
+        group.dataset.active = active;
+        button.setAttribute('aria-pressed', active);
+      });
+    }
+  }
+  prepareRoles();
+  document.addEventListener('astro:page-load', prepareRoles);
+</script>
+
+<style>
+  .wenn-role {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: .15rem .32rem;
+    border-radius: .35rem;
+    vertical-align: middle;
+    --role-color: var(--grammar-preposition);
+    --role-bg: var(--grammar-preposition-soft);
+  }
+  [data-wenn-role="subject"] { --role-color: var(--grammar-nominative); --role-bg: var(--grammar-nominative-soft); }
+  [data-wenn-role="verb"] { --role-color: var(--grammar-verb); --role-bg: var(--grammar-verb-soft); }
+  [data-wenn-role="time"] { --role-color: var(--grammar-time); --role-bg: var(--grammar-time-soft); }
+  [data-wenn-role="connector"] { --role-color: var(--ink); --role-bg: var(--accent-yellow-soft); }
+  :is([data-wenn-role="participle"], [data-wenn-role="infinitive"]) {
+    --role-color: var(--grammar-tail);
+    --role-bg: var(--grammar-tail-soft);
+  }
+  [data-active="true"] { color: var(--role-color); background: var(--role-bg); }
+  [data-active="false"] .wenn-role-label { visibility: hidden; }
+  .wenn-role-label { font-size: .69rem; font-weight: 700; line-height: 1.15; }
+  button:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .wenn-role:has(button:hover) > span:first-child { text-decoration: underline; }
+  }
+</style>

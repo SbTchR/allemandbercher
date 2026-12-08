@@ -1,0 +1,423 @@
+---
+import WennSentenceRole from './WennSentenceRole.astro';
+import { wennSets } from '../data/wennPractice';
+---
+
+<div class="wenn-lab" data-wenn-lab>
+  <section aria-labelledby="wenn-discover">
+    <h2 id="wenn-discover">Et s’il pleut demain ?</h2>
+    <p>Vous avez prévu de sortir. S’il pleut demain, vous restez à la maison. Observe la fin du groupe avec <i lang="de">wenn</i>.</p>
+
+    <div id="wenn-demonstration" class="wenn-demo">
+      <div class="wenn-order" data-main-first>
+        <div class="wenn-clause" role="group" aria-label="Principale">
+          <strong class="wenn-clause-label">Principale</strong>
+          <p class="wenn-model" lang="de">
+            <WennSentenceRole role="subject" label="Wir" />
+            <WennSentenceRole role="verb" label="bleiben" />
+            <WennSentenceRole role="place" label="zu Hause" punctuation="," />
+          </p>
+        </div>
+        <div class="wenn-clause" role="group" aria-label="Subordonnée">
+          <strong class="wenn-clause-label">Subordonnée</strong>
+          <p class="wenn-model" lang="de">
+            <WennSentenceRole role="connector" label="wenn" initial />
+            <WennSentenceRole role="subject" label="es" />
+            <WennSentenceRole role="time" label="morgen" />
+            <WennSentenceRole role="verb" label="regnet" punctuation="." initial />
+          </p>
+        </div>
+      </div>
+      <div class="wenn-order" data-wenn-first hidden>
+        <div class="wenn-clause" role="group" aria-label="Subordonnée">
+          <strong class="wenn-clause-label">Subordonnée</strong>
+          <p class="wenn-model" lang="de">
+            <WennSentenceRole role="connector" label="Wenn" initial />
+            <WennSentenceRole role="subject" label="es" />
+            <WennSentenceRole role="time" label="morgen" />
+            <WennSentenceRole role="verb" label="regnet" punctuation="," initial />
+          </p>
+        </div>
+        <div class="wenn-clause" role="group" aria-label="Principale">
+          <strong class="wenn-clause-label">Principale</strong>
+          <p class="wenn-model" lang="de">
+            <WennSentenceRole role="verb" label="bleiben" initial />
+            <WennSentenceRole role="subject" label="wir" />
+            <WennSentenceRole role="place" label="zu Hause" punctuation="." />
+          </p>
+        </div>
+      </div>
+    </div>
+    <p class="wenn-rule" data-main-rule>La virgule sépare les deux parties. Le verbe conjugué <strong lang="de">regnet</strong> est à la fin de la subordonnée.</p>
+    <p class="wenn-rule" data-wenn-rule hidden>Tout le groupe avec <i lang="de">wenn</i> occupe la première place. Après la virgule, le verbe <strong lang="de">bleiben</strong> passe devant le sujet <i lang="de">wir</i>. <i lang="de">Regnet</i> reste à la fin de la subordonnée.</p>
+    <div class="wenn-controls" data-demo-controls hidden>
+      <button type="button" class="wenn-primary" data-swap aria-controls="wenn-demonstration">Mettre le groupe avec <span lang="de">wenn</span> au début</button>
+    </div>
+    <p class="wenn-annotation-hint" data-annotation-hint hidden>Active un groupe pour afficher ou masquer sa fonction.</p>
+    <span data-demo-status class="wenn-sr" role="status"></span>
+    <noscript>
+      <p lang="de">Wenn es morgen <strong>regnet</strong>, <strong>bleiben</strong> wir zu Hause.</p>
+      <p>Quand le groupe avec <i lang="de">wenn</i> vient d’abord, le verbe de la principale passe juste après la virgule.</p>
+    </noscript>
+
+    <h3>Une condition ou une habitude</h3>
+    <p>Dans l’exemple de la pluie demain, <i lang="de">wenn</i> se traduit par « si ». Pour une habitude, on le traduit souvent par « quand ».</p>
+    <p><span lang="de">Ich fahre Rad, wenn es nicht <WennSentenceRole role="verb" label="regnet" punctuation="." initial /></span><br />
+      Je fais du vélo quand il ne pleut pas.</p>
+
+    <details class="wenn-extra">
+      <summary>Deux formes verbales et « quand » dans le passé</summary>
+      <p>La forme qui s’accorde avec le sujet vient en dernier dans le groupe avec <i lang="de">wenn</i>.</p>
+      <ul>
+        <li>
+          Participe puis auxiliaire.<br /><span lang="de">
+            Du darfst kommen, wenn du deine Hausaufgaben
+            <WennSentenceRole role="participle" label="gemacht" initial />
+            <WennSentenceRole role="verb" label="hast" punctuation="." initial />
+          </span>
+        </li>
+        <li>
+          Infinitif puis verbe de modalité.<br /><span lang="de">
+            Ich bin froh, wenn ich
+            <WennSentenceRole role="infinitive" label="mitkommen" initial />
+            <WennSentenceRole role="verb" label="darf" punctuation="." initial />
+          </span>
+        </li>
+      </ul>
+      <p>Pour dire « quand » dans le passé, emploie <i lang="de">als</i> pour un événement arrivé une seule fois et <i lang="de">wenn</i> pour une situation qui se répétait.</p>
+    </details>
+  </section>
+
+  <section class="wenn-training" id="practice" aria-labelledby="wenn-practice-title">
+    <h2 id="wenn-practice-title">Entraîne-toi en trois étapes</h2>
+    <div data-training hidden>
+      <div class="wenn-controls wenn-stages" role="group" aria-label="Étapes d’entraînement">
+        {wennSets.map((set, index) => (
+          <button type="button" data-stage={index} aria-controls="wenn-exercice" aria-pressed={index === 0}>
+            {index + 1}. {set.title}
+          </button>
+        ))}
+      </div>
+      <div id="wenn-exercice">
+        <h3 class="wenn-counter" tabindex="-1" data-exercise-title></h3>
+        <p data-guide></p>
+        <p class="wenn-cue" data-cue></p>
+        <p data-start hidden>Commence par <strong lang="de"></strong></p>
+        <p class="wenn-stem" lang="de" data-stem></p>
+        <form>
+          <div data-reorder>
+            <div class="wenn-word-lane" role="group" aria-label="Groupes à placer" lang="de" data-pool></div>
+            <p class="wenn-answer-label">Ta réponse</p>
+            <div class="wenn-word-lane wenn-answer-lane" role="group" aria-label="Groupes placés. Active un groupe pour le remettre dans la liste." lang="de" data-picked></div>
+          </div>
+          <div data-write hidden>
+            <label for="wenn-answer">Ta phrase en allemand</label>
+            <textarea id="wenn-answer" lang="de" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="wenn-feedback"></textarea>
+          </div>
+          <div class="wenn-controls">
+            <button type="submit" class="wenn-primary">Vérifier</button>
+            <button type="button" data-clear>Recommencer la phrase</button>
+          </div>
+          <p id="wenn-feedback" data-feedback role="status"></p>
+          <button type="button" data-open-solution aria-controls="wenn-solution" aria-expanded="false" hidden>Voir le corrigé</button>
+          <div class="wenn-solution" id="wenn-solution" data-solution hidden>
+            <p lang="de" data-model-sentence></p>
+            <p data-model-explanation></p>
+          </div>
+        </form>
+        <nav class="wenn-controls wenn-nav" aria-label="Naviguer entre les phrases">
+          <button type="button" data-back>Précédente</button>
+          <button type="button" data-next>Suivante</button>
+        </nav>
+      </div>
+    </div>
+    <noscript><p>Pour les exercices autocorrigés, active JavaScript dans ton navigateur.</p></noscript>
+  </section>
+</div>
+
+<script>
+  import { checkWenn, wennGroups, wennModel, wennNormalize, wennSets } from '../data/wennPractice';
+
+  type Attempt = {
+    picked: number[];
+    written: string;
+    wrong: Set<string>;
+    feedback: string;
+    state: 'idle' | 'correct' | 'retry' | 'compare';
+    revealed: boolean;
+  };
+
+  function newAttempt(): Attempt {
+    return { picked: [], written: '', wrong: new Set(), feedback: '', state: 'idle', revealed: false };
+  }
+
+  for (const lab of document.querySelectorAll<HTMLElement>('[data-wenn-lab]')) {
+    const el = <T extends HTMLElement = HTMLElement>(selector: string) => lab.querySelector<T>(selector)!;
+
+    const swap = el<HTMLButtonElement>('[data-swap]');
+    swap.addEventListener('click', () => {
+      const front = el('[data-wenn-first]').hidden;
+      el('[data-main-first]').hidden = front;
+      el('[data-wenn-first]').hidden = !front;
+      el('[data-main-rule]').hidden = front;
+      el('[data-wenn-rule]').hidden = !front;
+      const wenn = document.createElement('span');
+      wenn.lang = 'de';
+      wenn.textContent = 'wenn';
+      if (front) swap.replaceChildren('Replacer le groupe avec ', wenn, ' à la fin');
+      else swap.replaceChildren('Mettre le groupe avec ', wenn, ' au début');
+      el('[data-demo-status]').textContent = front
+        ? el('[data-wenn-rule]').textContent
+        : el('[data-main-rule]').textContent;
+    });
+    el('[data-demo-controls]').hidden = false;
+    el('[data-annotation-hint]').hidden = false;
+
+    const stageButtons = [...lab.querySelectorAll<HTMLButtonElement>('[data-stage]')];
+    const title = el('[data-exercise-title]');
+    const pool = el('[data-pool]');
+    const answer = el('[data-picked]');
+    const feedback = el('[data-feedback]');
+    const textarea = el<HTMLTextAreaElement>('textarea');
+    const back = el<HTMLButtonElement>('[data-back]');
+    const next = el<HTMLButtonElement>('[data-next]');
+    const form = el<HTMLFormElement>('form');
+    const check = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const reveal = el<HTMLButtonElement>('[data-open-solution]');
+    const correction = el('[data-solution]');
+    const attempts = wennSets.map(({items}) => items.map(newAttempt));
+    const correctionThreshold = 3;
+    let stage = 0;
+    let index = 0;
+    let finished = false;
+    let tokens: string[] = [];
+    const set = () => wennSets[stage];
+    const item = () => set().items[index];
+    const attempt = () => attempts[stage][index];
+
+    function showFeedback() {
+      const current = attempt();
+      feedback.textContent = current.feedback;
+      feedback.dataset.state = current.state;
+      if (set().mode === 'write' && current.state === 'retry') textarea.setAttribute('aria-invalid', 'true');
+      else textarea.removeAttribute('aria-invalid');
+      reveal.hidden = current.wrong.size < correctionThreshold || current.state === 'correct';
+      correction.hidden = reveal.hidden || !current.revealed;
+      reveal.setAttribute('aria-expanded', String(!correction.hidden));
+      reveal.textContent = correction.hidden ? 'Voir le corrigé' : 'Masquer le corrigé';
+    }
+
+    function edit() {
+      const current = attempt();
+      current.feedback = '';
+      current.state = 'idle';
+      current.revealed = false;
+      showFeedback();
+    }
+
+    function renderWords(focusId?: number) {
+      const current = attempt();
+      const buttons = new Map<number, HTMLButtonElement>();
+      const order = tokens.map((_, id) => id);
+      // Keep the tile order stable when the pupil moves between sentences.
+      const scrambled = [...order.filter(id => id % 2 === 1).reverse(), ...order.filter(id => id % 2 === 0)];
+
+      function tile(id: number, placed: boolean) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'wenn-token';
+        button.textContent = tokens[id];
+        const word = tokens[id] === ',' ? 'la virgule' : '« ' + tokens[id] + ' »';
+        button.setAttribute('aria-label', (placed ? 'Retirer ' : 'Placer ') + word);
+        button.dataset.token = tokens[id];
+        button.addEventListener('click', () => {
+          if (placed) current.picked = current.picked.filter(tileId => tileId !== id);
+          else current.picked.push(id);
+          edit();
+          const nextId = placed ? id : scrambled.find(tileId => !current.picked.includes(tileId));
+          renderWords(nextId);
+          if (nextId === undefined) check.focus();
+        });
+        buttons.set(id, button);
+        return button;
+      }
+
+      pool.replaceChildren(...scrambled.filter(id => !current.picked.includes(id)).map(id => tile(id, false)));
+      answer.replaceChildren(...current.picked.map(id => tile(id, true)));
+      if (focusId !== undefined) buttons.get(focusId)?.focus();
+    }
+
+    function render(focus = false) {
+      finished = false;
+      const { mode, guide, items } = set();
+      const current = item();
+      stageButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === stage)));
+      title.textContent = 'Phrase ' + (index + 1) + ' sur ' + items.length;
+      el('[data-guide]').textContent = guide;
+      el('[data-cue]').textContent = current.cue;
+
+      const stem = el('[data-stem]');
+      const main = current.main.join(' ');
+      const start = el('[data-start]');
+      const first = start.querySelector('strong')!;
+      first.textContent = (current.front ? 'Wenn' : current.main[0]) + ' …';
+      start.hidden = mode === 'clause';
+      stem.hidden = mode === 'sentence';
+      stem.textContent = mode === 'write' ? main + '.\n' + current.source : main + ', wenn …';
+
+      tokens = mode === 'clause' ? current.clause : wennGroups(current);
+      el('[data-write]').hidden = mode !== 'write';
+      el('[data-reorder]').hidden = mode === 'write';
+      textarea.value = attempt().written;
+      back.disabled = stage === 0 && index === 0;
+      next.textContent = index < items.length - 1 ? 'Suivante' : stage === wennSets.length - 1 ? 'Terminer' : 'Étape suivante';
+      el('[data-model-sentence]').textContent = wennModel(current);
+      el('[data-model-explanation]').textContent = current.explanation;
+      renderWords();
+      showFeedback();
+      if (focus) title.focus();
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const current = attempt();
+      const mode = set().mode;
+      const written = mode === 'write' ? current.written.trim() : current.picked.map(id => tokens[id]).join(' ');
+      if (!wennNormalize(written) || (mode !== 'write' && current.picked.length !== tokens.length)) {
+        current.state = 'idle';
+        current.feedback = mode === 'write' ? 'Écris une phrase avant de vérifier.' : 'Place tous les groupes avant de vérifier.';
+        showFeedback();
+        return;
+      }
+      const verdict = checkWenn(item(), mode, written);
+      current.state = verdict.state;
+      current.feedback = verdict.message;
+      if (verdict.state === 'retry') {
+        current.wrong.add(wennNormalize(written));
+        if (current.wrong.size < correctionThreshold) {
+          current.feedback = 'Essai ' + current.wrong.size + ' sur ' + correctionThreshold + '. ' + verdict.message;
+        }
+      }
+      showFeedback();
+    });
+    textarea.addEventListener('input', () => {
+      attempt().written = textarea.value;
+      edit();
+    });
+    reveal.addEventListener('click', () => {
+      attempt().revealed = correction.hidden;
+      showFeedback();
+    });
+    el('[data-clear]').addEventListener('click', () => {
+      attempts[stage][index] = newAttempt();
+      render();
+      (set().mode === 'write' ? textarea : pool.querySelector('button'))?.focus();
+    });
+
+    stageButtons.forEach((button, i) => button.addEventListener('click', () => {
+      if (stage !== i) { stage = i; index = 0; }
+      render(true);
+    }));
+    next.addEventListener('click', () => {
+      if (finished) {
+        attempts.forEach((group) => group.forEach((_, i) => { group[i] = newAttempt(); }));
+        stage = 0;
+        index = 0;
+      } else if (index < set().items.length - 1) {
+        index += 1;
+      } else if (stage < wennSets.length - 1) {
+        stage += 1;
+        index = 0;
+      } else {
+        finished = true;
+        next.textContent = 'Recommencer le parcours';
+        feedback.textContent = 'Tu es arrivé à la dernière phrase. Tu peux revenir à un exercice ou recommencer.';
+        return;
+      }
+      render(true);
+    });
+    back.addEventListener('click', () => {
+      if (index > 0) index -= 1;
+      else if (stage > 0) { stage -= 1; index = set().items.length - 1; }
+      render(true);
+    });
+
+    render();
+    el('[data-training]').hidden = false;
+  }
+</script>
+
+<style>
+  .wenn-lab > section + section { margin-top: 2rem; }
+  .wenn-lab > section:first-child > h2 { margin-top: .4rem; }
+  .wenn-demo {
+    margin-block: .9rem;
+    padding: .75rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel-strong);
+  }
+  @media (max-width: 420px) {
+    .wenn-demo { padding-inline: .55rem; }
+  }
+  .wenn-order:not([hidden]) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .6rem 1.5rem; }
+  .wenn-clause { min-width: 0; }
+  .wenn-clause-label { color: var(--muted); font-size: .9rem; }
+  .wenn-lab .wenn-model {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    align-items: flex-start;
+    max-width: none;
+    margin: .25rem 0;
+    color: var(--ink);
+    font-size: clamp(1.05rem, 2vw, 1.45rem);
+    font-weight: 800;
+  }
+  .wenn-rule { border-inline-start: 3px solid var(--accent); padding-inline-start: .8rem; }
+  .wenn-annotation-hint { color: var(--muted); font-size: .9rem; }
+  .wenn-extra { margin-block: 1rem; padding-top: .35rem; border-top: 1px solid var(--border); }
+  .wenn-extra summary { width: fit-content; min-height: 44px; padding: .6rem 0; cursor: pointer; color: var(--link); font-weight: 800; }
+  .wenn-extra summary:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .wenn-controls, .wenn-word-lane { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+  .wenn-controls { margin-block: .65rem; }
+  .wenn-lab :is(.wenn-controls button, [data-open-solution]),
+  .wenn-word-lane :global(.wenn-token) {
+    min-height: 44px;
+    padding: .43rem .63rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 760;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wenn-lab :is(.wenn-controls button, [data-open-solution]):hover,
+  .wenn-word-lane :global(.wenn-token:hover) { border-color: var(--focus); }
+  .wenn-word-lane :global(.wenn-token) { min-width: 44px; }
+  .wenn-controls button:disabled { opacity: .55; cursor: default; }
+  .wenn-lab .wenn-controls .wenn-primary { background: var(--link); color: white; }
+  .wenn-lab .wenn-controls .wenn-primary:hover { background: var(--accent); }
+  .wenn-lab .wenn-stages button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--link); }
+  .wenn-counter { margin: .9rem 0 .4rem; scroll-margin-top: 120px; }
+  .wenn-cue { margin: .45rem 0; }
+  .wenn-stem { margin: .45rem 0 .65rem; font-weight: 820; color: var(--ink); white-space: pre-line; }
+  .wenn-stem { font-size: clamp(1.08rem, 2vw, 1.35rem); }
+  .wenn-lab .wenn-answer-label { margin: .65rem 0 .25rem; font-weight: 800; }
+  .wenn-answer-lane { min-height: 3rem; padding: .35rem; border: 1px dashed var(--muted); border-radius: var(--radius-md); }
+  .wenn-training textarea { display: block; width: min(100%, 68ch); min-height: 70px; padding: .5rem; border: 1px solid var(--muted); border-radius: var(--radius-md); background: white; color: var(--ink); font: inherit; }
+  .wenn-training textarea[aria-invalid="true"] { border-color: var(--accent); }
+  [data-feedback] { margin: .45rem 0; }
+  [data-feedback]:empty { margin: 0; }
+  [data-feedback][data-state="retry"] { color: var(--link); }
+  [data-feedback][data-state="correct"] { color: var(--grammar-dative); font-weight: 750; }
+  .wenn-solution { margin-block: .5rem; border-inline-start: 3px solid var(--accent-2); padding-left: .65rem; }
+  .wenn-solution p { margin: .3rem 0; }
+  .wenn-solution [lang="de"] { font-weight: 850; color: var(--ink); }
+  .wenn-nav { justify-content: space-between; margin-block: .9rem 0; }
+  .wenn-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+</style>
