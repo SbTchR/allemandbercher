@@ -11,7 +11,7 @@ Traiter un chapitre à la fois. Terminer l’analyse des sources, la création d
 5. Écrire **un exercice autocorrectif substantiel** par bloc. Donner une consigne courte. Afficher les phrases à trous en grands caractères, une à la fois dans le carrousel, et garder le support de lecture ou le plan visible dans le bloc. Des mots à remettre en ordre peuvent servir si l’ordre est l’apprentissage visé. Mobiliser surtout le lexique du chapitre, dans des situations originales. Éviter les choix fermés à deux ou trois options. Prévoir les variantes correctes et un indice lié à chaque erreur, puis laisser l’élève réessayer. Changer de phrase conserve les réponses et les essais. Après trois réponses différentes, non vides et incorrectes pour un même trou, afficher à cet endroit le bouton « Voir le corrigé ». Le bouton révèle la réponse de ce seul trou.
 6. Conserver le bouton **« Lancer le défi phrases »** en haut de chaque chapitre. Garder le bloc `primaryAction` dans les métadonnées Markdown avec le fichier HTML du chapitre dans `public/embeds/exercices/`. Le composant `ResourcePage.astro` ouvre ce défi dans une fenêtre au-dessus du parcours.
 7. Les boutons de compréhension écrite et orale autocorrigées seront ajoutés après la sélection des ressources par l’enseignant. Les tâches de production orale et écrite sont reportées.
-8. Vérifier la page depuis l’index des exercices sous `/allemandbercher`. Tester l’ouverture et la fermeture du défi phrases et vérifier qu’il charge l’exercice du bon chapitre. Essayer le menu, les rappels interactifs et le carrousel au clavier et sur mobile. Tester une réussite, les variantes, le retour à la phrase précédente, le déblocage après trois erreurs pour un seul trou et la remise à zéro. Relire les solutions comme un élève du niveau visé. Vérifier qu’une réponse juste témoigne bien de l’apprentissage attendu, que la consigne fixe les réponses possibles et que le lexique du support reste abordable. Construire avec `npm run build` et vérifier les nouveaux liens.
+8. Vérifier la page depuis l’index des exercices sous `/allemandbercher` et le lien qui ramène à cet index. Tester l’ouverture et la fermeture du défi phrases et vérifier qu’il charge l’exercice du bon chapitre. Essayer le menu, les rappels interactifs et le carrousel au clavier et sur mobile. Tester une réussite, les variantes, le retour à la phrase précédente, le déblocage après trois erreurs pour un seul trou et la remise à zéro. Relire les solutions comme un élève du niveau visé. Vérifier qu’une réponse juste témoigne bien de l’apprentissage attendu, que la consigne fixe les réponses possibles et que le lexique du support reste abordable. Construire avec `npm run build` et vérifier les nouveaux liens.
 9. Publier chaque chapitre validé sur GitHub. Vérifier le succès du déploiement GitHub Pages et ouvrir la nouvelle page publique avant de la signaler prête.
 
 ## Organisation des prochaines reprises
@@ -98,6 +98,23 @@ Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 45–52. Le Wortschat
 
 Les sept illustrations de partie et la planche de commande du snack ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/9h-k5/`. Le défi phrases d’origine est accessible depuis l’en-tête.
 
+## 9H K6 · Klassenfahrt nach Basel
+
+Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 53–60. Le Wortschatzheft `Voc 9H.pdf` donne le lexique et les phrases-types aux p. 39–42, puis les exercices aux p. 43–44.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Vier Bilder von der Klassenfahrt | Ex. 1 p. 53 | Ex. 1 p. 53 | Relier un détail de l’image à un témoignage et retrouver le lieu, la personne ou l’action. |
+| Treffpunkt am Bahnhof | Ex. 2 p. 54 | Ex. 2–3 p. 54 | Distinguer rendez-vous, départ et arrivée. Lire les permissions et les obligations, puis préparer ses affaires. |
+| Gibt es im Hostel WLAN? | Ex. 3 p. 54 | Ex. 4 p. 54 | Choisir une question sur un service, une activité ou un prix et trouver la réponse sur la fiche de l’auberge. |
+| Was möchtet ihr in Basel sehen? | Ex. 4–6 p. 55 | Ex. 5 p. 55 | Associer des lieux aux envies de visite et inviter un camarade avec `Kommst du mit?`. |
+| Was habt ihr gemacht? | Ex. 7–8 p. 56 et ex. 9–10 p. 57 | Ex. 6–7 p. 56 et ex. 8–9 p. 57 | Former les participes réguliers et placer `haben` et le participe. |
+| Schritt für Schritt zum Perfekt | Ex. 11 p. 58 | Ex. 10 p. 58 et ex. 4 p. 60 (bilan) | Passer de l’infinitif fourni à la recherche du verbe à partir des indices du récit. |
+| Hast du es fotografiert? | Ex. 12 p. 58 | Ex. 11–12 p. 58 et ex. 13 p. 59 | Reprendre un nom ou un interlocuteur avec un pronom à l’accusatif. |
+| Wie komme ich zum Bahnhof? | Ex. 13–14 p. 59 | Ex. 14–15 p. 59 | Demander le chemin, un horaire ou un prix et compléter le mini-quiz bâlois. |
+
+Les huit illustrations et les deux planches ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/9h-k6/`. Le programme de la classe et les services de l’auberge sont fictifs. Les repères sur les lieux et les traditions ont été vérifiés auprès des ressources locales. [Basel Tourismus](https://www.basel.com/de/sehenswuerdigkeiten/region-basel) · [Münster](https://www.basel.com/de/attraktionen/basler-muenster-d7074be3ab) · [Augusta Raurica](https://www.augustaraurica.ch/assets/content/files/Broschueren-Plaene/Map-of-the-open-air-sites_PDF-accessible.pdf) · [Zoo Basel](https://www.zoobasel.ch/de/zoobesuch/r/5/fuetterungen/) · [Fasnacht](https://www.basel.com/de/basel-besuchen/veranstaltungen/basler-fasnacht)
+
 ## 10H K4 · Kaufen, verkaufen, leihen
 
 Le Kursbuch couvre le chapitre aux p. 37–46 et l’Arbeitsbuch aux p. 31–38. Le Wortschatzheft `Voc 10H.pdf` donne le lexique et les phrases-types aux p. 24–27, puis les exercices aux p. 28–29. Les activités reprennent la stratégie de reconnaissance du type de texte et la réutilisation de phrases modèles.
@@ -160,10 +177,11 @@ Les huit illustrations et les deux supports de lecture ont été générés avec
 | 9H K3 | Six blocs reconstruits à partir des trois supports. 64 phrases. |
 | 9H K4 | Sept blocs reconstruits à partir des trois supports. 72 phrases. |
 | 9H K5 | Sept blocs reconstruits à partir des trois supports. 73 phrases. |
+| 9H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
 | 10H K4 | Huit blocs reconstruits à partir des trois supports. 85 phrases. |
 | 10H K5 | Dix blocs reconstruits à partir des trois supports. 106 phrases. |
 | 10H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
-| 9H K6–K8, 10H K1–K3 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 9H K7–K8, 10H K1–K3 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
