@@ -3,7 +3,7 @@ import { withBase } from '../lib/paths';
 ---
 <button class="gunther-toggle" type="button" aria-controls="gunther" hidden>Masquer Günther</button>
 <div id="gunther" data-assets={withBase('/gunther/')} hidden>
-  <button class="gunther-avatar" type="button" aria-label="Günther le Nibelung : déplacer vers le bord">
+  <button class="gunther-avatar" type="button" aria-label="Günther le Nibelung : clic pour déplacer, clic droit pour un conseil" aria-keyshortcuts="Shift+F10">
     <img alt="" width="112" height="112" draggable="false" />
   </button>
   <aside class="gunther-bubble" aria-label="Un mot de Günther" hidden>
@@ -53,6 +53,7 @@ import { withBase } from '../lib/paths';
     border-radius: 15px; padding: .55rem .75rem .65rem;
     box-shadow: 0 5px 15px #312a202b;
   }
+  .gunther-bubble[data-compact="true"] { width: 184px; }
   .gunther-bubble::after {
     content: ''; position: absolute; width: 12px; height: 12px; background: inherit;
     border-bottom: 1px solid #a78c5b; border-right: 1px solid #a78c5b;
