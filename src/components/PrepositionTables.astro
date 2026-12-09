@@ -1,0 +1,171 @@
+---
+import { prepositionTables } from '../data/grammarTheory';
+
+const groups = [
+  { id: 'accusative', label: 'Accusatif', table: prepositionTables.accusative },
+  { id: 'dative', label: 'Datif', table: prepositionTables.dative },
+  { id: 'mixed', label: 'Mixtes', table: prepositionTables.mixed },
+] as const;
+---
+
+<section class="prep-tables" id="tableaux-prepositions" data-prep-tables aria-labelledby="prep-tables-title">
+  <h2 id="prep-tables-title">Les trois familles de prépositions</h2>
+  <div class="prep-table-actions" data-prep-tabs hidden role="group" aria-label="Tableaux à afficher">
+    {groups.map(({id, label}, index) => (
+      <button type="button" data-prep-select={id} aria-pressed={index === 0} aria-controls={`prep-table-${id}`}>{label}</button>
+    ))}
+    <button type="button" data-prep-select="all" aria-pressed="false" aria-controls="prep-table-accusative prep-table-dative prep-table-mixed">Les trois tableaux</button>
+  </div>
+
+  {groups.map(({id, table}) => (
+    <section class="prep-table-panel" data-prep-table={id} id={`prep-table-${id}`} aria-labelledby={`prep-table-title-${id}`}>
+      <h3 id={`prep-table-title-${id}`}>{table.title}</h3>
+      <p>{table.note}</p>
+      <div class="prep-table-actions" data-prep-modes hidden role="group" aria-label={`Mode du tableau · ${table.title}`}>
+        <button type="button" data-prep-complete aria-pressed="true">Tableau complet</button>
+        <button type="button" data-prep-test aria-pressed="false">Je me teste</button>
+      </div>
+      <p class="prep-table-instruction" data-prep-instruction hidden>Dis le sens de chaque préposition, puis affiche-le pour vérifier.</p>
+
+      <div class="prep-table-wrap">
+        <table aria-labelledby={`prep-table-title-${id}`}>
+          <colgroup><col class="prep-word-col" /><col /></colgroup>
+          <thead><tr><th scope="col">Préposition</th><th scope="col" data-prep-sense-heading>Sens et exemples</th></tr></thead>
+          <tbody>
+            {table.rows.map(([word, sense, first, second], index) => (
+              <tr data-prep-row>
+                <th scope="row" lang="de">{word}</th>
+                <td>
+                  <span id={`prep-sense-${id}-${index}`} data-prep-sense>{sense}</span>
+                  <button type="button" data-prep-toggle-sense={word} aria-controls={`prep-sense-${id}-${index}`}
+                    aria-expanded="false" aria-label={`Afficher le sens de ${word}`} hidden>Afficher le sens</button>
+                  {id === 'mixed' ? (
+                    <div class="prep-table-examples" data-prep-examples>
+                      <div><span class="prep-case-dative">Lieu · datif</span> <span lang="de">{first}</span></div>
+                      <div><span class="prep-case-accusative">Destination · accusatif</span> <span lang="de">{second}</span></div>
+                    </div>
+                  ) : (
+                    <span class="prep-table-examples" lang="de" data-prep-examples>{first}</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+</section>
+
+<script>
+  function initTables() {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-prep-tables]')) {
+      const tabs = root.querySelector<HTMLElement>('[data-prep-tabs]')!;
+      if (!tabs.hidden) continue;
+      const selectors = [...tabs.querySelectorAll<HTMLButtonElement>('button')];
+      const panels = [...root.querySelectorAll<HTMLElement>('[data-prep-table]')];
+
+      function select(id: string) {
+        selectors.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.prepSelect === id)));
+        panels.forEach(panel => { panel.hidden = id !== 'all' && panel.dataset.prepTable !== id; });
+      }
+
+      for (const panel of panels) {
+        const modes = panel.querySelector<HTMLElement>('[data-prep-modes]')!;
+        const full = modes.querySelector<HTMLButtonElement>('[data-prep-complete]')!;
+        const test = modes.querySelector<HTMLButtonElement>('[data-prep-test]')!;
+        const heading = panel.querySelector<HTMLElement>('[data-prep-sense-heading]')!;
+        const instruction = panel.querySelector<HTMLElement>('[data-prep-instruction]')!;
+        const rows = [...panel.querySelectorAll<HTMLElement>('[data-prep-row]')].map(row => ({
+          sense: row.querySelector<HTMLElement>('[data-prep-sense]')!,
+          examples: row.querySelector<HTMLElement>('[data-prep-examples]')!,
+          button: row.querySelector<HTMLButtonElement>('[data-prep-toggle-sense]')!,
+        }));
+        let testing = false;
+
+        function showSense(row: typeof rows[number], show: boolean) {
+          const action = show ? 'Masquer le sens' : 'Afficher le sens';
+          row.sense.hidden = !show;
+          row.button.textContent = action;
+          row.button.setAttribute('aria-label', action + ' de ' + row.button.dataset.prepToggleSense);
+          row.button.setAttribute('aria-expanded', String(show));
+        }
+
+        function setMode(active: boolean) {
+          if (active === testing) return;
+          testing = active;
+          full.setAttribute('aria-pressed', String(!testing));
+          test.setAttribute('aria-pressed', String(testing));
+          instruction.hidden = !testing;
+          heading.textContent = testing ? 'Sens' : 'Sens et exemples';
+          for (const row of rows) {
+            showSense(row, !testing);
+            row.examples.hidden = testing;
+            row.button.hidden = !testing;
+          }
+        }
+
+        for (const row of rows) {
+          row.button.addEventListener('click', () => showSense(row, row.sense.hidden));
+        }
+        full.addEventListener('click', () => setMode(false));
+        test.addEventListener('click', () => setMode(true));
+        modes.hidden = false;
+      }
+
+      selectors.forEach(button => button.addEventListener('click', () => select(button.dataset.prepSelect!)));
+      select('accusative');
+      tabs.hidden = false;
+    }
+  }
+  initTables();
+  document.addEventListener('astro:page-load', initTables);
+</script>
+
+<style>
+  .prep-tables { margin-block-start: 1.65rem; scroll-margin-top: 110px; }
+  .prep-table-panel { margin-block: .8rem 1.15rem; }
+  .prep-table-panel h3 { margin-block: .55rem .3rem; }
+  .prep-table-actions:not([hidden]) { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .5rem; }
+  .prep-tables button {
+    min-height: 44px;
+    padding: .38rem .6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.25;
+    font-weight: 750;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .prep-tables button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--link); }
+  .prep-tables button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .prep-table-wrap { max-width: 100%; overflow-x: auto; margin-block: .7rem; }
+  .prep-table-panel table {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+  }
+  .prep-word-col { width: clamp(6.25rem, 29%, 11rem); }
+  .prep-table-panel :is(th,td) {
+    padding: .55rem .35rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .prep-table-panel thead th { color: var(--muted); font-size: .9rem; }
+  .prep-table-panel tbody th { color: var(--grammar-preposition); font-weight: 820; }
+  .prep-table-examples:not([hidden]) { display: block; margin-top: .2rem; font-size: .94rem; }
+  .prep-table-examples > div + div { margin-top: .15rem; }
+  .prep-case-dative { color: var(--grammar-dative); font-weight: 760; }
+  .prep-case-accusative { color: var(--grammar-accusative); font-weight: 760; }
+  [data-prep-sense]:not([hidden]) + [data-prep-toggle-sense]:not([hidden]) { display: block; margin-top: .3rem; }
+  .prep-table-instruction { color: var(--muted); }
+</style>

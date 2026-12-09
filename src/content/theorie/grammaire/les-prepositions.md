@@ -1,6 +1,6 @@
 ---
 title: "Les prépositions"
-description: "Apprends les prépositions à cas fixe, puis distingue wo ? et wohin ? avec les prépositions mixtes."
+description: "Distingue le lieu de la destination, révise les trois familles de prépositions et entraîne-toi à choisir le cas."
 section: "theorie"
 category: "grammaire"
 sourceUrl: "https://www.allemandbercher.ch/th%C3%A9orie/grammaire/les-pr%C3%A9positions"
@@ -12,94 +12,6 @@ migrationNotes:
   - "Les tableaux en image du site source ont été reconstruits dans le composant grammatical de la page."
 ---
 
-Les autres prépositions sont mixtes, c’est-à-dire qu’elles sont parfois suivies du datif et parfois de l’accusatif.
+## Pour continuer
 
-Les prépositions suivies de l’accusatif
-
-Les prépositions suivantes sont toujours suivies de l’accusatif.
-
-Les prépositions suivies du datif
-
-Les prépositions suivantes sont toujours suivies du datif.
-
-Les neuf prépositions mixtes
-
-Il s’agit de **an, auf, hinter, in, neben, über, unter, vor** et **zwischen**. Les autres prépositions allemandes ne sont pas automatiquement mixtes.
-
-Pour savoir s’il faut accorder le groupe nominal qui suit une de ces prépositions à l’accusatif ou au datif, pose la question **wo ?** (« où ? ») ou **wohin ?** (« vers quel lieu ? »). Le simple fait que l’action comporte du mouvement ne suffit pas.
-
-Elles sont suivies de l’accusatif lorsqu’elles expriment une direction vers un nouveau but spatial, et du datif lorsqu’elles décrivent un lieu où la relation est déjà établie.
-
-## Exemples:
-
-**stellen = poser debout**
-
-Peter stellt das Buch auf den Tisch.
-
-Peter pose le livre debout sur la table.
-
-**legen = poser à plat**
-
-Peter legt das Blatt neben den Schrank.
-
-Peter pose la feuille à côté de l’armoire.
-
-**hängen = suspendre, accrocher**
-
-Peter hängt das Poster an die Wand.
-
-Peter suspend le poster contre le mur.
-
-Elles sont suivies du datif quand elles sont utilisées avec un verbe de position .
-
-## Exemples :
-
-**stehen = être debout**
-
-Das Buch steht auf dem Tisch.
-
-Le livre est debout sur la table.
-
-**liegen = être couché**
-
-Das Bett liegt neben dem Schrank.
-
-Le lit est couché à côté de l’armoire.
-
-**hängen = être suspendu (ou être accroché)**
-
-Das Poster hängt an der Wand.
-
-Le poster est suspendu contre le mur.
-
-## Pour maîtriser ce thème, tu dois:
-
-connaître par cœur la liste des prépositions + Acc. et celle des prépositions + Dat.
-
-être capable de définir si un verbe implique un déplacement ou non.
-
-connaître le genre et le nombre des mots qui sont utilisés (féminin, masculin, neutre, pluriel).
-
-avoir en tête les tableaux de déclinaisons des déterminants et adjectifs (à partir de 10H) --> les savoir par cœur !
-
-Exercices en ligne pour entraîner le datif après les prépositions de lieu.
-
-<div class="external-button-grid">
-<a href="http://www.lehrerlenz.de/lektion_16_wechselprpositionen.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 1</a>
-<a href="https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap7_zuhause.htm" target="_blank" rel="noreferrer">Schubert · exercice 2</a>
-</div>
-Quelques exercices pour entraîner les groupes prépositionnels avec verbes de position et de mouvement .
-
-
-<div class="external-button-grid">
-<a href="https://mein-deutschbuch.de/grammatikuebungen-wechselpraepositionen.html" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 1</a>
-<a href="http://www.lehrerlenz.de/das_haus_von_familie_simpson.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 2</a>
-<a href="http://www.lehrerlenz.de/grammatikbungen11.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 3</a>
-<a href="http://www.lehrerlenz.de/im_haus_von_frau_bolte.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 4</a>
-<a href="https://www.schubert-verlag.de/aufgaben/xg/xg03_08.htm" target="_blank" rel="noreferrer">Schubert · exercice 5</a>
-<a href="https://courseware.nus.edu.sg/e-daf/cwm/la2201gr/prp/prpex4.htm" target="_blank" rel="noreferrer">courseware.nus.edu.sg · exercice 6</a>
-<a href="http://www.lehrerlenz.de/bildgeschichte_der_kluge_hund.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 7</a>
-<a href="http://www.lehrerlenz.de/auf_dem_weg_zum_millionr.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 8</a>
-<a href="https://www.deutsch-perfekt.com/deutsch-ueben/die-praepositionen-testen-sie-sich" target="_blank" rel="noreferrer">deutsch-perfekt.com · exercice 9</a>
-<a href="http://www.lehrerlenz.de/unser_haus_3.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 10</a>
-</div>
+[Schubert A1 · Choisir *wo* ou *wohin*](https://www.schubert-verlag.de/aufgaben/xg/xg03_08.htm). Sur ordinateur, complète les huit questions puis clique sur **Kontrolle** pour vérifier.

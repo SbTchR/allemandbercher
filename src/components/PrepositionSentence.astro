@@ -1,0 +1,85 @@
+---
+type Role = 'subject' | 'verb' | 'object' | 'preposition' | 'dative' | 'accusative';
+type Props = { parts: readonly { word: string; role: Role; initial?: boolean }[] };
+
+const { parts } = Astro.props;
+const labels: Record<Role, string> = {
+  subject: 'Sujet',
+  verb: 'Verbe conjugué',
+  object: 'CVD',
+  preposition: 'Préposition',
+  dative: 'Datif',
+  accusative: 'Accusatif',
+};
+---
+
+<p class="prep-phrase" lang="de">
+  {parts.map(({word, role, initial = false}, index) => (
+    <span class="prep-role" data-prep-role={role} data-active={String(initial)}>
+      <span>{word}{index === parts.length - 1 ? '.' : ''}</span>
+      <button type="button" aria-label={word} aria-description={initial ? labels[role] : undefined} aria-pressed={initial} hidden></button>
+      <small aria-hidden="true">{labels[role]}</small>
+    </span>
+  ))}
+</p>
+
+<script>
+  function initRoles() {
+    for (const group of document.querySelectorAll<HTMLElement>('[data-prep-role]')) {
+      const button = group.querySelector<HTMLButtonElement>('button');
+      if (!button?.hidden) continue;
+      const description = group.querySelector('small')!.textContent!;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const active = group.dataset.active !== 'true';
+        group.dataset.active = String(active);
+        button.setAttribute('aria-pressed', String(active));
+        if (active) button.setAttribute('aria-description', description);
+        else button.removeAttribute('aria-description');
+      });
+    }
+  }
+  initRoles();
+  document.addEventListener('astro:page-load', initRoles);
+</script>
+
+<style>
+  .prep-phrase { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .25rem; font-weight: 820; color: var(--ink); font-size: clamp(1.05rem, 2.25vw, 1.58rem); }
+  .prep-role {
+    display: inline-flex;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    padding: .11rem .29rem;
+    border-radius: .38rem;
+    --role-ink: var(--grammar-preposition);
+    --role-soft: var(--grammar-preposition-soft);
+  }
+  [data-prep-role="subject"] { --role-ink: var(--grammar-nominative); --role-soft: var(--grammar-nominative-soft); }
+  [data-prep-role="verb"] { --role-ink: var(--grammar-verb); --role-soft: var(--grammar-verb-soft); }
+  :is([data-prep-role="object"], [data-prep-role="accusative"]) { --role-ink: var(--grammar-accusative); --role-soft: var(--grammar-accusative-soft); }
+  [data-prep-role="dative"] { --role-ink: var(--grammar-dative); --role-soft: var(--grammar-dative-soft); }
+  [data-active="true"] { background: var(--role-soft); color: var(--role-ink); }
+  small { font-size: clamp(.69rem, 1.05vw, .83rem); line-height: 1.18; text-align: center; font-weight: 750; }
+  [data-active="false"] small { visibility: hidden; inline-size: 0; block-size: 1.18em; overflow: hidden; }
+  button:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .prep-role:has(button:hover) > span { text-decoration: underline; }
+  }
+</style>

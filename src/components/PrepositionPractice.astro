@@ -1,0 +1,242 @@
+---
+import { prepositionStages } from '../data/prepositionPractice';
+---
+
+<section class="content-band prep-practice" data-prep-practice aria-labelledby="prep-practice-title">
+  <h2 id="prep-practice-title">Entraîne-toi en trois étapes</h2>
+  <div data-prep-training hidden>
+    <div class="prep-practice-actions" role="group" aria-label="Étapes d’entraînement">
+      {prepositionStages.map((stage, index) => (
+        <button type="button" data-prep-stage={index} aria-controls="prep-practice-item" aria-pressed={index === 0}>
+          {index + 1}. {stage.title}
+        </button>
+      ))}
+    </div>
+    <div id="prep-practice-item">
+      <h3 data-prep-counter tabindex="-1"></h3>
+      <p data-prep-guide></p>
+      <p data-prep-situation></p>
+      <p class="prep-practice-cue"><span data-prep-cue-label></span> <strong lang="de" data-prep-cue></strong></p>
+      <p class="prep-practice-stem" lang="de" data-prep-stem></p>
+      <form>
+        <div class="prep-practice-actions" data-prep-options role="group" aria-label="Réponses proposées" hidden></div>
+        <div data-prep-writing hidden>
+          <label for="prep-answer">Ton groupe en allemand</label>
+          <input id="prep-answer" type="text" lang="de" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="prep-feedback" />
+        </div>
+        <div class="prep-practice-actions">
+          <button type="submit" class="prep-submit">Vérifier</button>
+          <button type="button" data-prep-clear>Effacer ma réponse</button>
+        </div>
+      </form>
+      <p data-prep-feedback id="prep-feedback" role="status"></p>
+      <button type="button" data-prep-reveal aria-controls="prep-solution" aria-expanded="false" hidden>Voir le corrigé</button>
+      <div id="prep-solution" class="prep-solution" data-prep-solution hidden>
+        <p lang="de" data-prep-model></p>
+        <p data-prep-explanation></p>
+      </div>
+      <nav class="prep-practice-actions prep-practice-nav" aria-label="Naviguer entre les phrases">
+        <button type="button" data-prep-prev>Précédente</button>
+        <button type="button" data-prep-forward>Suivante</button>
+      </nav>
+    </div>
+  </div>
+  <noscript><p>Active JavaScript pour utiliser les exercices autocorrigés.</p></noscript>
+</section>
+
+<script>
+  import { checkPreposition, normalizePreposition, prepositionModel, prepositionStages } from '../data/prepositionPractice';
+
+  type State = 'idle' | 'correct' | 'retry' | 'compare';
+  type Attempt = {
+    answer: string;
+    validations: number;
+    state: State;
+    feedback: string;
+    expanded: boolean;
+  };
+
+  function initPractice() {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-prep-practice]')) {
+      const el = <T extends HTMLElement = HTMLElement>(query: string) => root.querySelector<T>(query)!;
+      const training = el('[data-prep-training]');
+      if (!training.hidden) continue;
+      const stageButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-prep-stage]')];
+      const counter = el('[data-prep-counter]');
+      const options = el('[data-prep-options]');
+      const writing = el('[data-prep-writing]');
+      const input = el<HTMLInputElement>('input');
+      const feedback = el('[data-prep-feedback]');
+      const reveal = el<HTMLButtonElement>('[data-prep-reveal]');
+      const solution = el('[data-prep-solution]');
+      const back = el<HTMLButtonElement>('[data-prep-prev]');
+      const next = el<HTMLButtonElement>('[data-prep-forward]');
+      const newAttempt = (): Attempt => ({ answer: '', validations: 0, state: 'idle', feedback: '', expanded: false });
+      const attempts = prepositionStages.map(stage => stage.items.map(newAttempt));
+      const threshold = 3;
+      let stageIndex = 0;
+      let index = 0;
+      const stage = () => prepositionStages[stageIndex];
+      const item = () => stage().items[index];
+      const attempt = () => attempts[stageIndex][index];
+
+      function showFeedback() {
+        const current = attempt();
+        feedback.textContent = current.feedback;
+        feedback.dataset.state = current.state;
+        if (current.state === 'retry' && stage().mode === 'write') input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+        options.querySelectorAll('button').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.textContent === current.answer));
+        });
+        reveal.hidden = current.validations < threshold;
+        solution.hidden = reveal.hidden || !current.expanded;
+        reveal.setAttribute('aria-expanded', String(!solution.hidden));
+        reveal.textContent = solution.hidden ? 'Voir le corrigé' : 'Masquer le corrigé';
+      }
+
+      function report(state: State, message: string, validated = false) {
+        const current = attempt();
+        current.state = state;
+        current.feedback = message;
+        current.expanded = false;
+        if (validated) {
+          current.validations += 1;
+          if (current.validations === threshold) current.feedback += ' Tu peux maintenant afficher le corrigé.';
+          else if (current.validations < threshold && state !== 'correct') current.feedback = 'Essai ' + current.validations + ' sur ' + threshold + '. ' + message;
+        }
+        showFeedback();
+      }
+
+      function render(focus = false) {
+        const set = stage();
+        const exercise = item();
+        counter.textContent = 'Phrase ' + (index + 1) + ' sur ' + set.items.length;
+        el('[data-prep-guide]').textContent = set.guide;
+        el('[data-prep-situation]').textContent = exercise.situation;
+        el('[data-prep-cue-label]').textContent = set.mode === 'article' ? 'Nom de départ ·' : 'Mots donnés ·';
+        el('[data-prep-cue]').textContent = exercise.words;
+        el('[data-prep-stem]').textContent = exercise.stem;
+        el('[data-prep-model]').textContent = prepositionModel(exercise);
+        el('[data-prep-explanation]').textContent = exercise.explanation;
+        stageButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === stageIndex)));
+
+        writing.hidden = set.mode !== 'write';
+        options.hidden = set.mode === 'write';
+        input.value = attempt().answer;
+        options.replaceChildren(...(exercise.options ?? []).map(value => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = value;
+          if (set.mode === 'article') button.lang = 'de';
+          button.addEventListener('click', () => {
+            attempt().answer = value;
+            report('idle', '');
+          });
+          return button;
+        }));
+
+        back.disabled = stageIndex === 0 && index === 0;
+        next.disabled = stageIndex === prepositionStages.length - 1 && index === set.items.length - 1;
+        next.textContent = index < set.items.length - 1 ? 'Suivante' : next.disabled ? 'Fin de l’entraînement' : 'Étape suivante';
+        showFeedback();
+        if (focus) counter.focus();
+      }
+
+      el('form').addEventListener('submit', event => {
+        event.preventDefault();
+        const answer = attempt().answer;
+        if (!normalizePreposition(answer)) {
+          report('idle', stage().mode === 'write' ? 'Écris un groupe avant de vérifier.' : 'Choisis une réponse avant de vérifier.');
+          return;
+        }
+        const result = checkPreposition(item(), answer);
+        report(result.state, result.message, true);
+      });
+
+      input.addEventListener('input', () => {
+        attempt().answer = input.value;
+        report('idle', '');
+      });
+
+      el('[data-prep-clear]').addEventListener('click', () => {
+        attempt().answer = '';
+        input.value = '';
+        report('idle', '');
+        (stage().mode === 'write' ? input : options.querySelector('button'))?.focus();
+      });
+
+      reveal.addEventListener('click', () => {
+        attempt().expanded = solution.hidden;
+        showFeedback();
+      });
+
+      stageButtons.forEach((button, i) => button.addEventListener('click', () => {
+        if (stageIndex !== i) {
+          stageIndex = i;
+          index = 0;
+        }
+        render(true);
+      }));
+      next.addEventListener('click', () => {
+        if (index < stage().items.length - 1) index += 1;
+        else {
+          stageIndex += 1;
+          index = 0;
+        }
+        render(true);
+      });
+      back.addEventListener('click', () => {
+        if (index > 0) index -= 1;
+        else {
+          stageIndex -= 1;
+          index = stage().items.length - 1;
+        }
+        render(true);
+      });
+
+      render();
+      training.hidden = false;
+    }
+  }
+  initPractice();
+  document.addEventListener('astro:page-load', initPractice);
+</script>
+
+<style>
+  .prep-practice p { margin-block: .43rem; }
+  .prep-practice h3 { margin-block: .8rem .4rem; scroll-margin-top: 110px; }
+  .prep-practice-actions:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-block: .6rem; }
+  .prep-practice button, .prep-practice-actions :global(button) {
+    min-width: 44px;
+    min-height: 44px;
+    padding: .4rem .63rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 760;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .prep-practice button[aria-pressed="true"], .prep-practice-actions :global(button[aria-pressed="true"]) {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--link);
+  }
+  .prep-practice button.prep-submit { background: var(--link); color: white; }
+  .prep-practice button:disabled { opacity: .55; cursor: default; }
+  .prep-practice :is(button,input,h3):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .prep-practice-cue { color: var(--muted); }
+  .prep-practice-stem { font-weight: 820; color: var(--ink); font-size: clamp(1.04rem, 2vw, 1.38rem); }
+  .prep-practice input { display: block; width: min(100%, 50ch); min-height: 44px; border: 1px solid var(--muted); border-radius: var(--radius-md); font: inherit; padding: .4rem .52rem; }
+  .prep-practice input[aria-invalid="true"] { border-color: var(--accent); }
+  [data-prep-feedback]:empty { margin: 0; }
+  [data-prep-feedback][data-state="retry"] { color: var(--link); }
+  [data-prep-feedback][data-state="correct"] { color: var(--grammar-dative); font-weight: 760; }
+  .prep-solution { margin-block: .5rem; border-inline-start: 3px solid var(--accent-2); padding-inline-start: .6rem; }
+  .prep-solution [lang="de"] { font-weight: 820; color: var(--ink); }
+  .prep-practice-nav { justify-content: space-between; }
+</style>

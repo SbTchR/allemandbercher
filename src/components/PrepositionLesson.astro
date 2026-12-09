@@ -1,0 +1,271 @@
+---
+import PrepositionSentence from './PrepositionSentence.astro';
+import PrepositionTables from './PrepositionTables.astro';
+import { withBase } from '../lib/paths';
+
+const scenes = [
+  {
+    id: 'place', title: 'À l’intérieur du parc', question: 'Wo?', answer: 'Datif',
+    situation: 'Les enfants sont déjà dans le parc. Ils courent à l’intérieur.',
+    hint: 'Demande-toi où se déroule la course. Les enfants sont déjà dans le parc.',
+    explanation: 'Le parc est le lieu de la course. Avec in, le datif donne in dem Park, souvent contracté en im Park.',
+    parts: [
+      { word: 'Die Kinder', role: 'subject' }, { word: 'laufen', role: 'verb' },
+      { word: 'im Park', role: 'dative', initial: true },
+    ],
+  },
+  {
+    id: 'destination', title: 'Vers l’intérieur du parc', question: 'Wohin?', answer: 'Accusatif',
+    situation: 'Les enfants courent depuis la rue et entrent dans le parc.',
+    hint: 'Repère l’endroit où les enfants veulent arriver. Ils partent de la rue.',
+    explanation: 'Le parc est la destination de la course. Avec in, der Park devient den Park à l’accusatif.',
+    parts: [
+      { word: 'Die Kinder', role: 'subject' }, { word: 'laufen', role: 'verb' },
+      { word: 'in', role: 'preposition', initial: true },
+      { word: 'den Park', role: 'accusative', initial: true },
+    ],
+  },
+] as const;
+
+const fixed = [
+  {
+    note: 'Durch demande l’accusatif. Der Park devient den Park.',
+    parts: [
+      { word: 'Ich', role: 'subject' }, { word: 'gehe', role: 'verb' },
+      { word: 'durch', role: 'preposition', initial: true },
+      { word: 'den Park', role: 'accusative', initial: true },
+    ],
+  },
+  {
+    note: 'Mit demande le datif. Der Bus devient dem Bus.',
+    parts: [
+      { word: 'Ich', role: 'subject' }, { word: 'fahre', role: 'verb' },
+      { word: 'mit', role: 'preposition', initial: true },
+      { word: 'dem Bus', role: 'dative', initial: true },
+    ],
+  },
+] as const;
+
+const verbPairs = [
+  {
+    heading: 'stellen (poser debout) et stehen (être debout)',
+    destination: [
+      { word: 'Peter', role: 'subject' }, { word: 'stellt', role: 'verb' }, { word: 'das Buch', role: 'object' },
+      { word: 'auf', role: 'preposition' }, { word: 'den Tisch', role: 'accusative', initial: true },
+    ],
+    place: [
+      { word: 'Das Buch', role: 'subject' }, { word: 'steht', role: 'verb' },
+      { word: 'auf', role: 'preposition' }, { word: 'dem Tisch', role: 'dative', initial: true },
+    ],
+  },
+  {
+    heading: 'legen (poser à plat) et liegen (être à plat)',
+    destination: [
+      { word: 'Lina', role: 'subject' }, { word: 'legt', role: 'verb' }, { word: 'das Heft', role: 'object' },
+      { word: 'neben', role: 'preposition' }, { word: 'den Rucksack', role: 'accusative', initial: true },
+    ],
+    place: [
+      { word: 'Das Heft', role: 'subject' }, { word: 'liegt', role: 'verb' },
+      { word: 'neben', role: 'preposition' }, { word: 'dem Rucksack', role: 'dative', initial: true },
+    ],
+  },
+  {
+    heading: 'hängen (accrocher ou être accroché selon la phrase)',
+    destination: [
+      { word: 'Peter', role: 'subject' }, { word: 'hängt', role: 'verb' }, { word: 'das Poster', role: 'object' },
+      { word: 'an', role: 'preposition' }, { word: 'die Wand', role: 'accusative', initial: true },
+    ],
+    place: [
+      { word: 'Das Poster', role: 'subject' }, { word: 'hängt', role: 'verb' },
+      { word: 'an', role: 'preposition' }, { word: 'der Wand', role: 'dative', initial: true },
+    ],
+  },
+] as const;
+---
+
+<section class="prep-discovery" data-prep-discovery aria-labelledby="prep-discovery-title">
+  <h2 id="prep-discovery-title">Dans le parc ou vers le parc ?</h2>
+  <p>Les enfants courent dans les deux scènes. Observe si le parc est <strong>le lieu de la course</strong> ou <strong>sa destination</strong>.</p>
+  <ul class="prep-map-rule">
+    <li><strong lang="de">Wo?</strong> Où se déroule la course ? <strong class="prep-dative">Datif</strong></li>
+    <li><strong lang="de">Wohin?</strong> Où vont les enfants ? <strong class="prep-accusative">Accusatif</strong></li>
+  </ul>
+  <div class="prep-actions" role="group" aria-label="Scène à observer" data-prep-scene-controls hidden>
+    {scenes.map((s, i) => (
+      <button type="button" data-prep-scene-choice={s.id} aria-pressed={i === 0} aria-controls={`prep-scene-${s.id}`}>{s.title}</button>
+    ))}
+  </div>
+
+  {scenes.map((s, i) => (
+    <article class="prep-scene" data-prep-scene={s.id} id={`prep-scene-${s.id}`} data-expected-case={s.answer} hidden={i !== 0}>
+      <p>{s.situation}</p>
+      <div class:list={['prep-map', { 'prep-map-destination': s.id === 'destination' }]} aria-hidden="true">
+        <span class="prep-park">Parc</span>
+        <span class="prep-track"></span>
+      </div>
+      <div data-prep-scene-test hidden>
+        <p>Quel cas choisis-tu après <i lang="de">in</i> dans cette scène ?</p>
+        <div class="prep-actions" role="group" aria-label="Cas à choisir">
+          <button type="button" data-prep-case="Datif" aria-pressed="false">Datif</button>
+          <button type="button" data-prep-case="Accusatif" aria-pressed="false">Accusatif</button>
+        </div>
+        <p data-prep-scene-hint hidden>{s.hint}</p>
+        <p data-prep-scene-feedback role="status"></p>
+        <button type="button" data-prep-example-toggle aria-controls={`prep-example-${s.id}`} aria-expanded="false" hidden>Voir la phrase</button>
+      </div>
+      <div id={`prep-example-${s.id}`} data-prep-example hidden>
+        <strong lang="de">{s.question}</strong>
+        <PrepositionSentence parts={s.parts} />
+        <p>{s.explanation}</p>
+      </div>
+    </article>
+  ))}
+  <p class="prep-sr" data-prep-scene-status role="status"></p>
+  <p class="prep-caption" data-prep-role-help hidden>Active un groupe de mots pour afficher ou masquer son rôle.</p>
+  <noscript>
+    <p><span lang="de">Die Kinder laufen im Park.</span> Le parc est le lieu de la course. <i lang="de">Im</i> réunit <i lang="de">in</i> et <i lang="de">dem</i> au datif.</p>
+    <p><span lang="de">Die Kinder laufen in den Park.</span> Ils entrent dans le parc. Il est leur destination, à l’accusatif.</p>
+  </noscript>
+</section>
+
+<section class="prep-fixed" aria-labelledby="prep-fixed-title">
+  <h2 id="prep-fixed-title">Quand la préposition impose le cas</h2>
+  <p><i lang="de">In</i> est une préposition mixte. Les prépositions à cas fixe imposent directement un cas, même quand on parle d’un trajet.</p>
+  <div class="prep-fixed-examples">
+    {fixed.map(({ note, parts }) => (
+      <div>
+        <PrepositionSentence parts={parts} />
+        <p>{note}</p>
+      </div>
+    ))}
+  </div>
+  <p>Une fois le cas trouvé, utilise le genre et le nombre du nom pour choisir le déterminant. <a href={withBase('/theorie/grammaire/tableaux-de-declinaisons/')}>Revoir les tableaux de déclinaison</a>.</p>
+</section>
+
+<PrepositionTables />
+
+<details class="prep-verbs">
+  <summary>Comparer les verbes <span lang="de">stellen, legen</span> et <span lang="de">hängen</span></summary>
+  {verbPairs.map(pair => (
+    <div class="prep-verb-pair">
+      <h3>{pair.heading}</h3>
+      <div class="prep-fixed-examples">
+        <div>
+          <strong class="prep-accusative">Destination</strong>
+          <PrepositionSentence parts={pair.destination} />
+        </div>
+        <div>
+          <strong class="prep-dative">Lieu</strong>
+          <PrepositionSentence parts={pair.place} />
+        </div>
+      </div>
+    </div>
+  ))}
+</details>
+
+<script>
+  function initScenes() {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-prep-discovery]')) {
+      const controls = root.querySelector<HTMLElement>('[data-prep-scene-controls]')!;
+      if (!controls.hidden) continue;
+      const chooser = [...controls.querySelectorAll<HTMLButtonElement>('button')];
+      const scenes = [...root.querySelectorAll<HTMLElement>('[data-prep-scene]')];
+      const status = root.querySelector<HTMLElement>('[data-prep-scene-status]')!;
+
+      chooser.forEach(button => button.addEventListener('click', () => {
+        const id = button.dataset.prepSceneChoice;
+        chooser.forEach(option => option.setAttribute('aria-pressed', String(button === option)));
+        scenes.forEach(scene => { scene.hidden = scene.dataset.prepScene !== id; });
+        status.textContent = button.textContent;
+      }));
+
+      for (const scene of scenes) {
+        const quiz = scene.querySelector<HTMLElement>('[data-prep-scene-test]')!;
+        const choices = [...quiz.querySelectorAll<HTMLButtonElement>('[data-prep-case]')];
+        const feedback = quiz.querySelector<HTMLElement>('[data-prep-scene-feedback]')!;
+        const hint = quiz.querySelector<HTMLElement>('[data-prep-scene-hint]')!;
+        const toggle = quiz.querySelector<HTMLButtonElement>('[data-prep-example-toggle]')!;
+        const example = scene.querySelector<HTMLElement>('[data-prep-example]')!;
+
+        choices.forEach(button => button.addEventListener('click', () => {
+          choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+          const correct = button.dataset.prepCase === scene.dataset.expectedCase;
+          feedback.textContent = correct ? 'Juste. Observe maintenant le groupe dans la phrase.' : hint.textContent;
+          toggle.hidden = false;
+        }));
+        toggle.addEventListener('click', () => {
+          example.hidden = !example.hidden;
+          toggle.setAttribute('aria-expanded', String(!example.hidden));
+          toggle.textContent = example.hidden ? 'Voir la phrase' : 'Masquer la phrase';
+        });
+        quiz.hidden = false;
+      }
+      controls.hidden = false;
+      root.querySelector<HTMLElement>('[data-prep-role-help]')!.hidden = false;
+    }
+  }
+  initScenes();
+  document.addEventListener('astro:page-load', initScenes);
+</script>
+
+<style>
+  .prep-map-rule { padding-inline-start: 1.25rem; }
+  .prep-accusative { color: var(--grammar-accusative); }
+  .prep-dative { color: var(--grammar-dative); }
+  .prep-actions:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-block: .6rem; }
+  .prep-discovery button {
+    min-height: 44px;
+    padding: .36rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .prep-discovery .prep-actions button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--link); }
+  .prep-discovery button[data-prep-example-toggle] { color: white; background: var(--link); }
+  .prep-discovery button:focus-visible, .prep-verbs summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .prep-scene {
+    padding: clamp(.6rem, 2vw, 1rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel-strong);
+  }
+  .prep-scene p { margin-block: .45rem; }
+  .prep-scene [data-prep-scene-feedback]:empty { margin: 0; }
+  [data-prep-example] { margin-block-start: .75rem; }
+  .prep-map { position: relative; max-width: 34rem; min-height: 68px; background: var(--bg-top); border-radius: .48rem; }
+  .prep-park {
+    position: absolute;
+    inset: .37rem .6rem .37rem 35%;
+    border: 1px dashed var(--muted);
+    background: var(--panel);
+    border-radius: .4rem;
+    padding-inline-start: .54rem;
+    color: var(--ink);
+    font-weight: 780;
+  }
+  .prep-track { position: absolute; left: 44%; right: 17%; top: 67%; height: 3px; background: var(--ink); }
+  .prep-track::after {
+    content: '';
+    position: absolute;
+    top: -.24rem;
+    right: 0;
+    border-inline-start: .59rem solid var(--ink);
+    border-block: .32rem solid transparent;
+  }
+  .prep-map-destination .prep-track { left: 9%; }
+  .prep-fixed { margin-block-start: 1.65rem; }
+  .prep-fixed-examples { display: flex; flex-wrap: wrap; gap: .45rem 1.4rem; }
+  .prep-fixed-examples > div { min-width: 0; }
+  .prep-fixed-examples p { margin-block: .25rem; }
+  .prep-caption { color: var(--muted); font-size: .9rem; }
+  .prep-verbs { border-top: 1px solid var(--border); padding-top: .4rem; margin-block: .9rem; }
+  .prep-verbs summary { width: fit-content; min-height: 44px; padding-block: .5rem; color: var(--link); font-weight: 800; cursor: pointer; }
+  .prep-verb-pair h3 { margin-block: .8rem .33rem; }
+  .prep-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+</style>

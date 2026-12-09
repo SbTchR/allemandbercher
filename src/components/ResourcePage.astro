@@ -24,6 +24,8 @@ import TheoryBox from './TheoryBox.astro';
 import DassLesson from './DassLesson.astro';
 import WeilLesson from './WeilLesson.astro';
 import WennLesson from './WennLesson.astro';
+import PrepositionLesson from './PrepositionLesson.astro';
+import PrepositionPractice from './PrepositionPractice.astro';
 import TheoryObservation from './TheoryObservation.astro';
 import LessonSupport from './LessonSupport.astro';
 import TheoryPracticeSuite from './TheoryPracticeSuite.astro';
@@ -98,6 +100,7 @@ const customAdvancedConjugationSlug =
 const extraResources = entry.collection === 'theorie' ? lessonResources[`${entry.data.category}/${slug}`] ?? [] : [];
 const hasHeaderCallout = hasObjectives;
 const hasDedicatedTheoryPractice =
+  customGrammarSlug === 'les-prepositions' ||
   hasWeilLesson ||
   hasDassLesson ||
   hasWennLesson ||
@@ -261,6 +264,11 @@ const hasChapterDashboard =
                       <Content />
                     </ConjugationSourceReference>
                   </>
+                ) : customGrammarSlug === 'les-prepositions' ? (
+                  <>
+                    <PrepositionLesson />
+                    <Content />
+                  </>
                 ) : customGrammarSlug ? (
                   <>
                     <TheoryObservation category={entry.data.category} slug={customGrammarSlug} />
@@ -297,6 +305,7 @@ const hasChapterDashboard =
     {hasModalSentenceLesson && <ModalSentencePracticeSuite />}
     {hasPerfectSentenceLesson && <PerfectSentencePracticeSuite />}
     {customGrammarSlug === 'les-cas-theorie-de-base' && <CasesPracticeSuite />}
+    {customGrammarSlug === 'les-prepositions' && <PrepositionPractice />}
     {
       entry.collection === 'theorie' && slug && !hasDedicatedTheoryPractice && (
         <TheoryPracticeSuite category={entry.data.category} slug={slug} />

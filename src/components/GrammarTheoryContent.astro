@@ -3,7 +3,6 @@ import {
   declensionTables,
   externalLinkGroups,
   genitiveTable,
-  prepositionTables,
   type GrammarTheoryPageSlug,
 } from '../data/grammarTheory';
 import { withBase } from '../lib/paths';
@@ -17,7 +16,6 @@ const { slug } = Astro.props;
 const linkGroups = externalLinkGroups[slug] ?? [];
 const isCases = slug === 'les-cas-theorie-de-base';
 const isDeclensions = slug === 'tableaux-de-declinaisons';
-const isPrepositions = slug === 'les-prepositions';
 const isGenitive = slug === 'le-genitif';
 ---
 
@@ -211,85 +209,6 @@ const isGenitive = slug === 'le-genitif';
               Ces tableaux couvrent les trois cas de base. Le génitif est présenté sur sa
               <a href={withBase('/theorie/grammaire/le-genitif/')}>page dédiée</a>.
             </p>
-          </div>
-        </details>
-      </>
-    )
-  }
-
-  {
-    isPrepositions && (
-      <>
-        <section
-          class="chapter-dashboard grammar-dashboard"
-          aria-label="Les trois familles de prépositions étudiées"
-          data-source-image-replacement="synthèse des trois familles de prépositions"
-        >
-          <article>
-            <strong>Accusatif à apprendre</strong>
-            <p>durch, für, gegen, ohne, um.</p>
-          </article>
-          <article>
-            <strong>Datif à apprendre</strong>
-            <p>aus, bei, mit, nach, seit, von, zu, gegenüber, an … vorbei.</p>
-          </article>
-          <article>
-            <strong>Prépositions mixtes</strong>
-            <p><em>wo?</em> + datif ; <em>wohin?</em> + accusatif.</p>
-          </article>
-        </section>
-
-        <section class="grammar-table-section" aria-labelledby="fixed-prepositions-title">
-          <h2 id="fixed-prepositions-title">Les prépositions à cas fixe</h2>
-          <p>Pour cette leçon, retiens d’abord ces listes prioritaires : la préposition impose le cas.</p>
-          <div class="grammar-table-stack">
-            <GrammarMatrix table={prepositionTables.accusative} />
-            <GrammarMatrix table={prepositionTables.dative} />
-          </div>
-        </section>
-
-        <section class="grammar-table-section" aria-labelledby="mixed-prepositions-title">
-          <h2 id="mixed-prepositions-title">Les neuf prépositions mixtes</h2>
-          <p>
-            Avec <strong>an, auf, hinter, in, neben, über, unter, vor</strong> et <strong>zwischen</strong>, pose une
-            question précise : <strong>wo?</strong> pour un lieu, <strong>wohin?</strong> pour une direction vers un but.
-          </p>
-
-          <div class="movement-switch">
-            <article>
-              <span class="case-chip case-chip-dative">Lieu — wo ?</span>
-              <strong>Das Blatt liegt neben dem Schrank.</strong>
-              <p>La feuille se trouve à cet endroit : datif.</p>
-            </article>
-            <article>
-              <span class="case-chip case-chip-accusative">Direction — wohin ?</span>
-              <strong>Peter legt das Blatt neben den Schrank.</strong>
-              <p>La feuille est dirigée vers un nouvel endroit : accusatif.</p>
-            </article>
-          </div>
-
-          <GrammarMatrix table={prepositionTables.mixed} />
-
-          <div class="grammar-callout">
-            <strong>Le mouvement ne suffit pas.</strong>
-            <p>
-              Dans <em>Die Kinder laufen im Park</em>, les enfants bougent, mais le parc reste le lieu de l’action :
-              <span class="case-chip case-chip-dative">im Park</span>.
-            </p>
-          </div>
-        </section>
-
-        <details class="lesson-card">
-          <summary>Verbes utiles pour comparer lieu et direction</summary>
-          <div class="lesson-card-content">
-            <div class="word-map">
-              <span><strong>stellen</strong>poser debout vers un endroit</span>
-              <span><strong>stehen</strong>être debout à un endroit</span>
-              <span><strong>legen</strong>poser à plat vers un endroit</span>
-              <span><strong>liegen</strong>être à plat à un endroit</span>
-              <span><strong>hängen + accusatif</strong>accrocher vers un endroit</span>
-              <span><strong>hängen + datif</strong>être accroché à un endroit</span>
-            </div>
           </div>
         </details>
       </>

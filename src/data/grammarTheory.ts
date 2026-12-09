@@ -185,7 +185,7 @@ export const declensionTables = {
 
 export const prepositionTables = {
   accusative: {
-    title: 'Prépositions prioritaires + accusatif',
+    title: 'Prépositions avec l’accusatif',
     note: 'La préposition impose l’accusatif.',
     columns: ['Préposition', 'Sens principal', 'Exemple'],
     rows: [
@@ -198,11 +198,11 @@ export const prepositionTables = {
     tone: 'accusative',
   },
   dative: {
-    title: 'Prépositions et constructions prioritaires + datif',
-    note: 'Cette liste correspond aux formes à maîtriser dans la leçon.',
+    title: 'Prépositions et constructions avec le datif',
+    note: 'La préposition impose le datif dans cette liste. Pour an … vorbei, retiens la construction entière.',
     columns: ['Préposition', 'Sens principal', 'Exemple'],
     rows: [
-      ['aus', 'hors de / en matière de', 'aus der Schule / aus Holz'],
+      ['aus', 'de, hors de / en (matière)', 'aus der Schule / aus Holz'],
       ['bei', 'chez / près de', 'bei mir zu Hause / bei Bercher'],
       ['mit', 'avec', 'mit meinem Freund'],
       ['nach', 'à, en / après', 'nach Berlin / nach der Schule'],
@@ -215,21 +215,21 @@ export const prepositionTables = {
     tone: 'dative',
   },
   mixed: {
-    title: 'Prépositions mixtes : wo ou wohin ?',
-    note: 'Datif pour le lieu de l’action (wo ?). Accusatif pour la direction vers un but (wohin ?).',
-    columns: ['Préposition', 'Lieu — wo ? : datif', 'Direction — wohin ? : accusatif'],
+    title: 'Les neuf prépositions mixtes',
+    note: 'Le lieu de l’action (wo ?) demande le datif. La destination (wohin ?) demande l’accusatif.',
+    columns: ['Préposition', 'Sens', 'Lieu · datif', 'Destination · accusatif'],
     rows: [
-      ['an', 'an der Wand', 'an die Wand'],
-      ['auf', 'auf dem Tisch', 'auf den Tisch'],
-      ['in', 'in dem Haus / im Haus', 'in das Haus / ins Haus'],
-      ['neben', 'neben dem Schrank', 'neben den Schrank'],
-      ['über', 'über dem Bett', 'über das Bett'],
-      ['unter', 'unter dem Stuhl', 'unter den Stuhl'],
-      ['hinter', 'hinter dem Haus', 'hinter das Haus'],
-      ['vor', 'vor dem Kino', 'vor das Kino'],
-      ['zwischen', 'zwischen den Bäumen', 'zwischen die Bäume'],
+      ['an', 'à, contre', 'an der Wand', 'an die Wand'],
+      ['auf', 'sur', 'auf dem Tisch', 'auf den Tisch'],
+      ['in', 'dans', 'in dem Haus / im Haus', 'in das Haus / ins Haus'],
+      ['neben', 'à côté de', 'neben dem Schrank', 'neben den Schrank'],
+      ['über', 'au-dessus de', 'über dem Bett', 'über das Bett'],
+      ['unter', 'sous', 'unter dem Stuhl', 'unter den Stuhl'],
+      ['hinter', 'derrière', 'hinter dem Haus', 'hinter das Haus'],
+      ['vor', 'devant', 'vor dem Kino', 'vor das Kino'],
+      ['zwischen', 'entre', 'zwischen den Bäumen', 'zwischen die Bäume'],
     ],
-    columnTones: ['preposition', 'dative', 'accusative'],
+    columnTones: ['preposition', undefined, 'dative', 'accusative'],
   },
 } satisfies Record<string, GrammarTable>;
 
@@ -497,40 +497,7 @@ export const externalLinkGroups = {
     },
   ],
   'tableaux-de-declinaisons': [],
-  'les-prepositions': [
-    {
-      title: 'Datif après les prépositions de lieu',
-      links: [
-        {
-          label: 'Lehrerlenz : Wechselpräpositionen',
-          url: 'http://www.lehrerlenz.de/lektion_16_wechselprpositionen.html',
-        },
-        {
-          label: 'Schubert : Zuhause',
-          url: 'https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap7_zuhause.htm',
-        },
-      ],
-    },
-    {
-      title: 'Position ou mouvement',
-      links: [
-
-        {
-          label: 'Mein Deutschbuch',
-          url: 'https://mein-deutschbuch.de/grammatikuebungen-wechselpraepositionen.html',
-        },
-
-        {
-          label: 'Schubert XG 03',
-          url: 'https://www.schubert-verlag.de/aufgaben/xg/xg03_08.htm',
-        },
-        {
-          label: 'Deutsch Perfekt',
-          url: 'https://www.deutsch-perfekt.com/deutsch-ueben/die-praepositionen-testen-sie-sich',
-        },
-      ],
-    },
-  ],
+  'les-prepositions': [],
   'le-genitif': [
     {
       title: 'Exercices externes sur le génitif',
