@@ -204,18 +204,24 @@ const fallbackCards: RouteCard[] = entries
 const cards = [...configuredCards, ...fallbackCards];
 const grammarGroups = [
   {
-    title: 'Comprendre les cas',
-    note: 'Pour choisir le bon déterminant ou la bonne terminaison.',
+    id: 'cas',
+    title: 'Choisir le bon cas',
+    sample: 'der Hund · den Hund · dem Hund',
+    icon: 'M4 6h16M4 12h12M4 18h8',
     slugs: ['les-cas-theorie-de-base', 'les-prepositions', 'tableaux-de-declinaisons', 'le-genitif'],
   },
   {
-    title: 'Remplacer et indiquer la possession',
-    note: 'Pour éviter les répétitions et dire à qui appartient quelque chose.',
+    id: 'pronoms',
+    title: 'Remplacer un nom ou dire à qui il est',
+    sample: 'mein Hund · ich sehe ihn',
+    icon: 'M3 8h16m-4-4 4 4-4 4M21 16H5m4 4-4-4 4-4',
     slugs: ['les-pronoms-personnels', 'les-pronoms-possessifs'],
   },
   {
-    title: 'Décrire et comparer',
-    note: 'Pour accorder un adjectif et construire une comparaison.',
+    id: 'adjectifs',
+    title: 'Décrire ou comparer',
+    sample: 'groß · größer · am größten',
+    icon: 'M4 20v-6h4v6M10 20V9h4v11M16 20V4h4v16',
     slugs: ['les-adjectifs', 'le-comparatif', 'le-superlatif'],
   },
 ];
@@ -284,69 +290,52 @@ const conjugationGroups = [
 {
   category === 'grammaire' && (
     <>
-      <section class="content-band theory-route-section grammar-route-section" aria-labelledby="grammaire-problem-title">
-        <div class="section-heading">
-          <div>
-            <p class="home-section-label">Toutes les fiches</p>
-            <h2 id="grammaire-problem-title">Que veux-tu comprendre&nbsp;?</h2>
-          </div>
-          <a class="text-link" href={withBase('/outils-en-ligne/nad-maschine/')}>Ouvrir la NAD-Maschine</a>
-        </div>
-
-        <div class="grammar-route-groups">
-          {
-            grammarGroups.map((group) => (
-              <section class="grammar-route-group" aria-labelledby={`grammar-group-${group.slugs[0]}`}>
-                <header>
-                  <h3 id={`grammar-group-${group.slugs[0]}`}>{group.title}</h3>
-                  <p>{group.note}</p>
-                </header>
-                <div class="theory-route-grid">
-                  {
-                    group.slugs.map((slug) => {
-                      const card = cards.find((candidate) => candidate.slug === slug);
-                      const entry = entryMap.get(slug);
-                      if (!card || !entry) return null;
-                      return (
-                        <a class="theory-route-card" href={resourceUrl(entry)}>
-                          <strong>{card.title}</strong>
-                          <span>{card.problem}</span>
-                          {card.example && <small>{card.example}</small>}
-                        </a>
-                      );
-                    })
-                  }
-                </div>
-              </section>
-            ))
-          }
-          {
-            otherGrammarCards.length > 0 && (
-              <section class="grammar-route-group" aria-labelledby="grammar-group-other">
-                <header>
-                  <h3 id="grammar-group-other">Autres fiches</h3>
-                  <p>Les nouvelles ressources de grammaire apparaissent automatiquement ici.</p>
-                </header>
-                <div class="theory-route-grid">
-                  {
-                    otherGrammarCards.map((card) => {
-                      const entry = entryMap.get(card.slug);
-                      if (!entry) return null;
-                      return (
-                        <a class="theory-route-card" href={resourceUrl(entry)}>
-                          <strong>{card.title}</strong>
-                          <span>{card.problem}</span>
-                          {card.example && <small>{card.example}</small>}
-                        </a>
-                      );
-                    })
-                  }
-                </div>
-              </section>
-            )
-          }
-        </div>
+      <section class="grammar-directory" aria-labelledby="grammaire-problem-title">
+        <header class="grammar-overview">
+          <p class="grammar-kicker">Théorie · Grammaire</p>
+          <h1 id="grammaire-problem-title">Grammaire</h1>
+          <p>Pars de ce que tu veux faire, puis choisis ta fiche.</p>
+        </header>
+        <nav class="grammar-jumps" aria-label="Aller à un thème de grammaire">
+          {grammarGroups.map((group) => (
+            <a class={`grammar-jump grammar-tone-${group.id}`} href={`#grammaire-${group.id}`}>
+              <span class="grammar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={group.icon}/></svg></span>
+              <span><strong>{group.title}</strong><small lang="de">{group.sample}</small></span>
+              <span class="grammar-arrow" aria-hidden="true">↓</span>
+            </a>
+          ))}
+          {otherGrammarCards.length > 0 && <a class="grammar-other-jump" href="#grammaire-autres">Autres fiches <span aria-hidden="true">↓</span></a>}
+        </nav>
       </section>
+
+      <div class="grammar-library">
+        {grammarGroups.map((group) => (
+          <section id={`grammaire-${group.id}`} class={`grammar-shelf grammar-tone-${group.id}`} aria-labelledby={`grammaire-titre-${group.id}`} tabindex="-1">
+            <h2 id={`grammaire-titre-${group.id}`}>{group.title}</h2>
+            <ul class="grammar-shelf-list">
+              {group.slugs.map((slug) => {
+                const card = cards.find((candidate) => candidate.slug === slug);
+                const entry = entryMap.get(slug);
+                if (!card || !entry) return null;
+                return <li><a href={resourceUrl(entry)}><span><strong>{card.title}</strong><small>{card.problem}</small></span><span aria-hidden="true">→</span></a></li>;
+              })}
+            </ul>
+          </section>
+        ))}
+        {otherGrammarCards.length > 0 && (
+          <section id="grammaire-autres" class="grammar-shelf" aria-labelledby="grammaire-titre-autres" tabindex="-1">
+            <h2 id="grammaire-titre-autres">Autres fiches</h2>
+            <ul class="grammar-shelf-list">
+              {otherGrammarCards.map((card) => {
+                const entry = entryMap.get(card.slug);
+                if (!entry) return null;
+                return <li><a href={resourceUrl(entry)}><span><strong>{card.title}</strong><small>{card.problem}</small></span><span aria-hidden="true">→</span></a></li>;
+              })}
+            </ul>
+          </section>
+        )}
+        <a class="grammar-tool" href={withBase('/outils-en-ligne/nad-maschine/')}><span><strong>NAD-Maschine</strong><small>Entraîne-toi à reconnaître les cas.</small></span><span aria-hidden="true">→</span></a>
+      </div>
 
       <section class="grammar-method" aria-labelledby="grammar-guide-title">
         <div class="grammar-method-copy">
@@ -594,6 +583,39 @@ const conjugationGroups = [
 }
 
 <style>
+  .grammar-directory { display:grid; grid-template-columns:minmax(15rem,.76fr) minmax(0,1.5fr); overflow:hidden; border:1px solid var(--border); border-radius:var(--radius-lg); background:#fff; box-shadow:var(--shadow); }
+  .grammar-overview { display:flex; flex-direction:column; justify-content:center; isolation:isolate; position:relative; padding:clamp(1.25rem,4.3vw,3rem); background:var(--ink); color:white; }
+  .grammar-overview::after { content:""; position:absolute; z-index:-1; inset:20% 0 0; background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/17px 17px; opacity:.14; mask-image:linear-gradient(135deg,transparent 25%,#000); }
+  .grammar-overview h1 { margin:0; color:white; font-size:clamp(2.15rem,4.8vw,3.65rem); line-height:1.04; }
+  .grammar-overview p:not(.grammar-kicker) { margin:.65rem 0 0; max-width:26ch; color:#f1f2fa; }
+  .grammar-kicker { margin:0 0 .5rem; color:var(--accent-2); text-transform:uppercase; letter-spacing:.105em; font-size:.74rem; font-weight:800; }
+  .grammar-jumps { display:grid; align-content:center; gap:.55rem; padding:clamp(.75rem,2.3vw,1.6rem); min-width:0; }
+  .grammar-jump, .grammar-shelf { --g-ink:#263c90; --g-bg:#eef2ff; }
+  .grammar-tone-pronoms { --g-ink:#156054; --g-bg:#e8f6f5; }
+  .grammar-tone-adjectifs { --g-ink:#63418d; --g-bg:#f5edff; }
+  .grammar-jump { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.75rem; padding:.62rem .78rem; color:var(--ink); text-decoration:none; border:1px solid var(--border); border-radius:12px; }
+  .grammar-jump:hover, .grammar-jump:focus-visible { border-color:var(--g-ink); background:var(--g-bg); }
+  .grammar-icon { display:grid; place-items:center; width:2.35rem; aspect-ratio:1; border-radius:.55rem; background:var(--g-bg); color:var(--g-ink); }
+  .grammar-jump strong, .grammar-shelf-list strong, .grammar-tool strong { display:block; line-height:1.24; }
+  .grammar-jump small, .grammar-shelf-list small, .grammar-tool small { display:block; margin-top:.15rem; font-size:.87rem; line-height:1.35; }
+  .grammar-jump small, .grammar-arrow { color:var(--g-ink); }
+  .grammar-other-jump { min-height:44px; display:inline-flex; gap:.5rem; align-items:center; justify-self:start; padding-inline:.5rem; color:#263c90; }
+  .grammar-library { display:grid; gap:.8rem; margin-top:1rem; }
+  .grammar-shelf { scroll-margin-top:1rem; padding:clamp(.9rem,2vw,1.35rem); border-radius:15px; background:var(--g-bg); color:var(--g-ink); border:1px solid color-mix(in srgb,var(--g-ink) 22%,white); }
+  .grammar-shelf:target { outline:2px solid var(--g-ink); outline-offset:2px; }
+  .grammar-shelf h2 { margin:0 0 .65rem; color:var(--g-ink); font-size:clamp(1.2rem,2.4vw,1.6rem); line-height:1.2; }
+  .grammar-shelf-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.48rem; list-style:none; margin:0; padding:0; }
+  .grammar-shelf-list li { margin:0; padding:0; }
+  .grammar-shelf-list a, .grammar-tool { height:100%; min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:.55rem; padding:.55rem .75rem; background:#fff; border:1px solid var(--border); border-radius:9px; color:var(--ink); text-decoration:none; }
+  .grammar-shelf-list a:hover, .grammar-tool:hover { border-color:var(--g-ink,#263c90); }
+  .grammar-shelf-list small, .grammar-tool small { color:#44516d; }
+  .grammar-shelf-list a > span:last-child, .grammar-tool > span:last-child { color:var(--g-ink,#263c90); }
+  .grammar-jump:focus-visible, .grammar-shelf-list a:focus-visible, .grammar-tool:focus-visible, .grammar-other-jump:focus-visible { outline:3px solid var(--g-ink,#263c90); outline-offset:2px; }
+  @media (max-width:700px) {
+    .grammar-directory, .grammar-shelf-list { grid-template-columns:1fr; }
+    .grammar-overview { padding:1.2rem 1rem; }
+  }
+
   .syntax-problem-index {
     display: grid;
     gap: 22px;

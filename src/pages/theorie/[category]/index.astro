@@ -11,7 +11,6 @@ const labels = {
   conjugaison: 'Conjugaison',
 };
 const descriptions = {
-  grammaire: 'Choisis une fiche selon la difficulté que tu veux résoudre.',
   syntaxe: 'Choisis une fiche pour construire une phrase et placer le verbe.',
   conjugaison: 'Choisis un temps ou un type de verbe à réviser.',
 };
@@ -31,11 +30,11 @@ const entries = (await getCollection('theorie', (entry) => entry.data.category =
     <span aria-current="page">{labels[category]}</span>
   </nav>
 
-  <section class="hero compact-hero theory-category-header">
+  {category !== 'grammaire' && <section class="hero compact-hero theory-category-header">
     <p class="eyebrow">Théorie</p>
     <h1>{labels[category]}</h1>
     <p class="lead">{descriptions[category]}</p>
-  </section>
+  </section>}
 
   <TheoryCategoryGuide category={category} entries={entries} />
 </Layout>
