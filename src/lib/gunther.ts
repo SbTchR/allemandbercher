@@ -4,14 +4,15 @@ type Position = { x: number; y: number };
 type Area = { left: number; top: number; right: number; bottom: number };
 type Motion = 'walk' | 'run' | 'climb' | 'lamp';
 const scenes = {
-  wave: 2158, dance: 4116, snack: 3840, laugh: 2448, mine: 2912, handstand: 3250,
+  wave: 6100, dance: 6600, snack: 6650, laugh: 6100, mine: 6100, handstand: 6500,
   sleep: 7415, turn: 6800, hat: 7300, pirouette: 7235,
 } as const;
 type Scene = keyof typeof scenes;
+const slowerClips = new Set<string>(['wave','dance','snack','laugh','mine','handstand','sleep']);
 type Act = Motion | Scene;
 type Clip = Act | 'idle' | 'walk-front' | 'walk-back';
 const accents: Act[] = ['run','climb','lamp',...Object.keys(scenes) as Scene[]];
-const QUIET_BEAT = 320;
+const QUIET_BEAT = 3000;
 const motionSpecs = {
   walk:  { speed: .036, min: 5200, max: 9000, facing: 1 },
   lamp:  { speed: .030, min: 5900, max: 9000, facing: 1 },
@@ -63,6 +64,7 @@ export function mountGunther() {
   let paused = false;
   let timer = 0, tipTimer = 0, bubbleTimer = 0, frame = 0, geometryFrame = 0;
   let maskUntil = 0, lastMove = '', playback = 0;
+  let localWalks = Number(get('ab-gunther-local-walks','sessionStorage') ?? '1');
   let lastAct: string | null = get('ab-gunther-last-act','sessionStorage');
   let bag: Act[] = [];
   let lampRetries=1;
@@ -110,7 +112,7 @@ export function mountGunther() {
     return true;
   }
   function loadClip(name:Clip) {
-    if(!loaded.has(name)) loaded.set(name,fetch(assets+(name==='climb'?'climb-back':name)+'.webp').then(r=>{
+    if(!loaded.has(name)) loaded.set(name,fetch(assets+(slowerClips.has(name)?'v4/':'v3/')+(name==='climb'?'climb-back':name)+'.webp').then(r=>{
       if(!r.ok) throw Error('Image unavailable');
       return r.blob();
     }).catch(e=>{loaded.delete(name);throw e;}));
@@ -121,7 +123,7 @@ export function mountGunther() {
     if(name==='idle') {
       if(objectURL) URL.revokeObjectURL(objectURL);
       objectURL='';
-      if(root!.dataset.clip!=='idle' || !sprite!.hasAttribute('src')) sprite!.src=assets+'idle.webp';
+      if(root!.dataset.clip!=='idle' || !sprite!.hasAttribute('src')) sprite!.src=assets+'v3/idle.webp';
       root!.dataset.clip='idle';
       return;
     }
@@ -144,7 +146,7 @@ export function mountGunther() {
   }
   function stopAction() {
     clearTimeout(timer); cancelAnimationFrame(frame);
-    frame=0; clip('idle');
+    frame=0;root!.dataset.walkRoute='';clip('idle');
   }
   function pickAccent(inPlace:boolean) {
     if(!bag.length) {
@@ -179,27 +181,103 @@ export function mountGunther() {
     if(isMotion(kind)){ move(kind);return; }
     const scene=kind;
     put(pos,1);
-    const period=scenes[scene];
-    const passes=Math.max(1,Math.ceil(5000/period));
-    const loop=(left:number)=>clip(scene,()=>{
+    clip(scene,()=>{
       rememberAct(scene);
       const warming=rhythm===0?'walk':bag[0];
       if(warming&&warming!==scene)void loadClip(warming).catch(()=>{});
       timer=window.setTimeout(()=>{
-        if(left>1)loop(left-1);
-        else schedule();
-      },period);
+        // The WebP plays once. Leave its closing pose still during the pause.
+        root!.dataset.clip='pause';
+        schedule();
+      },scenes[scene]);
     },()=>schedule(700,true));
-    loop(passes);
   }
   function schedule(delay=QUIET_BEAT, inPlace=false) {
     clearTimeout(timer);
     if(!root!.hidden&&!reduced.matches&&!document.hidden) timer=window.setTimeout(()=>play(inPlace),delay);
   }
+  function safeLine(from:Position,to:Position) {
+    const steps=Math.ceil(Math.hypot(to.x-from.x,to.y-from.y)/9);
+    if(!steps)return safe(to);
+    for(let i=1;i<=steps;i++){
+      if(!safe({x:from.x+(to.x-from.x)*i/steps,y:from.y+(to.y-from.y)*i/steps}))return false;
+    }
+    return true;
+  }
+  function crossRoute(start:Position) {
+    const {maxX,maxY}=box();
+    const destination=start.x+SIZE/2<innerWidth/2?maxX:MARGIN;
+    const departure=destination===MARGIN?maxX:MARGIN;
+    const yList=[start.y];
+    for(let y=MARGIN;y<=maxY;y+=32)yList.push(y);
+    yList.push(maxY);
+    const xList=[start.x,departure,clamp(start.x-64,MARGIN,maxX),clamp(start.x+64,MARGIN,maxX)];
+    const possibilities:Array<{path:Position[];score:number}>=[];
+    for(const x of new Set(xList)) {
+      const beside={x,y:start.y};
+      if(!safeLine(start,beside))continue;
+      for(const y of new Set(yList)) {
+        const turn={x,y};
+        const stop={x:destination,y};
+        if(Math.abs(stop.x-turn.x)<innerWidth*.40||!safeLine(beside,turn)||!safeLine(turn,stop))continue;
+        const score=Math.abs(beside.x-start.x)+Math.abs(turn.y-beside.y)*1.8+Math.abs(stop.x-turn.x);
+        possibilities.push({path:[beside,turn,stop],score});
+      }
+    }
+    return possibilities.sort((a,b)=>a.score-b.score)[0]?.path;
+  }
+  function longWalk(path:Position[]) {
+    root!.dataset.walkRoute='crossing';
+    const pathStart={...pos};
+    const legs=path.filter((pt,i)=> {
+      const prev=i?path[i-1]:pathStart;
+      return Math.hypot(pt.x-prev.x,pt.y-prev.y)>3;
+    });
+    const finish=(complete:boolean)=>{
+      frame=0; root!.dataset.walkRoute='';
+      if(complete) {
+        localWalks=0;
+        save('ab-gunther-local-walks','0','sessionStorage');
+        remember();
+      }
+      clip('idle');schedule();
+    };
+    const advance=()=>{
+      const target=legs.shift();
+      if(!target){finish(true);return;}
+      const start={...pos};
+      if(!safeLine(start,target)){finish(false);return;}
+      const dx=target.x-start.x,dy=target.y-start.y;
+      const vertical=Math.abs(dy)>Math.abs(dx);
+      const asset:Clip=vertical?(dy>0?'walk-front':'walk-back'):'walk';
+      const facing=vertical?1:Math.sign(dx);
+      // About 50 px/s, even for a full-width journey.
+      const duration=Math.hypot(dx,dy)/(vertical?.043:.052);
+      clip(asset,()=>{
+        root!.dataset.walkAxis=vertical?(dy>0?'south':'north'):(dx>0?'east':'west');
+        rememberAct('walk');put(start,facing);
+        const started=performance.now();
+        const step=(now:number)=>{
+          const f=clamp((now-started)/duration,0,1);
+          const point={x:start.x+dx*f,y:start.y+dy*f};
+          if(root!.hidden||paused||reduced.matches||!safe(point)){finish(false);return;}
+          put(point,facing);
+          if(f<1)frame=requestAnimationFrame(step);
+          else advance();
+        };
+        frame=requestAnimationFrame(step);
+      },()=>finish(false));
+    };
+    advance();
+  }
   function move(kind:Motion) {
     const start={...pos};
     const {maxX}=box();
     const spec=motionSpecs[kind];
+    if(kind==='walk'&&localWalks>=1&&nextTip-Date.now()>6000){
+      const crossing=crossRoute(start);
+      if(crossing){longWalk(crossing);return;}
+    }
     let options:Position[];
     if(kind==='climb'){
       options=edgePositions().filter(p=>(p.x===MARGIN||p.x===maxX)&&Math.abs(p.x-start.x)<22&&p.y<start.y-95);
@@ -226,11 +304,7 @@ export function mountGunther() {
       if(distance<75||distance>410||!safe(point))return false;
       const key=`${Math.round(point.x)}:${Math.round(point.y)}`;
       if(key===lastMove)return false;
-      const steps=Math.ceil(distance/9);
-      for(let i=1;i<steps;i++){
-        if(!safe({x:start.x+(point.x-start.x)*i/steps,y:start.y+(point.y-start.y)*i/steps}))return false;
-      }
-      return true;
+      return safeLine(start,point);
     });
     if(!available.length) {
       // Save the lantern for a stretch where he can actually go looking.
@@ -253,10 +327,14 @@ export function mountGunther() {
     const step=(now:number)=>{
       const progress=Math.min(1,(now-started)/duration);
       const p={x:start.x+(target.x-start.x)*progress,y:start.y+(target.y-start.y)*progress};
-      if(!safe(p)||root!.hidden||paused||reduced.matches){frame=0;schedule(QUIET_BEAT,true);return;}
+      if(!safe(p)||root!.hidden||paused||reduced.matches){frame=0;clip('idle');schedule(QUIET_BEAT,true);return;}
       put(p,facing);
       if(progress<1) frame=requestAnimationFrame(step);
-      else {frame=0;remember();schedule();}
+      else {
+        frame=0;remember();
+        if(kind==='walk'){localWalks++;save('ab-gunther-local-walks',String(localWalks),'sessionStorage');}
+        clip('idle');schedule();
+      }
     };
     clip(asset,()=>{
       root!.dataset.walkAxis=kind==='walk'?(vertical?(dy>0?'south':'north'):(dx>0?'east':'west')):'';
