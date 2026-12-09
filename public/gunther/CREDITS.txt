@@ -1,0 +1,4 @@
+Günther le Nibelung — Allemand Bercher
+Character: Dwarf, Grab3D, CC0. https://grab3d.com/models/characters/dwarf/
+Prop: Lantern, Grab3D, CC0. https://grab3d.com/models/props/lantern/
+The published sprites use these models with original poses, additional props and animation.

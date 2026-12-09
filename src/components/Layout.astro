@@ -1,5 +1,6 @@
 ---
 import Nav from './Nav.astro';
+import Gunther from './Gunther.astro';
 import { withBase } from '../lib/paths';
 import '../styles/global.css';
 
@@ -52,6 +53,7 @@ const backgroundStyle = backgroundMap
     </main>
     <footer class="site-footer">
       <p>Allemand Bercher - ressources pour apprendre l’allemand à Bercher.</p>
+      <Gunther />
     </footer>
     <script>
       const trackPointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');

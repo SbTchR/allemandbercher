@@ -1,0 +1,81 @@
+---
+import { withBase } from '../lib/paths';
+---
+<button class="gunther-toggle" type="button" aria-controls="gunther" hidden>Masquer Günther</button>
+<div id="gunther" data-assets={withBase('/gunther/')} hidden>
+  <button class="gunther-avatar" type="button" aria-label="Günther le Nibelung : déplacer vers le bord">
+    <img alt="" width="94" height="94" draggable="false" />
+  </button>
+  <aside class="gunther-bubble" aria-label="Un mot de Günther" hidden>
+    <div class="gunther-bubble__top">
+      <strong>Günther le Nibelung</strong>
+      <button type="button" class="gunther-bubble__close" aria-label="Fermer le conseil">×</button>
+    </div>
+    <p class="gunther-tip"></p>
+    <p class="gunther-example" lang="de" hidden></p>
+  </aside>
+</div>
+<script>
+  const desktop = matchMedia('(min-width: 1050px) and (min-height: 470px) and (hover: hover) and (pointer: fine)');
+  const start = () => {
+    if (!desktop.matches) return;
+    desktop.removeEventListener('change', start);
+    void import('../lib/gunther').then(({ mountGunther }) => mountGunther());
+  };
+  desktop.addEventListener('change', start);
+  start();
+</script>
+<style>
+  .gunther-toggle, .gunther-avatar, .gunther-bubble__close {
+    font: inherit; cursor: pointer;
+  }
+  .gunther-toggle {
+    margin-top: .4rem; padding: .4rem .7rem;
+    background: #fffcf2; color: var(--ink); border: 1px solid var(--border);
+    border-radius: 8px; font-size: .82rem;
+  }
+  #gunther, .gunther-avatar, .gunther-bubble { position: fixed; inset: 0 auto auto 0; }
+  #gunther { inset: 0; z-index: 7; pointer-events: none; }
+  #gunther[hidden], #gunther [hidden], .gunther-toggle[hidden] { display: none; }
+  .gunther-avatar {
+    border: 0; border-radius: 16px; padding: 0; background: transparent;
+    width: 94px; height: 94px; pointer-events: auto;
+    touch-action: none; user-select: none; cursor: grab;
+  }
+  .gunther-avatar:active { cursor: grabbing; }
+  .gunther-avatar img { display: block; width: 100%; height: 100%; pointer-events: none; }
+  .gunther-avatar:focus-visible, .gunther-toggle:focus-visible, .gunther-bubble__close:focus-visible {
+    outline: 2px solid var(--ink); outline-offset: 3px;
+  }
+  .gunther-bubble {
+    pointer-events: auto; width: 240px; box-sizing: border-box;
+    color: #222a3f; background: #fffdf7; border: 1px solid #a78c5b;
+    border-radius: 15px; padding: .55rem .75rem .65rem;
+    box-shadow: 0 5px 15px #312a202b;
+  }
+  .gunther-bubble::after {
+    content: ''; position: absolute; width: 12px; height: 12px; background: inherit;
+    border-bottom: 1px solid #a78c5b; border-right: 1px solid #a78c5b;
+  }
+  .gunther-bubble[data-direction="above"]::after,
+  .gunther-bubble[data-direction="below"]::after { left: var(--tail); }
+  .gunther-bubble[data-direction="above"]::after { bottom: -7px; transform: rotate(45deg); }
+  .gunther-bubble[data-direction="below"]::after { top: -7px; transform: rotate(225deg); }
+  .gunther-bubble[data-direction="left"]::after,
+  .gunther-bubble[data-direction="right"]::after { top: var(--tail); }
+  .gunther-bubble[data-direction="left"]::after { right: -7px; transform: rotate(-45deg); }
+  .gunther-bubble[data-direction="right"]::after { left: -7px; transform: rotate(135deg); }
+  .gunther-bubble__top { display:flex; justify-content:space-between; align-items:center; gap:.25rem; color:#6c562f; font-size:.71rem; }
+  .gunther-bubble__close { border: 0; background: transparent; color: inherit; font-size: 1.25rem; line-height: 1; padding: 0 .22rem; min-width: 26px; min-height: 24px; }
+  .gunther-tip, .gunther-example { margin: .08rem 0 0; font-size: .86rem; line-height: 1.32; }
+  .gunther-example { margin-top: .3rem; font-weight: 740; }
+  .gunther-example :global([data-role="subject"]) { color:var(--grammar-nominative); background:var(--grammar-nominative-soft); }
+  .gunther-example :global([data-role="verb"]) { color:var(--grammar-verb); background:var(--grammar-verb-soft); }
+  .gunther-example :global([data-role="direct-object"]) { color:var(--grammar-accusative); background:var(--grammar-accusative-soft); }
+  .gunther-example :global([data-role="indirect-object"]) { color:var(--grammar-dative); background:var(--grammar-dative-soft); }
+  .gunther-example :global([data-role="connector"]) { color:var(--ink); background:var(--accent-yellow-soft); }
+  .gunther-example :global(:is([data-role="participle"],[data-role="infinitive"])) { color:var(--grammar-tail); background:var(--grammar-tail-soft); }
+  @media not all and (min-width: 1050px) and (min-height: 470px) and (hover: hover) and (pointer: fine) {
+    #gunther, .gunther-toggle { display:none; }
+  }
+</style>
