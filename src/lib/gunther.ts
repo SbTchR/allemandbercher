@@ -2,11 +2,23 @@ import { GUNTHER_TIPS } from './gunther-tips';
 
 type Position = { x: number; y: number };
 type Area = { left: number; top: number; right: number; bottom: number };
-type Clip = 'idle' | 'walk' | 'run' | 'climb' | 'wave' | 'lamp' | 'dance' | 'snack' | 'laugh' | 'mine' | 'handstand';
+type Motion = 'walk' | 'run' | 'climb' | 'lamp';
 const scenes = {
-  wave: 1911, lamp: 2220, dance: 4116, snack: 3840, laugh: 2448, mine: 3080, handstand: 3250,
+  wave: 2158, dance: 4116, snack: 3840, laugh: 2448, mine: 2912, handstand: 3250,
+  sleep: 7415, turn: 6800, hat: 7300, pirouette: 7235,
 } as const;
-const acts: Exclude<Clip, 'idle'>[] = ['walk','run','climb','wave','lamp','dance','snack','laugh','mine','handstand'];
+type Scene = keyof typeof scenes;
+type Act = Motion | Scene;
+type Clip = Act | 'idle' | 'walk-front' | 'walk-back';
+const accents: Act[] = ['run','climb','lamp',...Object.keys(scenes) as Scene[]];
+const QUIET_BEAT = 320;
+const motionSpecs = {
+  walk:  { speed: .036, min: 5200, max: 9000, facing: 1 },
+  lamp:  { speed: .030, min: 5900, max: 9000, facing: 1 },
+  run:   { speed: .095, min: 4000, max: 5600, facing: -1 },
+  climb: { speed: .039, min: 4800, max: 8500, facing: 0 },
+} as const;
+const isMotion = (name:Act): name is Motion => name in motionSpecs;
 const desktop = '(min-width: 1050px) and (min-height: 470px) and (hover: hover) and (pointer: fine)';
 const controls = 'a[href], button, input:not([type="hidden"]), textarea, select, summary, [contenteditable="true"], [role="button"], [role="combobox"], main form, .weil-answer-lane, [data-gunther-protect], iframe, audio[controls], video[controls]';
 const answering = 'input:not([type="hidden"]), textarea, select, [contenteditable="true"], [role="combobox"], [role="textbox"], [role="listbox"], [role="dialog"], dialog[open], main form, main #practice button';
@@ -50,10 +62,14 @@ export function mountGunther() {
   let avoid: Area[] = [];
   let paused = false;
   let timer = 0, tipTimer = 0, bubbleTimer = 0, frame = 0, geometryFrame = 0;
-  let maskUntil = 0, lastMove = '', activeClip: Clip = 'idle', playback = 0;
+  let maskUntil = 0, lastMove = '', playback = 0;
   let lastAct: string | null = get('ab-gunther-last-act','sessionStorage');
-  let bag: typeof acts = [];
-  let nextTip = Math.min(Number(get('ab-gunther-next-tip','sessionStorage')) || Infinity, Date.now()+tipInterval());
+  let bag: Act[] = [];
+  let lampRetries=1;
+  let rhythm = Number(get('ab-gunther-rhythm','sessionStorage')) % 3 || 0;
+  const storedTip = Number(get('ab-gunther-next-tip','sessionStorage'));
+  let nextTip = storedTip>0 && storedTip<=Date.now()+65_000 ? storedTip : Date.now()+tipInterval();
+  save('ab-gunther-next-tip',String(nextTip),'sessionStorage');
   let objectURL = '';
   const loaded = new Map<Clip,Promise<Blob>>();
   let drag: {id:number; origin:Position; pointer:Position; moved:boolean} | null = null;
@@ -84,7 +100,7 @@ export function mountGunther() {
   function put(point:Position, facing?:number) {
     pos = fit(point);
     avatar!.style.transform = `translate3d(${Math.round(pos.x)}px,${Math.round(pos.y)}px,0)`;
-    if (facing) sprite!.style.transform = facing<0?'scaleX(-1)':'';
+    if (facing!==undefined) sprite!.style.transform = facing<0?'scaleX(-1)':'';
   }
   function park(point = pos) {
     const opts = edgePositions().sort((a,b)=>Math.hypot(a.x-point.x,a.y-point.y)-Math.hypot(b.x-point.x,b.y-point.y));
@@ -105,7 +121,6 @@ export function mountGunther() {
     if(name==='idle') {
       if(objectURL) URL.revokeObjectURL(objectURL);
       objectURL='';
-      activeClip='idle';
       if(root!.dataset.clip!=='idle' || !sprite!.hasAttribute('src')) sprite!.src=assets+'idle.webp';
       root!.dataset.clip='idle';
       return;
@@ -116,8 +131,7 @@ export function mountGunther() {
       objectURL=URL.createObjectURL(blob);
       sprite!.src=objectURL;
       if(prior)URL.revokeObjectURL(prior);
-      activeClip=name;
-      root!.dataset.clip=name;
+      root!.dataset.clip=name.startsWith('walk')?'walk':name;
       started?.();
     }).catch(()=>{
       if(ticket!==playback)return;
@@ -132,80 +146,124 @@ export function mountGunther() {
     clearTimeout(timer); cancelAnimationFrame(frame);
     frame=0; clip('idle');
   }
-  function pickAct(stationary = false) {
+  function pickAccent(inPlace:boolean) {
     if(!bag.length) {
-      bag=[...acts];
+      bag=[...accents]; lampRetries=1;
       for(let i=bag.length-1;i>0;i--) {
         const j=Math.floor(Math.random()*(i+1));
         [bag[i],bag[j]]=[bag[j],bag[i]];
       }
-      if(bag[0]===lastAct) bag.push(bag.shift()!);
     }
-    const wanted=stationary ? bag.findIndex(name=>name in scenes && name!==lastAct) : 0;
-    const name=wanted<0
-      ? (Object.keys(scenes) as Array<keyof typeof scenes>).filter(name=>name!==lastAct).sort(()=>Math.random()-.5)[0]
-      : bag.splice(wanted,1)[0];
+    const at=bag.findIndex(n=>n!==lastAct&&(!inPlace||!isMotion(n)));
+    if(at>=0)return bag.splice(at,1)[0];
+    const local=(Object.keys(scenes) as Scene[]).filter(n=>n!==lastAct);
+    return local[Math.floor(Math.random()*local.length)];
+  }
+  function rememberAct(name:Act) {
     lastAct=name; save('ab-gunther-last-act',name,'sessionStorage');
-    const hint=bag[0];
-    if(hint) void loadClip(hint).catch(()=>{});
-    return name;
   }
-  function play(stationary = false) {
-    if (root!.hidden||paused||reduced.matches||document.hidden||drag||root!.querySelector(":focus-visible")) {
-      schedule(650);return;
+  function play(inPlace = false) {
+    if(root!.hidden||paused||reduced.matches||document.hidden||drag||root!.querySelector(':focus-visible')) {
+      schedule(650,inPlace);return;
     }
-    if(Date.now()<maskUntil){schedule(maskUntil-Date.now());return;}
+    if(Date.now()<maskUntil){schedule(maskUntil-Date.now(),inPlace);return;}
     readObstacles();
-    if(!safe(pos)&&!park()){schedule(900);return;}
-    const kind=pickAct(stationary || !bubble!.hidden);
-    if(kind==='walk'||kind==='run'||kind==='climb') move(kind);
-    else clip(kind,()=>{timer=window.setTimeout(()=>schedule(),scenes[kind]);});
+    if(!safe(pos)&&!park()){schedule(900,inPlace);return;}
+    const bubbleIsOpen=!bubble!.hidden;
+    let kind:Act;
+    if(!inPlace&&!bubbleIsOpen){
+      kind=rhythm===0?'walk':pickAccent(false);
+      rhythm=(rhythm+1)%3;
+      save('ab-gunther-rhythm',String(rhythm),'sessionStorage');
+    } else kind=pickAccent(true);
+    if(isMotion(kind)){ move(kind);return; }
+    const scene=kind;
+    put(pos,1);
+    const period=scenes[scene];
+    const passes=Math.max(1,Math.ceil(5000/period));
+    const loop=(left:number)=>clip(scene,()=>{
+      rememberAct(scene);
+      const warming=rhythm===0?'walk':bag[0];
+      if(warming&&warming!==scene)void loadClip(warming).catch(()=>{});
+      timer=window.setTimeout(()=>{
+        if(left>1)loop(left-1);
+        else schedule();
+      },period);
+    },()=>schedule(700,true));
+    loop(passes);
   }
-  function schedule(delay=0, stationary=false) {
+  function schedule(delay=QUIET_BEAT, inPlace=false) {
     clearTimeout(timer);
-    if(!root!.hidden&&!reduced.matches&&!document.hidden) timer=window.setTimeout(()=>play(stationary),delay);
+    if(!root!.hidden&&!reduced.matches&&!document.hidden) timer=window.setTimeout(()=>play(inPlace),delay);
   }
-  function move(kind:'walk'|'run'|'climb', approach=true) {
+  function move(kind:Motion) {
     const start={...pos};
-    const {maxX,maxY}=box();
-    let options=edgePositions();
-    if(kind==='climb') options=options.filter(p=> Math.abs(p.x-start.x)<110 && p.y<start.y-140);
-    else options=options.concat(
-      [{x:innerWidth*.24,y:maxY*.3},{x:innerWidth*.52,y:maxY*.64},{x:innerWidth*.74,y:maxY*.43}].map(fit).filter(safe)
-    );
+    const {maxX}=box();
+    const spec=motionSpecs[kind];
+    let options:Position[];
+    if(kind==='climb'){
+      options=edgePositions().filter(p=>(p.x===MARGIN||p.x===maxX)&&Math.abs(p.x-start.x)<22&&p.y<start.y-95);
+    } else {
+      // Choose a matching sprite for each axis instead of sliding along a diagonal.
+      options=[];
+      for(const dx of [-360,-300,-240,-190,-140,-95,95,140,190,240,300,360]) {
+        for(const dy of [0,28,-28,55,-55,90,-90]) {
+          const q=fit({x:start.x+dx,y:start.y+dy});
+          if(Math.abs(q.x-start.x)>=75&&Math.abs(q.y-start.y)<=Math.abs(q.x-start.x)*.32)options.push(q);
+        }
+      }
+      if(kind==='walk'){
+        for(const dy of [-350,-285,-220,-160,-110,-80,80,110,160,220,285,350]){
+          for(const dx of [0,-10,10]){
+            const q=fit({x:start.x+dx,y:start.y+dy});
+            if(Math.abs(q.y-start.y)>=75)options.push(q);
+          }
+        }
+      }
+    }
     const available=options.filter(point=>{
       const distance=Math.hypot(point.x-start.x,point.y-start.y);
-      if(distance<150) return false;
-      if(kind!=='climb' && distance>640) return false;
+      if(distance<75||distance>410||!safe(point))return false;
       const key=`${Math.round(point.x)}:${Math.round(point.y)}`;
       if(key===lastMove)return false;
-      const steps=Math.ceil(distance/12);
+      const steps=Math.ceil(distance/9);
       for(let i=1;i<steps;i++){
         if(!safe({x:start.x+(point.x-start.x)*i/steps,y:start.y+(point.y-start.y)*i/steps}))return false;
       }
       return true;
     });
-    if(!available.length && kind==='climb' && approach) {
-      // If the nain is away from a wall, park on a safe edge for a future climb.
-      park({x:start.x>innerWidth/2?maxX:MARGIN,y:maxY});
-      if(!paused && !document.hidden && !root!.hidden) move('climb',false);
+    if(!available.length) {
+      // Save the lantern for a stretch where he can actually go looking.
+      if(kind==='lamp'&&lampRetries>0){lampRetries--;bag.push('lamp');}
+      schedule(QUIET_BEAT,true);
       return;
     }
-    if(!available.length) {schedule(0,true);return;}
-    const target=available[Math.floor(Math.random()*available.length)];
-    lastMove=`${Math.round(target.x)}:${Math.round(target.y)}`;
+    // Cross the page when the coast is clear, otherwise follow the open margin.
+    const across=kind==='walk'?available.filter(p=>Math.abs(p.x-start.x)>=100):[];
+    const pool=across.length?across:available;
+    const target=pool[Math.floor(Math.random()*pool.length)];
+    lastMove=`${Math.round(start.x)}:${Math.round(start.y)}`;
     const distance=Math.hypot(target.x-start.x,target.y-start.y);
-    const duration=clamp(distance/(kind==='run'?.25:kind==='climb'?.075:.125),1250,5200);
+    const duration=clamp(distance/spec.speed,spec.min,spec.max);
+    const dx=target.x-start.x, dy=target.y-start.y;
+    const vertical=kind==='walk'&&Math.abs(dy)>Math.abs(dx);
+    const asset:Clip=vertical?(dy>0?'walk-front':'walk-back'):kind;
+    const facing=vertical||spec.facing===0?1:Math.sign(dx)*spec.facing;
     let started=0;
     const step=(now:number)=>{
       const progress=Math.min(1,(now-started)/duration);
       const p={x:start.x+(target.x-start.x)*progress,y:start.y+(target.y-start.y)*progress};
-      if(!safe(p)||root!.hidden||paused||reduced.matches){frame=0;schedule(0,true);return;}
-      put(p,Math.sign(target.x-start.x));
+      if(!safe(p)||root!.hidden||paused||reduced.matches){frame=0;schedule(QUIET_BEAT,true);return;}
+      put(p,facing);
       if(progress<1) frame=requestAnimationFrame(step);
       else {frame=0;remember();schedule();}
     };
-    clip(kind,()=>{started=performance.now();frame=requestAnimationFrame(step);},()=>schedule(0,true));
+    clip(asset,()=>{
+      root!.dataset.walkAxis=kind==='walk'?(vertical?(dy>0?'south':'north'):(dx>0?'east':'west')):'';
+      rememberAct(kind);put(start,facing);
+      started=performance.now();
+      frame=requestAnimationFrame(step);
+    },()=>schedule(700,true));
   }
   function setTipTime(time:number) {
     nextTip=time;save('ab-gunther-next-tip',String(time),'sessionStorage');
@@ -242,7 +300,7 @@ export function mountGunther() {
     if(root!.hidden||paused||drag||Date.now()<maskUntil||document.hidden||avatar!.style.visibility==='hidden') {
       setTipTime(Date.now()+5000);return;
     }
-    if (frame || activeClip==='walk' || activeClip==='climb' || activeClip==='run') {setTipTime(Date.now()+1200);return;}
+    if (frame) {setTipTime(Date.now()+1200);return;}
     readObstacles();
     if(!safe(pos)&&!park()){setTipTime(Date.now()+6500);return;}
     const current = new Set(location.pathname.split('/'));
@@ -303,7 +361,7 @@ export function mountGunther() {
     if(root!.hidden){
       clearTimeout(tipTimer);cancelAnimationFrame(frame);clearTimeout(timer);closeTip();
       if(objectURL){URL.revokeObjectURL(objectURL);objectURL='';}
-      ++playback;activeClip='idle';sprite!.removeAttribute('src');
+      ++playback;sprite!.removeAttribute('src');
       return;
     }
     paused=busy();
