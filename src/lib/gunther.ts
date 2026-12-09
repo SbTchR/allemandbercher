@@ -10,8 +10,9 @@ const acts: Exclude<Clip, 'idle'>[] = ['walk','run','climb','wave','lamp','dance
 const desktop = '(min-width: 1050px) and (min-height: 470px) and (hover: hover) and (pointer: fine)';
 const controls = 'a[href], button, input:not([type="hidden"]), textarea, select, summary, [contenteditable="true"], [role="button"], [role="combobox"], main form, .weil-answer-lane, [data-gunther-protect], iframe, audio[controls], video[controls]';
 const answering = 'input:not([type="hidden"]), textarea, select, [contenteditable="true"], [role="combobox"], [role="textbox"], [role="listbox"], [role="dialog"], dialog[open], main form, main #practice button';
-const SIZE = 94;
+const SIZE = 112;
 const MARGIN = 12;
+const tipInterval = () => chooseMs(55_000, 65_000);
 const chooseMs = (a: number, b: number) => Math.round(a + Math.random() * (b - a));
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 const intersect = (a: Area, b: Area) => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
@@ -52,7 +53,7 @@ export function mountGunther() {
   let maskUntil = 0, lastMove = '', activeClip: Clip = 'idle', playback = 0;
   let lastAct: string | null = get('ab-gunther-last-act','sessionStorage');
   let bag: typeof acts = [];
-  let nextTip = Number(get('ab-gunther-next-tip','sessionStorage')) || Date.now()+chooseMs(125000,173000);
+  let nextTip = Math.min(Number(get('ab-gunther-next-tip','sessionStorage')) || Infinity, Date.now()+tipInterval());
   let objectURL = '';
   const loaded = new Map<Clip,Promise<Blob>>();
   let drag: {id:number; origin:Position; pointer:Position; moved:boolean} | null = null;
@@ -92,23 +93,37 @@ export function mountGunther() {
     put(opts[0]); remember();
     return true;
   }
-  function clip(name:Clip) {
-    if (activeClip===name && sprite!.hasAttribute('src')) return;
-    activeClip=name;
-    const ticket=++playback;
-    if (objectURL) { URL.revokeObjectURL(objectURL);objectURL=''; }
-    sprite!.src = assets+'idle.webp';
-    root!.dataset.clip=name;
-    if(name==='idle') return;
-    if(!loaded.has(name)) loaded.set(name,fetch(assets+name+'.webp').then(r=>{
+  function loadClip(name:Clip) {
+    if(!loaded.has(name)) loaded.set(name,fetch(assets+(name==='climb'?'climb-back':name)+'.webp').then(r=>{
       if(!r.ok) throw Error('Image unavailable');
       return r.blob();
     }).catch(e=>{loaded.delete(name);throw e;}));
-    void loaded.get(name)!.then(blob=>{
-      if(ticket!==playback||root!.hidden||paused||reduced.matches)return;
+    return loaded.get(name)!;
+  }
+  function clip(name:Clip, started?:()=>void, failed?:()=>void) {
+    const ticket=++playback;
+    if(name==='idle') {
+      if(objectURL) URL.revokeObjectURL(objectURL);
+      objectURL='';
+      activeClip='idle';
+      if(root!.dataset.clip!=='idle' || !sprite!.hasAttribute('src')) sprite!.src=assets+'idle.webp';
+      root!.dataset.clip='idle';
+      return;
+    }
+    void loadClip(name).then(blob=>{
+      if(ticket!==playback||root!.hidden||paused||reduced.matches||document.hidden)return;
+      const prior=objectURL;
       objectURL=URL.createObjectURL(blob);
       sprite!.src=objectURL;
-    }).catch(()=>{ if(ticket===playback)clip('idle'); });
+      if(prior)URL.revokeObjectURL(prior);
+      activeClip=name;
+      root!.dataset.clip=name;
+      started?.();
+    }).catch(()=>{
+      if(ticket!==playback)return;
+      if(failed)failed();
+      else schedule(700);
+    });
   }
   function busy() {
     return !!document.activeElement?.closest(answering) || !![...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].find(el=>el.getClientRects().length);
@@ -117,7 +132,7 @@ export function mountGunther() {
     clearTimeout(timer); cancelAnimationFrame(frame);
     frame=0; clip('idle');
   }
-  function pickAct() {
+  function pickAct(stationary = false) {
     if(!bag.length) {
       bag=[...acts];
       for(let i=bag.length-1;i>0;i--) {
@@ -126,27 +141,29 @@ export function mountGunther() {
       }
       if(bag[0]===lastAct) bag.push(bag.shift()!);
     }
-    const name=bag.shift()!;
+    const wanted=stationary ? bag.findIndex(name=>name in scenes && name!==lastAct) : 0;
+    const name=wanted<0
+      ? (Object.keys(scenes) as Array<keyof typeof scenes>).filter(name=>name!==lastAct).sort(()=>Math.random()-.5)[0]
+      : bag.splice(wanted,1)[0];
     lastAct=name; save('ab-gunther-last-act',name,'sessionStorage');
+    const hint=bag[0];
+    if(hint) void loadClip(hint).catch(()=>{});
     return name;
   }
-  function play() {
-    if (root!.hidden||paused||reduced.matches||document.hidden||!bubble!.hidden||drag||root!.querySelector(":focus-visible")) {
-      schedule(chooseMs(2500,4500));return;
+  function play(stationary = false) {
+    if (root!.hidden||paused||reduced.matches||document.hidden||drag||root!.querySelector(":focus-visible")) {
+      schedule(650);return;
     }
     if(Date.now()<maskUntil){schedule(maskUntil-Date.now());return;}
     readObstacles();
-    if(!safe(pos)&&!park()){schedule(5000);return;}
-    const kind=pickAct();
+    if(!safe(pos)&&!park()){schedule(900);return;}
+    const kind=pickAct(stationary || !bubble!.hidden);
     if(kind==='walk'||kind==='run'||kind==='climb') move(kind);
-    else {
-      clip(kind);
-      timer=window.setTimeout(()=>{clip('idle');schedule();},scenes[kind]+150);
-    }
+    else clip(kind,()=>{timer=window.setTimeout(()=>schedule(),scenes[kind]);});
   }
-  function schedule(delay=chooseMs(8500,16500)) {
+  function schedule(delay=0, stationary=false) {
     clearTimeout(timer);
-    if(!root!.hidden&&!reduced.matches&&!document.hidden) timer=window.setTimeout(play,delay);
+    if(!root!.hidden&&!reduced.matches&&!document.hidden) timer=window.setTimeout(()=>play(stationary),delay);
   }
   function move(kind:'walk'|'run'|'climb', approach=true) {
     const start={...pos};
@@ -171,24 +188,24 @@ export function mountGunther() {
     if(!available.length && kind==='climb' && approach) {
       // If the nain is away from a wall, park on a safe edge for a future climb.
       park({x:start.x>innerWidth/2?maxX:MARGIN,y:maxY});
-      timer=window.setTimeout(()=>{if(!paused && !document.hidden && !root!.hidden) move('climb',false);},1100);return;
+      if(!paused && !document.hidden && !root!.hidden) move('climb',false);
+      return;
     }
-    if(!available.length) {schedule(3500);return;}
+    if(!available.length) {schedule(0,true);return;}
     const target=available[Math.floor(Math.random()*available.length)];
     lastMove=`${Math.round(target.x)}:${Math.round(target.y)}`;
     const distance=Math.hypot(target.x-start.x,target.y-start.y);
     const duration=clamp(distance/(kind==='run'?.25:kind==='climb'?.075:.125),1250,5200);
-    clip(kind);
-    const started=performance.now();
+    let started=0;
     const step=(now:number)=>{
       const progress=Math.min(1,(now-started)/duration);
       const p={x:start.x+(target.x-start.x)*progress,y:start.y+(target.y-start.y)*progress};
-      if(!safe(p)||root!.hidden||paused||reduced.matches){stopAction();schedule();return;}
+      if(!safe(p)||root!.hidden||paused||reduced.matches){frame=0;schedule(0,true);return;}
       put(p,Math.sign(target.x-start.x));
       if(progress<1) frame=requestAnimationFrame(step);
-      else {frame=0;clip('idle');remember();schedule();}
+      else {frame=0;remember();schedule();}
     };
-    frame=requestAnimationFrame(step);
+    clip(kind,()=>{started=performance.now();frame=requestAnimationFrame(step);},()=>schedule(0,true));
   }
   function setTipTime(time:number) {
     nextTip=time;save('ab-gunther-next-tip',String(time),'sessionStorage');
@@ -225,13 +242,14 @@ export function mountGunther() {
     if(root!.hidden||paused||drag||Date.now()<maskUntil||document.hidden||avatar!.style.visibility==='hidden') {
       setTipTime(Date.now()+5000);return;
     }
+    if (frame || activeClip==='walk' || activeClip==='climb' || activeClip==='run') {setTipTime(Date.now()+1200);return;}
     readObstacles();
     if(!safe(pos)&&!park()){setTipTime(Date.now()+6500);return;}
     const current = new Set(location.pathname.split('/'));
     const seen = new Set((get('ab-gunther-tip-history','sessionStorage')||'').split(','));
     const eligible=GUNTHER_TIPS.filter(t=>!t.topics.some(slug=>current.has(slug)));
     const fresh=eligible.filter(t=>!seen.has(t.id));
-    if(!eligible.length){setTipTime(Date.now()+150000);return;}
+    if(!eligible.length){setTipTime(Date.now()+tipInterval());return;}
     if(!fresh.length)seen.clear();
     const choices=fresh.length?fresh:eligible;
     const tip=choices[Math.floor(Math.random()*choices.length)];
@@ -253,13 +271,12 @@ export function mountGunther() {
     }
     seen.add(tip.id);
     save('ab-gunther-tip-history',[...seen].join(','),'sessionStorage');
-    stopAction();
     bubbleTimer=window.setTimeout(function dismissIfFree(){
       if(bubble!.matches(':hover')||bubble!.contains(document.activeElement)) {
         bubbleTimer=window.setTimeout(dismissIfFree,1200);
-      } else {closeTip();schedule(2400);}
+      } else closeTip();
     },11500);
-    setTipTime(Date.now()+chooseMs(120000,180000));
+    setTipTime(Date.now()+tipInterval());
   }
   function recheck() {
     if(root!.hidden||paused||geometryFrame)return;
@@ -267,8 +284,8 @@ export function mountGunther() {
       geometryFrame=0;
       if (root!.hidden || paused) return;
       readObstacles();
-      if(!safe(pos)||avatar!.style.visibility==='hidden') {stopAction();park();schedule(3500);}
-      if(!bubble!.hidden&&!placeBubble()){closeTip();schedule(2200);}
+      if(!safe(pos)||avatar!.style.visibility==='hidden') {stopAction();park();schedule();}
+      if(!bubble!.hidden&&!placeBubble())closeTip();
     });
   }
   function adjustFocus() {
@@ -277,7 +294,7 @@ export function mountGunther() {
     if(isBusy===paused) return;
     paused=isBusy;
     if(paused){stopAction();closeTip(); avatar!.style.visibility='hidden';}
-    else {avatar!.style.visibility='';recheck();schedule(4000);}
+    else {avatar!.style.visibility='';recheck();schedule();}
   }
   function refresh() {
     toggle!.hidden=!desktopQuery.matches;
@@ -297,7 +314,7 @@ export function mountGunther() {
     if(paused)avatar!.style.visibility='hidden';
     if(reduced.matches)stopAction();
     clip('idle');
-    schedule(chooseMs(4200,8000));
+    schedule();
     planTip();
   }
   toggle.addEventListener('click',()=>{
@@ -309,8 +326,8 @@ export function mountGunther() {
     if(swallowClick){swallowClick=false;event.preventDefault();return;}
     stopAction();closeTip();readObstacles();
     park();
-    maskUntil=Date.now()+10000;
-    schedule(10000);
+    maskUntil=Date.now()+1400;
+    schedule(1400);
   });
   avatar.addEventListener('pointerdown',(e)=>{
     if(e.button!==0)return;
@@ -332,14 +349,14 @@ export function mountGunther() {
     swallowClick=drag.moved;
     drag=null;
     remember();
-    if(swallowClick){maskUntil=Date.now()+12000;schedule(12000);}
-    else schedule(3000);
+    if(swallowClick){maskUntil=Date.now()+1600;schedule(1600);}
+    else schedule();
   }
   avatar.addEventListener('pointerup',finishDrag);
   avatar.addEventListener('pointercancel',finishDrag);
-  close.addEventListener('click',()=>{closeTip();avatar.focus({preventScroll:true});schedule(3500);});
+  close.addEventListener('click',()=>{closeTip();avatar.focus({preventScroll:true});});
   root.addEventListener('keydown',(e)=>{
-    if(e.key==='Escape'&&!bubble.hidden){closeTip();avatar.focus({preventScroll:true});schedule(3500);}
+    if(e.key==='Escape'&&!bubble.hidden){closeTip();avatar.focus({preventScroll:true});}
   });
   document.addEventListener('focusin',adjustFocus);
   document.addEventListener('focusout',()=>setTimeout(adjustFocus,0));

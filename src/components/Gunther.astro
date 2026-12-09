@@ -4,7 +4,7 @@ import { withBase } from '../lib/paths';
 <button class="gunther-toggle" type="button" aria-controls="gunther" hidden>Masquer Günther</button>
 <div id="gunther" data-assets={withBase('/gunther/')} hidden>
   <button class="gunther-avatar" type="button" aria-label="Günther le Nibelung : déplacer vers le bord">
-    <img alt="" width="94" height="94" draggable="false" />
+    <img alt="" width="112" height="112" draggable="false" />
   </button>
   <aside class="gunther-bubble" aria-label="Un mot de Günther" hidden>
     <div class="gunther-bubble__top">
@@ -39,7 +39,7 @@ import { withBase } from '../lib/paths';
   #gunther[hidden], #gunther [hidden], .gunther-toggle[hidden] { display: none; }
   .gunther-avatar {
     border: 0; border-radius: 16px; padding: 0; background: transparent;
-    width: 94px; height: 94px; pointer-events: auto;
+    width: 112px; height: 112px; pointer-events: auto;
     touch-action: none; user-select: none; cursor: grab;
   }
   .gunther-avatar:active { cursor: grabbing; }
