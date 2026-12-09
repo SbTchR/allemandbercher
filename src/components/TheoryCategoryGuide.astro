@@ -229,39 +229,33 @@ const groupedGrammarSlugs = new Set(grammarGroups.flatMap((group) => group.slugs
 const otherGrammarCards = cards.filter((card) => !groupedGrammarSlugs.has(card.slug));
 const syntaxGroups = [
   {
-    number: '1',
-    title: 'Construire une phrase',
-    note: 'Choisis la construction.',
-    tone: 'build',
-    slugs: [
-      'la-place-du-verbe-principal',
-      'les-questions',
-      'les-phrases-avec-verbe-de-modalite',
-      'les-phrases-au-passe-compose',
-    ],
+    number: '1', tone: 'build', title: 'Construire une phrase ou une question',
+    sample: 'Heute spiele ich Fußball.',
+    icon: 'M4 6h16M4 12h12M4 18h8',
+    slugs: ['la-place-du-verbe-principal', 'les-questions', 'les-phrases-avec-verbe-de-modalite', 'les-phrases-au-passe-compose'],
   },
   {
-    number: '2',
-    title: 'Relier deux phrases',
-    note: 'Choisis le bon lien.',
-    tone: 'connect',
+    number: '2', tone: 'connect', title: 'Relier deux idées avec un connecteur',
+    sample: 'Ich bin müde, aber ich komme.',
+    icon: 'M4 12h16m-6-6 6 6-6 6',
     slugs: ['und-oder-aber-denn-also', 'trotzdem-deshalb'],
   },
   {
-    number: '3',
-    title: 'Verbe à la fin',
-    note: 'Repère la conjonction.',
-    tone: 'verb-end',
+    number: '3', tone: 'verb-end', title: 'Placer le verbe après weil, wenn ou dass',
+    sample: 'Ich bleibe zu Hause, weil es regnet.',
+    icon: 'M4 6h9M4 12h9M4 18h16m-4-4 4 4-4 4',
     slugs: ['weil', 'wenn', 'dass', 'damit-wahrend-bevor-nachdem-als-obwohl'],
   },
   {
-    number: '4',
-    title: 'Structures avancées',
-    note: 'Pour aller plus loin.',
-    tone: 'advanced',
+    number: '4', tone: 'advanced', title: 'Préciser ou rapporter une idée',
+    sample: 'Ich weiß, wo sie wohnt.',
+    icon: 'M5 5h14v10H9l-4 4zM9 9h6',
     slugs: ['les-infinitives', 'les-subordonnees-relatives', 'les-questions-indirectes'],
   },
 ] as const;
+const groupedSyntaxSlugs = new Set<string>(syntaxGroups.flatMap((group) => group.slugs));
+const otherSyntaxCards = cards.filter((card) => !groupedSyntaxSlugs.has(card.slug));
+const germanSyntaxTitles = new Set(['und-oder-aber-denn-also', 'trotzdem-deshalb', 'weil', 'wenn', 'dass', 'damit-wahrend-bevor-nachdem-als-obwohl', 'les-infinitives']);
 const conjugationGroups = [
   {
     number: '1',
@@ -366,11 +360,58 @@ const conjugationGroups = [
 
 {
   category === 'syntaxe' && (
-    <section class="content-band theory-category-guide" aria-labelledby="syntax-guide-title">
+    <>
+      <section class="grammar-directory" aria-labelledby="syntax-title">
+        <header class="grammar-overview">
+          <p class="grammar-kicker">Théorie · Syntaxe</p>
+          <h1 id="syntax-title">Syntaxe</h1>
+          <p>Dans quel ordre mettre les mots&nbsp;? Repère la phrase qui ressemble à ce que tu veux dire.</p>
+        </header>
+        <nav class="grammar-jumps" aria-label="Aller à un thème de syntaxe">
+          {syntaxGroups.map((group) => (
+            <a class={`grammar-jump syntax-tone-${group.tone}`} href={`#syntaxe-${group.tone}`}>
+              <span class="grammar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={group.icon}/></svg></span>
+              <span><strong>{group.title}</strong><small lang="de">{group.sample}</small></span>
+              <span class="grammar-arrow" aria-hidden="true">↓</span>
+            </a>
+          ))}
+          {otherSyntaxCards.length > 0 && <a class="grammar-other-jump" href="#syntaxe-autres">Autres fiches <span aria-hidden="true">↓</span></a>}
+        </nav>
+      </section>
+
+      <div class="grammar-library">
+        {syntaxGroups.map((group) => (
+          <section id={`syntaxe-${group.tone}`} class={`grammar-shelf syntax-tone-${group.tone}`} aria-labelledby={`syntax-group-${group.number}`} tabindex="-1">
+            <h2 id={`syntax-group-${group.number}`}>{group.title}</h2>
+            <ul class="grammar-shelf-list">
+              {group.slugs.map((slug) => {
+                const card = cards.find((candidate) => candidate.slug === slug);
+                const entry = entryMap.get(slug);
+                if (!card || !entry) return null;
+                return <li><a href={resourceUrl(entry)}><span><strong lang={germanSyntaxTitles.has(slug) ? 'de' : undefined}>{card.title}</strong><small>{card.problem}</small></span><span aria-hidden="true">→</span></a></li>;
+              })}
+            </ul>
+          </section>
+        ))}
+        {otherSyntaxCards.length > 0 && (
+          <section id="syntaxe-autres" class="grammar-shelf" aria-labelledby="syntaxe-titre-autres" tabindex="-1">
+            <h2 id="syntaxe-titre-autres">Autres fiches</h2>
+            <ul class="grammar-shelf-list">
+              {otherSyntaxCards.map((card) => {
+                const entry = entryMap.get(card.slug);
+                if (!entry) return null;
+                return <li><a href={resourceUrl(entry)}><span><strong>{card.title}</strong><small>{card.problem}</small></span><span aria-hidden="true">→</span></a></li>;
+              })}
+            </ul>
+          </section>
+        )}
+      </div>
+
+    <section class="content-band theory-category-guide syntax-method" aria-labelledby="syntax-guide-title">
       <p class="home-section-label">Repère express</p>
       <h2 id="syntax-guide-title">Le verbe donne la structure</h2>
       <p class="category-guide-lead">
-        Cherche d’abord le mot qui relie les idées : il t’indique souvent où placer le verbe.
+        Commence par repérer le verbe conjugué. Dans ces deux exemples, une autre forme du verbe vient à la fin.
       </p>
 
       <div class="syntax-role-legend" aria-label="Code couleur de la syntaxe">
@@ -383,16 +424,17 @@ const conjugationGroups = [
       <div class="syntax-two-verb-grid">
         <article>
           <span>Passé composé</span>
-          <p>Peter <span class="mark-verb">hat</span> einen Apfel <span class="mark-verbal-tail">gegessen</span>.</p>
+          <p lang="de"><span class="mark-subject">Peter</span> <span class="mark-verb">hat</span> <span class="mark-object">einen Apfel</span> <span class="mark-verbal-tail">gegessen</span>.</p>
           <small>Peter a mangé une pomme · auxiliaire + participe passé</small>
         </article>
         <article>
           <span>Verbe de modalité</span>
-          <p>Peter <span class="mark-verb">muss</span> sein Zimmer <span class="mark-verbal-tail">aufräumen</span>.</p>
+          <p lang="de"><span class="mark-subject">Peter</span> <span class="mark-verb">muss</span> <span class="mark-object">sein Zimmer</span> <span class="mark-verbal-tail">aufräumen</span>.</p>
           <small>Peter doit ranger sa chambre · verbe modal + infinitif</small>
         </article>
       </div>
     </section>
+    </>
   )
 }
 
@@ -434,86 +476,6 @@ const conjugationGroups = [
             </a>
           </nav>
         </aside>
-      </div>
-    </section>
-  )
-}
-
-{
-  category === 'syntaxe' && (
-    <section class="syntax-problem-index" aria-labelledby="syntaxe-problem-title">
-      <header class="syntax-problem-index__header">
-        <h2 id="syntaxe-problem-title">Quel est ton problème&nbsp;?</h2>
-      </header>
-
-      <div class="syntax-route-groups">
-        {
-          syntaxGroups.map((group) => (
-            <section
-              class={`syntax-route-group syntax-route-group--${group.tone}`}
-              aria-labelledby={`syntax-group-${group.number}`}
-            >
-              <header class="syntax-route-group__intro">
-                <span class="syntax-route-group__number" aria-hidden="true">{group.number}</span>
-                <div>
-                  <h3 id={`syntax-group-${group.number}`}>{group.title}</h3>
-                  <p>{group.note}</p>
-                </div>
-              </header>
-
-              <div class={`syntax-route-list syntax-route-list--${group.tone}`}>
-                {
-                  group.slugs.map((slug) => {
-                    const card = cards.find((candidate) => candidate.slug === slug);
-                    const entry = entryMap.get(slug);
-                    if (!card || !entry) return null;
-
-                    const isFeatured = slug === 'weil';
-                    const isKeyword = ['weil', 'wenn', 'dass'].includes(slug);
-                    const isLong =
-                      slug === 'damit-wahrend-bevor-nachdem-als-obwohl' ||
-                      slug === 'les-infinitives';
-                    const isGermanTitle = [
-                      'und-oder-aber-denn-also',
-                      'trotzdem-deshalb',
-                      'weil',
-                      'wenn',
-                      'dass',
-                      'damit-wahrend-bevor-nachdem-als-obwohl',
-                      'les-infinitives',
-                    ].includes(slug);
-
-                    return (
-                      <a
-                        class:list={[
-                          'syntax-route-card',
-                          isFeatured && 'syntax-route-card--featured',
-                          isKeyword && 'syntax-route-card--keyword',
-                          isLong && 'syntax-route-card--long',
-                        ]}
-                        href={resourceUrl(entry)}
-                      >
-                        <span class="syntax-route-card__copy">
-                          <strong lang={isGermanTitle ? 'de' : undefined}>{card.title}</strong>
-                          <small>{card.problem}</small>
-                        </span>
-                        <svg
-                          class="syntax-route-card__arrow"
-                          viewBox="0 0 24 24"
-                          width="24"
-                          height="24"
-                          aria-hidden="true"
-                        >
-                          <path d="M5 12h13M13 6l6 6-6 6" />
-                        </svg>
-                      </a>
-                    );
-                  })
-                }
-              </div>
-            </section>
-          ))
-        }
       </div>
     </section>
   )
@@ -616,306 +578,10 @@ const conjugationGroups = [
     .grammar-overview { padding:1.2rem 1rem; }
   }
 
-  .syntax-problem-index {
-    display: grid;
-    gap: 22px;
-    margin-top: 26px;
-  }
-
-  .syntax-problem-index__header {
-    padding-inline: clamp(4px, 1vw, 12px);
-  }
-
-  .syntax-problem-index__header h2 {
-    position: relative;
-    width: fit-content;
-    margin: 0;
-    color: #132555;
-    font-size: clamp(1.9rem, 4vw, 2.7rem);
-    line-height: 1.08;
-  }
-
-  .syntax-problem-index__header h2::after {
-    position: absolute;
-    right: 0;
-    bottom: -9px;
-    left: 12%;
-    height: 3px;
-    border-radius: 999px;
-    background: #c61b3c;
-    content: "";
-    transform: rotate(-1deg);
-  }
-
-  .syntax-route-groups {
-    display: grid;
-    gap: 18px;
-  }
-
-  .syntax-route-group {
-    --syntax-tone: #246cc8;
-    --syntax-tone-dark: #174c9a;
-    --syntax-tone-soft: #edf6ff;
-    display: grid;
-    grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
-    gap: clamp(18px, 2.4vw, 30px);
-    align-items: stretch;
-    padding: clamp(18px, 2.3vw, 26px);
-    border: 1px solid color-mix(in srgb, var(--syntax-tone) 15%, transparent);
-    border-left: 10px solid var(--syntax-tone);
-    border-radius: 18px;
-    background: var(--syntax-tone-soft);
-  }
-
-  .syntax-route-group--connect {
-    --syntax-tone: #d09200;
-    --syntax-tone-dark: #815600;
-    --syntax-tone-soft: #fff8e6;
-  }
-
-  .syntax-route-group--verb-end {
-    --syntax-tone: #6741b8;
-    --syntax-tone-dark: #4f2c9a;
-    --syntax-tone-soft: #f4f1ff;
-  }
-
-  .syntax-route-group--advanced {
-    --syntax-tone: #087f9e;
-    --syntax-tone-dark: #00627c;
-    --syntax-tone-soft: #eaf8fb;
-  }
-
-  .syntax-route-group__intro {
-    display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
-    gap: 12px;
-    align-content: center;
-  }
-
-  .syntax-route-group__number {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--syntax-tone);
-    box-shadow: inset 0 -3px 0 rgba(15, 26, 49, 0.14);
-    color: #fff;
-    font-size: 1.05rem;
-    font-weight: 950;
-  }
-
-  .syntax-route-group__intro h3 {
-    margin: 1px 0 8px;
-    color: #132555;
-    font-size: clamp(1.15rem, 2vw, 1.42rem);
-    line-height: 1.15;
-  }
-
-  .syntax-route-group__intro p {
-    margin: 0;
-    color: #43506d;
-    font-size: 0.88rem;
-    font-weight: 760;
-    line-height: 1.35;
-  }
-
-  .syntax-route-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .syntax-route-list--connect {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .syntax-route-list--verb-end {
-    grid-template-columns:
-      minmax(180px, 1.25fr)
-      minmax(145px, 0.8fr)
-      minmax(145px, 0.8fr)
-      minmax(270px, 1.7fr);
-  }
-
-  .syntax-route-list--advanced {
-    grid-template-columns: 1.1fr 0.8fr 1.15fr;
-  }
-
-  .syntax-route-card {
-    position: relative;
-    display: flex;
-    min-width: 0;
-    min-height: 132px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 18px 18px 17px;
-    border: 2px solid color-mix(in srgb, var(--syntax-tone) 18%, #d8deea);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow:
-      0 5px 0 rgba(15, 26, 49, 0.05),
-      0 10px 24px rgba(24, 47, 91, 0.07);
-    color: var(--syntax-tone-dark);
-    text-decoration: none;
-    transition:
-      border-color 160ms ease,
-      box-shadow 160ms ease,
-      transform 160ms ease;
-  }
-
-  .syntax-route-card:hover {
-    border-color: color-mix(in srgb, var(--syntax-tone) 58%, transparent);
-    box-shadow:
-      0 7px 0 color-mix(in srgb, var(--syntax-tone) 10%, transparent),
-      0 16px 28px rgba(24, 47, 91, 0.12);
-    transform: translateY(-3px);
-  }
-
-  .syntax-route-card__copy {
-    display: grid;
-    gap: 9px;
-    min-width: 0;
-  }
-
-  .syntax-route-card strong {
-    overflow-wrap: normal;
-    color: inherit;
-    font-size: clamp(1.18rem, 1.75vw, 1.62rem);
-    font-weight: 950;
-    hyphens: none;
-    line-height: 1.14;
-  }
-
-  .syntax-route-list--build .syntax-route-card strong {
-    font-size: clamp(1.08rem, 1.45vw, 1.38rem);
-  }
-
-  .syntax-route-card small {
-    color: #53617f;
-    font-size: 0.78rem;
-    font-weight: 780;
-    line-height: 1.3;
-  }
-
-  .syntax-route-card__arrow {
-    flex: 0 0 auto;
-    color: var(--syntax-tone);
-    transition: transform 160ms ease;
-  }
-
-  .syntax-route-card__arrow path {
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2;
-  }
-
-  .syntax-route-card:hover .syntax-route-card__arrow {
-    transform: translateX(3px);
-  }
-
-  .syntax-route-card--featured {
-    border-color: var(--syntax-tone);
-    box-shadow:
-      0 6px 0 color-mix(in srgb, var(--syntax-tone) 14%, transparent),
-      0 15px 32px color-mix(in srgb, var(--syntax-tone) 15%, transparent);
-  }
-
-  .syntax-route-card--featured strong {
-    font-size: clamp(2.75rem, 5vw, 4.4rem);
-    letter-spacing: -0.04em;
-    line-height: 0.9;
-  }
-
-  .syntax-route-card--keyword strong {
-    overflow-wrap: normal;
-    white-space: nowrap;
-  }
-
-  @media (max-width: 1080px) {
-    .syntax-route-group {
-      grid-template-columns: 1fr;
-    }
-
-    .syntax-route-group__intro {
-      grid-template-columns: 42px minmax(0, 1fr);
-      align-items: center;
-    }
-
-    .syntax-route-group__intro h3 {
-      margin-bottom: 4px;
-    }
-  }
-
-  @media (max-width: 840px) {
-    .syntax-route-list,
-    .syntax-route-list--connect,
-    .syntax-route-list--verb-end,
-    .syntax-route-list--advanced {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .syntax-route-card--long {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (max-width: 580px) {
-    .syntax-problem-index {
-      gap: 18px;
-    }
-
-    .syntax-route-group {
-      gap: 16px;
-      padding: 17px 14px 17px 16px;
-      border-left-width: 7px;
-      border-radius: 15px;
-    }
-
-    .syntax-route-group__intro {
-      grid-template-columns: 36px minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .syntax-route-group__number {
-      width: 34px;
-      height: 34px;
-      font-size: 0.94rem;
-    }
-
-    .syntax-route-list,
-    .syntax-route-list--connect,
-    .syntax-route-list--verb-end,
-    .syntax-route-list--advanced {
-      grid-template-columns: 1fr;
-    }
-
-    .syntax-route-card,
-    .syntax-route-card--long {
-      grid-column: auto;
-      min-height: 104px;
-      padding: 16px;
-    }
-
-    .syntax-route-card--featured strong {
-      font-size: clamp(2.7rem, 15vw, 3.8rem);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .syntax-route-card,
-    .syntax-route-card__arrow {
-      transition: none;
-    }
-
-    .syntax-route-card:hover,
-    .syntax-route-card:hover .syntax-route-card__arrow {
-      transform: none;
-    }
-  }
+  .syntax-tone-connect { --g-ink:#156054; --g-bg:#e8f6f5; }
+  .syntax-tone-verb-end { --g-ink:#853339; --g-bg:#fff0ef; }
+  .syntax-tone-advanced { --g-ink:#63418d; --g-bg:#f5edff; }
+  .syntax-method { margin-top:1rem; }
 
   .conjugation-overview {
     display: grid;
