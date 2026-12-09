@@ -26,11 +26,5 @@ const entries = (await getCollection('theorie', (entry) => entry.data.category =
     <span aria-current="page">{labels[category]}</span>
   </nav>
 
-  {category === 'conjugaison' && <section class="hero compact-hero theory-category-header">
-    <p class="eyebrow">Théorie</p>
-    <h1>{labels[category]}</h1>
-    <p class="lead">Choisis un temps ou un type de verbe à réviser.</p>
-  </section>}
-
   <TheoryCategoryGuide category={category} entries={entries} />
 </Layout>
