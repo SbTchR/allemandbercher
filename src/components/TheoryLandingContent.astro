@@ -10,58 +10,31 @@ const { entries } = Astro.props;
 const availableCategories = new Set<string>(entries.map((entry) => entry.data.category));
 
 const pathways = [
-  {
-    category: 'grammaire',
-    number: '1',
-    eyebrow: 'Accorder',
-    title: 'Grammaire',
-    question: 'Je ne sais pas accorder ou décliner les mots.',
-    topics: ['cas', 'pronoms', 'adjectifs'],
-  },
-  {
-    category: 'syntaxe',
-    number: '2',
-    eyebrow: 'Organiser',
-    title: 'Syntaxe',
-    question: 'Je ne sais pas où placer le verbe.',
-    topics: ['questions', 'connecteurs', 'subordonnées'],
-  },
-  {
-    category: 'conjugaison',
-    number: '3',
-    eyebrow: 'Former',
-    title: 'Conjugaison',
-    question: 'Je ne sais pas former ou utiliser un verbe.',
-    topics: ['présent', 'passé', 'modes'],
-  },
-].filter((pathway) => availableCategories.has(pathway.category));
+  { category: 'grammaire', title: 'Grammaire', verb: 'Accorder les mots',
+    hint: 'Quel article ou quelle terminaison choisir ?', sample: 'der Hund · den Hund', path: 'M3 7h18M3 12h15M3 17h11' },
+  { category: 'syntaxe', title: 'Syntaxe', verb: 'Construire une phrase',
+    hint: 'Où mettre le verbe ou les autres mots ?', sample: 'Morgen gehe ich zur Schule.', path: 'M3 8h16m-4-4 4 4-4 4M21 16H5m4 4-4-4 4-4' },
+  { category: 'conjugaison', title: 'Conjugaison', verb: 'Conjuguer un verbe',
+    hint: 'Quelle forme du verbe utiliser ?', sample: 'ich gehe · du gehst', path: 'M4 5h16M12 5v6m-6 8v-3l6-5 6 5v3M4 19h4m8 0h4' },
+].filter(({ category }) => availableCategories.has(category));
 ---
 
-<section class="content-band theory-pathways" aria-labelledby="theory-pathways-title">
-  <div class="theory-pathways-heading">
-    <p class="home-section-label">Par où commencer ?</p>
-    <h2 id="theory-pathways-title">Choisis ce que tu veux comprendre</h2>
-  </div>
-
-  <div class="theory-pathway-grid">
-    {
-      pathways.map((pathway) => (
-        <a class={`theory-pathway theory-pathway-${pathway.category}`} href={withBase(`/theorie/${pathway.category}/`)}>
-          <span class="theory-pathway-number" aria-hidden="true">{pathway.number}</span>
-          <span class="theory-pathway-copy">
-            <span class="theory-pathway-eyebrow">{pathway.eyebrow}</span>
-            <strong>{pathway.title}</strong>
-            <span>{pathway.question}</span>
-          </span>
-          <span class="theory-pathway-topics" aria-label={`Notions : ${pathway.topics.join(', ')}`}>
-            {pathway.topics.map((topic) => <small>{topic}</small>)}
-          </span>
-          <span class="theory-pathway-arrow" aria-hidden="true">→</span>
-        </a>
-      ))
-    }
-  </div>
-</section>
+<div class="theory-directory">
+  <header class="directory-cover">
+    <p>Allemand · Fiches de référence</p>
+    <h1>Théorie</h1>
+    <div>Pars de ta question. Choisis la rubrique qui t’aide à y répondre.</div>
+  </header>
+  <nav aria-label="Rubriques de théorie" class="directory-choices">
+    {pathways.map(({category, title, verb, hint, sample, path}) => (
+      <a class={`directory-choice choice-${category}`} href={withBase(`/theorie/${category}/`)}>
+        <span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={path}/></svg></span>
+        <span class="choice-main"><span class="choice-title">{title}</span><strong>{verb}</strong><span class="choice-question">{hint}</span><span class="choice-sample" lang="de">{sample}</span></span>
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </nav>
+</div>
 
 <section class="theory-example-strip" aria-labelledby="theory-example-title">
   <div class="theory-example-intro">
@@ -94,3 +67,34 @@ const pathways = [
     <span aria-hidden="true">→</span>
   </a>
 </section>
+
+<style>
+  .theory-directory { display:grid; grid-template-columns:minmax(13rem,.76fr) minmax(0,1.5fr); overflow:hidden; border:1px solid var(--border); border-radius:var(--radius-lg); background:#fff; box-shadow:var(--shadow); }
+  .directory-cover { display:flex; flex-direction:column; justify-content:center; isolation:isolate; position:relative; overflow:hidden; padding:clamp(1.5rem,4.6vw,3.6rem); background:var(--ink); color:#fff; }
+  .directory-cover::after { position:absolute; z-index:-1; inset:24% 0 0 0; background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0 / 17px 17px; opacity:.14; mask-image:linear-gradient(135deg,transparent 25%,#000); content:""; }
+  .directory-cover p { margin:0 0 .6rem; text-transform:uppercase; color:var(--accent-2); font-size:.74rem; letter-spacing:.105em; font-weight:800; }
+  .directory-cover h1 { margin:0; color:white; font-size:clamp(2.65rem,6vw,5rem); line-height:1.03; }
+  .directory-cover div { max-width:24ch; margin-top:.9rem; color:#f1f2fa; line-height:1.45; }
+  .directory-choices { display:grid; gap:.65rem; min-width:0; align-content:center; padding:clamp(.8rem,2.5vw,1.9rem); }
+  .directory-choice { --choice-tint:#eef2ff; --choice-ink:#263c90; min-width:0; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:clamp(.6rem,1.8vw,1.05rem); padding:clamp(.65rem,1.6vw,1rem); border:1px solid var(--border); border-radius:13px; color:var(--ink); text-decoration:none; }
+  .choice-syntaxe { --choice-tint:#e8f6f5; --choice-ink:#156054; }
+  .choice-conjugaison { --choice-tint:#f5edff; --choice-ink:#63418d; }
+  .directory-choice:hover, .directory-choice:focus-visible { background:var(--choice-tint); border-color:var(--choice-ink); }
+  .directory-choice:focus-visible { outline:3px solid var(--choice-ink); outline-offset:2px; }
+  .choice-icon { display:grid; place-items:center; width:2.55rem; aspect-ratio:1; border-radius:11px; color:var(--choice-ink); background:var(--choice-tint); }
+  .choice-main { min-width:0; display:grid; gap:.14rem; }
+  .choice-title { color:var(--choice-ink); font-size:.76rem; font-weight:800; }
+  .choice-main strong { display:block; font-size:clamp(1.02rem,2vw,1.3rem); line-height:1.15; }
+  .choice-question { margin-top:.15rem; font-size:.92rem; }
+  .choice-sample { justify-self:start; margin-top:.22rem; padding:.12rem .42rem; border-radius:5px; background:var(--choice-tint); color:var(--choice-ink); font-weight:650; font-size:.8rem; }
+  .choice-arrow { align-self:center; color:var(--choice-ink); font-size:1.25rem; font-weight:800; }
+  .theory-example-strip { margin-top:1.15rem; }
+  @media (max-width:680px) {
+    .theory-directory { grid-template-columns:1fr; }
+    .directory-cover { padding:1.3rem 1rem; }
+    .directory-cover div { margin-top:.5rem; max-width:31ch; }
+    .choice-icon { width:2.1rem; border-radius:8px; }
+    .choice-icon svg { width:19px; height:19px; }
+    .choice-question { line-height:1.3; }
+  }
+</style>
