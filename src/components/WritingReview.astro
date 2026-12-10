@@ -1,0 +1,109 @@
+---
+import { writingReview } from '../data/writingReview';
+import { withBase } from '../lib/paths';
+---
+
+<section class="guide-reference-section review-guide" id="relire">
+  <header>
+    <h2>Grille de relecture</h2>
+    <p>Prends ton brouillon. Choisis ton année et ce que tu veux vérifier. Coche un point quand tu l’as contrôlé dans ton texte.</p>
+  </header>
+  <div class="review-layout">
+    <div class="review-filters" data-review-filters hidden>
+      <fieldset>
+        <legend>Ton année</legend>
+        <div class="review-years">
+          {[9, 10, 11].map(year => (
+            <label><input type="radio" name="review-year" value={year} checked={year === 9} /><span>{year}H</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Que veux-tu vérifier&nbsp;?</legend>
+        <div class="review-categories">
+          {writingReview.map((group, i) => (
+            <button type="button" data-review-category aria-controls={'review-group-' + i}>{group.shortTitle}</button>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+    <form id="review-checklist" data-review data-source-image-replacement="grille de relecture">
+      <div class="review-status" data-review-status hidden>
+        <output data-review-count aria-live="polite"></output>
+        <progress value="0" max="1" aria-label="Progression dans cette rubrique"></progress>
+      </div>
+      {writingReview.map((group, index) => (
+        <section id={'review-group-' + index} data-review-group>
+          <h3 tabindex="-1">{group.title}</h3>
+          <ul>
+            {group.points.map(({ label, tip, example, since }, pointIndex) => {
+              const id = 'review-' + index + '-' + pointIndex;
+              return (
+                <li class="review-point" data-review-from={since?.[0] ?? 9}>
+                  <label>
+                    <input type="checkbox" aria-labelledby={id} aria-describedby={id + '-tip'} />
+                    <span>
+                      <strong id={id}>{label}</strong>
+                      {since && <small class="review-since">Dès la {since[0]}H · Kapitel {since[1]}</small>}
+                      <span class="review-tip" id={id + '-tip'}>{tip} {example && <b lang="de">{example}</b>}</span>
+                    </span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+      <div class="review-actions">
+        <button class="guide-button" type="button" data-review-next hidden>Rubrique suivante →</button>
+        <button class="guide-text-action" type="reset">Décocher la grille</button>
+      </div>
+    </form>
+  </div>
+  <p class="review-theory">Besoin d’une règle&nbsp;? <a href={withBase('/theorie/')}>Toutes les fiches de théorie</a> · <a href={withBase('/theorie/grammaire/les-prepositions/')}>Les prépositions</a></p>
+</section>
+
+<style>
+  .review-layout { display: grid; grid-template-columns: minmax(190px,.65fr) minmax(0,1.45fr); gap: clamp(20px,4vw,54px); align-items: start; }
+  .review-guide header p { max-width: 68ch; margin-bottom: 22px; }
+  .review-filters { display: grid; gap: 19px; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: 6px; padding: 0; font-size: .94rem; font-weight: 750; color: var(--muted); }
+  .review-years { display: inline-flex; padding: 3px; background: var(--bg-top); border-radius: var(--radius-md); }
+  .review-years label { position: relative; cursor: pointer; }
+  .review-years input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .review-years span { display: grid; min-width: 49px; min-height: 42px; place-items: center; border-radius: 9px; font-weight: 750; }
+  .review-years input:checked + span { background: var(--ink); color: white; }
+  .review-years input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .review-categories { display: grid; gap: 2px; }
+  .review-categories button { min-height: 42px; border: 0; border-left: 3px solid transparent; padding: 6px 10px; background: none;
+    color: var(--text); text-align: left; font: inherit; line-height: 1.24; cursor: pointer; }
+  .review-categories button:hover { background: var(--bg); }
+  .review-categories [aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--link); font-weight: 750; }
+  .review-status { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 14px; margin-bottom: 9px; color: var(--muted); font-size: .91rem; }
+  progress { width: 96px; height: 8px; accent-color: var(--grammar-dative); }
+  .review-guide .review-layout h3 { font-size: 1.4rem; }
+  .review-guide ul { margin: 0; padding: 0; list-style: none; }
+  .review-point label { display: grid; grid-template-columns: 22px minmax(0,1fr); align-items: start; gap: 9px; padding: 11px 4px; border-top: 1px solid var(--border); cursor: pointer; }
+  .review-point label:is(:hover,:focus-within) { background: var(--bg); }
+  .review-point input { width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--grammar-dative); }
+  .review-point label:has(:checked) strong { color: var(--grammar-dative); }
+  .review-tip, .review-since { display: block; color: var(--muted); line-height: 1.44; }
+  .review-tip { font-size: .94rem; }
+  .review-tip b { color: var(--ink); font-weight: 600; }
+  .review-since { font-size: .8rem; margin-block: 2px; }
+  .review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; }
+  .review-guide .review-theory { margin: 18px 0 0; color: var(--muted); font-size: .94rem; }
+  @media (min-width: 851px) and (min-height: 720px) { .review-filters { position: sticky; top: var(--advice-anchor); } }
+  @media (max-width: 760px) {
+    .review-layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
+    .review-filters { gap: 12px; }
+    .review-categories { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .review-categories button { font-size: .95rem; }
+  }
+  @media print {
+    .review-layout { display: block; }
+    .review-filters, .review-status, .review-actions { display: none !important; }
+    .review-point { break-inside: avoid; }
+  }
+</style>

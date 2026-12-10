@@ -2,8 +2,8 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../components/Layout.astro';
 import { chapterLevels, type ChapterItem } from '../../data/chapters';
-import { byLevelThenOrder } from '../../lib/resources';
-import { resourceUrl } from '../../lib/resources';
+import { byLevelThenOrder, resourceUrl } from '../../lib/resources';
+import { withBase } from '../../lib/paths';
 
 const entries = (await getCollection('vocabulaire')).sort(byLevelThenOrder);
 const levels = ['9H', '10H', '11H'] as const;
@@ -22,30 +22,25 @@ function chapterTitle(chapter: ChapterItem) {
 ---
 
 <Layout title="Vocabulaire" description="Vocabulaire d’allemand par niveau et par chapitre.">
-  <section class="resource-header resource-header-with-callout vocabulary-landing-header">
-    <div class="resource-title-block">
-      <p class="eyebrow">Mots et expressions</p>
+  <header class="vocab-header">
+    <div>
       <h1>Vocabulaire</h1>
+      <p>Choisis ton chapitre pour retrouver tes listes et tes jeux de révision sur Quizlet, Gimkit ou Blooket.</p>
+      <nav aria-label="Aller aux chapitres de mon année">
+        {levels.map(level => <a href={'#vocabulaire-' + level}>{level} <span aria-hidden="true">↓</span></a>)}
+      </nav>
     </div>
-
-    <aside class="objective-box vocabulary-intro-box" aria-labelledby="vocabulary-intro-title">
-      <div>
-        <h2 id="vocabulary-intro-title">Réviser les mots</h2>
-        <p>Quizlet, Gimkit, Blooket et application de révision pour apprendre les listes par chapitre.</p>
-      </div>
-      <div class="vocabulary-tool-actions">
-        <a class="text-link" href="https://sbtchr.github.io/AppVoc/">Application faite maison</a>
-        <span>Cabuu recommandé</span>
-      </div>
+    <aside aria-label="Aide pour réviser">
+      <a class="text-link vocab-advice" href={withBase('/conseils/vocabulaire/')}>Conseils pour apprendre le vocabulaire <span aria-hidden="true">→</span></a>
+      <p>Tu peux aussi travailler avec <a href="https://sbtchr.github.io/AppVoc/">l’application de révision</a> ou <a href="https://cabuu.app/">Cabuu</a>.</p>
     </aside>
-  </section>
+  </header>
 
   {
     levels.map((level) => (
       <section class="content-band" aria-labelledby={`vocabulaire-${level}`}>
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Niveau</p>
             <h2 id={`vocabulaire-${level}`}>{levelTitles[level]}</h2>
           </div>
         </div>
@@ -66,3 +61,23 @@ function chapterTitle(chapter: ChapterItem) {
     ))
   }
 </Layout>
+
+<style>
+  .vocab-header { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: center; gap: 16px clamp(18px,5vw,70px);
+    padding: clamp(18px,3vw,32px); border-radius: var(--radius-lg); border: 1px solid var(--border); background: white; }
+  .vocab-header h1 { margin: 0 0 6px; font-size: clamp(2.2rem,5vw,3.6rem); }
+  .vocab-header p { max-width: 54ch; margin: 0; color: var(--muted); }
+  .vocab-header nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .vocab-header nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--ink); font-weight: 700; text-decoration: none; }
+  .vocab-header nav a:is(:hover,:focus-visible) { border-color: var(--ink); }
+  .vocab-header aside { padding-left: clamp(16px,2vw,26px); border-left: 3px solid var(--accent-2); }
+  .vocab-header aside p { margin-top: 9px; font-size: .95rem; line-height: 1.4; }
+  aside p a { color: var(--link); text-underline-offset: 3px; }
+  .vocab-advice { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; max-width: 100%; line-height: 1.3; }
+  h2[id] { scroll-margin-top: 106px; }
+  @media (max-width: 760px) {
+    .vocab-header { grid-template-columns: 1fr; }
+    .vocab-header aside { border: 0; border-top: 1px solid var(--border); padding: 13px 0 0; }
+    h2[id] { scroll-margin-top: 15px; }
+  }
+</style>

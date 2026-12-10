@@ -12,61 +12,45 @@ const availableCategories = new Set<string>(entries.map((entry) => entry.data.ca
 const pathways = [
   {
     category: 'grammaire',
-    number: '1',
-    eyebrow: 'Accorder',
     title: 'Grammaire',
-    question: 'Je ne sais pas accorder ou décliner les mots.',
-    topics: ['cas', 'pronoms', 'adjectifs'],
+    question: 'Choisir le cas, l’article ou la terminaison d’un adjectif.',
+    example: 'der Hund → den Hund',
   },
   {
     category: 'syntaxe',
-    number: '2',
-    eyebrow: 'Organiser',
     title: 'Syntaxe',
-    question: 'Je ne sais pas où placer le verbe.',
-    topics: ['questions', 'connecteurs', 'subordonnées'],
+    question: 'Placer le verbe et relier deux idées dans une phrase.',
+    example: 'Heute spiele ich Tennis.',
   },
   {
     category: 'conjugaison',
-    number: '3',
-    eyebrow: 'Former',
     title: 'Conjugaison',
-    question: 'Je ne sais pas former ou utiliser un verbe.',
-    topics: ['présent', 'passé', 'modes'],
+    question: 'Former un verbe au bon temps et avec le bon sujet.',
+    example: 'ich spreche → du sprichst',
   },
 ].filter((pathway) => availableCategories.has(pathway.category));
 ---
 
-<section class="content-band theory-pathways" aria-labelledby="theory-pathways-title">
-  <div class="theory-pathways-heading">
-    <p class="home-section-label">Par où commencer ?</p>
-    <h2 id="theory-pathways-title">Choisis ce que tu veux comprendre</h2>
-  </div>
-
+<nav class="theory-pathways" aria-label="Rubriques de théorie">
   <div class="theory-pathway-grid">
     {
       pathways.map((pathway) => (
         <a class={`theory-pathway theory-pathway-${pathway.category}`} href={withBase(`/theorie/${pathway.category}/`)}>
-          <span class="theory-pathway-number" aria-hidden="true">{pathway.number}</span>
           <span class="theory-pathway-copy">
-            <span class="theory-pathway-eyebrow">{pathway.eyebrow}</span>
             <strong>{pathway.title}</strong>
             <span>{pathway.question}</span>
           </span>
-          <span class="theory-pathway-topics" aria-label={`Notions : ${pathway.topics.join(', ')}`}>
-            {pathway.topics.map((topic) => <small>{topic}</small>)}
-          </span>
+          <span class="pathway-example" lang="de">{pathway.example}</span>
           <span class="theory-pathway-arrow" aria-hidden="true">→</span>
         </a>
       ))
     }
   </div>
-</section>
+</nav>
 
 <section class="theory-example-strip" aria-labelledby="theory-example-title">
   <div class="theory-example-intro">
-    <p class="home-section-label">Un exemple suffit</p>
-    <h2 id="theory-example-title">Chaque couleur répond à une question</h2>
+    <h2 id="theory-example-title">Repérer les groupes dans une phrase</h2>
     <p>Lis d’abord le verbe, puis repère les groupes de la phrase.</p>
   </div>
 
@@ -94,3 +78,14 @@ const pathways = [
     <span aria-hidden="true">→</span>
   </a>
 </section>
+
+
+<style>
+  .theory-pathway { grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 1fr auto; min-height: 158px; gap: 14px; }
+  .theory-pathway-copy { align-content: start; }
+  .theory-pathway-copy > span { font-weight: 500; }
+  .theory-pathway-arrow { grid-area: 1 / 2; }
+  .pathway-example { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--border); color: var(--ink); font-weight: 700; }
+  @media (min-width: 761px) { .theory-pathway-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+  @media (max-width: 760px) { .theory-pathway { min-height: 0; gap: 7px; } .pathway-example { padding-top: 6px; } }
+</style>

@@ -1,68 +1,50 @@
 ---
 import type { AdviceEntry } from '../lib/resources';
 import { withBase } from '../lib/paths';
+import { adviceTopics, type AdviceTopic } from '../data/adviceTopics';
 import LessonSupport from './LessonSupport.astro';
 import ListeningPractice from './ListeningPractice.astro';
 import TheoryPracticeSuite from './TheoryPracticeSuite.astro';
 import WritingExerciseLab from './WritingExerciseLab.astro';
+import WritingReview from './WritingReview.astro';
 import '../styles/advice-guide.css';
 
 interface Props { entry: AdviceEntry }
 const { entry } = Astro.props;
-const slug = entry.id;
+const slug = entry.id as AdviceTopic;
+const topic = adviceTopics[slug];
 const writing = slug === 'expression-ecrite';
 const listening = slug === 'comprehension-orale';
 ---
 
 <article class="advice-guide learning-page" data-advice-guide>
+  <a class="guide-back" href={withBase('/conseils/')}><span aria-hidden="true">←</span> Tous les conseils</a>
   <header class="guide-header">
-    <a class="guide-back" href={withBase('/conseils/')}><span aria-hidden="true">←</span> Tous les conseils</a>
-    <div class="guide-titles">
+    <div class="guide-heading">
+      <span class="guide-german" lang="de">{entry.data.germanTitle}</span>
       <h1>{entry.data.title}</h1>
-      {entry.data.germanTitle && <span class="guide-german" lang="de">{entry.data.germanTitle}</span>}
+      <p>{entry.data.description}</p>
     </div>
-    <p>{entry.data.description}</p>
-    <LessonSupport methodLabel="La méthode">
-      <a href="#ressources" data-resource-link hidden>Ressources</a>
-    </LessonSupport>
+    <img class="guide-art" src={withBase('/assets/exercices/' + topic.image + '.webp')} width="160" height="132" alt="" />
+    <nav class="guide-links" aria-label="Accès directs dans cette fiche">
+      {topic.links.map(([id, label]) => <a href={'#' + id}>{label} <span aria-hidden="true">↓</span></a>)}
+    </nav>
   </header>
 
-  <div class="guide-workspace" id="lesson">
-    <nav class="guide-index" aria-label="Étapes de la méthode" hidden>
-      <p class="index-heading">Les étapes</p>
-      <ol data-step-links></ol>
-      <label class="mobile-steps">Aller à l’étape
-        <select data-step-select></select>
-      </label>
-      <button class="all-steps" type="button" data-all-steps aria-pressed="false">Tout lire</button>
-    </nav>
-
-    <div class="guide-body">
-      <p class="step-count" data-step-count hidden></p>
-      <slot />
-      <nav class="step-turn" aria-label="Parcourir les étapes" hidden>
-        <a class="previous-step" data-step-prev><span aria-hidden="true">←</span> Précédente</a>
-        <a class="next-step" data-step-next><span data-next-label>Suivante</span> <span aria-hidden="true">→</span></a>
-      </nav>
-    </div>
+  <LessonSupport showShortcuts={false} />
+  <div class="guide-body" id="lesson">
+    {listening && <div id="practice" class="guide-listening"><ListeningPractice /></div>}
+    <slot />
+    {writing && <WritingReview />}
   </div>
 
-  <div class="guide-practice" id="practice">
-    {(writing || listening) && (
-      <>
-        <nav class="practice-links" aria-label="Choisir un entraînement" hidden>
-          <a href="#atelier">{writing ? 'Construire des phrases' : 'Écouter le message'}</a>
-          <a href="#strategies">{writing ? 'Enrichir et relire' : 'Choisir une stratégie'}</a>
-        </nav>
-        <div id="atelier" data-workshop>
-          {writing ? <WritingExerciseLab /> : <ListeningPractice />}
-        </div>
-      </>
-    )}
-    <div id="strategies" data-workshop>
-      <TheoryPracticeSuite category="conseils" slug={slug} />
-    </div>
-  </div>
+  {!listening && (
+    <section class="guide-practice" id="practice" aria-labelledby="advice-practice-title">
+      <h2 id="advice-practice-title">À toi d’essayer</h2>
+      {writing && <div id="atelier"><WritingExerciseLab /></div>}
+      <div id="strategies"><TheoryPracticeSuite category="conseils" slug={slug} /></div>
+    </section>
+  )}
 </article>
 
 <script>

@@ -1,12 +1,13 @@
 ---
-interface Props { methodLabel?: string }
-const { methodLabel = 'Comprendre' } = Astro.props;
+interface Props { showShortcuts?: boolean }
+const { showShortcuts = true } = Astro.props;
 ---
-<nav class="lesson-shortcuts" aria-label="Dans cette fiche">
-  <a href="#lesson">{methodLabel}</a>
-  <a href="#practice">M’entraîner</a>
-  <slot />
-</nav>
+{showShortcuts && (
+  <nav class="lesson-shortcuts" aria-label="Dans cette fiche">
+    <a href="#lesson">Comprendre</a>
+    <a href="#practice">M’entraîner</a>
+  </nav>
+)}
 <script>
   document.querySelectorAll<HTMLTableElement>('.learning-page .prose table').forEach(table => {
     const parent = table.parentElement;

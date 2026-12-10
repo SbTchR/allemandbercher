@@ -26,19 +26,19 @@ const routeCards: Record<Category, RouteCard[]> = {
       slug: 'les-pronoms-personnels',
       title: 'Les pronoms personnels',
       problem: 'Remplacer un groupe nominal sans le répéter.',
-      example: 'Le chien est gentil, je lui donne un biscuit.',
+      example: 'Ich gebe ihm einen Keks.',
     },
     {
       slug: 'les-pronoms-possessifs',
       title: 'Les déterminants possessifs',
-      problem: 'Indiquer à qui appartient une personne ou un objet.',
-      example: 'mon cahier · votre stylo',
+      problem: 'Dire à qui appartient un objet ou de qui on parle.',
+      example: 'mein Heft · euer Stift',
     },
     {
       slug: 'les-cas-theorie-de-base',
       title: 'Nominatif, accusatif, datif',
       problem: 'Comprendre le rôle des groupes dans la phrase.',
-      example: 'sujet · CVD · CVI',
+      example: 'der Hund · den Hund · dem Hund',
     },
     {
       slug: 'les-prepositions',
@@ -68,13 +68,13 @@ const routeCards: Record<Category, RouteCard[]> = {
       slug: 'le-comparatif',
       title: 'Le comparatif',
       problem: 'Comparer deux choses ou deux personnes.',
-      example: 'plus grand que · aussi petit que',
+      example: 'größer als · so klein wie',
     },
     {
       slug: 'le-superlatif',
       title: 'Le superlatif',
       problem: 'Comparer un élément à tous les autres.',
-      example: 'le plus petit · la plus grande',
+      example: 'am kleinsten · die größte Stadt',
     },
   ],
   syntaxe: [
@@ -209,7 +209,7 @@ const grammarGroups = [
     slugs: ['les-cas-theorie-de-base', 'les-prepositions', 'tableaux-de-declinaisons', 'le-genitif'],
   },
   {
-    title: 'Remplacer et indiquer la possession',
+    title: 'Pronoms et possessifs',
     note: 'Pour éviter les répétitions et dire à qui appartient quelque chose.',
     slugs: ['les-pronoms-personnels', 'les-pronoms-possessifs'],
   },
@@ -225,7 +225,7 @@ const syntaxGroups = [
   {
     number: '1',
     title: 'Construire une phrase',
-    note: 'Choisis la construction.',
+    note: 'Affirmation, question ou phrase avec deux verbes.',
     tone: 'build',
     slugs: [
       'la-place-du-verbe-principal',
@@ -237,21 +237,21 @@ const syntaxGroups = [
   {
     number: '2',
     title: 'Relier deux phrases',
-    note: 'Choisis le bon lien.',
+    note: 'Faut-il déplacer le verbe après le connecteur ?',
     tone: 'connect',
     slugs: ['und-oder-aber-denn-also', 'trotzdem-deshalb'],
   },
   {
     number: '3',
     title: 'Verbe à la fin',
-    note: 'Repère la conjonction.',
+    note: 'Subordonnées introduites par une conjonction.',
     tone: 'verb-end',
     slugs: ['weil', 'wenn', 'dass', 'damit-wahrend-bevor-nachdem-als-obwohl'],
   },
   {
     number: '4',
     title: 'Structures avancées',
-    note: 'Pour aller plus loin.',
+    note: 'Préciser un nom, exprimer un but ou rapporter une question.',
     tone: 'advanced',
     slugs: ['les-infinitives', 'les-subordonnees-relatives', 'les-questions-indirectes'],
   },
@@ -259,15 +259,15 @@ const syntaxGroups = [
 const conjugationGroups = [
   {
     number: '1',
-    title: 'Conjuguer maintenant',
-    note: 'Sujet, consigne ou type de verbe.',
+    title: 'Présent et types de verbes',
+    note: 'Parler du quotidien ou donner une consigne.',
     tone: 'now',
     slugs: ['present', 'imperatif', 'verbes-de-modalite', 'les-verbes-reflexifs'],
   },
   {
     number: '2',
-    title: 'Situer dans le temps',
-    note: 'Passé ou futur.',
+    title: 'Passé et futur',
+    note: 'Raconter ce qui s’est passé ou annoncer la suite.',
     tone: 'time',
     slugs: ['passe-compose', 'preterit', 'futur'],
   },
@@ -279,7 +279,16 @@ const conjugationGroups = [
     slugs: ['konjunktiv-ii'],
   },
 ] as const;
+const jumps = {
+  grammaire: grammarGroups.map(group => ({ label: group.title, id: 'grammar-group-' + group.slugs[0] })),
+  syntaxe: syntaxGroups.map(group => ({ label: group.title, id: 'syntax-group-' + group.number })),
+  conjugaison: conjugationGroups.map(group => ({ label: group.title, id: 'conjugation-group-' + group.number })),
+};
 ---
+
+<nav class="category-jumps" aria-label="Groupes de fiches">
+  {jumps[category].map(group => <a href={'#' + group.id}>{group.label} <span aria-hidden="true">↓</span></a>)}
+</nav>
 
 {
   category === 'grammaire' && (
@@ -287,8 +296,7 @@ const conjugationGroups = [
       <section class="content-band theory-route-section grammar-route-section" aria-labelledby="grammaire-problem-title">
         <div class="section-heading">
           <div>
-            <p class="home-section-label">Toutes les fiches</p>
-            <h2 id="grammaire-problem-title">Que veux-tu comprendre&nbsp;?</h2>
+            <h2 id="grammaire-problem-title">Les fiches de grammaire</h2>
           </div>
           <a class="text-link" href={withBase('/outils-en-ligne/nad-maschine/')}>Ouvrir la NAD-Maschine</a>
         </div>
@@ -311,7 +319,7 @@ const conjugationGroups = [
                         <a class="theory-route-card" href={resourceUrl(entry)}>
                           <strong>{card.title}</strong>
                           <span>{card.problem}</span>
-                          {card.example && <small>{card.example}</small>}
+                          {card.example && <small lang="de">{card.example}</small>}
                         </a>
                       );
                     })
@@ -325,7 +333,7 @@ const conjugationGroups = [
               <section class="grammar-route-group" aria-labelledby="grammar-group-other">
                 <header>
                   <h3 id="grammar-group-other">Autres fiches</h3>
-                  <p>Les nouvelles ressources de grammaire apparaissent automatiquement ici.</p>
+                  <p>D’autres points de grammaire à revoir selon ton texte.</p>
                 </header>
                 <div class="theory-route-grid">
                   {
@@ -336,7 +344,7 @@ const conjugationGroups = [
                         <a class="theory-route-card" href={resourceUrl(entry)}>
                           <strong>{card.title}</strong>
                           <span>{card.problem}</span>
-                          {card.example && <small>{card.example}</small>}
+                          {card.example && <small lang="de">{card.example}</small>}
                         </a>
                       );
                     })
@@ -377,84 +385,9 @@ const conjugationGroups = [
 
 {
   category === 'syntaxe' && (
-    <section class="content-band theory-category-guide" aria-labelledby="syntax-guide-title">
-      <p class="home-section-label">Repère express</p>
-      <h2 id="syntax-guide-title">Le verbe donne la structure</h2>
-      <p class="category-guide-lead">
-        Cherche d’abord le mot qui relie les idées : il t’indique souvent où placer le verbe.
-      </p>
-
-      <div class="syntax-role-legend" aria-label="Code couleur de la syntaxe">
-        <span><span class="role-chip mark-subject">sujet</span> jaune</span>
-        <span><span class="role-chip mark-verb">verbe conjugué</span> rouge</span>
-        <span><span class="role-chip mark-object">complément</span> bleu</span>
-        <span><span class="role-chip mark-verbal-tail">forme verbale finale</span> violet</span>
-      </div>
-
-      <div class="syntax-two-verb-grid">
-        <article>
-          <span>Passé composé</span>
-          <p>Peter <span class="mark-verb">hat</span> einen Apfel <span class="mark-verbal-tail">gegessen</span>.</p>
-          <small>Peter a mangé une pomme · auxiliaire + participe passé</small>
-        </article>
-        <article>
-          <span>Verbe de modalité</span>
-          <p>Peter <span class="mark-verb">muss</span> sein Zimmer <span class="mark-verbal-tail">aufräumen</span>.</p>
-          <small>Peter doit ranger sa chambre · verbe modal + infinitif</small>
-        </article>
-      </div>
-    </section>
-  )
-}
-
-{
-  category === 'conjugaison' && (
-    <section class="conjugation-overview" aria-labelledby="conjugation-guide-title">
-      <header class="conjugation-overview__header">
-        <h2 id="conjugation-guide-title">Conjuguer le verbe avec son sujet</h2>
-        <p>Le verbe change selon le sujet et le temps. Va directement à la fiche dont tu as besoin.</p>
-      </header>
-
-      <div class="conjugation-overview__support">
-        <section class="conjugation-progress" aria-labelledby="conjugation-progress-title">
-          <h3 id="conjugation-progress-title">Progression</h3>
-          <div class="conjugation-progress__steps">
-            <p><strong>7–8H</strong><span lang="de">Präsens</span></p>
-            <p><strong>9H</strong><span lang="de">Imperativ · Perfekt</span></p>
-            <p><strong>11H</strong><span lang="de">Futur I · Konjunktiv II</span></p>
-          </div>
-        </section>
-
-        <aside class="conjugation-tools" aria-labelledby="conjugation-tools-title">
-          <div>
-            <h3 id="conjugation-tools-title">Réviser les verbes</h3>
-            <p>Une liste et des jeux rapides.</p>
-          </div>
-          <nav aria-label="Outils pour réviser les verbes">
-            <a href="https://quizlet.com/355592036/" rel="noreferrer" target="_blank">
-              <span><strong>Quizlet</strong><small>Liste de verbes</small></span>
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path d="M5 12h13M13 6l6 6-6 6" />
-              </svg>
-            </a>
-            <a href="https://www.blooket.com/set/62b174c039f42a8920c474b3" rel="noreferrer" target="_blank">
-              <span><strong>Blooket</strong><small>Jeux rapides</small></span>
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path d="M5 12h13M13 6l6 6-6 6" />
-              </svg>
-            </a>
-          </nav>
-        </aside>
-      </div>
-    </section>
-  )
-}
-
-{
-  category === 'syntaxe' && (
     <section class="syntax-problem-index" aria-labelledby="syntaxe-problem-title">
-      <header class="syntax-problem-index__header">
-        <h2 id="syntaxe-problem-title">Quel est ton problème&nbsp;?</h2>
+      <header class="category-index-heading">
+        <h2 id="syntaxe-problem-title">Les fiches de syntaxe</h2>
       </header>
 
       <div class="syntax-route-groups">
@@ -533,8 +466,8 @@ const conjugationGroups = [
 {
   category === 'conjugaison' && (
     <section class="conjugation-problem-index" aria-labelledby="conjugaison-problem-title">
-      <header class="conjugation-problem-index__header">
-        <h2 id="conjugaison-problem-title">Que veux-tu faire&nbsp;?</h2>
+      <header class="category-index-heading">
+        <h2 id="conjugaison-problem-title">Les fiches de conjugaison</h2>
       </header>
 
       <div class="conjugation-route-groups">
@@ -593,37 +526,103 @@ const conjugationGroups = [
   )
 }
 
+{
+  category === 'syntaxe' && (
+    <section class="content-band theory-category-guide" aria-labelledby="syntax-guide-title">
+      <h2 id="syntax-guide-title">Le verbe donne la structure</h2>
+      <p class="category-guide-lead">
+        Dans ces deux phrases, le verbe conjugué vient en deuxième position. Cherche l’autre partie du verbe à la fin.
+      </p>
+
+      <div class="syntax-role-legend" aria-label="Code couleur de la syntaxe">
+        <span><span class="role-chip mark-subject">sujet</span> jaune</span>
+        <span><span class="role-chip mark-verb">verbe conjugué</span> rouge</span>
+        <span><span class="role-chip mark-object">complément</span> bleu</span>
+        <span><span class="role-chip mark-verbal-tail">forme verbale finale</span> violet</span>
+      </div>
+
+      <div class="syntax-two-verb-grid">
+        <article>
+          <span>Passé composé</span>
+          <p>Peter <span class="mark-verb">hat</span> einen Apfel <span class="mark-verbal-tail">gegessen</span>.</p>
+          <small>Peter a mangé une pomme · auxiliaire + participe passé</small>
+        </article>
+        <article>
+          <span>Verbe de modalité</span>
+          <p>Peter <span class="mark-verb">muss</span> sein Zimmer <span class="mark-verbal-tail">aufräumen</span>.</p>
+          <small>Peter doit ranger sa chambre · verbe modal + infinitif</small>
+        </article>
+      </div>
+    </section>
+  )
+}
+
+{
+  category === 'conjugaison' && (
+    <section class="conjugation-overview" aria-labelledby="conjugation-guide-title">
+      <header class="conjugation-overview__header">
+        <h2 id="conjugation-guide-title">Conjuguer le verbe avec son sujet</h2>
+        <p>Retrouve les temps par année et deux outils pour réviser les formes.</p>
+      </header>
+
+      <div class="conjugation-overview__support">
+        <section class="conjugation-progress" aria-labelledby="conjugation-progress-title">
+          <h3 id="conjugation-progress-title">Progression</h3>
+          <div class="conjugation-progress__steps">
+            <p><strong>7–8H</strong><span lang="de">Präsens</span></p>
+            <p><strong>9H</strong><span lang="de">Imperativ · Perfekt</span></p>
+            <p><strong>11H</strong><span lang="de">Futur I · Konjunktiv II</span></p>
+          </div>
+        </section>
+
+        <aside class="conjugation-tools" aria-labelledby="conjugation-tools-title">
+          <div>
+            <h3 id="conjugation-tools-title">Réviser les verbes</h3>
+            <p>Une liste et des jeux rapides.</p>
+          </div>
+          <nav aria-label="Outils pour réviser les verbes">
+            <a href="https://quizlet.com/355592036/" rel="noreferrer" target="_blank">
+              <span><strong>Quizlet</strong><small>Liste de verbes</small></span>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="https://www.blooket.com/set/62b174c039f42a8920c474b3" rel="noreferrer" target="_blank">
+              <span><strong>Blooket</strong><small>Jeux rapides</small></span>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </nav>
+        </aside>
+      </div>
+    </section>
+  )
+}
+
 <style>
+  .category-index-heading { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .category-jumps { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0 0 14px; padding-inline: 6px; }
+  .category-jumps a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 3px 1px; color: var(--link); font-weight: 700; line-height: 1.3; text-decoration: none; }
+  .category-jumps a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+  .category-jumps span { color: var(--muted); }
+  h3[id] { scroll-margin-top: 110px; }
+  .grammar-route-section .theory-route-card { min-height: 112px; }
+  .grammar-route-section .theory-route-card span { font-weight: 500; }
+  @media (max-width: 760px) {
+    h3[id] { scroll-margin-top: 15px; }
+    .category-jumps { gap: 0 15px; }
+  }
+
   .syntax-problem-index {
     display: grid;
-    gap: 22px;
-    margin-top: 26px;
+    gap: 16px;
+    margin-top: 14px;
   }
 
-  .syntax-problem-index__header {
-    padding-inline: clamp(4px, 1vw, 12px);
-  }
 
-  .syntax-problem-index__header h2 {
-    position: relative;
-    width: fit-content;
-    margin: 0;
-    color: #132555;
-    font-size: clamp(1.9rem, 4vw, 2.7rem);
-    line-height: 1.08;
-  }
 
-  .syntax-problem-index__header h2::after {
-    position: absolute;
-    right: 0;
-    bottom: -9px;
-    left: 12%;
-    height: 3px;
-    border-radius: 999px;
-    background: #c61b3c;
-    content: "";
-    transform: rotate(-1deg);
-  }
 
   .syntax-route-groups {
     display: grid;
@@ -709,11 +708,7 @@ const conjugationGroups = [
   }
 
   .syntax-route-list--verb-end {
-    grid-template-columns:
-      minmax(180px, 1.25fr)
-      minmax(145px, 0.8fr)
-      minmax(145px, 0.8fr)
-      minmax(270px, 1.7fr);
+    grid-template-columns: minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.65fr);
   }
 
   .syntax-route-list--advanced {
@@ -724,7 +719,7 @@ const conjugationGroups = [
     position: relative;
     display: flex;
     min-width: 0;
-    min-height: 132px;
+    min-height: 112px;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -803,7 +798,7 @@ const conjugationGroups = [
   }
 
   .syntax-route-card--featured strong {
-    font-size: clamp(2.75rem, 5vw, 4.4rem);
+    font-size: clamp(1.45rem, 2.1vw, 1.85rem);
     letter-spacing: -0.04em;
     line-height: 0.9;
   }
@@ -1064,34 +1059,12 @@ const conjugationGroups = [
 
   .conjugation-problem-index {
     display: grid;
-    gap: 22px;
-    margin-top: 26px;
+    gap: 16px;
+    margin-top: 14px;
   }
 
-  .conjugation-problem-index__header {
-    padding-inline: clamp(4px, 1vw, 12px);
-  }
 
-  .conjugation-problem-index__header h2 {
-    position: relative;
-    width: fit-content;
-    margin: 0;
-    color: #132555;
-    font-size: clamp(1.9rem, 4vw, 2.7rem);
-    line-height: 1.08;
-  }
 
-  .conjugation-problem-index__header h2::after {
-    position: absolute;
-    right: 0;
-    bottom: -9px;
-    left: 12%;
-    height: 3px;
-    border-radius: 999px;
-    background: #246cc8;
-    content: "";
-    transform: rotate(-1deg);
-  }
 
   .conjugation-route-groups {
     display: grid;
@@ -1177,7 +1150,7 @@ const conjugationGroups = [
   .conjugation-route-card {
     display: flex;
     min-width: 0;
-    min-height: 132px;
+    min-height: 112px;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -1244,7 +1217,7 @@ const conjugationGroups = [
   }
 
   .conjugation-route-card--featured strong {
-    font-size: clamp(1.85rem, 3vw, 2.8rem);
+    font-size: clamp(1.45rem, 2.1vw, 1.85rem);
   }
 
   .conjugation-route-list--now .conjugation-route-card {

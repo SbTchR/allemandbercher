@@ -2,29 +2,22 @@ import type { TheoryPracticePage } from './theoryPractice';
 
 export const advicePracticePages: Record<string, TheoryPracticePage> = {
   'conseils/comprehension-ecrite': {
-    title: 'Lis seulement ce qui t’aide', intro: 'Repère l’indice avant de répondre.', level: 'Révision',
-    choices: { title: 'Trouve l’information', intro: 'Un petit mot peut changer toute la réponse.', items: [
+    title: 'La réponse est dans le texte', intro: 'Cherche les mots qui justifient ta réponse.', level: 'Révision',
+    choices: { title: 'Trouve l’information', intro: 'Relis la phrase où tu as trouvé la réponse.', items: [
       { prompt: 'Quand Lina joue-t-elle au tennis ?', sentence: 'Am Montag lernt Lina. Am Dienstag spielt sie Tennis.', choices: ['Lundi', 'Mardi', 'Tous les jours'], answer: 'Mardi', hint: 'Cherche la phrase qui contient Tennis.', feedback: 'Am Dienstag = mardi. La première phrase parle d’une autre activité.' },
-      { prompt: 'Que fait Tom ?', sentence: 'Tom möchte ins Kino gehen, aber er muss zu Hause bleiben.', choices: ['Il va au cinéma', 'Il reste à la maison', 'Il ne sait pas'], answer: 'Il reste à la maison', hint: 'Distingue ce qu’il souhaite et ce qu’il doit faire.', feedback: 'möchte = aimerait ; muss = doit. Le souhait ne se réalise pas ici.' },
+      { prompt: 'Que doit faire Tom ?', sentence: 'Tom möchte ins Kino gehen, aber er muss zu Hause bleiben.', choices: ['Il doit aller au cinéma', 'Il doit rester à la maison', 'On ne sait pas'], answer: 'Il doit rester à la maison', hint: 'Cherche le verbe qui veut dire « devoir ».', feedback: 'Muss veut dire « doit ». Tom aimerait aller au cinéma, mais il doit rester à la maison.' },
       { prompt: 'Que remplace sie ?', sentence: 'Tom hat eine Katze. Sie schläft auf dem Sofa.', choices: ['Le canapé', 'La chatte', 'Plusieurs enfants'], answer: 'La chatte', hint: 'Quel nom féminin a été cité juste avant ?', feedback: 'Ici, sie reprend die Katze. Le contexte donne le sens.' },
+      { prompt: 'À quelle heure le magasin ouvre-t-il samedi ?', sentence: 'Von Montag bis Freitag öffnen wir um acht Uhr. Am Samstag öffnen wir erst um zehn Uhr.', choices: ['8 h', '10 h', 'Il est fermé samedi'], answer: '10 h', hint: 'Repère Samstag, puis lis la phrase jusqu’au bout.', feedback: 'Huit heures, c’est l’heure en semaine. Le samedi, le magasin ouvre seulement à dix heures.' },
     ]},
     gaps: { title: 'Décompose le mot', intro: 'Appuie-toi sur une partie connue.', items: [
       { prompt: 'Brief = lettre ; Freund = ami. Un Brieffreund est un…', parts: ['', '.'], gaps: [{answer:'correspondant', aliases:['un correspondant']}], hint:'C’est un ami avec qui tu échanges des lettres.' },
     ]},
   },
-  'conseils/comprehension-orale': {
-    title: 'Prépare ton écoute', intro: 'Choisis la stratégie qui correspond à chaque situation.', level:'Révision',
-    choices: {title:'Écouter avec une mission',intro:'Repère ce que la consigne demande.',items:[
-      {prompt:'Tu dois trouver l’heure du rendez-vous.',sentence:'À quoi vas-tu faire attention ?',choices:['Aux nombres et aux heures','À chaque mot inconnu','À la grammaire de toutes les phrases'],answer:'Aux nombres et aux heures',hint:'Tu cherches une information précise.',feedback:'C’est une écoute sélective : concentre-toi sur les horaires.'},
-      {prompt:'Tu ne comprends pas un mot.',sentence:'L’enregistrement continue. Que fais-tu ?',choices:['Je continue à écouter','Je reste bloqué sur ce mot','Je laisse toutes les réponses vides'],answer:'Je continue à écouter',hint:'Les informations suivantes peuvent t’aider.',feedback:'Continue. Utilise le contexte et vérifie à la deuxième écoute.'},
-      {prompt:'Après la première écoute…',sentence:'Il te manque deux réponses.',choices:['Je cible ces passages à la deuxième écoute','Je recommence toutes mes réponses','Je réponds au hasard'],answer:'Je cible ces passages à la deuxième écoute',hint:'Prépare une mission précise pour la suite.',feedback:'La deuxième écoute sert à compléter et à vérifier.'},
-    ]},
-  },
   'conseils/expression-orale': {
-    title:'À toi de répondre',intro:'Lis les répliques à voix haute. Choisis celle qui fait avancer la conversation.',level:'Révision',
-    choices:{title:'Répondre et relancer',intro:'Une réponse doit être liée à la question.',items:[
-      {prompt:'Was machst du gern?',sentence:'Ton partenaire te demande ce que tu aimes faire.',choices:['Ich spiele gern Fussball. Und du?','Mein Zimmer ist blau.','Am Montag.'],answer:'Ich spiele gern Fussball. Und du?',hint:'Donne une activité, puis pose une question.',feedback:'Tu réponds et tu invites ton partenaire à parler.'},
-      {prompt:'Tu n’as pas compris.',sentence:'Comment demander une répétition ?',choices:['Kannst du das bitte wiederholen?','Ich heisse Lina.','Das ist mein Bruder.'],answer:'Kannst du das bitte wiederholen?',hint:'wiederholen = répéter.',feedback:'Tu peux aussi dire : Langsamer, bitte. (Plus lentement, s’il te plaît.)'},
+    title:'Entraîne-toi à répondre',intro:'Dis d’abord ta réponse à voix haute. Tu peux ensuite comparer avec les exemples.',level:'Révision',
+    choices:{title:'Continuer le dialogue',intro:'Lis la réplique de ton partenaire et choisis ce que tu dirais.',items:[
+      {prompt:'Ton partenaire parle de son week-end.',sentence:'Am Samstag gehe ich ins Schwimmbad.',choices:['Mit wem gehst du?','Was ist deine Lieblingsfarbe?','Was machst du am Samstag?'],answer:'Mit wem gehst du?',hint:'Tu connais l’activité et le jour. Quelle question te donne une information de plus ?',feedback:'Mit wem gehst du? demande avec qui il y va. La dernière question redemande ce qu’il vient de dire.'},
+      {prompt:'Tu veux que ton partenaire redise sa phrase.',sentence:'Quelle question lui poses-tu ?',choices:['Kannst du das bitte wiederholen?','Kannst du das bitte buchstabieren?','Kannst du bitte lauter sprechen?'],answer:'Kannst du das bitte wiederholen?',hint:'wiederholen = répéter.',feedback:'Wiederholen lui demande de répéter. Buchstabieren veut dire « épeler » et lauter sprechen, « parler plus fort ».'},
     ]},
     cards:{title:'Une minute pour parler',intro:'Lis la consigne, réponds à voix haute, puis retourne la carte pour voir une aide.',items:[
       {front:'Présente ton loisir : quoi, quand, avec qui ?',back:'Ich spiele gern Tennis. Am Mittwoch spiele ich mit meiner Freundin.'},
@@ -33,9 +26,9 @@ export const advicePracticePages: Record<string, TheoryPracticePage> = {
     ]},
   },
   'conseils/expression-ecrite': {
-    title:'Enrichis puis relis',intro:'Travaille une difficulté à la fois.',level:'Révision',
+    title:'Ajoute un détail, puis relis ta phrase',intro:'Choisis la suite du texte ou la phrase que tu garderais dans ton brouillon.',level:'Révision',
     choices:{title:'Une idée de plus',intro:'Choisis la suite qui respecte le thème.',items:[
-      {prompt:'Tu décris ta chambre.',sentence:'In meinem Zimmer steht ein Bücherregal.',choices:['Ich lese gern Comics.','Meine Tante arbeitet in Berlin.','Der Zug fährt um acht Uhr.'],answer:'Ich lese gern Comics.',hint:'Quel détail reste lié à la bibliothèque ?',feedback:'Tu ajoutes une information liée à ta chambre, sans partir hors sujet.'},
+      {prompt:'Tu décris ta chambre.',sentence:'In meinem Zimmer steht ein Bücherregal.',choices:['Ich lese gern Comics.','Meine Tante arbeitet in Berlin.','Der Zug fährt um acht Uhr.'],answer:'Ich lese gern Comics.',hint:'Quel détail reste lié à la bibliothèque ?',feedback:'Tu précises ce que tu lis. Ce détail va avec la bibliothèque.'},
       {prompt:'Tu relis la place du verbe.',sentence:'Choisis la phrase correcte.',choices:['Heute spiele ich Tennis.','Heute ich spiele Tennis.','Heute ich Tennis spiele.'],answer:'Heute spiele ich Tennis.',hint:'Heute occupe la première place.',feedback:'Le verbe conjugué spiele vient en deuxième position.'},
     ]},
   },

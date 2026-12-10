@@ -11,9 +11,9 @@ const labels = {
   conjugaison: 'Conjugaison',
 };
 const descriptions = {
-  grammaire: 'Choisis une fiche selon la difficulté que tu veux résoudre.',
-  syntaxe: 'Choisis une fiche pour construire une phrase et placer le verbe.',
-  conjugaison: 'Choisis un temps ou un type de verbe à réviser.',
+  grammaire: 'Quel article, quel pronom ou quelle terminaison choisir ?',
+  syntaxe: 'Où va le verbe dans ma phrase ?',
+  conjugaison: 'Comment conjuguer le verbe avec son sujet ?',
 };
 
 export async function getStaticPaths() {
@@ -32,10 +32,14 @@ const entries = (await getCollection('theorie', (entry) => entry.data.category =
   </nav>
 
   <section class="hero compact-hero theory-category-header">
-    <p class="eyebrow">Théorie</p>
     <h1>{labels[category]}</h1>
     <p class="lead">{descriptions[category]}</p>
   </section>
 
   <TheoryCategoryGuide category={category} entries={entries} />
 </Layout>
+
+<style>
+  .theory-category-header { min-height: 0; padding: clamp(16px,2.4vw,26px); gap: 5px; margin-bottom: 12px; }
+  .theory-category-header h1 { font-size: clamp(2.2rem,4.5vw,3.4rem); }
+</style>

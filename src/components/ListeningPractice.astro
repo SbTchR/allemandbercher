@@ -1,53 +1,151 @@
 ---
 import { withBase } from '../lib/paths';
+
+const questions = [
+  {
+    id: 'day',
+    prompt: 'Quel jour est le rendez-vous ?',
+    choices: ['vendredi', 'samedi', 'dimanche'],
+    answer: 'samedi',
+    hint: 'Réécoute le début. Le jour vient après am dans la phrase où Mia apprend quand ils se retrouvent.',
+  },
+  {
+    id: 'time',
+    prompt: 'À quelle heure se retrouvent-ils ?',
+    choices: ['14 h', '14 h 30', '15 h'],
+    answer: '14 h',
+    hint: 'Deux heures sont annoncées. Réécoute celle qui suit Wir treffen uns (on se retrouve).',
+  },
+  {
+    id: 'money',
+    prompt: 'Combien d’argent faut-il apporter ?',
+    choices: ['5 francs', '10 francs', '20 francs'],
+    answer: '10 francs',
+    hint: 'Écoute le nombre juste avant Franken, vers la fin du message.',
+  },
+];
 ---
-<section class="content-band listening-practice" data-listening-practice>
-  <p class="home-section-label">À l’écoute · 11 secondes</p>
-  <h2>Un rendez-vous au cinéma</h2>
-  <p>Lis les trois questions. Écoute, réponds, puis réécoute pour vérifier.</p>
-  <audio controls preload="metadata" src={withBase('/audio/conseils-rendezvous.m4a')} aria-label="Message en allemand : rendez-vous au cinéma"></audio>
-  <form>
-    <label>Quel jour ?<select name="day" data-expected="samedi"><option value="">Choisis…</option><option>vendredi</option><option>samedi</option><option>dimanche</option></select></label>
-    <label>À quelle heure est le rendez-vous ?<select name="time" data-expected="14 h"><option value="">Choisis…</option><option>14 h</option><option>14 h 30</option><option>15 h</option></select></label>
-    <label>Combien faut-il apporter ?<select name="money" data-expected="10 francs"><option value="">Choisis…</option><option>5 francs</option><option>10 francs</option><option>20 francs</option></select></label>
-    <div class="theory-action-row"><button type="submit" class="quest-launch-button">Vérifier</button><button type="reset" class="text-link">Recommencer</button></div>
-    <p data-listening-feedback role="status"></p>
-  </form>
-  <details><summary>Lire la transcription et comprendre</summary>
+
+<section id="atelier" class="listening-practice" aria-labelledby="listening-practice-title" data-listening-practice>
+  <div class="listening-layout">
+    <div class="listening-intro">
+      <h2 id="listening-practice-title">Un rendez-vous au cinéma</h2>
+      <p>Lis les trois questions, puis écoute le message pour Mia. Réécoute si tu hésites.</p>
+      <audio controls preload="metadata" src={withBase('/audio/conseils-rendezvous.m4a')} aria-label="Message en allemand pour Mia"></audio>
+    </div>
+    <form>
+      {questions.map(({ id, prompt, choices, answer, hint }) => (
+        <fieldset class="listening-question" data-expected={answer} aria-describedby={`listen-${id}-hint`}>
+          <legend>{prompt}</legend>
+          <div class="listening-choices">
+            {choices.map(choice => (
+              <label><input type="radio" name={id} value={choice} /><span>{choice}</span></label>
+            ))}
+          </div>
+          <p id={`listen-${id}-hint`} class="listening-hint" hidden>{hint}</p>
+        </fieldset>
+      ))}
+      <div class="listening-actions">
+        <button type="submit" class="guide-button">Vérifier</button>
+        <button type="reset" class="listening-reset">Recommencer</button>
+      </div>
+      <p data-listening-feedback role="status"></p>
+    </form>
+  </div>
+
+  <details class="reference listening-transcript">
+    <summary>Lire le message et voir les réponses</summary>
     <p lang="de">Hallo Mia! Wir treffen uns am Samstag um vierzehn Uhr vor dem Kino. Der Film beginnt erst um halb drei. Bring bitte zehn Franken mit. Bis Samstag!</p>
-    <p>Le rendez-vous est <strong>samedi à 14 h</strong>, devant le cinéma. Le film commence à <strong>14 h 30</strong>. Il faut apporter <strong>10 francs</strong>.</p>
-    <p><strong>Le piège :</strong> l’heure du rendez-vous n’est pas celle du film.</p>
+    <dl class="example-pairs">
+      <div>
+        <dt lang="de">Wir treffen uns am Samstag um vierzehn Uhr.</dt>
+        <dd>« On se retrouve samedi à 14 h. » Cette phrase donne le jour et l’heure du rendez-vous.</dd>
+      </div>
+      <div>
+        <dt lang="de">Der Film beginnt erst um halb drei.</dt>
+        <dd>« Le film ne commence qu’à 14 h 30. » Il est question du film. Tu peux donc écarter cette heure quand on te demande l’heure du rendez-vous.</dd>
+      </div>
+      <div>
+        <dt lang="de">Bring bitte zehn Franken mit.</dt>
+        <dd>« Apporte 10 francs, s’il te plaît. » Le montant répond à la question sur l’argent.</dd>
+      </div>
+    </dl>
   </details>
 </section>
+
 <script>
   document.querySelectorAll<HTMLElement>('[data-listening-practice]').forEach(root => {
     const form = root.querySelector('form')!;
-    const fields = [...form.querySelectorAll('select')];
-    const feedback = root.querySelector('[data-listening-feedback]')!;
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      let score = 0;
-      fields.forEach(field => {
-        const correct = field.value === field.dataset.expected;
-        if (correct) score++;
-        field.setAttribute('aria-invalid', String(!correct));
-      });
-      feedback.textContent = score === fields.length ? '3 / 3 · Bravo ! Tu as distingué le rendez-vous et le début du film.' : `${score} / 3 · Réécoute et corrige les réponses signalées.`;
+    const fields = [...form.querySelectorAll('fieldset')];
+    const feedback = root.querySelector<HTMLElement>('[data-listening-feedback]')!;
+    const audio = root.querySelector('audio')!;
+    const transcript = root.querySelector('details')!;
+    const selected = (field: HTMLFieldSetElement) => field.querySelector<HTMLInputElement>('input:checked');
+    function clearField(field: HTMLFieldSetElement) {
+      field.removeAttribute('data-result');
+      field.querySelector('p')!.hidden = true;
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const empty = fields.find(field => !selected(field));
+      if (empty) {
+        feedback.textContent = 'Choisis encore une réponse à chaque question.';
+        empty.querySelector('input')!.focus();
+        return;
+      }
+      let correct = 0;
+      for (const field of fields) {
+        const matches = selected(field)!.value === field.dataset.expected;
+        field.dataset.result = matches ? 'right' : 'wrong';
+        field.querySelector('p')!.hidden = matches;
+        if (matches) correct++;
+      }
+      feedback.textContent = correct === fields.length
+        ? '3 réponses justes. Tu peux lire le message pour retrouver les passages qui t’ont aidé.'
+        : `${correct} sur 3. Lis les indices, puis réécoute le passage.`;
     });
-    form.addEventListener('reset', () => {
+    fields.forEach(field => field.addEventListener('change', () => {
+      clearField(field);
       feedback.textContent = '';
-      fields.forEach(field => field.removeAttribute('aria-invalid'));
-      root.querySelector('details')!.open = false;
-      const audio = root.querySelector('audio')!; audio.pause(); audio.currentTime = 0;
+    }));
+    form.addEventListener('reset', () => {
+      fields.forEach(clearField);
+      feedback.textContent = '';
+      transcript.open = false;
+      audio.pause();
+      audio.currentTime = 0;
     });
   });
 </script>
+
 <style>
-  audio { width: min(100%, 480px); margin-bottom: 20px; }
-  form { display: grid; gap: 16px; max-width: 650px; }
-  label { display: grid; gap: 7px; font-weight: 700; }
-  select { min-height: 46px; padding: 10px; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); }
-  select[aria-invalid="true"] { border: 2px solid var(--accent); }
-  details { margin-top: 20px; }
-  summary { cursor: pointer; padding-block: 12px; font-weight: 700; }
+  .listening-layout { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); gap: 20px clamp(25px,5vw,62px); align-items: start; }
+  .listening-intro { padding: clamp(16px, 3vw, 28px); border-radius: var(--radius-md); background: var(--ink); color: white; }
+  .listening-practice .listening-intro h2 { color: white; }
+  .listening-intro p { max-width: 37ch; color: var(--bg-top); }
+  audio { display: block; width: 100%; margin: 16px 0 2px; }
+  form { display: grid; gap: 15px; }
+  fieldset { margin: 0; padding: 0; min-width: 0; border: none; }
+  legend { margin-bottom: 5px; padding: 0; color: var(--ink); font-weight: 700; }
+  .listening-choices { display: flex; flex-wrap: wrap; gap: 5px; }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  label span { display: grid; min-height: 44px; padding: 6px 13px; place-items: center; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); line-height: 1.25; }
+  label:hover span { border-color: var(--ink); }
+  input:checked + span { border-color: var(--ink); background: var(--ink); color: white; }
+  input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  [data-result="right"] input:checked + span { background: var(--grammar-dative); border-color: var(--grammar-dative); }
+  [data-result="wrong"] input:checked + span { background: var(--accent-soft); border-color: var(--link); color: var(--link); }
+  .listening-question .listening-hint { margin: 5px 0 0; color: var(--link); font-size: .93rem; }
+  .listening-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .listening-reset { min-height: 44px; border: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; cursor: pointer; }
+  [data-listening-feedback] { margin: 0; color: var(--ink); }
+  [data-listening-feedback]:empty { display: none; }
+  .listening-transcript { margin-top: 18px; padding-top: 9px; border-top: 1px solid var(--border); }
+  summary { min-height: 44px; align-content: center; color: var(--link); font-weight: 700; cursor: pointer; }
+  .listening-transcript > p { max-width: 66ch; }
+  @media (max-width: 720px) {
+    .listening-layout { grid-template-columns: minmax(0,1fr); }
+    audio { margin-top: 10px; }
+  }
 </style>
