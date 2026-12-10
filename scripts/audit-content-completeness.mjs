@@ -55,6 +55,10 @@ const SOURCE_CORRECTION_EXCLUSIONS = new Map([
 ]);
 const MANUALLY_REVIEWED_REWRITES = new Map([
   [
+    'https://www.allemandbercher.ch/nad-maschine',
+    'Le parcours du Genially et ses tableaux de formes sont intégrés au site. Le raccourci iPhone est expliqué en texte.',
+  ],
+  [
     'https://www.allemandbercher.ch/th%C3%A9orie',
     'Accueil remplacé par trois parcours directs et un exemple annoté, sans supprimer les trois domaines de la source.',
   ],

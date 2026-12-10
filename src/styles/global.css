@@ -81,11 +81,6 @@ body::before {
   content: "";
 }
 
-body[data-background-map="dach"]::before {
-  background-size: min(1400px, 115vw) auto;
-  background-repeat: no-repeat;
-}
-
 body::after {
   content: none;
 }
@@ -247,20 +242,9 @@ a {
   clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
   background:
     linear-gradient(120deg, transparent, rgba(255, 201, 40, 0.15)),
-    var(--map-image) 47% 28% / 670px auto,
-    var(--bg-top);
-  pointer-events: none;
-}
-
-body[data-background-map="dach"] .home-map {
-  background:
-    linear-gradient(120deg, transparent, rgba(255, 201, 40, 0.15)),
-    var(--map-image) 66% center / auto 105% no-repeat,
+    var(--home-map-image) 66% 40% / auto 126% no-repeat,
     #fff;
-}
-
-body[data-background-map="dach"] .home-map::after {
-  content: none;
+  pointer-events: none;
 }
 
 .home-map::before {
@@ -269,20 +253,6 @@ body[data-background-map="dach"] .home-map::after {
   background: var(--accent-2);
   clip-path: polygon(0 0, 20% 0, 2% 100%, 0 100%);
   content: "";
-}
-
-.home-map::after {
-  position: absolute;
-  top: 43%;
-  left: 58%;
-  width: 22px;
-  height: 22px;
-  border: 3px solid white;
-  border-radius: 55% 55% 55% 0;
-  background: radial-gradient(circle, white 0 20%, var(--accent) 23%);
-  box-shadow: 0 2px 5px rgba(15, 26, 49, 0.3);
-  content: "";
-  transform: rotate(-45deg);
 }
 
 .eyebrow {
@@ -949,10 +919,11 @@ h2 {
   min-width: 70px;
   min-height: 46px;
   place-items: center;
-  border: 1px solid var(--border);
+  border: 1px solid var(--link);
   border-radius: 9px;
-  background: var(--bg);
-  color: var(--ink);
+  background: linear-gradient(180deg, var(--accent), var(--link));
+  color: #fff;
+  box-shadow: var(--shadow);
   cursor: pointer;
   font: inherit;
   padding: 6px 10px;
@@ -973,9 +944,9 @@ h2 {
   font-weight: 900;
 }
 
-.leo-lookup-button:hover {
-  border-color: var(--accent);
-  color: var(--link);
+.leo-lookup-button:is(:hover, :focus-visible) {
+  box-shadow: var(--shadow-hover);
+  filter: saturate(1.12);
   transform: translateY(-1px);
 }
 
@@ -6708,25 +6679,15 @@ h2 {
   .home-map {
     position: relative;
     inset: auto;
-    height: 48px;
+    height: 62px;
     clip-path: none;
     border-top: 3px solid var(--accent-2);
-  }
-
-  body[data-background-map="dach"] .home-map {
-    background-position: center, center 64%, center;
-    background-size: auto, 220px auto, auto;
+    background-position: center, center 61%, center;
+    background-size: auto, min(260px, 90%) auto, auto;
   }
 
   .home-map::before {
     content: none;
-  }
-
-  .home-map::after {
-    top: 7px;
-    left: 72%;
-    width: 14px;
-    height: 14px;
   }
 
   .resource-header-with-callout {

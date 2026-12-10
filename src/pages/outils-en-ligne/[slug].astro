@@ -1,6 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import NadMachine from '../../components/NadMachine.astro';
 import ResourcePage from '../../components/ResourcePage.astro';
+import { withBase } from '../../lib/paths';
 
 export async function getStaticPaths() {
   const entries = await getCollection('outils');
@@ -13,6 +16,32 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const isNad = Astro.params.slug === 'nad-maschine';
+const { Content } = await render(entry);
 ---
 
-<ResourcePage entry={entry} />
+{isNad ? (
+  <Layout title={entry.data.title} description={entry.data.description}>
+    <div class="nad-page">
+      <nav class="breadcrumb" aria-label="Fil d’Ariane">
+        <a href={withBase('/outils-en-ligne/')}>Outils en ligne</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{entry.data.title}</span>
+      </nav>
+      <NadMachine title={entry.data.title} description={entry.data.description} />
+      <section class="phone-shortcut" aria-labelledby="phone-shortcut-title">
+        <h2 id="phone-shortcut-title">Sur l’écran d’accueil de ton iPhone</h2>
+        <Content />
+      </section>
+    </div>
+  </Layout>
+) : (
+  <ResourcePage entry={entry} />
+)}
+
+<style>
+  .nad-page { max-width: 1060px; margin-inline: auto; }
+  .phone-shortcut { margin-top: 20px; padding: 14px 18px; border-left: 3px solid var(--accent-2); background: var(--panel); }
+  .phone-shortcut h2 { margin: 0 0 4px; font-size: 1.1rem; }
+  .phone-shortcut :global(p) { margin: 0; }
+</style>

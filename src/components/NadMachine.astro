@@ -1,0 +1,608 @@
+---
+import { declensionTables, prepositionTables } from '../data/grammarTheory';
+import { withBase } from '../lib/paths';
+
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+
+const grammar = '/theorie/grammaire/';
+const cases = [
+  { id: 'nominative', letter: 'N', title: 'Nominatif', article: 'le nominatif', endings: ['er', 'es', 'e', 'e'] },
+  { id: 'accusative', letter: 'A', title: 'Accusatif', article: 'l’accusatif', endings: ['en', 'es', 'e', 'e'] },
+  { id: 'dative', letter: 'D', title: 'Datif', article: 'le datif', endings: ['em', 'em', 'er', 'en'] },
+] as const;
+
+const stations = [
+  { id: 'verb', label: 'Verbe' },
+  { id: 'role', label: 'Sujet et compléments' },
+  { id: 'prep', label: 'Prépositions' },
+  { id: 'result', label: 'Résultat' },
+];
+
+const questions = [
+  {
+    id: 'subject', title: 'Ton groupe est-il le sujet ?',
+    prompt: 'Qui est-ce qui… ? Qu’est-ce qui… ?',
+    hint: 'Pose la question en reprenant le verbe que tu as trouvé.',
+    yes: 'Oui, c’est le sujet', no: 'Chercher un complément',
+    result: 'nominative', next: 'direct',
+    cue: 'Qui donne la lettre ? Mia. Elle est le sujet.',
+    reason: 'Le sujet du verbe se met au nominatif.',
+  },
+  {
+    id: 'direct', title: 'Est-ce le complément direct (CVD) ?',
+    prompt: 'Mia donne quoi ? Elle attend qui ?',
+    hint: 'Adapte la question à ton verbe et cherche la réponse à « qui ? » ou « quoi ? ». Si ton groupe commence par une préposition ou si le verbe exige le datif, réponds non.',
+    yes: 'Oui, c’est le CVD', no: 'Vérifier si c’est un CVI',
+    result: 'accusative', next: 'indirect',
+    cue: 'Mia donne quoi ? Une lettre. « Einen Brief » est le complément direct de « gibt ».',
+    reason: 'Le complément direct se met à l’accusatif. Vérifie la construction si le verbe allemand t’est peu familier.',
+  },
+  {
+    id: 'indirect', title: 'Est-ce le complément indirect (CVI) ?',
+    prompt: 'Mia donne la lettre à qui ?',
+    hint: 'Avec « donner », « montrer » ou « envoyer », cherche le destinataire. Des verbes comme helfen (aider) demandent aussi le datif.',
+    yes: 'Oui, le verbe demande le datif', no: 'Chercher une préposition',
+    result: 'dative', next: 'fixed-prepositions',
+    cue: 'Mia donne la lettre à qui ? Au professeur. « Dem Lehrer » est le complément indirect de « gibt ».',
+    reason: 'Le destinataire de geben, zeigen ou schicken se met au datif.',
+  },
+];
+
+const exampleSentence = 'Mia gibt dem Lehrer einen Brief.';
+const verbExamples = [
+  {
+    id: 'perfect',
+    title: 'Passé composé',
+    instruction: 'Clique sur la forme conjuguée.',
+    parts: [
+      { before: 'Mia', word: 'hat', answer: true, hint: 'Hat change avec le sujet. Avec ich, on dirait habe.' },
+      { before: 'dem Lehrer einen Brief', word: 'geschrieben', answer: false, hint: 'Geschrieben est le participe passé. Cherche l’auxiliaire, la partie qui change avec le sujet.' },
+    ],
+    completion: 'Hat est conjugué. Hat geschrieben forme le passé composé d’un seul verbe.',
+  },
+  {
+    id: 'weil',
+    title: 'Avec weil',
+    instruction: 'Clique sur les deux formes conjuguées.',
+    parts: [
+      { before: 'Mia', word: 'gibt', answer: true, hint: 'Gibt va avec Mia. Cherche le verbe qui s’accorde avec sie.' },
+      { before: 'dem Lehrer', word: 'einen Brief', answer: false, hint: 'Einen Brief dit ce que Mia donne. Cherche la forme qui change avec son sujet.' },
+      { before: ', weil sie eine Frage', word: 'hat', answer: true, hint: 'Hat va avec sie. Cherche maintenant le verbe qui s’accorde avec Mia.' },
+    ],
+    completion: 'Gibt et hat sont conjugués. La virgule sépare les deux parties.',
+  },
+];
+
+const fixedPrepositions = [
+  { id: 'accusative', label: 'Accusatif', rows: prepositionTables.accusative.rows },
+  { id: 'dative', label: 'Datif', rows: prepositionTables.dative.rows },
+];
+
+const genders = ['Masculin', 'Neutre', 'Féminin', 'Pluriel'];
+
+function nounForms(caseIndex: number, genderIndex: number) {
+  const definite = declensionTables.adjectiveAfterDefinite.rows[caseIndex][genderIndex + 1] as { text: string };
+  const possessive = declensionTables.adjectiveAfterPossessive.rows[caseIndex][genderIndex + 1] as { text: string };
+  const [definiteArticle, definiteAdjective, noun] = definite.text.split(' ');
+  const [possessiveArticle, possessiveAdjective] = possessive.text.split(' ');
+  const adjective = (form: string) => ({ stem: 'rot', ending: form.slice(3) });
+
+  return [
+    { label: 'Article défini', article: definiteArticle, ...adjective(definiteAdjective), noun },
+    ...(genderIndex === 3 ? [] : [{
+      label: 'Article indéfini',
+      article: possessiveArticle.replace(/^mein/, 'ein'),
+      ...adjective(possessiveAdjective),
+      noun,
+    }]),
+    { label: 'Possessif', article: possessiveArticle, ...adjective(possessiveAdjective), noun },
+    { label: 'Sans déterminant', article: '', stem: 'rot', ending: cases[caseIndex].endings[genderIndex], noun },
+  ];
+}
+---
+
+<div class="nad-machine">
+  <header class="nad-header">
+    <div>
+      <h1>{title}</h1>
+      {description && <p>{description}</p>}
+    </div>
+    <img src={withBase('/assets/outils/nad-maschine.webp')} alt="" width="720" height="540" />
+  </header>
+
+  <div class="nad-board" data-nad-machine data-step="verb" hidden>
+    <ol class="nad-track" aria-label="Étapes de la NAD-Maschine">
+      {stations.map(({ id, label }) => (
+        <li data-nad-station={id} aria-current={id === 'verb' ? 'step' : undefined}>
+          <span aria-hidden="true" class="nad-light"></span><span>{label}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="nad-workbench">
+      <div class="nad-workspace">
+        <section class="nad-screen nad-tone-verb" data-nad-panel="verb" data-station="verb">
+          <h2 tabindex="-1">Combien de verbes conjugués dans ta phrase&nbsp;?</h2>
+          <p>Prends la phrase que tu es en train d’écrire. Repère la forme du verbe qui change avec son sujet. Dans <span lang="de"><strong>hat</strong> geschrieben</span>, c’est <strong lang="de">hat</strong> qui est conjugué. Les deux mots forment un seul verbe au passé composé.</p>
+          <div class="nad-answers" role="group" aria-label="Nombre de verbes conjugués">
+            <button type="button" class="nad-route-button" data-nad-go="subject">
+              <strong>Un seul</strong><span>J’ai trouvé le verbe.</span>
+            </button>
+            <button type="button" class="nad-route-button" data-nad-go="split">
+              <strong>Deux ou plus</strong><span>Je repère les parties de la phrase.</span>
+            </button>
+          </div>
+          <a class="nad-example-link" href="#nad-support">Essayer sur l’exemple <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <section class="nad-screen nad-tone-verb" data-nad-panel="split" data-station="verb" hidden>
+          <h2 tabindex="-1">Quelle partie dois-tu vérifier&nbsp;?</h2>
+          <p>Sépare les parties de ta phrase. Dans un exemple avec <strong lang="de">weil</strong>, la virgule indique où commence la deuxième partie.</p>
+          <dl class="nad-clauses">
+            <div><dt>Partie principale</dt><dd lang="de">Mia <strong>gibt</strong> dem Lehrer einen Brief,</dd></div>
+            <div><dt>Subordonnée</dt><dd lang="de">weil sie eine Frage <strong>hat</strong>.</dd></div>
+          </dl>
+          <p>Garde la partie qui contient ton groupe. Pour vérifier <em lang="de">einen Brief</em>, pars de <em lang="de">gibt</em>. Pour vérifier <em lang="de">eine Frage</em>, pars de <em lang="de">hat</em>, à la fin de la subordonnée.</p>
+          <button class="quest-launch-button" type="button" data-nad-go="subject">J’ai choisi la partie <span aria-hidden="true">→</span></button>
+        </section>
+
+        {questions.map(({ id, title, prompt, hint, yes, no, result, next, reason, cue }) => (
+          <section class:list={['nad-screen', 'nad-tone-' + result]} data-nad-panel={id} data-station="role" data-example-cue={cue} hidden>
+            <h2 tabindex="-1">{title}</h2>
+            <p class="nad-prompt">{prompt}</p>
+            <p>{hint}</p>
+            <div class="nad-answers" role="group" aria-label="Ta réponse">
+              <button class="nad-route-button" type="button" data-nad-go={result} data-reason={reason} data-example={exampleSentence}>
+                <strong>{yes}</strong><span>Voir les formes <span aria-hidden="true">→</span></span>
+              </button>
+              <button class="nad-route-button nad-route-neutral" type="button" data-nad-go={next}>
+                <strong>Non</strong><span>{no} <span aria-hidden="true">→</span></span>
+              </button>
+            </div>
+          </section>
+        ))}
+
+        <section class="nad-screen" data-nad-panel="fixed-prepositions" data-station="prep" hidden>
+          <h2 tabindex="-1">Ta préposition est-elle dans une de ces listes&nbsp;?</h2>
+          <p>Regarde devant le groupe à accorder. Si la préposition est collée à l’article, sépare-les. Par exemple, <strong lang="de">zum = zu dem</strong>.</p>
+          <div class="nad-prepositions">
+            {fixedPrepositions.map(({ id, label, rows }) => (
+              <div role="group" aria-label={'Prépositions avec ' + label.toLowerCase()} class:list={['nad-preposition-bank', 'nad-tone-' + id]}>
+                <h3>{label}</h3>
+                <ul>
+                  {rows.map(([word, , example]) => (
+                    <li><button class="nad-preposition" type="button" lang="de" data-nad-go={id} data-preposition={word} data-example={example.split(' / ')[0]}>{word}</button></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <button class="text-link" type="button" data-nad-go="mixed-prepositions">Aucune de ces prépositions <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="nad-screen" data-nad-panel="mixed-prepositions" data-station="prep" hidden>
+          <h2 tabindex="-1">Est-ce une préposition mixte&nbsp;?</h2>
+          <p>Choisis la préposition devant ton groupe. Ces prépositions peuvent prendre le datif ou l’accusatif selon ce que tu veux dire. Si tu as écrit <em lang="de">im</em> ou <em lang="de">ins</em>, choisis <strong lang="de">in</strong>.</p>
+          <div class="nad-prepositions">
+            <div class="nad-preposition-bank nad-tone-mixed">
+              <ul>
+                {prepositionTables.mixed.rows.map(([word, , place, destination]) => (
+                  <li><button class="nad-preposition" type="button" lang="de" data-nad-go="location" data-preposition={word} data-example={place} data-destination={destination}>{word}</button></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <button class="text-link" type="button" data-nad-go="other">Aucune de ces prépositions <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="nad-screen" data-nad-panel="location" data-station="prep" hidden>
+          <h2 tabindex="-1">Un déplacement vers un lieu avec <em data-mixed-word lang="de"></em>&nbsp;?</h2>
+          <p>Le groupe te dit où se passe l’action ou vers quel endroit elle mène. Pose la question qui correspond à ta phrase.</p>
+          <div class="nad-answers" role="group" aria-label="Lieu ou destination">
+            <button class="nad-route-button nad-tone-dative" type="button" data-nad-go="dative" data-mixed-answer="place">
+              <span class="nad-route-sketch nad-route-place" aria-hidden="true">↔</span>
+              <strong><span lang="de">Wo?</span> Où se passe l’action&nbsp;?</strong>
+              <span data-mixed-example="place" lang="de"></span>
+            </button>
+            <button class="nad-route-button nad-tone-accusative" type="button" data-nad-go="accusative" data-mixed-answer="destination">
+              <span class="nad-route-sketch nad-route-destination" aria-hidden="true">→</span>
+              <strong><span lang="de">Wohin?</span> Vers quel lieu&nbsp;?</strong>
+              <span data-mixed-example="destination" lang="de"></span>
+            </button>
+          </div>
+          <p class="nad-note">Même quand tu cours, le groupe peut indiquer le lieu de l’action. Dans <em lang="de">Ich laufe im Park</em>, je cours dans le parc. Dans <em lang="de">Ich laufe in den Park</em>, je cours jusque dans le parc.</p>
+          <button class="nad-secondary" type="button" data-nad-go="other">Mon groupe indique un moment ou dépend du verbe</button>
+        </section>
+
+        <section class="nad-screen" data-nad-panel="other" data-station="result" hidden>
+          <h2 tabindex="-1">Quel mot commande ce groupe&nbsp;?</h2>
+          <p>Regarde si le groupe dépend d’une préposition, d’un verbe ou d’un nom.</p>
+          <ul class="nad-other-cases">
+            <li><strong>Une préposition ou une expression.</strong> Pour dire « lundi », <em lang="de">am Montag</em> contient <em lang="de">an dem</em> au datif. Pour dire « attendre le bus », apprends <em lang="de">auf den Bus warten</em> avec l’accusatif.</li>
+            <li><strong>Un verbe comme <em lang="de">sein</em>.</strong> Dans <em lang="de">Er ist ein Lehrer</em>, <em lang="de">ein Lehrer</em> décrit le sujet et se met au nominatif.</li>
+            <li><strong>Un autre nom.</strong> Dans <em lang="de">das Fahrrad meines Bruders</em>, <em lang="de">meines Bruders</em> précise à qui appartient le vélo. C’est un génitif.</li>
+          </ul>
+          <div class="nad-links">
+            <a class="text-link" href={withBase(grammar + 'les-prepositions/')}>Les prépositions</a>
+            <a class="text-link" href={withBase(grammar + 'le-genitif/')}>Le génitif</a>
+          </div>
+        </section>
+
+        {cases.map(({ id, letter, title, article }, caseIndex) => (
+          <section class:list={['nad-screen', 'nad-result', 'nad-tone-' + id]} data-nad-panel={id} data-station="result" data-case-article={article} hidden>
+            <div class="nad-result-head">
+              <span class="nad-case-letter" aria-hidden="true">{letter}</span>
+              <div>
+                <h2 tabindex="-1">{title}</h2>
+                <p data-nad-reason hidden></p>
+                <p class="nad-result-example" data-nad-example lang="de" hidden></p>
+              </div>
+            </div>
+
+            <div class="nad-form-types" role="group" aria-label="Formes à afficher">
+              <button class="nad-choice" type="button" data-nad-view aria-pressed="true" aria-controls={id + '-nouns'}>Avec un nom</button>
+              <button class="nad-choice" type="button" data-nad-view aria-pressed="false" aria-controls={id + '-pronouns'}>Pronoms</button>
+            </div>
+
+            <div id={id + '-nouns'}>
+              <div class="nad-genders" role="group" aria-label="Genre ou nombre du nom">
+                {genders.map((gender, index) => (
+                  <button class="nad-choice" type="button" data-nad-view aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={id + '-gender-' + index}>{gender}</button>
+                ))}
+              </div>
+              {genders.map((_, index) => (
+                <dl class="nad-forms" id={id + '-gender-' + index} hidden={index !== 0}>
+                  {nounForms(caseIndex, index).map(({ label, article, stem, ending, noun }) => (
+                    <div><dt>{label}</dt><dd lang="de">{article && <><span class="nad-article">{article}</span>{' '}</>}{stem}<mark class="mark-ending">{ending}</mark>{' '}{noun}</dd></div>
+                  ))}
+                </dl>
+              ))}
+              <p class="nad-note"><em lang="de">Kein</em> et les autres possessifs suivent le modèle de <em lang="de">mein</em>. {id === 'dative' && <>Au pluriel, le nom prend généralement un <em lang="de">-n</em> s’il ne finit ni par <em lang="de">-n</em> ni par <em lang="de">-s</em>.</>}</p>
+            </div>
+
+            <dl class="nad-pronouns" id={id + '-pronouns'} hidden>
+              {declensionTables.personalPronouns.rows.map(row => (
+                <div><dt>{row[0]}</dt><dd lang="de">{row[caseIndex + 1]}</dd></div>
+              ))}
+            </dl>
+          </section>
+        ))}
+
+        <div class="nad-navigation" data-nad-navigation hidden>
+          <button class="nad-secondary" type="button" data-nad-back aria-label="Retour à l’étape précédente"><span aria-hidden="true">←</span> Retour</button>
+          <button class="nad-secondary" type="button" data-nad-restart>Recommencer</button>
+        </div>
+      </div>
+
+      <aside class="nad-support" id="nad-support" aria-label="Aide pendant le parcours">
+        <div class="nad-support-tabs" role="group" aria-label="Phrase à suivre">
+          <button class="nad-choice" type="button" data-nad-view aria-pressed="true" aria-controls="nad-example">Exemple</button>
+          <button class="nad-choice" type="button" data-nad-view aria-pressed="false" aria-controls="nad-draft">Ma phrase</button>
+        </div>
+        <div id="nad-example">
+          <div data-verb-examples>
+            <h2>Trouve le verbe ici</h2>
+            <div class="nad-example-tabs" role="group" aria-label="Exemple de phrase">
+              {verbExamples.map(({ id, title }, index) => (
+                <button class="nad-choice" type="button" data-nad-view aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={'nad-verb-' + id}>{title}</button>
+              ))}
+            </div>
+            {verbExamples.map(({ id, instruction, parts, completion }, index) => (
+              <div id={'nad-verb-' + id} data-verb-test data-completion={completion} hidden={index !== 0}>
+                <p>{instruction}</p>
+                <p class="nad-verb-sentence" lang="de">
+                  {parts.map(({ before, word, answer, hint }) => (
+                    <>{before.startsWith(',') ? before : ' ' + before}{' '}<button class="nad-word" type="button" data-verb-answer={answer ? 'yes' : 'no'} data-hint={hint} aria-pressed="false">{word}</button></>
+                  ))}.
+                </p>
+                <p class="nad-verb-feedback" data-verb-feedback role="status"></p>
+              </div>
+            ))}
+          </div>
+          <div data-role-example hidden>
+            <h2>Une phrase, trois groupes</h2>
+            <p class="nad-role-sentence" lang="de">
+              <span class="case-chip case-chip-nominative" data-group="subject">Mia</span>{' '}
+              <span class="mark-verb">gibt</span>{' '}
+              <span class="case-chip case-chip-dative" data-group="indirect">dem Lehrer</span>{' '}
+              <span class="case-chip case-chip-accusative" data-group="direct">einen Brief</span>.
+            </p>
+            <p>Mia donne une lettre au professeur.</p>
+            <p class="nad-role-cue" data-role-cue hidden></p>
+          </div>
+          <div data-prep-example hidden>
+            <h2>Préposition et article</h2>
+            <p class="nad-role-sentence" lang="de">
+              <span class="mark-preposition">am</span> Bahnhof = <span class="mark-preposition">an</span> dem Bahnhof.<br />
+              <span class="mark-preposition">ins</span> Kino = <span class="mark-preposition">in</span> das Kino.
+            </p>
+            <p>Cherche <em lang="de">an</em> pour <em lang="de">am</em> et <em lang="de">in</em> pour <em lang="de">ins</em>.</p>
+          </div>
+        </div>
+
+        <div id="nad-draft" hidden>
+          <label for="nad-own-sentence">La partie de ta phrase à vérifier</label>
+          <textarea id="nad-own-sentence" lang="de" rows="4" aria-describedby="nad-draft-help"></textarea>
+          <p id="nad-draft-help">Tu peux la noter ici ou la garder sur ton brouillon.</p>
+        </div>
+
+        <a class="nad-theory" href={withBase(grammar + 'tableaux-de-declinaisons/')}>Consulter les tableaux de déclinaisons <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+  </div>
+
+  <noscript>
+    <section class="nad-fallback">
+      <h2>Les trois cas</h2>
+      <p>Repère le verbe conjugué dans la partie de ta phrase que tu écris. Son sujet se met au nominatif, son complément direct à l’accusatif et son destinataire souvent au datif. Après une préposition, vérifie le cas qu’elle demande.</p>
+      <p>La machine utilise JavaScript. Tu peux aussi consulter les <a href={withBase(grammar + 'tableaux-de-declinaisons/')}>tableaux de déclinaisons et de pronoms</a> et la <a href={withBase(grammar + 'les-prepositions/')}>fiche des prépositions</a>.</p>
+    </section>
+  </noscript>
+</div>
+
+<script>
+  import { initNadMachine } from '../lib/nad-machine';
+  document.querySelectorAll<HTMLElement>('[data-nad-machine]').forEach(initNadMachine);
+</script>
+
+<style>
+  .nad-machine { --nad-anchor: 102px; }
+  .nad-machine [hidden] { display: none !important; }
+
+  .nad-header {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 35%);
+    align-items: center;
+    gap: 14px 28px;
+    padding: clamp(16px, 2.7vw, 24px) clamp(18px, 4vw, 43px);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(ellipse at 82% 78%, color-mix(in srgb, var(--accent-2) 25%, transparent), transparent 50%),
+      linear-gradient(118deg, var(--ink), var(--text));
+    color: #fff;
+  }
+
+  .nad-header h1 { color: #fff; font-size: clamp(2.3rem, 5.6vw, 4.1rem); text-wrap: initial; }
+  .nad-header p { max-width: 49ch; margin: 10px 0 0; color: var(--bg-top); font-size: clamp(1rem, 1.8vw, 1.2rem); }
+  .nad-header img { justify-self: center; width: 100%; height: clamp(144px, 17vw, 181px); object-fit: contain; filter: drop-shadow(0 8px 13px #0f1a31); }
+
+  .nad-board {
+    margin-top: 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+
+  .nad-track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    margin: 0;
+    padding: 7px;
+    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+    background: var(--ink);
+    list-style: none;
+  }
+  .nad-track li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 4px 5px;
+    border-radius: 10px;
+    color: var(--bg-top);
+    font-size: .93rem;
+    font-weight: 750;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .nad-light {
+    display: inline-block;
+    flex: 0 0 11px;
+    height: 11px;
+    border: 2px solid color-mix(in srgb, var(--bg-top) 60%, transparent);
+    border-radius: 50%;
+  }
+  .nad-track .is-visited .nad-light { background: currentColor; }
+  .nad-track [aria-current="step"] { background: var(--accent-2); color: var(--ink); }
+  .nad-track [aria-current="step"] .nad-light { border-color: var(--ink); background: var(--ink); box-shadow: 0 0 0 3px var(--grammar-nominative-soft); }
+
+  .nad-workbench { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .nad-workspace, .nad-support, .nad-fallback { min-width: 0; padding: clamp(16px, 3vw, 32px); }
+  .nad-screen h2, .nad-support { scroll-margin-top: var(--nad-anchor); }
+  .nad-workspace h2 { margin: 0 0 12px; font-size: clamp(1.5rem, 3.3vw, 2.35rem); line-height: 1.14; text-wrap: pretty; }
+  .nad-workspace p { max-width: 67ch; margin: 0 0 14px; }
+  .nad-workspace .nad-prompt { margin-bottom: 9px; color: var(--case-color); font-size: clamp(1.1rem, 2vw, 1.25rem); font-weight: 800; line-height: 1.35; }
+  .nad-workspace .nad-note { margin: 11px 0 0; color: var(--muted); font-size: .94rem; }
+  .nad-screen > :last-child { margin-bottom: 0; }
+
+  .nad-tone-verb { --case-color: var(--grammar-verb); --case-bg: var(--grammar-verb-soft); }
+  .nad-tone-nominative { --case-color: var(--grammar-nominative); --case-bg: var(--grammar-nominative-soft); }
+  .nad-tone-accusative { --case-color: var(--grammar-accusative); --case-bg: var(--grammar-accusative-soft); }
+  .nad-tone-dative { --case-color: var(--grammar-dative); --case-bg: var(--grammar-dative-soft); }
+  .nad-tone-mixed, .nad-route-neutral { --case-color: var(--grammar-preposition); --case-bg: var(--bg); }
+
+  .nad-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 18px 0 10px; }
+  .nad-route-button {
+    display: grid;
+    align-content: center;
+    gap: 4px;
+    min-height: 88px;
+    padding: 9px 13px;
+    border: 1px solid color-mix(in srgb, var(--case-color) 28%, transparent);
+    border-bottom: 3px solid color-mix(in srgb, var(--case-color) 48%, var(--bg));
+    border-radius: var(--radius-md);
+    background: var(--case-bg);
+    color: var(--case-color);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .nad-route-button strong { font-size: 1.14rem; line-height: 1.24; }
+  .nad-route-button > span:not(.nad-route-sketch) { color: var(--text); font-size: .94rem; line-height: 1.28; }
+  .nad-route-button:is(:hover, :focus-visible) { border-color: var(--case-color); box-shadow: var(--shadow-hover); }
+  .nad-route-button:active { transform: translateY(1px); }
+
+  .nad-example-link, .nad-theory, .nad-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-block: 4px;
+    color: var(--link);
+    font-weight: 750;
+    line-height: 1.3;
+    text-underline-offset: 3px;
+  }
+  .nad-secondary { padding-inline: 1px; border: 0; background: none; font-family: inherit; font-size: .96rem; text-align: left; text-decoration: underline; cursor: pointer; }
+  .nad-navigation, .nad-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .nad-navigation { justify-content: space-between; margin-top: 20px; padding-top: 5px; border-top: 1px solid var(--border); }
+  .nad-machine .text-link, .nad-machine .quest-launch-button { min-height: 44px; }
+
+  .nad-clauses { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 12px 0; }
+  .nad-clauses div { padding: 9px 11px; border-top: 3px solid var(--grammar-verb); border-radius: 0 0 8px 8px; background: var(--bg); }
+  .nad-clauses dt { color: var(--muted); font-size: .88rem; font-weight: 750; }
+  .nad-clauses dd { margin: 1px 0 0; font-weight: 650; }
+  .nad-clauses strong { color: var(--grammar-verb); }
+
+  .nad-support {
+    border-left: 1px solid var(--border);
+    border-radius: 0 0 var(--radius-lg) 0;
+    background: var(--panel-strong);
+  }
+  .nad-support h2 { margin: 10px 0 5px; font-size: 1.19rem; }
+  .nad-support p { margin: 8px 0 4px; color: var(--muted); font-size: .96rem; }
+  .nad-support-tabs, .nad-example-tabs, .nad-form-types, .nad-genders { display: flex; flex-wrap: wrap; gap: 5px; }
+  .nad-support-tabs, .nad-form-types { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .nad-support .nad-verb-sentence, .nad-support .nad-role-sentence { margin: 8px 0; color: var(--ink); font-size: 1.05rem; font-weight: 750; line-height: 1.85; }
+  .nad-verb-feedback:not(:empty), .nad-role-cue:not(:empty) { padding: 7px 10px; border-left: 3px solid var(--accent-2); background: #fff; }
+  .nad-role-sentence [data-group].is-target { outline: 1px solid currentColor; outline-offset: 2px; }
+  #nad-draft label { display: block; margin: 10px 0 6px; font-weight: 750; }
+  #nad-draft textarea {
+    display: block;
+    width: 100%;
+    min-height: 84px;
+    resize: vertical;
+    padding: 8px;
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+  }
+  .nad-theory { margin-top: 6px; }
+
+  .nad-choice, .nad-word, .nad-preposition {
+    min-height: 44px;
+    padding: 6px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 750;
+    line-height: 1.23;
+    cursor: pointer;
+  }
+  .nad-choice, .nad-word { background: #fff; color: var(--ink); }
+  .nad-choice { font-size: .92rem; }
+  .nad-choice:hover, .nad-word:hover { border-color: var(--ink); }
+  .nad-choice[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .nad-word[aria-pressed="true"] { border-color: var(--grammar-verb); background: var(--grammar-verb-soft); color: var(--grammar-verb); }
+  .nad-word[data-incorrect] { border-color: var(--muted); text-decoration: underline dotted; }
+  .nad-preposition { color: var(--case-color); background: var(--case-bg); }
+  .nad-preposition:is(:hover, :focus-visible) { border-color: var(--case-color); }
+
+  .nad-prepositions { display: grid; gap: 8px; margin: 12px 0 15px; }
+  .nad-preposition-bank {
+    padding: 10px 12px;
+    border-left: 4px solid var(--case-color);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background: var(--bg);
+  }
+  .nad-preposition-bank h3 { margin: 0 0 5px; color: var(--case-color); font-size: 1.08rem; }
+  .nad-preposition-bank ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .nad-route-sketch { display: grid; position: relative; width: 86px; height: 41px; align-items: center; padding: 0 8px; color: var(--case-color); font-size: 1.9rem; line-height: 1; }
+  .nad-route-sketch::before { position: absolute; inset: 3px 23px 3px 0; border: 2px dashed currentColor; border-radius: 10px; content: ""; }
+  .nad-route-destination::before { inset: 3px 0 3px 29px; }
+  .nad-other-cases { padding-inline-start: 1.2em; }
+  .nad-other-cases li + li { margin-top: 8px; }
+
+  .nad-result-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 8px 13px;
+    margin-bottom: 13px;
+    padding: 11px 13px;
+    border: 1px solid color-mix(in srgb, var(--case-color) 24%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--case-bg);
+  }
+  .nad-case-letter {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    place-items: center;
+    border: 2px solid var(--case-color);
+    border-radius: 11px;
+    color: var(--case-color);
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .nad-result-head h2 { margin: 2px 0 4px; color: var(--case-color); }
+  .nad-result-head p { margin: 0 0 4px; }
+  .nad-result-head p:last-child { margin: 0; }
+  .nad-result-example { color: var(--ink); font-weight: 750; }
+  .nad-genders { margin: 9px 0 4px; }
+  .nad-genders .nad-choice[aria-pressed="true"] { border-color: var(--case-color); background: var(--case-bg); color: var(--case-color); }
+  .nad-forms, .nad-pronouns { margin: 0; }
+  .nad-forms div, .nad-pronouns div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .nad-forms dt, .nad-pronouns dt { color: var(--muted); }
+  .nad-forms dd, .nad-pronouns dd { margin: 0; color: var(--ink); font-weight: 750; overflow-wrap: anywhere; }
+  .nad-article { color: var(--case-color); }
+  .nad-pronouns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 15px; margin-top: 7px; }
+  .nad-pronouns div { grid-template-columns: minmax(0, 1fr) auto; }
+  .nad-fallback { margin-top: 14px; border-radius: var(--radius-md); background: var(--panel); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nad-screen:not([hidden]) { animation: nad-arrive .18s ease-out; }
+    .nad-route-button { transition: box-shadow .17s, border-color .17s, transform .17s; }
+    .nad-route-button:hover { transform: translateY(-2px); }
+  }
+  @keyframes nad-arrive {
+    from { opacity: .55; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 780px) {
+    .nad-machine { --nad-anchor: 14px; }
+    .nad-workbench { grid-template-columns: 1fr; }
+    .nad-support { border-left: 0; border-top: 1px solid var(--border); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  }
+
+  @media (max-width: 540px) {
+    .nad-header { grid-template-columns: minmax(0, 1fr) clamp(88px, 28vw, 135px); gap: 6px 9px; }
+    .nad-header > div { display: contents; }
+    .nad-header h1 { grid-column: 1 / -1; font-size: clamp(1.95rem, 8vw, 2.5rem); }
+    .nad-header p { margin: 0; font-size: .95rem; line-height: 1.39; }
+    .nad-header img { height: auto; align-self: end; }
+    .nad-track li { min-height: 40px; flex-direction: column; gap: 3px; font-size: .76rem; }
+    .nad-light { flex-basis: 8px; width: 8px; height: 8px; }
+    .nad-answers, .nad-clauses { gap: 6px; }
+    .nad-route-button { min-height: 76px; padding-inline: 9px; }
+    .nad-route-button strong { font-size: 1.03rem; }
+    .nad-route-button > span:not(.nad-route-sketch) { font-size: .88rem; }
+  }
+
+  @media (max-width: 380px) {
+    .nad-answers, .nad-clauses, .nad-pronouns { grid-template-columns: 1fr; }
+    .nad-route-button { min-height: 61px; }
+    .nad-genders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nad-preposition { padding-inline: 8px; }
+  }
+</style>

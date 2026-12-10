@@ -9,7 +9,11 @@ import { withBase } from '../lib/paths';
       <h1>Allemand<wbr />bercher<span>.ch</span></h1>
       <p>Des ressources pour apprendre l’allemand, de la 9H à la 11H, tous niveaux confondus.</p>
     </div>
-    <div class="home-map" aria-hidden="true"></div>
+    <div
+      class="home-map"
+      style={`--home-map-image: url('${withBase('/maps/dach.webp')}')`}
+      aria-hidden="true"
+    ></div>
   </section>
 
   <section class="content-band home-main-panel" aria-labelledby="home-routes-title">
