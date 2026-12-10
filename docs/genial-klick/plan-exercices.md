@@ -115,6 +115,23 @@ Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 53–60. Le Wortschat
 
 Les huit illustrations et les deux planches ont été générées avec ImageGen et optimisées en WebP transparent dans `public/assets/exercices/9h-k6/`. Le programme de la classe et les services de l’auberge sont fictifs. Les repères sur les lieux et les traditions ont été vérifiés auprès des ressources locales. [Basel Tourismus](https://www.basel.com/de/sehenswuerdigkeiten/region-basel) · [Münster](https://www.basel.com/de/attraktionen/basler-muenster-d7074be3ab) · [Augusta Raurica](https://www.augustaraurica.ch/assets/content/files/Broschueren-Plaene/Map-of-the-open-air-sites_PDF-accessible.pdf) · [Zoo Basel](https://www.zoobasel.ch/de/zoobesuch/r/5/fuetterungen/) · [Fasnacht](https://www.basel.com/de/basel-besuchen/veranstaltungen/basler-fasnacht)
 
+## 9H K7 · Freunde haben – Freunde finden
+
+Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 61–68. Le Wortschatzheft `Voc 9H.pdf` propose le vocabulaire et les phrases-types aux p. 45–48, puis les exercices aux p. 49–50. Les photos, les messages, les strophes et les témoignages du parcours sont originaux.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Was wir zusammen machen | Ex. 1 p. 61 | Ex. 1 p. 61 et ex. 9a p. 65 | Reprendre des formules de présentation et passer de `ich` à `wir` pour parler d’une activité commune. |
+| Was zeigen die Fotos? | Ex. 2 p. 62 | Ex. 2 p. 62 | Vérifier une affirmation en comparant deux photos et deux messages, puis utiliser `doch` ou `vielleicht`. |
+| Vom Infinitiv zum Partizip | Ex. 3–4 p. 63 | Ex. 2c p. 62 et ex. 5 p. 63, bilan ex. 5 p. 68 | Retrouver un participe irrégulier, placer `ge-` après une particule séparable et réviser avec une carte à retourner. |
+| Was ist gestern passiert? | Ex. 5–6 p. 63 | Ex. 3–4 p. 63 et ex. 6 p. 64 | Choisir et conjuguer `haben` ou `sein`, avec les formes particulières `gewesen`, `geblieben` et `passiert`. |
+| Ein Lied über Freundschaft | Ex. 7 p. 64 | Ex. 2 p. 68 (bilan, réemploi des activités) | Reconnaître une idée reformulée et réemployer `wir treffen uns` et `ohne meinen Freund / meine Freundin`. |
+| Wie sind gute Freunde? | Ex. 8–11 p. 65 | Ex. 7 p. 64 et ex. 8–9 p. 65 | Associer un comportement à une qualité, mémoriser les contraires et interpréter un sondage. |
+| Was kann ich tun? | Ex. 12 p. 66 | Ex. 10 p. 66 (réemploi des répliques) | Relier un conseil au problème et employer `Du kannst …` ou `Komm doch mal …`. |
+| Das steht dir gut! | Ex. 13–14 p. 67 | Ex. 10 p. 66 et ex. 11–14 p. 67 | Trouver la personne au datif, changer de point de vue dans un dialogue et distinguer accusatif et datif. |
+
+Les illustrations ImageGen dans `public/assets/exercices/9h-k7/` sont des objets de jeu d’aventure en 3D sur fond transparent. La consigne visuelle commune associe contours bleu nuit, accents rouges et dorés et silhouettes lisibles en petit. Les objets sont des bracelets, deux photos de fête, des cartes de révision, une trottinette et une maison, un casque audio, deux cartes d’humeur, un téléphone et des lunettes avec une écharpe. La planche séparée montre les mêmes personnages qui dansent à gauche et rangent des chaises à droite. Les vêtements permettent de les reconnaître dans les deux scènes.
+
 ## 10H K4 · Kaufen, verkaufen, leihen
 
 Le Kursbuch couvre le chapitre aux p. 37–46 et l’Arbeitsbuch aux p. 31–38. Le Wortschatzheft `Voc 10H.pdf` donne le lexique et les phrases-types aux p. 24–27, puis les exercices aux p. 28–29. Les activités reprennent la stratégie de reconnaissance du type de texte et la réutilisation de phrases modèles.
@@ -178,10 +195,11 @@ Les huit illustrations et les deux supports de lecture ont été générés avec
 | 9H K4 | Sept blocs reconstruits à partir des trois supports. 72 phrases. |
 | 9H K5 | Sept blocs reconstruits à partir des trois supports. 73 phrases. |
 | 9H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
+| 9H K7 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
 | 10H K4 | Huit blocs reconstruits à partir des trois supports. 85 phrases. |
 | 10H K5 | Dix blocs reconstruits à partir des trois supports. 106 phrases. |
 | 10H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
-| 9H K7–K8, 10H K1–K3 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 9H K8, 10H K1–K3 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
