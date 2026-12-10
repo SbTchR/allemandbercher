@@ -20,7 +20,7 @@ const { levelData } = Astro.props;
 const exercices = await getCollection('exercices', (entry) => entry.data.level === levelData.level);
 const vocabulaire = await getCollection('vocabulaire', (entry) => entry.data.level === levelData.level);
 
-function bySlug(entries: ResourceEntry[]) {
+function bySlug<T extends ResourceEntry>(entries: T[]) {
   return new Map(entries.map((entry) => [entry.id.split('/').pop()?.replace(/\.md$/, ''), entry]));
 }
 
@@ -52,6 +52,7 @@ const vocabulaireBySlug = bySlug(vocabulaire);
         levelData.chapters.map((chapter) => {
           const exercise = exercicesBySlug.get(chapter.exerciseSlug);
           const vocabulary = vocabulaireBySlug.get(chapter.vocabularySlug);
+          const blooket = vocabulary?.data.chapterTools?.blooket;
 
           return (
             <article class="chapter-overview-row">
@@ -62,6 +63,7 @@ const vocabulaireBySlug = bySlug(vocabulaire);
               <div class="chapter-actions">
                 {exercise && <a href={resourceUrl(exercise)}>Exercices</a>}
                 {vocabulary && <a href={resourceUrl(vocabulary)}>Vocabulaire</a>}
+                {blooket && <a href={blooket} target="_blank" rel="noopener noreferrer" aria-label={`Blooket · ${chapter.title}`}>Blooket&nbsp;↗</a>}
               </div>
             </article>
           );

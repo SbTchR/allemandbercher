@@ -1,5 +1,6 @@
 ---
 import { declensionTables, prepositionTables } from '../data/grammarTheory';
+import { nadPrepositions } from '../data/nadPrepositions';
 import { withBase } from '../lib/paths';
 
 interface Props { title: string; description?: string }
@@ -7,9 +8,9 @@ const { title, description } = Astro.props;
 
 const grammar = '/theorie/grammaire/';
 const cases = [
-  { id: 'nominative', letter: 'N', title: 'Nominatif', article: 'le nominatif', endings: ['er', 'es', 'e', 'e'] },
-  { id: 'accusative', letter: 'A', title: 'Accusatif', article: 'l’accusatif', endings: ['en', 'es', 'e', 'e'] },
-  { id: 'dative', letter: 'D', title: 'Datif', article: 'le datif', endings: ['em', 'em', 'er', 'en'] },
+  { id: 'nominative', letter: 'N', title: 'Nominatif', endings: ['er', 'es', 'e', 'e'] },
+  { id: 'accusative', letter: 'A', title: 'Accusatif', endings: ['en', 'es', 'e', 'e'] },
+  { id: 'dative', letter: 'D', title: 'Datif', endings: ['em', 'em', 'er', 'en'] },
 ] as const;
 
 const stations = [
@@ -45,7 +46,7 @@ const questions = [
     yes: 'Oui, le verbe demande le datif', no: 'Chercher une préposition',
     result: 'dative', next: 'fixed-prepositions',
     cue: 'Mia donne la lettre à qui ? Au professeur. « Dem Lehrer » est le complément indirect de « gibt ».',
-    reason: 'Le destinataire de geben, zeigen ou schicken se met au datif.',
+    reason: 'Le destinataire de geben, zeigen ou schicken se met au datif. Helfen demande aussi le datif.',
   },
 ];
 
@@ -74,9 +75,26 @@ const verbExamples = [
   },
 ];
 
-const fixedPrepositions = [
-  { id: 'accusative', label: 'Accusatif', rows: prepositionTables.accusative.rows },
-  { id: 'dative', label: 'Datif', rows: prepositionTables.dative.rows },
+const helpTopics = [
+  ['verb', 'Verbe + préposition'],
+  ['time', 'Temps ou autre préposition'],
+  ['predicate', 'Après sein, werden…'],
+  ['genitive', 'Complément du nom'],
+] as const;
+
+const verbPatterns = [
+  {
+    id: 'warten', pattern: 'warten auf', caseId: 'accusative', caseLabel: 'Accusatif',
+    start: 'Ich warte ', group: 'auf den Bus', end: '.', translation: 'J’attends le bus.',
+    reason: 'Dans « attendre quelqu’un ou quelque chose », warten se construit avec auf + accusatif.',
+    dictionary: 'https://fr.pons.com/traduction/allemand-fran%C3%A7ais/warten', source: 'PONS', notation: 'auf jdn/etw warten',
+  },
+  {
+    id: 'teilnehmen', pattern: 'teilnehmen an', caseId: 'dative', caseLabel: 'Datif',
+    start: 'Ich nehme ', group: 'am Kurs', end: ' teil.', translation: 'Je participe au cours. Am = an dem.',
+    reason: 'Pour dire « participer à », teilnehmen se construit avec an + datif.',
+    dictionary: 'https://dict.leo.org/allemand-fran%C3%A7ais/teilnehmen', source: 'LEO', notation: 'an etw. dat. teilnehmen',
+  },
 ];
 
 const genders = ['Masculin', 'Neutre', 'Féminin', 'Pluriel'];
@@ -165,24 +183,40 @@ function nounForms(caseIndex: number, genderIndex: number) {
         <section class="nad-screen" data-nad-panel="fixed-prepositions" data-station="prep" hidden>
           <h2 tabindex="-1">Ta préposition est-elle dans une de ces listes&nbsp;?</h2>
           <p>Regarde devant le groupe à accorder. Si la préposition est collée à l’article, sépare-les. Par exemple, <strong lang="de">zum = zu dem</strong>.</p>
-          <div class="nad-prepositions">
-            {fixedPrepositions.map(({ id, label, rows }) => (
-              <div role="group" aria-label={'Prépositions avec ' + label.toLowerCase()} class:list={['nad-preposition-bank', 'nad-tone-' + id]}>
-                <h3>{label}</h3>
-                <ul>
-                  {rows.map(([word, , example]) => (
-                    <li><button class="nad-preposition" type="button" lang="de" data-nad-go={id} data-preposition={word} data-example={example.split(' / ')[0]}>{word}</button></li>
+          <label class="nad-field-label" for="nad-prep-search">Chercher une préposition</label>
+          <div class="nad-prep-tools">
+            <input type="search" id="nad-prep-search" data-nad-prep-search placeholder="Ex. bis, mit, gemäss" autocomplete="off" spellcheck="false" />
+            <button type="button" class="nad-choice" aria-pressed="false" aria-controls="nad-fixed-banks" data-nad-prep-expand>Liste étendue</button>
+          </div>
+          <div class="nad-prepositions" id="nad-fixed-banks">
+            {nadPrepositions.map(({ id, label, article, common, additional }) => (
+              <div data-nad-prep-bank class:list={['nad-preposition-bank', 'nad-tone-' + id]}>
+                <h3 id={'nad-bank-' + id}>{label}</h3>
+                <ul aria-labelledby={'nad-bank-' + id}>
+                  {[...common, ...additional].map(({ word, meaning, example, note }, index) => (
+                    <li data-nad-prep-entry data-extra={index >= common.length ? '' : undefined} hidden={index >= common.length}>
+                      <button
+                        class="nad-preposition"
+                        type="button"
+                        lang="de"
+                        data-nad-go={id}
+                        data-reason={note ? `« ${word} » (${meaning}) se construit ici avec ${article}.` : `« ${word} » (${meaning}) demande ${article}.`}
+                        data-example={example}
+                        data-note={note}
+                      >{word}</button>
+                    </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-          <button class="text-link" type="button" data-nad-go="mixed-prepositions">Aucune de ces prépositions <span aria-hidden="true">→</span></button>
+          <p class="nad-prep-feedback" data-nad-prep-feedback role="status"></p>
+          <button class="text-link" type="button" data-nad-go="mixed-prepositions">Vérifier les prépositions mixtes <span aria-hidden="true">→</span></button>
         </section>
 
         <section class="nad-screen" data-nad-panel="mixed-prepositions" data-station="prep" hidden>
           <h2 tabindex="-1">Est-ce une préposition mixte&nbsp;?</h2>
-          <p>Choisis la préposition devant ton groupe. Ces prépositions peuvent prendre le datif ou l’accusatif selon ce que tu veux dire. Si tu as écrit <em lang="de">im</em> ou <em lang="de">ins</em>, choisis <strong lang="de">in</strong>.</p>
+          <p>Voici les neuf prépositions mixtes. Quand elles indiquent un lieu, la question « où&nbsp;? » ou « vers où&nbsp;? » t’aide à choisir le cas. Si tu as écrit <em lang="de">im</em> ou <em lang="de">ins</em>, choisis <strong lang="de">in</strong>.</p>
           <div class="nad-prepositions">
             <div class="nad-preposition-bank nad-tone-mixed">
               <ul>
@@ -211,33 +245,86 @@ function nounForms(caseIndex: number, genderIndex: number) {
             </button>
           </div>
           <p class="nad-note">Même quand tu cours, le groupe peut indiquer le lieu de l’action. Dans <em lang="de">Ich laufe im Park</em>, je cours dans le parc. Dans <em lang="de">Ich laufe in den Park</em>, je cours jusque dans le parc.</p>
-          <button class="nad-secondary" type="button" data-nad-go="other">Mon groupe indique un moment ou dépend du verbe</button>
-        </section>
-
-        <section class="nad-screen" data-nad-panel="other" data-station="result" hidden>
-          <h2 tabindex="-1">Quel mot commande ce groupe&nbsp;?</h2>
-          <p>Regarde si le groupe dépend d’une préposition, d’un verbe ou d’un nom.</p>
-          <ul class="nad-other-cases">
-            <li><strong>Une préposition ou une expression.</strong> Pour dire « lundi », <em lang="de">am Montag</em> contient <em lang="de">an dem</em> au datif. Pour dire « attendre le bus », apprends <em lang="de">auf den Bus warten</em> avec l’accusatif.</li>
-            <li><strong>Un verbe comme <em lang="de">sein</em>.</strong> Dans <em lang="de">Er ist ein Lehrer</em>, <em lang="de">ein Lehrer</em> décrit le sujet et se met au nominatif.</li>
-            <li><strong>Un autre nom.</strong> Dans <em lang="de">das Fahrrad meines Bruders</em>, <em lang="de">meines Bruders</em> précise à qui appartient le vélo. C’est un génitif.</li>
-          </ul>
-          <div class="nad-links">
-            <a class="text-link" href={withBase(grammar + 'les-prepositions/')}>Les prépositions</a>
-            <a class="text-link" href={withBase(grammar + 'le-genitif/')}>Le génitif</a>
+          <div class="nad-links nad-location-links">
+            <button class="nad-secondary" type="button" data-nad-go="other" data-nad-help="verb">Mon verbe exige cette préposition</button>
+            <button class="nad-secondary" type="button" data-nad-go="other" data-nad-help="time">Mon groupe indique un moment</button>
           </div>
         </section>
 
-        {cases.map(({ id, letter, title, article }, caseIndex) => (
-          <section class:list={['nad-screen', 'nad-result', 'nad-tone-' + id]} data-nad-panel={id} data-station="result" data-case-article={article} hidden>
+        <section class="nad-screen" data-nad-panel="other" data-station="result" hidden>
+          <h2 tabindex="-1">Tu hésites encore sur le cas&nbsp;?</h2>
+          <p>Choisis la situation qui ressemble à ta phrase.</p>
+          <div class="nad-help-choices" role="group" aria-label="Situations à vérifier">
+            {helpTopics.map(([id, label], index) => (
+              <button class="nad-choice" type="button" data-nad-view data-nad-help-tab={id} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={'nad-help-' + id}>{label}</button>
+            ))}
+          </div>
+
+          <div class="nad-help-topic" id="nad-help-verb">
+            <h3>Le verbe choisit la préposition et le cas</h3>
+            <p>Dans <em lang="de">Ich warte auf den Bus</em>, <em lang="de">auf den Bus</em> répond à « j’attends quoi&nbsp;? ». Pour accorder ce groupe, repère la construction du verbe. Apprends <strong lang="de">warten auf</strong> avec l’accusatif.</p>
+            <div class="nad-pattern-choices" role="group" aria-label="Exemples de verbes à préposition fixe">
+              {verbPatterns.map(({ id, pattern, caseId, caseLabel }, index) => (
+                <button class:list={['nad-choice', 'nad-tone-' + caseId]} type="button" data-nad-view aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={'nad-pattern-' + id}>
+                  <strong lang="de">{pattern}</strong> <span>+ {caseLabel.toLowerCase()}</span>
+                </button>
+              ))}
+            </div>
+            {verbPatterns.map(({ id, caseId, start, group, end, translation, reason, dictionary, source, notation }, index) => (
+              <div class:list={['nad-pattern', 'nad-tone-' + caseId]} id={'nad-pattern-' + id} hidden={index !== 0}>
+                <p class="nad-help-example" lang="de">{start}<span>{group}</span>{end}</p>
+                <p>{translation}</p>
+                <p class="nad-dictionary-example"><span>Dans {source}</span> <strong lang="de">{notation}</strong></p>
+                <div class="nad-links">
+                  <button class="text-link" type="button" data-nad-go={caseId} data-reason={reason} data-example={start + group + end}>Formes {caseId === 'accusative' ? 'de l’accusatif' : 'du datif'} <span aria-hidden="true">→</span></button>
+                  <a class="nad-secondary" href={dictionary} target="_blank" rel="noopener noreferrer"><em lang="de">{id}</em> dans {source} <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            ))}
+            <ol class="nad-help-method">
+              <li><strong>Cherche le verbe à l’infinitif.</strong> Choisis le sens que tu veux employer. Repère la préposition et le cas sur cette ligne.</li>
+              <li><strong>Décode les abréviations.</strong> <strong>Akk. / acc.</strong> ou <em lang="de">jdn</em> (<em lang="de">jemanden</em>) signalent l’accusatif. <strong>Dat. / dat.</strong> ou <em lang="de">jdm</em> (<em lang="de">jemandem</em>) signalent le datif. Si tu vois seulement <em lang="de">etw.</em> (« quelque chose »), cherche un exemple qui montre le cas, comme <em lang="de">den Bus</em>.</li>
+              <li><strong>Apprends l’ensemble.</strong> Note le verbe, sa préposition, le cas et une phrase. Puis change le nom pour t’entraîner. <em lang="de">Auf den Bus warten → auf den Zug warten.</em></li>
+            </ol>
+          </div>
+
+          <div class="nad-help-topic" id="nad-help-time" hidden>
+            <h3>Tu indiques un moment ou une durée</h3>
+            <p>Pour écrire « lundi », retiens <strong lang="de">am Montag</strong>. Ici, <em lang="de">am</em> veut dire <em lang="de">an dem</em>. C’est le datif. Pour dire « jusqu’à vendredi prochain », on écrit <strong lang="de">bis nächsten Freitag</strong>, à l’accusatif.</p>
+            <div class="nad-links">
+              <button class="text-link" type="button" data-nad-go="dative" data-reason="Dans am Montag, am contient an dem. Le groupe est au datif." data-example="Am Montag spiele ich Fussball.">Formes du datif <span aria-hidden="true">→</span></button>
+              <a class="nad-secondary" href={withBase(grammar + 'les-prepositions/')}>Fiche des prépositions <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="nad-note">Ta préposition n’était dans aucune liste&nbsp;? Cherche-la dans le dictionnaire et regarde le cas indiqué pour son sens. Certaines prennent le génitif, comme <em lang="de">während des Films</em> (« pendant le film »).</p>
+          </div>
+
+          <div class="nad-help-topic" id="nad-help-predicate" hidden>
+            <h3>Le groupe dit qui est ou devient le sujet</h3>
+            <p>Dans <strong lang="de">Er ist ein Lehrer.</strong> (« Il est enseignant »), <em lang="de">ein Lehrer</em> désigne la même personne que <em lang="de">er</em>. Ce groupe se met au nominatif. Le même principe vaut avec <em lang="de">werden</em> (« devenir ») et <em lang="de">bleiben</em> (« rester »).</p>
+            <button class="text-link" type="button" data-nad-go="nominative" data-reason="Ein Lehrer désigne la même personne que le sujet er. Après sein, ce groupe est au nominatif." data-example="Er ist ein Lehrer.">Formes du nominatif <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="nad-help-topic" id="nad-help-genitive" hidden>
+            <h3>Le groupe complète un autre nom</h3>
+            <p>Dans <strong lang="de">das Fahrrad meines Bruders</strong> (« le vélo de mon frère »), <em lang="de">meines Bruders</em> précise à qui appartient le vélo. Pour ce groupe, regarde les formes du génitif.</p>
+            <a class="text-link" href={withBase(grammar + 'le-genitif/')}>Voir la fiche sur le génitif <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        {cases.map(({ id, letter, title }, caseIndex) => (
+          <section class:list={['nad-screen', 'nad-result', 'nad-tone-' + id]} data-nad-panel={id} data-station="result" data-nad-result hidden>
             <div class="nad-result-head">
               <span class="nad-case-letter" aria-hidden="true">{letter}</span>
               <div>
                 <h2 tabindex="-1">{title}</h2>
                 <p data-nad-reason hidden></p>
-                <p class="nad-result-example" data-nad-example lang="de" hidden></p>
               </div>
             </div>
+            <div class="nad-result-example" data-nad-example-block hidden>
+              <span>Exemple</span>
+              <strong lang="de" data-nad-example></strong>
+            </div>
+            <p class="nad-result-note" data-nad-note hidden></p>
 
             <div class="nad-form-types" role="group" aria-label="Formes à afficher">
               <button class="nad-choice" type="button" data-nad-view aria-pressed="true" aria-controls={id + '-nouns'}>Avec un nom</button>
@@ -245,19 +332,34 @@ function nounForms(caseIndex: number, genderIndex: number) {
             </div>
 
             <div id={id + '-nouns'}>
-              <div class="nad-genders" role="group" aria-label="Genre ou nombre du nom">
+              <p class="nad-field-label" id={id + '-gender-label'}>Ton nom est…</p>
+              <div class="nad-genders" role="group" aria-labelledby={id + '-gender-label'}>
                 {genders.map((gender, index) => (
                   <button class="nad-choice" type="button" data-nad-view aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={id + '-gender-' + index}>{gender}</button>
                 ))}
               </div>
-              {genders.map((_, index) => (
-                <dl class="nad-forms" id={id + '-gender-' + index} hidden={index !== 0}>
-                  {nounForms(caseIndex, index).map(({ label, article, stem, ending, noun }) => (
-                    <div><dt>{label}</dt><dd lang="de">{article && <><span class="nad-article">{article}</span>{' '}</>}{stem}<mark class="mark-ending">{ending}</mark>{' '}{noun}</dd></div>
-                  ))}
-                </dl>
-              ))}
-              <p class="nad-note"><em lang="de">Kein</em> et les autres possessifs suivent le modèle de <em lang="de">mein</em>. {id === 'dative' && <>Au pluriel, le nom prend généralement un <em lang="de">-n</em> s’il ne finit ni par <em lang="de">-n</em> ni par <em lang="de">-s</em>.</>}</p>
+              {genders.map((_, index) => {
+                const forms = nounForms(caseIndex, index);
+                const [first] = forms;
+                return (
+                  <div class="nad-form-panel" id={id + '-gender-' + index} data-nad-form-panel hidden={index !== 0}>
+                    <div class="nad-forms" role="group" aria-label="Modèle à utiliser">
+                      {forms.map(({ label, article, stem, ending, noun }, modelIndex) => (
+                        <button type="button" data-nad-form data-article={article} data-ending={'-' + ending} aria-pressed={modelIndex === 0 ? 'true' : 'false'}>
+                          <span>{label}</span>
+                          <strong lang="de">{article && <><span class="nad-article">{article}</span>{' '}</>}{stem}<mark class="mark-ending">{ending}</mark>{' '}{noun}</strong>
+                        </button>
+                      ))}
+                    </div>
+                    <p class="nad-form-tip" role="status">
+                      <span>Déterminant <strong lang="de" data-nad-active-article>{first.article}</strong></span>
+                      <span>Fin de l’adjectif <strong lang="de" data-nad-active-ending>-{first.ending}</strong></span>
+                    </p>
+                    {id === 'dative' && index === 3 && <p class="nad-note">Au datif pluriel, le nom prend généralement un <em lang="de">-n</em> s’il ne finit ni par <em lang="de">-n</em> ni par <em lang="de">-s</em>.</p>}
+                  </div>
+                );
+              })}
+              <p class="nad-note"><em lang="de">Kein</em> et les autres possessifs suivent le modèle de <em lang="de">mein</em>.</p>
             </div>
 
             <dl class="nad-pronouns" id={id + '-pronouns'} hidden>
@@ -317,6 +419,10 @@ function nounForms(caseIndex: number, genderIndex: number) {
               <span class="mark-preposition">ins</span> Kino = <span class="mark-preposition">in</span> das Kino.
             </p>
             <p>Cherche <em lang="de">an</em> pour <em lang="de">am</em> et <em lang="de">in</em> pour <em lang="de">ins</em>.</p>
+          </div>
+          <div data-result-example hidden>
+            <h2>Ton groupe de mots</h2>
+            <p>Écris d’abord ton nom. Si tu hésites sur son genre, cherche si le dictionnaire indique <em lang="de">der</em>, <em lang="de">das</em> ou <em lang="de">die</em>. Choisis ensuite le modèle qui va avec ton déterminant.</p>
           </div>
         </div>
 
@@ -516,6 +622,20 @@ function nounForms(caseIndex: number, genderIndex: number) {
   .nad-preposition { color: var(--case-color); background: var(--case-bg); }
   .nad-preposition:is(:hover, :focus-visible) { border-color: var(--case-color); }
 
+  .nad-field-label, .nad-workspace .nad-field-label { display: block; margin: 10px 0 5px; font-weight: 750; }
+  .nad-prep-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nad-prep-tools input {
+    flex: 1 1 180px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 11px;
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+  }
+  .nad-workspace .nad-prep-feedback:empty { margin: 0; }
   .nad-prepositions { display: grid; gap: 8px; margin: 12px 0 15px; }
   .nad-preposition-bank {
     padding: 10px 12px;
@@ -528,15 +648,29 @@ function nounForms(caseIndex: number, genderIndex: number) {
   .nad-route-sketch { display: grid; position: relative; width: 86px; height: 41px; align-items: center; padding: 0 8px; color: var(--case-color); font-size: 1.9rem; line-height: 1; }
   .nad-route-sketch::before { position: absolute; inset: 3px 23px 3px 0; border: 2px dashed currentColor; border-radius: 10px; content: ""; }
   .nad-route-destination::before { inset: 3px 0 3px 29px; }
-  .nad-other-cases { padding-inline-start: 1.2em; }
-  .nad-other-cases li + li { margin-top: 8px; }
+  .nad-location-links { margin-top: 6px; }
+
+  .nad-help-choices, .nad-pattern-choices { display: flex; flex-wrap: wrap; gap: 5px; }
+  .nad-help-choices { margin-bottom: 13px; }
+  .nad-help-topic { border-top: 1px solid var(--border); padding-top: 13px; }
+  .nad-help-topic h3 { margin: 0 0 5px; font-size: 1.15rem; }
+  .nad-pattern-choices .nad-choice[aria-pressed="true"] { border-color: var(--case-color); background: var(--case-bg); color: var(--case-color); }
+  .nad-pattern { margin-top: 8px; padding: 11px 13px 6px; border-left: 3px solid var(--case-color); border-radius: 0 8px 8px 0; background: var(--bg); }
+  .nad-pattern p { margin-bottom: 4px; }
+  .nad-pattern p:nth-child(2) { color: var(--muted); }
+  .nad-help-example { color: var(--ink); font-size: 1.15rem; font-weight: 750; }
+  .nad-help-example span { color: var(--case-color); }
+  .nad-dictionary-example { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: .93rem; }
+  .nad-dictionary-example span { color: var(--muted); }
+  .nad-help-method { margin: 10px 0 0; padding-inline-start: 22px; }
+  .nad-help-method li + li { margin-top: 5px; }
 
   .nad-result-head {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
     gap: 8px 13px;
-    margin-bottom: 13px;
+    margin-bottom: 9px;
     padding: 11px 13px;
     border: 1px solid color-mix(in srgb, var(--case-color) 24%, transparent);
     border-radius: var(--radius-md);
@@ -557,16 +691,48 @@ function nounForms(caseIndex: number, genderIndex: number) {
   .nad-result-head h2 { margin: 2px 0 4px; color: var(--case-color); }
   .nad-result-head p { margin: 0 0 4px; }
   .nad-result-head p:last-child { margin: 0; }
-  .nad-result-example { color: var(--ink); font-weight: 750; }
-  .nad-genders { margin: 9px 0 4px; }
+  .nad-result-example {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    border-left: 3px solid var(--case-color);
+    background: var(--bg);
+  }
+  .nad-result-example > span { color: var(--muted); font-size: .88rem; }
+  .nad-result-example > strong { color: var(--ink); }
+  .nad-result .nad-result-note { margin: 0 0 9px; color: var(--muted); font-size: .94rem; }
+  .nad-genders { margin: 0 0 7px; }
   .nad-genders .nad-choice[aria-pressed="true"] { border-color: var(--case-color); background: var(--case-bg); color: var(--case-color); }
-  .nad-forms, .nad-pronouns { margin: 0; }
-  .nad-forms div, .nad-pronouns div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--border); }
-  .nad-forms dt, .nad-pronouns dt { color: var(--muted); }
-  .nad-forms dd, .nad-pronouns dd { margin: 0; color: var(--ink); font-weight: 750; overflow-wrap: anywhere; }
+  .nad-forms { display: grid; gap: 3px; }
+  .nad-forms button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: baseline;
+    gap: 5px 8px;
+    min-height: 44px;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+  .nad-forms button:is(:hover, :focus-visible, [aria-pressed="true"]) { border-color: var(--case-color); }
+  .nad-forms button[aria-pressed="true"] { background: var(--case-bg); }
+  .nad-forms button > span { color: var(--muted); font-size: .94rem; }
+  .nad-form-panel .nad-form-tip { display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 6px 0 0; font-size: .94rem; }
+  .nad-form-tip strong { margin-inline-start: 3px; color: var(--case-color); }
   .nad-article { color: var(--case-color); }
-  .nad-pronouns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 15px; margin-top: 7px; }
-  .nad-pronouns div { grid-template-columns: minmax(0, 1fr) auto; }
+  .nad-pronouns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 15px; margin: 7px 0 0; }
+  .nad-pronouns div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .nad-pronouns dt { color: var(--muted); }
+  .nad-pronouns dd { margin: 0; color: var(--ink); font-weight: 750; }
   .nad-fallback { margin-top: 14px; border-radius: var(--radius-md); background: var(--panel); }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -594,6 +760,7 @@ function nounForms(caseIndex: number, genderIndex: number) {
     .nad-track li { min-height: 40px; flex-direction: column; gap: 3px; font-size: .76rem; }
     .nad-light { flex-basis: 8px; width: 8px; height: 8px; }
     .nad-answers, .nad-clauses { gap: 6px; }
+    .nad-help-choices, .nad-pattern-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .nad-route-button { min-height: 76px; padding-inline: 9px; }
     .nad-route-button strong { font-size: 1.03rem; }
     .nad-route-button > span:not(.nad-route-sketch) { font-size: .88rem; }

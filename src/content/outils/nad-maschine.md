@@ -12,5 +12,3 @@ images: []
 migrationNotes:
   - "Le parcours et les tableaux du Genially sont intégrés au site en HTML."
 ---
-
-Dans Safari sur iPhone, touche **Partager**, puis **Sur l’écran d’accueil** et **Ajouter** pour garder un raccourci vers la machine.

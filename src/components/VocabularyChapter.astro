@@ -1,0 +1,202 @@
+---
+import { render } from 'astro:content';
+import Layout from './Layout.astro';
+import { chapterLevels } from '../data/chapters';
+import { withBase } from '../lib/paths';
+import type { VocabularyEntry } from '../lib/resources';
+
+interface Props {
+  entry: VocabularyEntry;
+  tools: NonNullable<VocabularyEntry['data']['chapterTools']>;
+}
+
+const { entry, tools } = Astro.props;
+const { Content } = await render(entry);
+const level = chapterLevels.find(group => group.level === entry.data.level);
+const chapter = level?.chapters.find(chapter => chapter.vocabularySlug === entry.id.split('/').pop());
+const chapterLabel = entry.data.order ? `Kapitel ${entry.data.order}` : entry.data.title;
+const title = chapter?.title ?? entry.data.title;
+const quizletUrl = new URL(tools.quizletEmbed);
+const quizletList = quizletUrl.origin + quizletUrl.pathname.replace(/\/learn\/embed\/?$/, '/');
+
+const games = [
+  {
+    name: 'Blooket',
+    image: 'blooket',
+    url: tools.blooket,
+    description: 'Connecte-toi sur Blooket, puis choisis « Play Solo » pour retrouver la bonne traduction.',
+    action: 'Ouvrir la liste Blooket',
+  },
+  {
+    name: 'Gimkit',
+    image: 'gimkit',
+    url: tools.gimkit,
+    description: 'Dans le kit, choisis « Practice » pour écrire la traduction et vérifier ta réponse.',
+    action: 'Ouvrir le kit Gimkit',
+  },
+];
+---
+
+<Layout title={`${chapterLabel} · Vocabulaire ${entry.data.level ?? ''}`} description={entry.data.description}>
+  <div class="chapter-vocab">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href={withBase('/vocabulaire/')}>Vocabulaire</a>
+      {level && (
+        <>
+          <span aria-hidden="true">›</span>
+          <a href={withBase(level.vocabularyHref)}>{level.level}</a>
+        </>
+      )}
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{chapterLabel}</span>
+    </nav>
+
+    <header class="vocab-chapter-heading">
+      <p class="eyebrow">{entry.data.level} · {chapterLabel}</p>
+      <h1 lang="de">{title}</h1>
+      <a href="#mots-du-chapitre">Revoir la liste de mots <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <section class="vocab-games" aria-labelledby="vocab-games-title">
+      <h2 id="vocab-games-title">Jouer avec les mots</h2>
+      <div class="vocab-games-grid">
+        {games.map(({ name, image, url, description, action }) => (
+          <a
+            class:list={['vocab-game', 'vocab-game-' + image]}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={action}
+            aria-describedby={'game-description-' + image}
+          >
+            <img src={withBase(`/assets/vocabulaire/${image}.webp`)} width="400" height="400" alt="" />
+            <div>
+              <h3>{name}</h3>
+              <p id={'game-description-' + image}>{description}</p>
+              <span class="vocab-game-action">{action} <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p class="vocab-join">Tu as reçu un code&nbsp;? <a href="https://www.gimkit.com/join">Rejoindre une partie Gimkit</a></p>
+    </section>
+
+    <section class="vocab-study" id="mots-du-chapitre" aria-labelledby="vocab-study-title">
+      <div class="vocab-study-heading">
+        <div>
+          <h2 id="vocab-study-title">Revoir et écrire les mots</h2>
+          <p>Après une partie, cache les réponses et essaie d’écrire quelques mots de mémoire. Pense aux articles des noms.</p>
+        </div>
+        <div class="vocab-study-links">
+          <a class="text-link" href={quizletList} target="_blank" rel="noopener noreferrer">Ouvrir Quizlet <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://sbtchr.github.io/AppVoc/" target="_blank" rel="noopener noreferrer">Ouvrir AppVoc <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <details class="vocab-quizlet">
+        <summary>Afficher l’entraînement Quizlet ici</summary>
+        <iframe class="content-embed" src={tools.quizletEmbed} title={`Quizlet · ${entry.data.level} · ${chapterLabel}`} loading="lazy" allowfullscreen></iframe>
+      </details>
+    </section>
+
+    <a class="vocab-method" href={withBase('/conseils/vocabulaire/')}>Conseils pour apprendre le vocabulaire <span aria-hidden="true">→</span></a>
+
+    {entry.body?.trim() && <div class="prose"><Content /></div>}
+  </div>
+</Layout>
+
+<style>
+  .chapter-vocab { --chapter-anchor: 105px; max-width: 1060px; margin-inline: auto; }
+  .vocab-chapter-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 5px 15px;
+    padding: clamp(16px, 3vw, 28px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+  }
+  .vocab-chapter-heading .eyebrow { grid-column: 1 / -1; }
+  .vocab-chapter-heading h1 { font-size: clamp(1.95rem, 5.3vw, 3.65rem); }
+  .vocab-chapter-heading a, .vocab-method {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+    gap: 7px;
+    color: var(--link);
+    font-weight: 750;
+    line-height: 1.3;
+    text-underline-offset: 4px;
+  }
+
+  .vocab-games { margin: clamp(18px, 3vw, 27px) 0 0; }
+  .vocab-games h2, .vocab-study h2 { margin: 0 0 10px; }
+  .vocab-games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .vocab-game {
+    --game-tint: var(--bg-top);
+    display: grid;
+    grid-template-columns: clamp(86px, 13vw, 154px) minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: clamp(10px, 2vw, 22px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: radial-gradient(ellipse at left, var(--game-tint), transparent 72%), var(--panel);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+  }
+  .vocab-game-blooket { --game-tint: var(--accent-yellow-soft); }
+  .vocab-game img { width: 100%; height: auto; object-fit: contain; }
+  .vocab-game h3 { margin: 0 0 3px; font-size: clamp(1.25rem, 2.6vw, 1.6rem); }
+  .vocab-game p { margin: 0 0 12px; color: var(--muted); line-height: 1.4; }
+  .vocab-game-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+    font-size: .94rem;
+    font-weight: 750;
+    line-height: 1.2;
+  }
+  .vocab-game:is(:hover,:focus-visible) { border-color: var(--link); box-shadow: var(--shadow-hover); }
+  .vocab-game:is(:hover,:focus-visible) .vocab-game-action { background: var(--link); }
+  .vocab-join { margin: 7px 0 0; color: var(--muted); font-size: .94rem; }
+  .vocab-join a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); text-underline-offset: 3px; }
+
+  .vocab-study {
+    margin-top: 12px;
+    padding: clamp(15px, 3vw, 26px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    scroll-margin-top: var(--chapter-anchor);
+  }
+  .vocab-study-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 18px; }
+  .vocab-study-heading > div:first-child { flex: 1 1 300px; }
+  .vocab-study-heading p { max-width: 65ch; margin: 0; color: var(--muted); }
+  .vocab-study-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vocab-study-links a { min-height: 44px; }
+  .vocab-quizlet { margin-top: 10px; border-top: 1px solid var(--border); }
+  .vocab-quizlet summary { min-height: 44px; align-content: center; color: var(--link); font-weight: 750; cursor: pointer; }
+  .vocab-quizlet iframe { display: block; width: 100%; min-height: clamp(390px, 56vw, 580px); margin-top: 6px; }
+  .vocab-method { margin-top: 8px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vocab-game, .vocab-game img { transition: transform .18s, border-color .18s, box-shadow .18s; }
+    .vocab-game:hover { transform: translateY(-2px); }
+    .vocab-game:is(:hover, :focus-visible) img { transform: rotate(-3deg) scale(1.04); }
+  }
+  @media (max-width: 760px) {
+    .chapter-vocab { --chapter-anchor: 15px; }
+    .vocab-chapter-heading { grid-template-columns: 1fr; }
+    .vocab-games-grid { grid-template-columns: 1fr; }
+    .vocab-game { grid-template-columns: clamp(78px, 22vw, 121px) minmax(0, 1fr); }
+  }
+</style>

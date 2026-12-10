@@ -56,7 +56,7 @@ const SOURCE_CORRECTION_EXCLUSIONS = new Map([
 const MANUALLY_REVIEWED_REWRITES = new Map([
   [
     'https://www.allemandbercher.ch/nad-maschine',
-    'Le parcours du Genially et ses tableaux de formes sont intégrés au site. Le raccourci iPhone est expliqué en texte.',
+    'Le parcours et les tableaux de formes sont intégrés au site. Le raccourci iPhone a été retiré à la demande de l’auteur.',
   ],
   [
     'https://www.allemandbercher.ch/th%C3%A9orie',
@@ -285,6 +285,7 @@ function auditPage(page) {
   const redirect = redirects.get(page.url);
   const targetPath = redirect?.targetPath;
   const distPath = targetPath ? routeToDistPath(targetPath) : null;
+  const rewrittenVocabularyChapter = /^\/vocabulaire\/(?:9h\/gk9|10h\/gk1011|11h\/gk11)-kapitel-[1-8]\/$/.test(targetPath ?? '');
   const result = {
     title: page.titre,
     section: page.sectionPrincipale,
@@ -293,7 +294,9 @@ function auditPage(page) {
     blockers: [],
     imageWarnings: [],
     correctedSourceLines: [],
-    reviewedRewrite: MANUALLY_REVIEWED_REWRITES.get(page.url) ?? null,
+    reviewedRewrite: rewrittenVocabularyChapter
+      ? 'Consignes communes condensées. Les listes Gimkit et Blooket, le lien pour rejoindre la partie et le Quizlet intégré restent contrôlés.'
+      : MANUALLY_REVIEWED_REWRITES.get(page.url) ?? null,
     coverage: null,
     uncoveredLines: [],
   };
@@ -320,7 +323,10 @@ function auditPage(page) {
     result.blockers.push(`embeds manquants ${missingEmbeds.length}`);
   }
 
-  const missingLinks = getRelevantExternalLinks(page).filter((url) => !containsCanonicalUrl(html, url));
+  const missingLinks = getRelevantExternalLinks(page)
+    // Les deux liens d’inscription génériques sont remplacés par les liens de la liste et du kit.
+    .filter((url) => !rewrittenVocabularyChapter || !['http://www.blooket.com/', 'http://www.gimkit.com/'].includes(url))
+    .filter((url) => !containsCanonicalUrl(html, url));
   if (missingLinks.length > 0) {
     result.blockers.push(`liens externes manquants ${missingLinks.length}`);
   }
@@ -534,6 +540,15 @@ function canonicalizeUrl(value) {
     if (parsed.hostname === 'drive.google.com') {
       const fileId = parsed.pathname.match(/^\/file\/d\/([^/]+)/)?.[1];
       if (fileId) return `https://drive.google.com/file/d/${fileId}`;
+    }
+
+    if (['blooket.com', 'www.blooket.com', 'dashboard.blooket.com'].includes(parsed.hostname)) {
+      const setId = parsed.pathname.match(/^\/set\/([\da-f]{24})\/?$/i)?.[1];
+      if (setId) return `https://dashboard.blooket.com/set/${setId}`;
+    }
+
+    if (['gimkit.com', 'www.gimkit.com'].includes(parsed.hostname) && /^\/join\/?$/.test(parsed.pathname)) {
+      return 'https://gimkit.com/join';
     }
 
     parsed.hash = '';

@@ -70,6 +70,11 @@ const vocabulaire = defineCollection({
     section: z.literal('vocabulaire'),
     level: z.enum(['9H', '10H', '11H']).optional(),
     pageType: z.literal('vocabulaire'),
+    chapterTools: z.object({
+      quizletEmbed: z.url(),
+      gimkit: z.url(),
+      blooket: z.url(),
+    }).optional(),
   }),
 });
 

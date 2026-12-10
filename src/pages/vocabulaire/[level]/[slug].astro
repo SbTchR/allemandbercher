@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import ResourcePage from '../../../components/ResourcePage.astro';
+import VocabularyChapter from '../../../components/VocabularyChapter.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('vocabulaire');
@@ -18,4 +19,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 ---
 
-<ResourcePage entry={entry} />
+{entry.data.chapterTools ? (
+  <VocabularyChapter entry={entry} tools={entry.data.chapterTools} />
+) : (
+  <ResourcePage entry={entry} />
+)}

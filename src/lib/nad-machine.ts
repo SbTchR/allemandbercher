@@ -1,3 +1,8 @@
+function normalizePreposition(text: string) {
+  return text.toLocaleLowerCase('de').replaceAll('ß', 'ss').normalize('NFD')
+    .replace(/\p{M}/gu, '').replace(/[…./]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
 export function initNadMachine(root: HTMLElement) {
   const panels = new Map(
     [...root.querySelectorAll<HTMLElement>('[data-nad-panel]')].map(panel => [panel.dataset.nadPanel!, panel]),
@@ -9,6 +14,7 @@ export function initNadMachine(root: HTMLElement) {
   const verbExamples = root.querySelector<HTMLElement>('[data-verb-examples]')!;
   const roleExample = root.querySelector<HTMLElement>('[data-role-example]')!;
   const prepExample = root.querySelector<HTMLElement>('[data-prep-example]')!;
+  const resultExample = root.querySelector<HTMLElement>('[data-result-example]')!;
   const roleCue = root.querySelector<HTMLElement>('[data-role-cue]')!;
   const weilView = root.querySelector<HTMLButtonElement>('[aria-controls="nad-verb-weil"]')!;
   const viewChoices = root.querySelectorAll<HTMLButtonElement>('[data-nad-view]');
@@ -43,11 +49,13 @@ export function initNadMachine(root: HTMLElement) {
 
     verbExamples.hidden = station !== 'verb';
     prepExample.hidden = station !== 'prep';
-    roleExample.hidden = station === 'verb' || station === 'prep';
+    const exampleRole = station === 'result' ? history.at(-1) : current;
+    const showRoles = station === 'role' || (station === 'result' && panels.get(exampleRole ?? '')?.dataset.station === 'role');
+    roleExample.hidden = !showRoles;
+    resultExample.hidden = station !== 'result' || showRoles;
     if (name === 'split') selectView(weilView);
     roleCue.textContent = panel.dataset.exampleCue || '';
     roleCue.hidden = !roleCue.textContent;
-    const exampleRole = station === 'result' ? history.at(-1) : current;
     roleExample.querySelectorAll<HTMLElement>('[data-group]').forEach(group => {
       group.classList.toggle('is-target', group.dataset.group === exampleRole);
     });
@@ -64,11 +72,48 @@ export function initNadMachine(root: HTMLElement) {
   const placeExample = root.querySelector<HTMLElement>('[data-mixed-example="place"]')!;
   const destinationExample = root.querySelector<HTMLElement>('[data-mixed-example="destination"]')!;
 
+  const prepSearch = root.querySelector<HTMLInputElement>('[data-nad-prep-search]')!;
+  const prepExpand = root.querySelector<HTMLButtonElement>('[data-nad-prep-expand]')!;
+  const prepFeedback = root.querySelector<HTMLElement>('[data-nad-prep-feedback]')!;
+  const prepBanks = [...root.querySelectorAll<HTMLElement>('[data-nad-prep-bank]')].map(bank => ({
+    bank,
+    entries: [...bank.querySelectorAll<HTMLElement>('[data-nad-prep-entry]')].map(entry => ({
+      entry,
+      word: normalizePreposition(entry.textContent ?? ''),
+    })),
+  }));
+
+  function filterPrepositions() {
+    const query = normalizePreposition(prepSearch.value);
+    const expanded = prepExpand.getAttribute('aria-pressed') === 'true';
+    let count = 0;
+    for (const { bank, entries } of prepBanks) {
+      for (const { entry, word } of entries) {
+        entry.hidden = query ? !word.includes(query) : !expanded && entry.hasAttribute('data-extra');
+      }
+      const visible = entries.filter(({ entry }) => !entry.hidden).length;
+      bank.hidden = visible === 0;
+      count += visible;
+    }
+    prepFeedback.textContent = query ? `${count} résultat${count === 1 ? '' : 's'}` : '';
+    if (query && count === 0) {
+      prepFeedback.textContent = 'Aucun résultat dans ces deux listes. Vérifie l’orthographe ou passe aux prépositions mixtes.';
+    }
+  }
+
+  prepSearch.addEventListener('input', filterPrepositions);
+  prepExpand.addEventListener('click', () => {
+    const expanded = prepExpand.getAttribute('aria-pressed') === 'true';
+    prepExpand.setAttribute('aria-pressed', String(!expanded));
+    prepSearch.value = '';
+    filterPrepositions();
+  });
+
   root.querySelectorAll<HTMLButtonElement>('[data-nad-go]').forEach(button => {
     button.addEventListener('click', () => {
       const name = button.dataset.nadGo!;
       const panel = panels.get(name)!;
-      const { preposition, mixedAnswer } = button.dataset;
+      const { preposition, mixedAnswer, nadHelp, note } = button.dataset;
       let reason = button.dataset.reason || '';
       let example = button.dataset.example || '';
 
@@ -76,8 +121,6 @@ export function initNadMachine(root: HTMLElement) {
         mixedWord.textContent = preposition!;
         placeExample.textContent = example;
         destinationExample.textContent = button.dataset.destination!;
-      } else if (preposition) {
-        reason = 'La préposition « ' + preposition + ' » demande ' + panel.dataset.caseArticle + '.';
       } else if (mixedAnswer === 'place') {
         reason = 'Le groupe indique le lieu de l’action (wo ?). Avec cette préposition, il se met au datif.';
         example = placeExample.textContent!;
@@ -86,13 +129,18 @@ export function initNadMachine(root: HTMLElement) {
         example = destinationExample.textContent!;
       }
 
-      if (panel.hasAttribute('data-case-article')) {
+      if (panel.hasAttribute('data-nad-result')) {
         const reasonLine = panel.querySelector<HTMLElement>('[data-nad-reason]')!;
         reasonLine.textContent = reason;
         reasonLine.hidden = !reason;
-        const exampleLine = panel.querySelector<HTMLElement>('[data-nad-example]')!;
-        exampleLine.textContent = example;
-        exampleLine.hidden = !example;
+        panel.querySelector<HTMLElement>('[data-nad-example]')!.textContent = example;
+        panel.querySelector<HTMLElement>('[data-nad-example-block]')!.hidden = !example;
+        const noteLine = panel.querySelector<HTMLElement>('[data-nad-note]')!;
+        noteLine.textContent = note ?? '';
+        noteLine.hidden = !note;
+      } else if (name === 'other' && nadHelp) {
+        const topic = panel.querySelector<HTMLButtonElement>(`[data-nad-help-tab="${nadHelp}"]`)!;
+        selectView(topic);
       }
 
       history.push(current);
@@ -101,6 +149,20 @@ export function initNadMachine(root: HTMLElement) {
   });
 
   viewChoices.forEach(button => button.addEventListener('click', () => selectView(button)));
+
+  const formGroups = [...root.querySelectorAll<HTMLElement>('[data-nad-form-panel]')].map(panel => {
+    const buttons = [...panel.querySelectorAll<HTMLButtonElement>('[data-nad-form]')];
+    const article = panel.querySelector<HTMLElement>('[data-nad-active-article]')!;
+    const ending = panel.querySelector<HTMLElement>('[data-nad-active-ending]')!;
+    function selectForm(button: HTMLButtonElement) {
+      buttons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+      article.textContent = button.dataset.article || 'aucun';
+      article.lang = button.dataset.article ? 'de' : 'fr';
+      ending.textContent = button.dataset.ending!;
+    }
+    buttons.forEach(button => button.addEventListener('click', () => selectForm(button)));
+    return () => selectForm(buttons[0]);
+  });
 
   const verbTests = [...root.querySelectorAll<HTMLElement>('[data-verb-test]')].map(test => {
     const buttons = [...test.querySelectorAll<HTMLButtonElement>('[data-verb-answer]')];
@@ -129,6 +191,10 @@ export function initNadMachine(root: HTMLElement) {
   restart.addEventListener('click', () => {
     history.length = 0;
     initialViews.forEach(selectView);
+    prepSearch.value = '';
+    prepExpand.setAttribute('aria-pressed', 'false');
+    filterPrepositions();
+    formGroups.forEach(reset => reset());
     for (const { buttons, feedback } of verbTests) {
       buttons.forEach(button => {
         button.setAttribute('aria-pressed', 'false');
