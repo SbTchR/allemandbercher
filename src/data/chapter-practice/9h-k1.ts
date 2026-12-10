@@ -13,8 +13,8 @@ export const chapterOnePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1–2 p. 7',
     objective: 'Tu retrouves les mots des loisirs et tu dis quand ces activités ont lieu.',
     rule: {
-      title: 'Commencer par la personne ou par le jour',
-      explanation: 'Pour indiquer un jour, emploie am. Tu peux commencer par le jour pour le mettre en avant. Le verbe reste en deuxième position et ich vient alors juste après.',
+      title: 'Commencer par le jour et garder le verbe en deuxième position',
+      explanation: 'Pour dire quel jour tu fais une activité, utilise am. Tu peux mettre le jour en tête pour le mettre en valeur. Tout le groupe am Mittwoch compte comme une seule place. Le verbe vient ensuite, puis le sujet.',
       examples: [{
         rows: [
           { label: 'La personne d’abord', cells: [
@@ -73,8 +73,8 @@ export const chapterOnePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 3–4 p. 8',
     objective: 'Tu comprends les consignes du prof et tu complètes un ordre adressé à toute la classe.',
     rule: {
-      title: 'L’impératif pour la classe',
-      explanation: 'Quand tu donnes une consigne à plusieurs personnes, retire ihr et commence directement par la forme du verbe avec ihr. La particule séparable garde sa place en fin de phrase.',
+      title: 'Donner une consigne à plusieurs élèves',
+      explanation: 'Prends la forme du présent avec ihr et enlève ihr. Commence la consigne par le verbe. Avec aufmachen ou zuhören, place la particule à la fin.',
       examples: [
         {
           label: 'Verbe simple',
@@ -161,15 +161,22 @@ export const chapterOnePractice: ChapterPart[] = [
     objective: 'Tu complètes des phrases-types pour te présenter et présenter une autre personne.',
     rule: {
       title: 'Passer de ich à er ou sie',
-      explanation: 'Tu dis ich pour parler de toi. Pour reprendre la fiche de quelqu’un, tu passes à er ou sie et tu adaptes le verbe. Avec wohnen, on passe de -e à -t. Les formes bin et ist se retiennent ensemble.',
+      explanation: 'Quand tu présentes quelqu’un, change aussi la forme du verbe. Wohne se termine en -e avec ich. Avec er ou sie, wohnt prend -t. Pour sein, retiens le duo bin et ist.',
       examples: [
-        { label: 'Je me présente', rows: [
-          { label: 'Domicile', cells: [{ text: 'Ich', tone: 'nominative' }, { text: 'wohne', tone: 'verb' }, 'in Basel.'] },
-          { label: 'Âge', cells: [{ text: 'Ich', tone: 'nominative' }, { text: 'bin', tone: 'verb' }, '12 Jahre alt.'] },
-        ] },
-        { label: 'Je présente une personne', rows: [
-          { label: 'Domicile', cells: [{ text: 'Sie', tone: 'nominative' }, { text: 'wohnt', tone: 'verb' }, 'in Basel.'] },
-          { label: 'Âge', cells: [{ text: 'Sie', tone: 'nominative' }, { text: 'ist', tone: 'verb' }, '12 Jahre alt.'] },
+        { rows: [
+          { label: 'Prénom', cells: [
+            { text: 'Ich heisse Nora.', label: 'Je me présente' },
+            { text: 'Sie heisst Nora.', label: 'Je présente Nora' },
+          ] },
+          { label: 'Ville', cells: [
+            { text: 'Ich wohne in Bern.', label: 'Avec ich' },
+            { text: 'Sie wohnt in Bern.', label: 'Avec sie' },
+          ] },
+          { label: 'Famille', cells: [
+            { text: 'Ich habe einen Bruder.', label: 'Avec ich' },
+            { text: 'Sie hat einen Bruder.', label: 'Avec sie' },
+          ] },
+          { label: 'Âge', cells: [{ text: 'Ich bin zwölf.', label: 'Avec ich' }, { text: 'Sie ist zwölf.', label: 'Avec sie' }] },
         ] },
       ],
       links: [{ label: 'Le présent', href: '/theorie/conjugaison/present/' }],
@@ -227,8 +234,8 @@ export const chapterOnePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 7 p. 10',
     objective: 'Tu construis les deux types de questions utiles le premier jour d’école.',
     rule: {
-      title: 'La place du verbe dans une question',
-      explanation: 'Dans une question en W, place le verbe conjugué juste après le mot ou le groupe interrogatif. Dans une question oui/non, commence par le verbe.',
+      title: 'Poser une question ouverte ou une question oui/non',
+      explanation: 'Pour demander une information, commence par le mot interrogatif et place le verbe juste après. Pour une réponse par ja ou nein, commence directement par le verbe.',
       examples: [
         {
           rows: [
@@ -294,8 +301,8 @@ export const chapterOnePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 8–9 p. 11',
     objective: 'Tu dis où sont les salles et où se passent les activités de l’école.',
     rule: {
-      title: 'Situer un lieu avec wo?',
-      explanation: 'Pour dire où se trouve une salle, regarde son article. Choisis in pour dire « dans » ou neben pour dire « à côté de ». Dans im, les deux mots in dem se rejoignent.',
+      title: 'Dire dans quelle salle ou à côté de quelle salle',
+      explanation: 'Pour répondre à Wo?, emploie in pour « dans » et neben pour « à côté de ». Devant der ou das, in dem se contracte en im. Devant un nom féminin, écris in der. Avec neben, garde dem ou der séparé.',
       table: {
         caption: 'L’article change avec la localisation',
         columns: ['Salle', 'Dans', 'À côté de'],
@@ -368,23 +375,23 @@ export const chapterOnePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 10–11 p. 12',
     objective: 'Tu reconnais les métiers de l’école et tu complètes les questions d’une interview.',
     rule: {
-      title: 'Poser une question avec du ou Sie',
-      explanation: 'Dans ces questions, le verbe vient juste après Was. Pour tutoyer, utilise du et la forme en -st dans l’exemple. Pour vouvoyer, écris Sie avec une majuscule et emploie la forme en -en.',
+      title: 'Tutoyer ou vouvoyer dans une question',
+      explanation: 'Dans les questions de ce bloc, choisis d’abord du ou Sie. Avec du, le verbe se termine généralement en -st. Avec Sie, il se termine en -en et Sie garde sa majuscule.',
       examples: [
-        {
-          rows: [
-            { label: 'Tutoyer', cells: [
-              'Was',
-              { text: 'malst', label: 'Verbe en -st', tone: 'verb' },
-              { text: 'du?', label: 'Sujet', tone: 'nominative' },
-            ] },
-            { label: 'Vouvoyer', cells: [
-              'Was',
-              { text: 'malen', label: 'Verbe en -en', tone: 'verb' },
-              { text: 'Sie?', label: 'Sujet de politesse', tone: 'nominative' },
-            ] },
-          ],
-        },
+        { rows: [
+          { label: 'À un camarade', cells: [
+            'Wo',
+            { text: 'arbeitest', label: 'Verbe', tone: 'verb' },
+            { text: 'du', label: 'Sujet', tone: 'nominative' },
+            'heute?',
+          ] },
+          { label: 'À un adulte', cells: [
+            'Wo',
+            { text: 'arbeiten', label: 'Verbe', tone: 'verb' },
+            { text: 'Sie', label: 'Politesse', tone: 'nominative' },
+            'heute, Frau Huber?',
+          ] },
+        ] },
       ],
       links: [{ label: 'Le présent et les personnes', href: '/theorie/conjugaison/present/' }],
     },
@@ -432,8 +439,8 @@ export const chapterOnePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 12–13 p. 13',
     objective: 'Tu lis un horaire de classe et tu retrouves le thème de groupes de mots.',
     rule: {
-      title: 'Lire l’heure et classer les mots',
-      explanation: 'Utilise am devant un jour et um devant une heure. Pour retenir plusieurs mots, donne-leur un titre commun et range-les sous ce titre.',
+      title: 'Lire un horaire et mémoriser les mots par thème',
+      explanation: 'Pour lire l’horaire, repère le jour après am et l’heure après um. Pour retenir le vocabulaire, regroupe les mots sous un titre, par exemple les matières ou les activités.',
       examples: [
         { label: 'Lire l’horaire', rows: [
           { label: 'Le jour', cells: [{ text: 'am Mittwoch', tone: 'time' }] },

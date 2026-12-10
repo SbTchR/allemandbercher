@@ -13,23 +13,22 @@ export const chapterTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1–2 p. 15',
     objective: 'Tu reconnais les lieux de la ville et tu dis ce qu’on y trouve ou ce qu’on peut y faire.',
     rule: {
-      title: 'Mettre le lieu en premier',
-      explanation: 'Dans une phrase qui commence par un lieu, le verbe conjugué vient juste après le lieu, puis le sujet. Pour dire ce qu’on peut faire, utilise kann man et mets l’activité à la fin. Pour dire ce qu’il y a, utilise gibt es.',
+      title: 'Dire ce qu’il y a et ce qu’on peut faire',
+      explanation: 'Lorsque le lieu vient en tête, le verbe conjugué le suit. Utilise gibt es pour annoncer un lieu ou un objet et kann man pour une activité. Après kann man, l’infinitif vient à la fin.',
       examples: [
-        { label: 'Ce qu’on peut faire', rows: [
-          { label: 'Une activité', cells: [
-            { text: 'Im Schwimmbad', label: '1 · Lieu', tone: 'tail' },
-            { text: 'kann', label: '2 · Verbe', tone: 'verb' },
-            { text: 'man', label: 'Sujet', tone: 'nominative' },
-            { text: 'schwimmen.', label: 'Infinitif', tone: 'verb' },
-          ] },
-        ] },
-        { label: 'Ce qu’il y a', rows: [
-          { label: 'Un commerce', cells: [
-            { text: 'In dieser Strasse', label: '1 · Lieu', tone: 'tail' },
-            { text: 'gibt', label: '2 · Verbe', tone: 'verb' },
+        { rows: [
+          { label: 'Un équipement', cells: [
+            { text: 'Im Park', label: 'Lieu', tone: 'tail' },
+            { text: 'gibt', label: 'Verbe', tone: 'verb' },
             { text: 'es', label: 'Sujet', tone: 'nominative' },
-            'eine Apotheke.',
+            'einen Spielplatz.',
+          ] },
+          { label: 'Une activité', cells: [
+            { text: 'Im Park', label: 'Lieu', tone: 'tail' },
+            { text: 'kann', label: 'Verbe', tone: 'verb' },
+            { text: 'man', label: 'Sujet', tone: 'nominative' },
+            'Fussball',
+            { text: 'spielen.', label: 'Infinitif', tone: 'verb' },
           ] },
         ] },
       ],
@@ -88,26 +87,28 @@ export const chapterTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 3–9 p. 16–17',
     objective: 'Tu relies les personnages, les lieux et les moments d’une histoire, et tu déduis le sens d’un mot grâce au contexte.',
     rule: {
-      title: 'Chercher les indices dans le récit',
-      explanation: 'À la première lecture, repère les noms, les lieux et les moments. Si un mot te bloque ou peut avoir deux sens, relis les mots voisins pour voir ce qui colle avec la scène.',
+      title: 'S’appuyer sur le titre et les indices du texte',
+      explanation: 'Avant de lire, regarde le titre et l’image pour te faire une idée de la scène. Ensuite, repère qui fait quoi, où et quand. Si un mot a plusieurs sens, cherche le détail qui permet de choisir.',
       examples: [
-        { label: 'Qui ? Où ? Quand ? Quoi ?', rows: [
-          { label: 'Phrase', cells: ['Am Montag wartet Amir an der Haltestelle.'] },
-          { label: 'Indices', cells: [
+        { label: 'Suivre la scène', rows: [
+          { label: 'La phrase', cells: ['Am Montag wartet Amir an der Haltestelle.'] },
+          { label: 'Les repères', cells: [
             { text: 'Amir', label: 'Wer?' },
+            { text: 'wartet', label: 'Was macht er?', tone: 'verb' },
             { text: 'an der Haltestelle', label: 'Wo?' },
             { text: 'am Montag', label: 'Wann?', tone: 'time' },
-            { text: 'wartet', label: 'Was macht Amir?', tone: 'verb' },
           ] },
         ] },
-        { label: 'Un mot, deux sens', rows: [
-          { label: 'Des touristes', cells: [
-            'Vor dem Schloss warten viele Touristen.', { text: 'un château', label: 'Schloss', lang: 'fr' },
+        { label: 'Comprendre Bank', rows: [
+          { label: 'Un endroit où s’asseoir', cells: [
+            'Auf der Bank liest ein Mann.',
+            { text: 'banc', lang: 'fr', label: 'Bank' },
           ] },
-          { label: 'Une clé', cells: [
-            'Der Schlüssel passt ins Schloss.', { text: 'une serrure', label: 'Schloss', lang: 'fr' },
+          { label: 'Un établissement', cells: [
+            'Die Bank öffnet um neun. Dort holt er Geld.',
+            { text: 'banque', lang: 'fr', label: 'Bank' },
           ] },
-        ], note: 'Touristen suggère un bâtiment à visiter. Schlüssel indique qu’il s’agit de la serrure.' },
+        ], note: 'Dans la première phrase, auf indique qu’on peut s’installer dessus. Dans la seconde, Geld donne un indice sur l’activité.' },
       ],
     },
     exercise: {
@@ -166,8 +167,8 @@ export const chapterTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 10–11 p. 18 et ex. 12–14 p. 19',
     objective: 'Tu localises les bâtiments et les objets avec une préposition de lieu et l’article au datif.',
     rule: {
-      title: 'Wo? Les prépositions de lieu au datif',
-      explanation: 'Choisis la préposition qui indique la position. Dans les groupes travaillés ici, der et das deviennent dem, et die devient der. Les formes courtes sont im pour in dem et am pour an dem.',
+      title: 'Dire où se trouve un objet ou un lieu',
+      explanation: 'Pour répondre à Wo?, choisis la préposition d’après la position. Après in, auf, vor, hinter ou neben, der et das deviennent dem, et die devient der. Retiens aussi im = in dem et am = an dem.',
       table: {
         caption: 'Du nom au groupe de lieu',
         columns: ['Nom', 'Groupe qui répond à wo?'],
@@ -232,8 +233,8 @@ export const chapterTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 15–16 p. 20 et ex. 17 p. 21',
     objective: 'Tu suis un itinéraire sur un plan et tu complètes les indications données à une personne.',
     rule: {
-      title: 'Donner une indication à une personne',
-      explanation: 'Pour donner une consigne à une personne que tu tutoies, retire du. Dans les verbes du trajet, gehst donne geh, fährst donne fahr sans tréma, et biegst ab donne bieg … ab.',
+      title: 'Donner un itinéraire avec l’impératif',
+      explanation: 'À une personne que tu tutoies, donne la consigne sans du. Pars de son sens de déplacement pour choisir links ou rechts. Avec abbiegen, annonce le croisement et la direction avant ab.',
       examples: [
         {
           label: 'gehen',
@@ -336,22 +337,15 @@ export const chapterTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 18 p. 21',
     objective: 'Tu complètes une description de lieu de vie en indiquant ce qu’on y trouve et ce qu’on peut y faire.',
     rule: {
-      title: 'Trois débuts pour décrire son lieu de vie',
-      explanation: 'Commence par Ich wohne in pour nommer le lieu où tu vis. Pour présenter un endroit, commence par Hier ou par un lieu précis, puis utilise gibt es ou kann man.',
-      examples: [{
-        rows: [
-          { label: 'Où j’habite', cells: [
-            { text: 'Ich', tone: 'nominative' }, { text: 'wohne', tone: 'verb' }, 'in Bercher.',
-          ] },
-          { label: 'Ce qu’il y a', cells: [
-            { text: 'Hier', tone: 'tail' }, { text: 'gibt', tone: 'verb' }, { text: 'es', tone: 'nominative' }, 'eine Bäckerei.',
-          ] },
-          { label: 'Ce qu’on y fait', cells: [
-            { text: 'Im Park', tone: 'tail' }, { text: 'kann', tone: 'verb' }, { text: 'man', tone: 'nominative' },
-            'Freunde', { text: 'treffen.', tone: 'verb' },
-          ] },
-        ],
-      }],
+      title: 'Décrire son quartier en trois phrases',
+      explanation: 'Présente d’abord l’endroit où tu habites. Utilise hier ou da pour reprendre un lieu, puis dis ce qu’on y trouve ou ce qu’on peut y faire.',
+      examples: [
+        { rows: [
+          { label: 'Où j’habite', cells: ['Ich wohne in einem kleinen Dorf.'] },
+          { label: 'Ce qu’on y trouve', cells: ['Hier gibt es einen Park.'] },
+          { label: 'Ce qu’on y fait', cells: ['Da kann man Freunde treffen.'] },
+        ], note: 'En tête de phrase, hier et da comptent comme un groupe de lieu. Le verbe vient juste après.' },
+      ],
       links: [{ label: 'La place du verbe', href: '/theorie/syntaxe/la-place-du-verbe-principal/' }],
     },
     exercise: {

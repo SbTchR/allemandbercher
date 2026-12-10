@@ -13,16 +13,16 @@ export const chapterTenSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1–2 p. 53 et ex. 3 p. 54',
     objective: 'Tu relies les indices d’une couverture et du résumé au genre du livre, puis tu présentes le titre, l’auteur et le sujet.',
     rule: {
-      title: 'Utiliser la couverture et le résumé',
-      explanation: 'Sur la couverture, repère un objet, un personnage ou un lieu. Le résumé te dit quel rôle cet indice joue dans l’histoire. Une piste à suivre peut annoncer un Krimi. Un récit qui suit la vie d’une personne peut être une Biografie. Pour présenter le livre, choisis la formule selon l’information que tu donnes.',
+      title: 'Reconnaître un genre et présenter un livre',
+      explanation: 'Repère sur la couverture un indice comme un lieu, un objet ou un personnage. Vérifie dans le résumé quel rôle cet indice joue. Tu peux ensuite présenter le livre avec les formules du chapitre.',
       examples: [
         { label: 'Reconnaître un genre', rows: [
-          { label: 'Sur la couverture', cells: [{ text: 'Une photo de montagne', lang: 'fr' }] },
-          { label: 'Dans le résumé', cells: ['Das Buch beschreibt das Leben einer Bergführerin.'] },
+          { label: 'Sur la couverture', cells: [{ text: 'Une cabine de téléphérique dans la montagne.', lang: 'fr' }] },
+          { label: 'Dans le résumé', cells: ['Das Buch erzählt vom Leben einer Bergführerin.'] },
           { label: 'Le genre', cells: ['Das ist eine Biografie.'] },
-        ], note: 'La montagne donne le thème. Le résumé précise que le livre raconte la vie d’une guide de montagne.' },
+        ], note: 'La montagne indique le thème. Le résumé précise que l’histoire raconte la vie d’une personne.' },
         { label: 'Présenter le livre', rows: [
-          { label: 'Titre', cells: ['Das Buch heisst Die letzte Fähre.'] },
+          { label: 'Titre', cells: ['Das Buch heisst «Die letzte Fähre».'] },
           { label: 'Auteur', cells: ['Es ist von Nino Reber.'] },
           { label: 'Sujet', cells: ['Es erzählt von einer Reise.'] },
           { label: 'Personnages', cells: ['Die Hauptfiguren heissen Lio und Elif.'] },
@@ -94,19 +94,21 @@ export const chapterTenSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 4 p. 54 et ex. 5 p. 54–55',
     objective: 'Tu identifies où et pourquoi plusieurs personnes lisent et tu compares les résultats d’une enquête sur les lieux de lecture.',
     rule: {
-      title: 'Repérer une habitude de lecture et comparer les réponses',
-      explanation: 'Pour lire un témoignage, pose quatre questions. Was et wo indiquent ce que la personne lit et où. Wie oft demande la fréquence et warum la raison. Pour commenter le sondage, classe les lieux selon le nombre de réponses.',
+      title: 'Parler de ses habitudes de lecture et lire un sondage',
+      explanation: 'Dans un témoignage, relève ce que la personne lit, où, à quelle fréquence et pourquoi. Dans un sondage, compare le nombre de réponses pour chaque lieu.',
       examples: [
-        { label: 'Une habitude de lecture', rows: [
-          { label: 'Le témoignage', cells: ['Ich lese oft Zeitschriften auf dem Sofa. Ich suche Ideen für Fotos.'] },
-          { label: 'Ce que je repère', cells: [{ text: 'Zeitschriften', label: 'Was?' }, { text: 'auf dem Sofa', label: 'Wo?', tone: 'dative' },
-            { text: 'oft', label: 'Wie oft?', tone: 'time' }] },
-          { label: 'Donner la raison', cells: ['Ich lese Zeitschriften, weil ich Ideen für Fotos', { text: 'suche.', label: 'Verbe à la fin', tone: 'verb' }] },
-        ], note: 'Pour répondre à warum, introduis la raison avec weil et place le verbe conjugué à la fin.' },
-        { label: 'Comparer les réponses', rows: [
-          { label: 'Résultats', cells: ['Im Sessel · 8', 'Im Park · 3', 'Am Strand · 1'] },
-          { label: 'La majorité', cells: ['Die meisten lesen im Sessel.'] },
-          { label: 'Au deuxième rang', cells: ['Auf Platz zwei ist der Park.'] },
+        { label: 'Lire une habitude', rows: [
+          { label: 'Was? Wo? Wie oft?', cells: ['Ich lese oft Zeitschriften auf dem Sofa.'] },
+          { label: 'Pourquoi ?', cells: ['Ich suche Ideen für Fotos.'] },
+          { label: 'Formuler la raison', cells: [
+            'Ich lese Zeitschriften, weil ich Ideen für Fotos',
+            { text: 'suche.', label: 'Verbe à la fin', tone: 'verb' },
+          ] },
+        ] },
+        { label: 'Comparer des réponses', rows: [
+          { label: 'Les résultats', cells: ['Im Sessel: 8 · im Park: 3 · am Strand: 1'] },
+          { label: 'Le lieu le plus cité', cells: ['Die meisten lesen im Sessel.'] },
+          { label: 'Le deuxième résultat', cells: ['Auf Platz zwei ist der Park.'] },
         ] },
       ],
       links: [{ label: 'Donner une raison avec weil', href: '/theorie/syntaxe/weil/' }],
@@ -164,8 +166,8 @@ export const chapterTenSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 6–7 p. 55',
     objective: 'Tu poses des questions sur des livres, des films ou des séries et tu précises lequel ou lesquels avec welch-.',
     rule: {
-      title: 'Choisir entre welcher et welchen',
-      explanation: 'Choisis la ligne du tableau selon le genre ou le pluriel du nom. Si le groupe en welch- est le sujet, lis la colonne du nominatif. S’il désigne ce que le sujet lit, voit ou préfère, lis celle de l’accusatif. Au masculin, welcher suit le modèle de der et welchen celui de den.',
+      title: 'Choisir welcher, welchen, welches ou welche',
+      explanation: 'Repère d’abord le genre ou le pluriel du nom. Demande-toi ensuite si le groupe avec welch- est le sujet ou désigne ce qu’on lit, voit ou préfère. Au masculin, compare welcher au nominatif et welchen à l’accusatif.',
       table: {
         caption: 'Welch- au nominatif (sujet) et à l’accusatif (objet)',
         columns: ['Nom', 'Sujet', 'Objet'],
@@ -242,20 +244,25 @@ export const chapterTenSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 8 p. 56',
     objective: 'Tu émets une première idée à partir du titre et de l’image, puis tu retrouves les faits du récit avec des questions précises.',
     rule: {
-      title: 'Émettre une hypothèse, puis relever les faits',
-      explanation: 'Avant de lire, appuie-toi sur le titre et l’image pour imaginer ce qui a pu se passer. Lis ensuite un paragraphe à la fois et demande-toi quand, où, qui et quoi. Certaines questions restent ouvertes. Garde-les pour la suite du récit.',
+      title: 'Avant et pendant la lecture, distinguer hypothèse et fait',
+      explanation: 'Le titre et l’image te permettent d’imaginer ce qui a pu se passer. Quand tu lis, vérifie cette idée. Après chaque paragraphe, note la personne, le lieu, l’heure et l’action s’ils sont indiqués.',
       examples: [
-        { label: 'Lire par étapes', rows: [
+        { label: 'Vérifier la première idée', rows: [
           { label: 'Titre et image', cells: ['Ein Rätsel im Park', { text: 'Un sac sous un banc', lang: 'fr' }] },
-          { label: 'Mon hypothèse', cells: ['Vielleicht hat jemand seine Tasche verloren.'] },
-          { label: 'Ce que je lis', cells: ['Um 16 Uhr findet Mira im Park eine Tasche.'] },
-          { label: 'Ce que je note', cells: ['Wann? Um 16 Uhr.', 'Wo? Im Park.', 'Wer? Mira.', 'Was? Sie findet eine Tasche.'] },
-        ], note: 'On sait que Mira trouve un sac. La question « Wem gehört die Tasche? » reste ouverte.' },
+          { label: 'Avant de lire', cells: ['Vielleicht hat jemand seine Tasche verloren.'] },
+          { label: 'Le paragraphe', cells: ['Um 16 Uhr findet Mira im Park eine Tasche.'] },
+          { label: 'Mes notes', cells: [
+            { text: 'Mira', label: 'Wer?' },
+            { text: 'im Park', label: 'Wo?' },
+            { text: 'um 16 Uhr', label: 'Wann?', tone: 'time' },
+            { text: 'Sie findet eine Tasche.', label: 'Was passiert?' },
+          ] },
+        ], note: 'Le paragraphe confirme qu’un sac a été trouvé. Continue à lire pour savoir à qui il appartient.' },
         { label: 'Wer, wen ou wem ?', rows: [
-          { label: 'Qui fait l’action ?', cells: [{ text: 'Wer', tone: 'nominative' }, 'sieht Lio vor dem Kino? – Mina.'] },
-          { label: 'Qui est vu ?', cells: [{ text: 'Wen', tone: 'accusative' }, 'sieht Mina vor dem Kino? – Lio.'] },
-          { label: 'À qui ?', cells: [{ text: 'Wem', tone: 'dative' }, 'gehört das Buch? – Lio.'] },
-        ], note: 'Wer demande le sujet, wen la personne qui est l’objet de l’action, et wem notamment la personne à qui appartient quelque chose.' },
+          { label: 'Wer? · Qui fait l’action ?', cells: ['Wer sieht Lio vor dem Kino? – Mina.'] },
+          { label: 'Wen? · Qui est vu ?', cells: ['Wen sieht Mina vor dem Kino? – Lio.'] },
+          { label: 'Wem? · À qui ?', cells: ['Wem gehört das Buch? – Lio.'] },
+        ] },
       ],
       links: [{ label: 'Les mots interrogatifs', href: '/theorie/syntaxe/les-questions/' }],
     },
@@ -325,20 +332,35 @@ export const chapterTenSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 9 p. 56, ex. 10–11 p. 57 et ex. 12 p. 58',
     objective: 'Tu compares des témoignages et des horaires pour distinguer ce qui est établi d’une explication possible.',
     rule: {
-      title: 'Vérifier une hypothèse avec un autre indice',
-      explanation: 'Pour chaque document, repère qui rapporte le fait et à quelle heure il se produit. Pour proposer une explication à vérifier, commence par Vielleicht ou Ich vermute, dass. Compare ensuite les horaires pour voir si cette explication tient. Après weil, cite le détail qui justifie ta conclusion. Après dass et weil, le verbe conjugué va à la fin.',
+      title: 'Vérifier un soupçon en croisant deux informations',
+      explanation: 'Pour vérifier une hypothèse, compare l’heure du fait et l’heure du témoignage. Cite avec weil le détail qui confirme ou écarte ton idée.',
       examples: [
-        { label: 'Fait ou hypothèse ?', rows: [
-          { label: 'Un fait observé', cells: ['Um 17 Uhr ist die Tür zur Bibliothek offen.'] },
-          { label: 'Une explication possible', cells: [{ text: 'Vielleicht', label: 'Hypothèse' }, 'hat Lio die Tür geöffnet.'] },
-          { label: 'La même hypothèse', cells: ['Ich vermute, dass Lio die Tür', { text: 'geöffnet hat.', tone: 'verb', label: 'Auxiliaire à la fin' }] },
-        ], note: 'On connaît l’état de la porte. Il reste à vérifier qui l’a ouverte.' },
-        { label: 'Reconstituer l’ordre', rows: [
-          { label: 'Quand la porte s’ouvre', cells: [{ text: '16.45 Uhr', tone: 'time' }, 'Eda öffnet die Tür.'] },
-          { label: 'Quand Lio arrive', cells: [{ text: '17 Uhr', tone: 'time' }, 'Lio kommt erst jetzt an.'] },
-          { label: 'La conclusion et sa raison', cells: ['Lio hat die Tür um 16.45 Uhr nicht geöffnet, weil er erst um 17 Uhr',
-            { text: 'angekommen ist.', tone: 'verb', label: 'Auxiliaire à la fin' }] },
-        ], note: 'Vérifie l’hypothèse en comparant l’heure de l’arrivée de Lio à l’heure où la porte a été ouverte.' },
+        { label: 'Comparer les horaires', rows: [
+          { label: 'Premier indice', cells: [{ text: '16.45 Uhr', label: 'Heure', tone: 'time' }, 'Die Tür geht auf.'] },
+          { label: 'Deuxième indice', cells: [{ text: '17 Uhr', label: 'Heure', tone: 'time' }, 'Lio kommt erst jetzt an.'] },
+          { label: 'Ce que je déduis', cells: [
+            'Lio hat die Tür um 16.45 Uhr nicht geöffnet, weil er erst um 17 Uhr',
+            { text: 'angekommen ist.', label: 'Participe puis auxiliaire', tone: 'verb' },
+          ] },
+        ], note: 'L’ouverture de la porte a lieu avant l’arrivée de Lio.' },
+        { label: 'Formuler une hypothèse', rows: [
+          { label: 'Peut-être que…', cells: ['Vielleicht hat Lio die Tür geöffnet.'] },
+          { label: 'Je suppose que…', cells: [
+            'Ich vermute, dass Lio die Tür',
+            { text: 'geöffnet hat.', label: 'Participe puis auxiliaire', tone: 'verb' },
+          ] },
+          { label: 'Ce que le document dit', cells: [
+            'Im Bericht steht, dass Lio um 17 Uhr',
+            { text: 'angekommen ist.', label: 'Participe puis auxiliaire', tone: 'verb' },
+          ] },
+        ], note: 'Après dass et weil, le verbe conjugué vient à la fin du groupe.' },
+        { label: 'Justifier un avis sur le récit', rows: [
+          { label: 'Donner un avis', cells: ['Die Geschichte ist spannend.'] },
+          { label: 'Expliquer pourquoi', cells: [
+            'Die Geschichte ist spannend, weil die Polizei lange nach dem Schlüssel',
+            { text: 'sucht.', label: 'Verbe à la fin', tone: 'verb' },
+          ] },
+        ] },
       ],
       links: [
         { label: 'Les phrases avec dass', href: '/theorie/syntaxe/dass/' },
@@ -403,8 +425,8 @@ export const chapterTenSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 13 p. 58',
     objective: 'Tu identifies qui écrit chaque message et tu rétablis le sujet ou la forme complète du verbe.',
     rule: {
-      title: 'Lire une phrase abrégée dans un chat',
-      explanation: 'Regarde le prénom à côté du message pour savoir qui parle. Quand cette personne raconte ce qu’elle a fait, rétablis ich et écris le verbe en entier si besoin. Hab devient habe. Si tu racontes la scène à quelqu’un d’autre, emploie le prénom de la personne et adapte le verbe.',
+      title: 'Retrouver le sujet dans un message de chat',
+      explanation: 'Le prénom à côté du message te dit qui parle. Si cette personne raconte ce qu’elle a fait, remets ich et rétablis la forme entière du verbe, par exemple hab → habe. Quand quelqu’un d’autre raconte la scène, il conjugue avec le prénom ou avec er ou sie.',
       table: {
         caption: 'Trois messages et leurs formes complètes',
         columns: ['Dans le chat', 'Dans la phrase complète'],
@@ -476,33 +498,38 @@ export const chapterTenSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 14 p. 58–59 et ex. 15–16 p. 59',
     objective: 'Tu choisis le verbe qui exprime une possibilité, une permission, une obligation, une consigne ou une envie, puis tu le conjugues au prétérit.',
     rule: {
-      title: 'Choisir le bon modal et raconter au passé',
-      explanation: 'Demande-toi si l’action était possible, permise ou nécessaire, si elle répondait à une consigne ou si la personne en avait envie. Choisis le modal dans le tableau, puis conjugue-le au prétérit selon le sujet. Dans une phrase simple, le modal conjugué est en deuxième position. L’autre verbe reste à l’infinitif et va à la fin.',
+      title: 'Choisir et conjuguer un verbe modal au prétérit',
+      explanation: 'Repère ce qui était possible, permis, nécessaire, demandé ou souhaité. Puis conjugue le modal avec le sujet. Dans une affirmation, il occupe la deuxième place. L’infinitif va à la fin.',
       table: {
-        caption: 'Le prétérit des cinq modaux avec ich et er / sie / es',
-        columns: ['Sens', 'Infinitif → prétérit'],
+        caption: 'Les cinq modaux du chapitre',
+        columns: ['Sens', 'Infinitif', 'Avec ich / er / sie'],
         rows: [
-          [{ text: 'Une possibilité', lang: 'fr' }, { text: 'können → konnte', tone: 'verb' }],
-          [{ text: 'Une permission', lang: 'fr' }, { text: 'dürfen → durfte', tone: 'verb' }],
-          [{ text: 'Une obligation', lang: 'fr' }, { text: 'müssen → musste', tone: 'verb' }],
-          [{ text: 'Une consigne reçue', lang: 'fr' }, { text: 'sollen → sollte', tone: 'verb' }],
-          [{ text: 'Une envie', lang: 'fr' }, { text: 'wollen → wollte', tone: 'verb' }],
+          [{ text: 'Possibilité ou capacité', lang: 'fr' }, 'können', { text: 'konnte', tone: 'verb' }],
+          [{ text: 'Permission', lang: 'fr' }, 'dürfen', { text: 'durfte', tone: 'verb' }],
+          [{ text: 'Obligation', lang: 'fr' }, 'müssen', { text: 'musste', tone: 'verb' }],
+          [{ text: 'Consigne ou demande', lang: 'fr' }, 'sollen', { text: 'sollte', tone: 'verb' }],
+          [{ text: 'Envie ou intention', lang: 'fr' }, 'wollen', { text: 'wollte', tone: 'verb' }],
         ],
       },
       examples: [
-        { label: 'Comprendre le sens', rows: [
-          { label: 'Impossible', cells: ['Ich', { text: 'konnte', tone: 'verb' }, 'nicht', { text: 'schreiben.', tone: 'tail' }, 'Mein Handy war kaputt.'] },
-          { label: 'Interdit', cells: ['Ich', { text: 'durfte', tone: 'verb' }, 'nicht', { text: 'schreiben.', tone: 'tail' }, 'Im Unterricht war das verboten.'] },
-          { label: 'Facultatif', cells: ['Ich', { text: 'musste', tone: 'verb' }, 'nicht', { text: 'schreiben.', tone: 'tail' }, 'Mina war schon da.'] },
-        ], note: 'Musste nicht signifie « n’étais pas obligé ». Durfte nicht signifie « n’avais pas le droit ».' },
-        { label: 'Conjuguer et placer le modal', rows: [
-          { label: 'ich, er / sie / es', cells: [{ text: 'konnte', tone: 'verb' }] },
-          { label: 'du', cells: [{ text: 'konntest', tone: 'verb' }] },
-          { label: 'wir, sie au pluriel', cells: [{ text: 'konnten', tone: 'verb' }] },
-          { label: 'ihr', cells: [{ text: 'konntet', tone: 'verb' }] },
-          { label: 'Dans une phrase', cells: [{ text: 'Gestern', tone: 'time' }, { text: 'konntet', tone: 'verb', label: 'En deuxième position' },
-            { text: 'ihr', tone: 'nominative', label: 'Sujet' }, 'den Film nicht', { text: 'sehen.', tone: 'tail', label: 'Infinitif' }] },
-        ], note: 'Können, dürfen et müssen perdent leur tréma au prétérit. Pour raconter où quelqu’un était ou ce qu’il avait, utilise par exemple ich war, wir waren, ich hatte et wir hatten.' },
+        { label: 'Comprendre la négation', rows: [
+          { label: 'C’était impossible', cells: ['Ich konnte nicht schreiben. Mein Handy war kaputt.'] },
+          { label: 'C’était interdit', cells: ['Ich durfte nicht schreiben. Im Unterricht war das verboten.'] },
+          { label: 'Je n’étais pas obligé', cells: ['Ich musste nicht schreiben. Mina war schon da.'] },
+        ] },
+        { label: 'Changer de sujet', rows: [
+          { label: 'Ich · er · sie · es', cells: [{ text: 'konnte', tone: 'verb' }] },
+          { label: 'Du', cells: [{ text: 'konntest', tone: 'verb' }] },
+          { label: 'Wir · sie au pluriel · Sie', cells: [{ text: 'konnten', tone: 'verb' }] },
+          { label: 'Ihr', cells: [{ text: 'konntet', tone: 'verb' }] },
+          { label: 'Dans la phrase', cells: [
+            { text: 'Gestern', label: 'Moment', tone: 'time' },
+            { text: 'konntet', label: 'Modal', tone: 'verb' },
+            { text: 'ihr', label: 'Sujet', tone: 'nominative' },
+            'den Film nicht',
+            { text: 'sehen.', label: 'Infinitif', tone: 'verb' },
+          ] },
+        ], note: 'Können, dürfen et müssen perdent leur tréma au prétérit. Dans le même récit, tu peux employer war, waren, hatte et hatten pour parler d’un lieu, d’un état ou de ce que quelqu’un avait.' },
       ],
       links: [
         { label: 'Voir le tableau des modaux au prétérit', href: '/theorie/conjugaison/verbes-de-modalite/#les-verbes-de-modalité-au-prétérit' },
@@ -566,23 +593,26 @@ export const chapterTenSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 17 p. 59',
     objective: 'Tu reconnais et complètes les trois étapes d’un message d’excuses adressé à un camarade.',
     rule: {
-      title: 'Construire un message d’excuses',
-      explanation: 'Commence par une formule comme Es tut mir leid. Tu peux préciser ce dont tu t’excuses avec dass et donner la cause avec weil. Termine en disant ce que tu vas faire ou en proposant un autre rendez-vous.',
-      examples: [{
-        label: 'Les trois étapes', rows: [
-          { label: '1. S’excuser', cells: ['Es tut mir leid.'] },
-          { label: '2. Expliquer le problème', cells: ['Ich konnte nicht kommen, weil der Zug nicht', { text: 'gefahren ist.', tone: 'verb', label: 'Auxiliaire à la fin' }] },
-          { label: '3. Proposer une suite', cells: ['Können wir uns morgen treffen?'] },
-        ],
-        note: 'À un camarade, tu peux aussi dire Entschuldige bitte ou Ich möchte mich bei dir entschuldigen.',
-      }, {
-        label: 'Ce dont on s’excuse et la cause', rows: [
-          { label: 'Ce dont je m’excuse', cells: ['Entschuldige bitte, dass ich nicht', { text: 'kommen', tone: 'tail', label: 'Infinitif' },
-            { text: 'konnte.', tone: 'verb', label: 'Modal conjugué à la fin' }] },
-          { label: 'La cause', cells: ['Ich konnte nicht kommen, weil der Zug nicht', { text: 'gefahren ist.', tone: 'verb', label: 'Auxiliaire à la fin' }] },
-        ],
-        note: 'Avec dass, je précise que je n’ai pas pu venir. Avec weil, j’explique pourquoi. Dans les deux exemples, le verbe conjugué est à la fin.',
-      }],
+      title: 'S’excuser, expliquer et proposer une suite',
+      explanation: 'Adresse-toi à la personne, dis de quoi tu t’excuses, puis propose une solution. Dass précise ce que tu regrettes. Weil donne la cause du problème.',
+      examples: [
+        { label: 'Écrire un message d’excuses', rows: [
+          { label: 'S’excuser', cells: ['Es tut mir leid.', 'Ich möchte mich bei dir entschuldigen.'] },
+          { label: 'Dire ce qu’on a fait', cells: ['Ich habe einen Fehler gemacht.'] },
+          { label: 'Faire une proposition', cells: ['Können wir morgen in der Pause reden?'] },
+        ] },
+        { label: 'Préciser le regret ou donner la cause', rows: [
+          { label: 'De quoi je m’excuse', cells: [
+            'Entschuldige bitte, dass ich nicht',
+            { text: 'kommen konnte.', label: 'Infinitif puis modal', tone: 'verb' },
+          ] },
+          { label: 'Pourquoi je n’ai pas pu venir', cells: [
+            'Ich konnte nicht kommen, weil mein Bus nicht',
+            { text: 'gefahren ist.', label: 'Participe puis auxiliaire', tone: 'verb' },
+          ] },
+          { label: 'Ce que je ferai', cells: ['Morgen bringe ich dir das Buch mit.'] },
+        ], note: 'Après dass et weil, le verbe conjugué se place à la fin.' },
+      ],
       links: [
         { label: 'Donner une raison avec weil', href: '/theorie/syntaxe/weil/' },
         { label: 'Les phrases avec dass', href: '/theorie/syntaxe/dass/' },

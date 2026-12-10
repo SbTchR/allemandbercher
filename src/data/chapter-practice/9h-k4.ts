@@ -13,15 +13,21 @@ export const chapterFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1 p. 31',
     objective: 'Tu choisis et écris le vœu qui correspond à la situation.',
     rule: {
-      title: 'Repérer l’occasion avant de répondre',
-      explanation: 'Écoute ou lis ce qui arrive à l’autre personne. Certains souhaits nomment une fête précise. D’autres servent à encourager quelqu’un avant un événement.',
-      examples: [{
-        rows: [
-          { label: 'Une épreuve à venir', cells: ['Morgen habe ich einen Test.', { text: 'Viel Glück!', label: 'Encouragement' }] },
-          { label: 'Une fête', cells: ['Heute feiern wir Ostern.', { text: 'Frohe Ostern!', label: 'Vœu pour la fête' }] },
-        ],
-        note: 'Repère un mot ou un détail qui te permet de reconnaître la situation.',
-      }],
+      title: 'Choisir le bon vœu pour chaque occasion',
+      explanation: 'Pour choisir une formule, repère d’abord ce qui arrive à l’autre personne. Apprends chaque souhait entier avec la situation où tu peux le dire.',
+      examples: [
+        { label: 'Fêter ou féliciter', rows: [
+          { label: 'Un anniversaire', cells: ['Herzlichen Glückwunsch zum Geburtstag!', 'Alles Gute!'] },
+          { label: 'Pâques', cells: ['Frohe Ostern!'] },
+          { label: 'Noël', cells: ['Frohe Weihnachten!'] },
+        ] },
+        { label: 'Encourager ou souhaiter du bien', rows: [
+          { label: 'Avant un test', cells: ['Viel Glück!'] },
+          { label: 'À une personne malade', cells: ['Gute Besserung!'] },
+          { label: 'Au début d’un repas', cells: ['Guten Appetit!'] },
+          { label: 'Avant un départ', cells: ['Gute Reise!'] },
+        ] },
+      ],
     },
     exercise: {
       title: 'Le bon mot au bon moment',
@@ -83,8 +89,8 @@ export const chapterFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 2–4 p. 32',
     objective: 'Tu lis un calendrier et tu dis quand et comment on fête un anniversaire.',
     rule: {
-      title: 'Distinguer la date, le mois et la saison',
-      explanation: 'Pour une date précise, écris am puis le jour avec un point et le mois. Si tu indiques uniquement un mois ou une saison, emploie im.',
+      title: 'Donner une date avec am et un mois avec im',
+      explanation: 'Pour un jour précis, écris am, puis le numéro du jour suivi d’un point et le mois. Si tu donnes seulement le mois ou la saison, commence par im.',
       examples: [{
         rows: [
           { label: 'Une date précise', cells: [{ text: 'am 7. Juni', tone: 'time', label: 'Jour + mois' }] },
@@ -149,20 +155,29 @@ export const chapterFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 5–6 p. 33',
     objective: 'Tu complètes une invitation et tu adaptes ta réponse selon que tu peux venir ou non.',
     rule: {
-      title: 'Donner les détails, puis répondre',
-      explanation: 'Une invitation dit quand et où a lieu la fête. Pour y répondre, remercie la personne, dis si tu viens et précise la raison ou propose une autre heure si nécessaire.',
+      title: 'Inviter, accepter ou décliner',
+      explanation: 'Donne le jour, l’heure et le lieu quand tu invites. Pour répondre, remercie d’abord, puis dis clairement si tu peux venir.',
       examples: [
-        { label: 'Suivre le fil de l’échange', rows: [
-          { label: 'Inviter', cells: ['Wir feiern am Sonntag im Garten. Kommst du?'] },
-          { label: 'Remercier et expliquer', cells: ['Danke für die Einladung. Ich muss bis vier Uhr lernen.'] },
-          { label: 'Proposer une solution', cells: ['Kannst du um fünf kommen?'] },
+        { label: 'Écrire le message', rows: [
+          { label: 'Inviter', cells: ['Ich lade dich zu meiner Party ein. Kommst du am Mittwoch um vier zu mir?'] },
+          { label: 'Accepter', cells: ['Danke für die Einladung! Ja, ich komme gern.'] },
+          { label: 'Décliner avec une raison', cells: ['Danke für die Einladung, aber ich kann leider nicht kommen. Ich muss lernen.'] },
+          { label: 'Proposer une autre heure', cells: ['Kann ich auch um fünf kommen?'] },
         ] },
-        { label: 'Placer la particule', rows: [
-          { label: 'Début de la fête', cells: ['Die Feier', { text: 'fängt', label: 'Verbe conjugué', tone: 'verb' },
-            'um 16 Uhr', { text: 'an.', label: 'Particule à la fin', tone: 'verb' }] },
-          { label: 'Annonce de l’invitation', cells: ['Ich', { text: 'lade', label: 'Verbe conjugué', tone: 'verb' },
-            'meine Nachbarn', { text: 'ein.', label: 'Particule à la fin', tone: 'verb' }] },
-        ], note: 'Au présent, les verbes anfangen et einladen se séparent dans ces phrases.' },
+        { label: 'Utiliser einladen et anfangen', rows: [
+          { label: 'Inviter', cells: [
+            'Ich',
+            { text: 'lade', label: 'Verbe', tone: 'verb' },
+            'dich zu meiner Party',
+            { text: 'ein.', label: 'Particule', tone: 'verb' },
+          ] },
+          { label: 'Donner l’heure du début', cells: [
+            'Die Feier',
+            { text: 'fängt', label: 'Verbe', tone: 'verb' },
+            'um vier',
+            { text: 'an.', label: 'Particule', tone: 'verb' },
+          ] },
+        ], note: 'Dans ces phrases au présent, le verbe conjugué vient en deuxième position et la particule à la fin.' },
       ],
       links: [{ label: 'La place du verbe', href: '/theorie/syntaxe/la-place-du-verbe-principal/' }],
     },
@@ -226,16 +241,15 @@ export const chapterFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 7 p. 34',
     objective: 'Tu remets les événements racontés en ordre et tu repères comment les personnages s’en sortent.',
     rule: {
-      title: 'Remettre le récit en ordre',
-      explanation: 'Repère d’abord qui raconte chaque moment. Puis relève les mots qui font avancer l’histoire et distingue le problème de ce qui aide à le résoudre.',
-      examples: [{
-        rows: [
-          { label: 'Départ', cells: [{ text: 'Zuerst', label: 'D’abord', tone: 'time' }, 'waren wir im Park.'] },
-          { label: 'Problème', cells: [{ text: 'Dann', label: 'Puis', tone: 'time' }, 'war das Tor zu.'] },
-          { label: 'Issue', cells: [{ text: 'Zum Glück', label: 'Heureusement' }, 'kannte Noor einen anderen Weg.'] },
-        ],
-        note: 'Tu peux résumer chaque moment par un lieu et une action pour reconstruire la chronologie.',
-      }],
+      title: 'Suivre les étapes grâce aux mots du récit',
+      explanation: 'Repère un lieu et une action par étape. Zuerst annonce le début, dann et danach la suite. Après zum Glück, cherche ce qui aide les personnages.',
+      examples: [
+        { rows: [
+          { label: 'Au début', cells: [{ text: 'Zuerst', label: 'D’abord', tone: 'time' }, 'waren wir am Bahnhof.'] },
+          { label: 'Le problème', cells: [{ text: 'Dann', label: 'Puis', tone: 'time' }, 'hatten wir kein Ticket.'] },
+          { label: 'Ce qui aide', cells: [{ text: 'Zum Glück', label: 'Heureusement' }, 'war der Schalter offen.'] },
+        ] },
+      ],
     },
     exercise: {
       title: 'Comment sont-ils arrivés à la fête ?',
@@ -292,8 +306,8 @@ export const chapterFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 8–9 p. 35',
     objective: 'Tu expliques une absence en employant sein ou haben au passé et tu dis comment tu vas aujourd’hui.',
     rule: {
-      title: 'Employer war ou hatte',
-      explanation: 'Pour dire où tu étais ou dans quel état tu étais, utilise sein au prétérit. Pour dire ce que tu avais, par exemple de la fièvre ou mal au ventre, utilise haben au prétérit.',
+      title: 'Raconter ce qui s’est passé avec war et hatte',
+      explanation: 'Pour dire où tu étais ou comment tu te sentais, utilise sein au prétérit. Pour dire ce que tu avais, utilise haben. Compare Ich war krank avec Ich hatte Fieber.',
       table: {
         caption: 'Sein et haben au prétérit',
         columns: ['Sujet', 'sein', 'haben'],
@@ -369,8 +383,8 @@ export const chapterFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 10–11 p. 36',
     objective: 'Tu choisis le bon verbe de modalité et tu le places avec l’infinitif.',
     rule: {
-      title: 'Choisir le modal et placer les deux verbes',
-      explanation: 'Dürfen indique une permission, müssen une obligation et können une capacité. Quand tu annonces quelque chose, place le modal conjugué en deuxième position et l’infinitif à la fin. Avec müssen et nicht, l’action est facultative.',
+      title: 'Distinguer permission, obligation et capacité',
+      explanation: 'Dürfen dit ce qui est permis, müssen ce qui est obligatoire et können ce qu’on sait ou peut faire. Dans une phrase comme Ihr müsst helfen, le modal change avec le sujet. L’infinitif va à la fin.',
       table: {
         caption: 'Les formes au présent',
         columns: ['Sujet', 'dürfen', 'müssen', 'können'],
@@ -387,7 +401,8 @@ export const chapterFourPractice: ChapterPart[] = [
         { label: 'Choisir le sens', rows: [
           { label: 'Permission', cells: ['Ihr', { text: 'dürft', tone: 'verb' }, 'draussen', { text: 'spielen.', tone: 'verb' }] },
           { label: 'Obligation', cells: ['Ihr', { text: 'müsst', tone: 'verb' }, 'heute', { text: 'helfen.', tone: 'verb' }] },
-          { label: 'Action facultative', cells: ['Ihr', { text: 'müsst', tone: 'verb' }, 'heute nicht', { text: 'helfen.', tone: 'verb' }] },
+          { label: 'Interdiction', cells: ['Ihr', { text: 'dürft', tone: 'verb' }, 'heute nicht', { text: 'helfen.', tone: 'verb' }] },
+          { label: 'Pas d’obligation', cells: ['Ihr', { text: 'müsst', tone: 'verb' }, 'heute nicht', { text: 'helfen.', tone: 'verb' }] },
         ] },
         { label: 'Placer les verbes', rows: [
           { label: 'Ordre des mots', cells: [
@@ -458,8 +473,8 @@ export const chapterFourPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 12–13 p. 37',
     objective: 'Tu poses des questions précises sur une fête et tu retrouves les réponses dans le programme.',
     rule: {
-      title: 'Partir de l’information recherchée',
-      explanation: 'Décide si tu cherches un moment, un lieu, une personne ou une activité. Mets le mot interrogatif au début, puis le verbe conjugué. Avec anfangen, aufhören ou mitbringen, la particule vient à la fin.',
+      title: 'Choisir la question d’après la réponse attendue',
+      explanation: 'Pour lire un programme, pose une question par information. Demande Wann pour le moment, Wo pour le lieu, Wer pour la personne et Was pour l’activité ou l’objet. Avec un verbe séparable, la particule reste à la fin de la question.',
       table: {
         caption: 'Qu’est-ce que je veux savoir ?',
         columns: ['Information', 'Mot interrogatif'],

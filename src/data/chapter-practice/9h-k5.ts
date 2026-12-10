@@ -13,8 +13,8 @@ export const chapterFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1 p. 45',
     objective: 'Tu relies une ville à un pays et tu dis où elle se trouve.',
     rule: {
-      title: 'Situer une ville avec liegen',
-      explanation: 'Utilise im avec Norden, Süden, Osten ou Westen, et in der avec Mitte. Pour nommer le pays dans la tournure du chapitre, ajoute von. Avec die Schweiz, on dit von der Schweiz.',
+      title: 'Situer une ville sur une carte',
+      explanation: 'Commence par le nom de la ville et liegt. Ajoute im Norden, im Süden, im Osten ou im Westen. Pour le centre, écris in der Mitte. Avec la tournure du chapitre, indique le pays avec von, par exemple von Deutschland ou von der Schweiz.',
       examples: [{
         rows: [
           { label: 'Un point cardinal', cells: [
@@ -80,8 +80,8 @@ export const chapterFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 3 p. 46',
     objective: 'Tu dis où tu veux aller et comment tu comptes t’y rendre.',
     rule: {
-      title: 'Choisir le groupe qui indique le trajet',
-      explanation: 'Wohin? demande la destination et Womit? le moyen de transport. Emploie nach avec les villes et les pays sans article. Avec die Schweiz ou die Berge, utilise in die. Pour aller au bord de l’eau, utilise an avec l’article qui convient.',
+      title: 'Distinguer la destination et le transport',
+      explanation: 'Wohin? demande où tu vas. Choisis d’abord entre nach, in et an selon le lieu dans le tableau. Womit? demande avec quoi tu voyages. Pour répondre, utilise mit et le moyen de transport.',
       table: {
         caption: 'Quatre exemples de destination',
         columns: ['Type de lieu', 'Groupe avec wohin?'],
@@ -158,18 +158,22 @@ export const chapterFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 4–5 p. 47',
     objective: 'Tu regroupes les informations d’une auberge et tu les utilises dans un échange de réservation.',
     rule: {
-      title: 'Ranger les informations pour mieux les retrouver',
-      explanation: 'Pour préparer la réservation, regroupe les mots-clés par thème. Fais une branche pour les dates et les horaires, une pour le prix et une pour les activités ou les conditions de séjour.',
+      title: 'Passer d’une fiche d’auberge à une réservation',
+      explanation: 'Regroupe les informations par thème. Ensuite, transforme chaque note en question ou en phrase utile pour réserver.',
       examples: [
-        { label: 'Organiser les notes', rows: [
-          { label: 'Dates', cells: ['Ankunft am Dienstag · Abfahrt am Donnerstag'] },
-          { label: 'Prix', cells: ['28 Franken pro Person und Nacht'] },
-          { label: 'Activités', cells: ['Volleyball spielen · Musik machen'] },
+        { label: 'Réserver', rows: [
+          { label: 'Demander une chambre', cells: ['Ich möchte ein Zimmer für drei Personen reservieren.'] },
+          { label: 'Demander le prix', cells: ['Wie viel kostet eine Nacht mit Frühstück?'] },
+          { label: 'Vérifier ce qui est compris', cells: ['Ist das Frühstück im Preis inbegriffen?'] },
         ] },
-        { label: 'Transformer une note en question', rows: [
-          { label: 'Arrivée', cells: ['Wann', { text: 'kommt', tone: 'verb' }, 'ihr', { text: 'an?', label: 'Particule', tone: 'verb' }] },
-          { label: 'Départ', cells: ['Wann', { text: 'fahrt', tone: 'verb' }, 'ihr', { text: 'ab?', label: 'Particule', tone: 'verb' }] },
-        ], note: 'Repère la différence entre ankommen, qui indique l’arrivée, et abfahren, qui indique le départ.' },
+        { label: 'Organiser la fiche', rows: [
+          { label: 'Arrivée', cells: ['Ankunft am Montag', { text: 'Wann kommt ihr an?', label: 'Question' }] },
+          { label: 'Départ', cells: ['Abfahrt am Mittwoch', { text: 'Wann fahrt ihr ab?', label: 'Question' }] },
+          { label: 'Prix', cells: [
+            '30 Franken pro Person und Nacht',
+            { text: 'Eine Nacht kostet 30 Franken pro Person.', label: 'Phrase' },
+          ] },
+        ] },
       ],
       links: [{ label: 'Poser une question', href: '/theorie/syntaxe/les-questions/' }],
     },
@@ -232,8 +236,8 @@ export const chapterFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 6 et 7a–b p. 48, ex. 7c–d p. 49',
     objective: 'Tu formules une commande polie et tu choisis l’article adapté au plat ou au récipient.',
     rule: {
-      title: 'Commander une boisson, un plat ou une portion',
-      explanation: 'Pour commander, tu peux dire Ich möchte, Ich nehme ou Ich hätte gern. Après ces formules, un nom masculin prend einen. Au féminin, eine reste eine. Au neutre, ein reste ein. Pour une portion, regarde le genre du nom qui précède l’aliment.',
+      title: 'Commander avec le bon article',
+      explanation: 'Pour commander, commence par Ich möchte, Ich nehme ou Ich hätte gern. Le nom du produit prend einen au masculin, eine au féminin et ein au neutre. Pour une portion, regarde le nom du contenant. Compare einen Teller Suppe et eine Tasse Tee.',
       table: {
         caption: 'L’article du groupe commandé',
         columns: ['Nom', 'Dans la commande'],
@@ -319,18 +323,22 @@ export const chapterFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 8–9 p. 49',
     objective: 'Tu repères quelles formules ouvrent et ferment une carte, puis tu y intègres des détails sur le séjour.',
     rule: {
-      title: 'Adapter le texte au séjour et au destinataire',
-      explanation: 'Repère le prénom, le lieu, la météo et les activités. Ces détails changent selon le voyage. La salutation, la manière de dire où l’on est et la formule de fin donnent à la carte son ordre.',
+      title: 'Écrire une carte postale avec des formules utiles',
+      explanation: 'Garde les formules pour saluer et terminer. Change le nom du destinataire, le lieu et les détails du séjour. Avec gestern, heute et morgen, le lecteur sait quand se passe chaque activité.',
       examples: [
-        { label: 'Le début et la fin', rows: [
-          { label: 'Saluer', cells: [{ text: 'Lieber Nilas,', label: 'Destinataire' }] },
-          { label: 'Situer', cells: ['Hier in', { text: 'Bern', label: 'Lieu' }, 'ist es kühl.'] },
-          { label: 'Terminer', cells: ['Viele Grüsse! Deine Eda'] },
+        { label: 'Ouvrir et terminer', rows: [
+          { label: 'Saluer', cells: ['Liebe Eva,', 'Lieber Tom,'] },
+          { label: 'Situer le séjour', cells: ['Herzliche Grüsse aus Luzern!'] },
+          { label: 'Terminer et signer', cells: ['Bis bald!', 'Deine Lara'] },
         ] },
-        { label: 'Parler d’hier', rows: [
-          { label: 'Où on était', cells: [{ text: 'Gestern', tone: 'time' }, { text: 'waren', tone: 'verb' }, 'wir im Kino.'] },
-          { label: 'Comment c’était', cells: ['Wir', { text: 'hatten', tone: 'verb' }, 'viel Spass.'] },
-        ], note: 'Pour parler d’un lieu, reprends sein au prétérit. Pour ce qu’on avait ou ce qu’on a éprouvé, reprends haben.' },
+        { label: 'Raconter le séjour', rows: [
+          { label: 'Hier', cells: [
+            { text: 'Gestern', label: 'Moment', tone: 'time' },
+            'war ich in der Stadt. Wir hatten viel Spass.',
+          ] },
+          { label: 'Aujourd’hui', cells: [{ text: 'Heute', label: 'Moment', tone: 'time' }, 'ist es sonnig.'] },
+          { label: 'Demain', cells: [{ text: 'Morgen', label: 'Moment', tone: 'time' }, 'möchten wir einen Ausflug machen.'] },
+        ] },
       ],
       links: [{ label: 'Le prétérit de sein et haben', href: '/theorie/conjugaison/preterit/' }],
     },
@@ -391,16 +399,20 @@ export const chapterFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 10 p. 50 et ex. 11 p. 51',
     objective: 'Tu relies une activité à un lieu ou à un camp et tu expliques pourquoi il convient.',
     rule: {
-      title: 'Faire correspondre une envie à une offre',
-      explanation: 'Repère d’abord ce que la personne aime ou souhaite faire. Cherche ensuite une activité qui correspond dans les descriptions. Tu peux annoncer la destination dans une phrase, puis donner la raison dans une deuxième.',
-      examples: [{
-        rows: [
-          { label: 'L’envie', cells: ['Nila wandert gern.'] },
-          { label: 'L’offre', cells: ['Bergcamp', { text: 'Touren zu Fuss', label: 'Indice de randonnée' }] },
-          { label: 'Le choix et sa raison', cells: ['Nila fährt in die Berge. Sie möchte dort wandern.'] },
-        ],
-        note: 'Un indice précis, comme un concert ou un sport, aide à justifier le choix du lieu.',
-      }],
+      title: 'Expliquer pourquoi on choisit une destination',
+      explanation: 'Repère ce que la personne aime faire et cherche cette activité dans les offres. Pour répondre à Warum?, utilise une deuxième phrase avec möchte, puis mets l’activité à la fin.',
+      examples: [
+        { rows: [
+          { label: 'Destination · Wohin?', cells: ['Ich fahre ans Meer.'] },
+          { label: 'Raison · Warum?', cells: [
+            'Ich',
+            { text: 'möchte', label: 'Verbe conjugué', tone: 'verb' },
+            'dort',
+            { text: 'surfen.', label: 'Infinitif', tone: 'verb' },
+          ] },
+          { label: 'Autre possibilité', cells: ['Ich fahre nach Hamburg. Ich möchte dort ein Konzert hören.'] },
+        ], note: 'Dort reprend le lieu cité dans la première phrase.' },
+      ],
     },
     exercise: {
       title: 'Quelle sortie leur correspond ?',
@@ -458,16 +470,14 @@ export const chapterFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 12–13 p. 51',
     objective: 'Tu distingues une idée, un refus, une autre proposition et un accord dans une discussion.',
     rule: {
-      title: 'Repérer le rôle de chaque réplique',
-      explanation: 'Une discussion commence souvent par une idée. En cas de refus, tu peux donner une raison, puis proposer une autre destination avec lieber. Quand la proposition convient, indique clairement que tu es d’accord.',
+      title: 'Proposer une idée et se mettre d’accord',
+      explanation: 'Choisis ta formule selon ce que tu veux faire dans la discussion. Lieber permet de dire que tu préfères une autre destination.',
       examples: [
-        { label: 'Proposer et réagir', rows: [
-          { label: 'Une idée', cells: ['Ich habe eine Idee. Wir fahren nach Genf.'] },
-          { label: 'Une objection', cells: ['Heute? Das finde ich nicht so gut. Die Fahrt ist zu lang.'] },
-        ] },
-        { label: 'Proposer autrement et accepter', rows: [
-          { label: 'Une autre idée', cells: ['Ich möchte', { text: 'lieber', label: 'Préférence' }, 'nach Lausanne fahren.'] },
-          { label: 'Un accord', cells: [{ text: 'Einverstanden!', label: 'Accord' }, 'Lausanne finde ich auch gut.'] },
+        { rows: [
+          { label: 'Proposer', cells: ['Ich habe eine Idee. Wir können nach Bern fahren.'] },
+          { label: 'Dire ce qui gêne', cells: ['Das finde ich nicht so gut. Die Fahrt ist zu lang.'] },
+          { label: 'Faire une autre proposition', cells: ['Ich möchte lieber nach Genf fahren.'] },
+          { label: 'Accepter', cells: ['Einverstanden! Genf finde ich auch gut.'] },
         ] },
       ],
     },

@@ -13,17 +13,22 @@ export const chapterThreePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1 p. 23 et ex. 2–3 p. 24',
     objective: 'Tu lis un arbre généalogique et tu dis quel lien unit deux personnes.',
     rule: {
-      title: 'Trouver la bonne personne dans l’arbre',
-      explanation: 'Pars de la personne après von et remonte ou descends dans l’arbre. Le même personnage peut être à la fois père, frère ou oncle, selon la personne dont on parle.',
+      title: 'Dire de qui on parle dans la famille',
+      explanation: 'Avec die Schwester von Nino, pars de Nino pour chercher sa sœur. Tu peux aussi placer le prénom devant le mot de parenté avec -s. Le lien change si tu changes de personne de départ.',
       examples: [
-        { label: 'Lire un lien', rows: [
-          { label: 'On part de Sara', cells: ['Mehdi ist der Vater', { text: 'von Sara.', label: 'Personne de départ' }] },
-          { label: 'On part de Mehdi', cells: ['Sara ist die Tochter', { text: 'von Mehdi.', label: 'Personne de départ' }] },
+        { label: 'Nommer le lien', rows: [
+          { label: 'De qui est-elle la sœur ?', cells: ['Mara ist die Schwester von Nino.'] },
+          { label: 'Même lien, forme courte', cells: ['Mara ist Ninos Schwester.'] },
+          { label: 'Si je pars de Mara', cells: ['Nino ist Maras Bruder.'] },
         ] },
         { label: 'Regrouper les mots', rows: [
-          { label: 'Parents', cells: ['der Vater + die Mutter', { text: 'die Eltern', label: 'Le groupe' }] },
-          { label: 'Frères et sœurs', cells: ['der Bruder + die Schwester', { text: 'die Geschwister', label: 'Le groupe' }] },
-        ], note: 'Dans Grossvater et Grossmutter, gross- aide à reconnaître la génération des grands-parents.' },
+          { label: 'Les parents', cells: ['der Vater und die Mutter', { text: 'die Eltern', label: 'Mot du groupe' }] },
+          { label: 'La fratrie', cells: ['der Bruder und die Schwester', { text: 'die Geschwister', label: 'Mot du groupe' }] },
+          { label: 'Les grands-parents', cells: [
+            'der Grossvater und die Grossmutter',
+            { text: 'die Grosseltern', label: 'Mot du groupe' },
+          ] },
+        ] },
       ],
     },
     exercise: {
@@ -86,8 +91,8 @@ export const chapterThreePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 4 p. 24–25',
     objective: 'Tu choisis un déterminant possessif en fonction de la personne qui possède et du nom qui suit.',
     rule: {
-      title: 'Faire deux choix pour le possessif',
-      explanation: 'Cherche d’abord qui possède. Regarde ensuite le nom qui suit. Dans les phrases de ce bloc, le masculin et le neutre gardent la base. Le féminin et le pluriel prennent -e. Avec euer, on écrit eure.',
+      title: 'Choisir le possessif en deux temps',
+      explanation: 'Repère d’abord à qui appartient la chose pour choisir mein, dein, sein ou ihr, par exemple. Dans les phrases de présentation au nominatif, regarde ensuite le nom qui suit. Au féminin et au pluriel, ajoute -e. Euer devient eure.',
       table: {
         caption: 'Les formes au nominatif',
         columns: ['À qui ?', 'Masculin ou neutre', 'Féminin ou pluriel'],
@@ -161,21 +166,33 @@ export const chapterThreePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 5 p. 26',
     objective: 'Tu dis ce qu’on fait dans les pièces de la maison et dans quel ordre on les visite.',
     rule: {
-      title: 'Situer une activité ou une étape',
-      explanation: 'Pour situer une activité, utilise im devant un nom masculin ou neutre et in der devant un nom féminin. Im réunit in et dem. Pour raconter les étapes, commence par zuerst, dann, danach ou zum Schluss et place le verbe juste après.',
+      title: 'Nommer les pièces et guider une visite',
+      explanation: 'Pour dire où, emploie im avec un nom masculin ou neutre, et in der avec un nom féminin. Pour faire visiter plusieurs pièces, place zuerst, dann ou zum Schluss au début, puis le verbe.',
       examples: [
-        { label: 'Où ?', rows: [
-          { label: 'Cave · der Keller', cells: [{ text: 'Im Keller', tone: 'dative' }, 'steht ein Regal.'] },
-          { label: 'Chambre à moi', cells: [{ text: 'In meinem Zimmer', tone: 'dative' }, 'höre ich Musik.'] },
+        { label: 'Où se passe l’activité ?', rows: [
+          { label: 'Das Wohnzimmer', cells: [
+            { text: 'Im Wohnzimmer', label: 'Lieu', tone: 'tail' },
+            { text: 'sieht', label: 'Verbe', tone: 'verb' },
+            'mein Bruder fern.',
+          ] },
+          { label: 'Die Küche', cells: [
+            { text: 'In der Küche', label: 'Lieu', tone: 'tail' },
+            { text: 'essen', label: 'Verbe', tone: 'verb' },
+            'wir zusammen.',
+          ] },
         ] },
         { label: 'Dans quel ordre ?', rows: [
-          { label: 'Début', cells: [
-            { text: 'Zuerst', tone: 'time', label: 'Étape' }, { text: 'zeigt', tone: 'verb', label: 'Verbe' },
-            { text: 'Pablo', tone: 'nominative', label: 'Sujet' }, 'den Garten.',
+          { label: 'Première pièce', cells: [
+            { text: 'Zuerst', label: 'Étape', tone: 'time' },
+            { text: 'zeige', label: 'Verbe', tone: 'verb' },
+            { text: 'ich', label: 'Sujet', tone: 'nominative' },
+            'die Küche.',
           ] },
-          { label: 'Suite', cells: [
-            { text: 'Dann', tone: 'time', label: 'Étape' }, { text: 'zeigt', tone: 'verb', label: 'Verbe' },
-            { text: 'er', tone: 'nominative', label: 'Sujet' }, 'sein Zimmer.',
+          { label: 'Pièce suivante', cells: [
+            { text: 'Dann', label: 'Étape', tone: 'time' },
+            { text: 'zeige', label: 'Verbe', tone: 'verb' },
+            { text: 'ich', label: 'Sujet', tone: 'nominative' },
+            'mein Zimmer.',
           ] },
         ] },
       ],
@@ -245,8 +262,8 @@ export const chapterThreePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 6–7 p. 27',
     objective: 'Tu conjugues au présent les verbes du chapitre en repérant les sujets qui font changer la voyelle.',
     rule: {
-      title: 'Repérer les deux formes qui changent',
-      explanation: 'Pour ces verbes, la voyelle change avec du et er, sie ou es au singulier. Avec ich, wir, ihr et sie au pluriel, garde la voyelle de l’infinitif. Compare a → ä, e → i et e → ie.',
+      title: 'Changer la voyelle avec du et er, sie, es',
+      explanation: 'Dans les verbes de ce bloc, la voyelle change seulement à la 2e et à la 3e personne du singulier. Compare les trois modèles du tableau (a → ä, e → i et e → ie). Compare bien du et ihr.',
       table: {
         caption: 'Trois modèles à comparer',
         columns: ['Sujet', 'fahren', 'essen', 'lesen'],
@@ -318,8 +335,8 @@ export const chapterThreePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 8–10 p. 28',
     objective: 'Tu reconnais un métier à partir d’une activité et tu emploies le nom qui correspond à la personne.',
     rule: {
-      title: 'Associer un métier à une action',
-      explanation: 'Repère ce que la personne fait et où elle travaille. Pour annoncer son métier, tu peux utiliser ist … von Beruf, sans article. Beaucoup de noms prennent -in au féminin, parfois avec un changement de voyelle.',
+      title: 'Présenter un métier avec … ist … von Beruf',
+      explanation: 'Pour dire de quel métier il s’agit, emploie sein sans article devant le nom de métier. Au féminin, beaucoup de noms prennent -in. Avec Arzt, par exemple, la voyelle change aussi.',
       examples: [{
         rows: [
           { label: 'Une action', cells: ['Mila unterrichtet Deutsch.'] },
@@ -378,23 +395,31 @@ export const chapterThreePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 11 p. 29 et ex. 4 p. 30',
     objective: 'Tu remets les actions du matin dans l’ordre et tu t’aides des mots proches du français pour lire un récit.',
     rule: {
-      title: 'Suivre les étapes et reconnaître les mots familiers',
-      explanation: 'Pour raconter, place d’abord l’étape ou l’heure, puis le verbe conjugué et le sujet. Dans un récit à comprendre, les mots qui ressemblent au français peuvent t’aider à trouver de quoi il est question.',
+      title: 'Raconter une matinée dans l’ordre',
+      explanation: 'Indique quand a lieu chaque action. Si l’heure ou l’étape est au début, le verbe vient juste après, puis le sujet. Dans un texte inconnu, un mot proche du français donne un premier indice sur la scène.',
       examples: [
-        { label: 'Raconter dans l’ordre', rows: [
-          { label: 'Première étape', cells: [
-            { text: 'Zuerst', label: 'Étape', tone: 'time' }, { text: 'räume', label: 'Verbe', tone: 'verb' },
-            { text: 'ich', label: 'Sujet', tone: 'nominative' }, 'mein Zimmer', { text: 'auf.', label: 'Particule', tone: 'verb' },
+        { label: 'Raconter le matin', rows: [
+          { label: 'Donner l’heure', cells: [
+            { text: 'Um halb sieben', label: 'Heure', tone: 'time' },
+            { text: 'stehe', label: 'Verbe', tone: 'verb' },
+            { text: 'ich', label: 'Sujet', tone: 'nominative' },
+            { text: 'auf.', label: 'Particule', tone: 'verb' },
           ] },
-          { label: 'Étape suivante', cells: [
-            { text: 'Dann', label: 'Étape', tone: 'time' }, { text: 'höre', label: 'Verbe', tone: 'verb' },
-            { text: 'ich', label: 'Sujet', tone: 'nominative' }, 'Musik.',
+          { label: 'Passer à la suite', cells: [
+            { text: 'Danach', label: 'Étape', tone: 'time' },
+            { text: 'packe', label: 'Verbe', tone: 'verb' },
+            { text: 'ich', label: 'Sujet', tone: 'nominative' },
+            'meine Tasche.',
           ] },
-        ], note: 'Avec un verbe à particule séparable comme aufräumen, la particule vient à la fin.' },
-        { label: 'Reconnaître un mot', rows: [
-          { label: 'Mot allemand', cells: ['das Theater', { text: 'le théâtre', lang: 'fr', label: 'Mot proche' }] },
-          { label: 'Contexte', cells: ['Im Theater spielt Mila eine Rolle.'] },
-        ], note: 'La ressemblance te met sur la piste. Vérifie que le sens proposé convient à la scène.' },
+        ] },
+        { label: 'Comprendre un mot proche du français', rows: [
+          { label: 'Le texte', cells: ['Die Kinder machen Akrobatik im Zirkus.'] },
+          { label: 'L’indice', cells: [
+            { text: 'Akrobatik', label: 'Mot allemand' },
+            { text: 'acrobatie', lang: 'fr', label: 'Mot proche' },
+          ] },
+          { label: 'Ce qu’on vérifie', cells: [{ text: 'L’activité correspond bien à la scène du cirque.', lang: 'fr' }] },
+        ] },
       ],
       links: [
         { label: 'La place du verbe', href: '/theorie/syntaxe/la-place-du-verbe-principal/' },

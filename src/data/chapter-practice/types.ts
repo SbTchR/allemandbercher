@@ -16,6 +16,7 @@ type RuleCell = string | {
 export type ChapterRule = {
   title: string;
   explanation: string;
+  steps?: { label: string; text: string }[];
   links?: { label: string; href: string }[];
   examples?: {
     label?: string;

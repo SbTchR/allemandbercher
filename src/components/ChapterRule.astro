@@ -9,7 +9,15 @@ const examples = rule.examples ?? [];
 
 <aside class="chapter-rule" aria-labelledby={id}>
   <h3 id={id}>{rule.title}</h3>
-  <p>{rule.explanation}</p>
+  <p class="rule-summary">{rule.explanation}</p>
+
+  {rule.steps && rule.steps.length > 0 && (
+    <ol class="rule-steps">
+      {rule.steps.map((step) => (
+        <li><strong>{step.label}</strong>{' '}{step.text}</li>
+      ))}
+    </ol>
+  )}
 
   {rule.table && (
     <table>
@@ -120,13 +128,19 @@ const examples = rule.examples ?? [];
   }
 
   .chapter-rule h3 {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     color: var(--ink);
     font-size: clamp(1.14rem, 2.2vw, 1.5rem);
     line-height: 1.2;
   }
 
-  p { max-width: 76ch; margin: 0; }
+  p { max-width: 68ch; margin: 0; }
+  .rule-summary { line-height: 1.55; }
+
+  .rule-steps { max-width: 68ch; margin: 10px 0 0; padding-inline-start: 1.35em; line-height: 1.5; }
+  .rule-steps li + li { margin-top: 6px; }
+  .rule-steps li::marker { color: var(--muted); font-weight: 750; }
+  .rule-steps strong { color: var(--ink); }
 
   table {
     width: 100%;
@@ -164,7 +178,8 @@ const examples = rule.examples ?? [];
   .example-panel { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: white; }
   .example-panel + .example-panel:not([hidden]) { margin-top: 6px; }
   .example-panel dl { margin: 0; }
-  .diagram-row { display: grid; grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr); align-items: center; gap: 6px 14px; }
+  .example-panel :is(dd, strong) { min-width: 0; overflow-wrap: anywhere; }
+  .diagram-row { display: grid; grid-template-columns: minmax(7rem, 25%) minmax(0, 1fr); align-items: start; gap: 6px 14px; }
   .diagram-row + .diagram-row { margin-top: 8px; }
   .diagram-row dt { color: var(--muted); font-size: 0.88rem; font-weight: 750; }
   .diagram-row dd { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; }

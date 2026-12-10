@@ -13,18 +13,18 @@ export const chapterSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1 p. 53',
     objective: 'Tu relies un détail de l’image à un témoignage et tu retrouves qui a fait quoi pendant le voyage.',
     rule: {
-      title: 'Croiser un détail de l’image avec le texte',
-      explanation: 'Repère un objet, un lieu ou une action dans l’image. Cherche ensuite les mots qui racontent le même moment. Un sac peut apparaître sur plusieurs photos. Un siège et une fenêtre de train aident à reconnaître la scène.',
+      title: 'Utiliser un détail de l’image pour comprendre la légende',
+      explanation: 'Choisis un détail qui distingue la photo des autres, puis cherche le mot correspondant dans les légendes. Une fois le bon texte trouvé, lis ce qu’il apprend en plus sur la scène.',
       examples: [
-        { label: 'Relier image et légende', rows: [
-          { label: 'Ce que je vois', cells: [{ text: 'Des élèves ouvrent le plan d’une ville', lang: 'fr' }] },
-          { label: 'L’indice dans la légende', cells: ['Wir suchen das Museum auf dem Stadtplan.'] },
-          { label: 'Ce que j’apprends', cells: ['Die Schüler suchen das Museum.'] },
-        ], note: 'Le plan permet de choisir la légende. Le texte précise ce que cherchent les élèves.' },
-        { label: 'Comprendre une expression', rows: [
-          { label: 'Le détail du texte', cells: ['Lina möchte bezahlen, aber sie hat kein Geld mehr.'] },
-          { label: 'La même idée en un mot', cells: ['Lina ist pleite.'] },
-        ], note: 'Quand un mot est nouveau, cherche à côté une action ou une phrase qui te permet de l’expliquer.' },
+        { label: 'Associer image et texte', rows: [
+          { label: 'Sur l’image', cells: [{ text: 'Deux élèves regardent une carte de ville.', lang: 'fr' }] },
+          { label: 'Dans la légende', cells: ['Wir suchen das Museum auf dem', { text: 'Stadtplan.', label: 'Détail commun' }] },
+          { label: 'Ce que le texte ajoute', cells: [{ text: 'Les élèves cherchent un musée.', lang: 'fr' }] },
+        ] },
+        { label: 'Déduire le sens d’un mot', rows: [
+          { label: 'Le problème', cells: ['Nino möchte etwas kaufen, aber er hat kein Geld mehr.'] },
+          { label: 'Un mot pour le dire', cells: ['Nino ist', { text: 'pleite.', label: 'Sans argent' }] },
+        ], note: 'Kein Geld mehr permet de comprendre pleite, même si tu ne connais pas encore le mot.' },
       ],
     },
     exercise: {
@@ -87,23 +87,32 @@ export const chapterSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 2–3 p. 54',
     objective: 'Tu distingues l’heure du rendez-vous et celle du départ, puis tu repères ce qui est permis, interdit ou obligatoire.',
     rule: {
-      title: 'Reconnaître le bon horaire et la bonne règle',
-      explanation: 'Dans le programme, Treffpunkt indique où et quand on se retrouve. Abfahrt donne l’heure à laquelle le train part. Dans les règles, dürfen indique ce qui est permis, nicht dürfen ce qui est interdit, et müssen ce qui est obligatoire.',
+      title: 'Lire les horaires et comprendre les règles du voyage',
+      explanation: 'Dans un programme, lis le mot avant l’heure pour savoir à quoi elle correspond. Dans les règles, repère le modal pour distinguer ce qui est permis, interdit ou obligatoire.',
       examples: [
-        { label: 'Lire un horaire', rows: [
-          { label: 'On se retrouve', cells: ['Treffpunkt: um 8.10 Uhr am Bahnhof.'] },
-          { label: 'Le train part', cells: ['Abfahrt: um 8.32 Uhr.'] },
-          { label: 'On rentre', cells: ['Rückreise: Donnerstag.', 'Ankunft: um 17.25 Uhr.'] },
-        ], note: 'Rückreise donne le moment du retour. Ankunft indique à quelle heure on arrive.' },
-        { label: 'Ce qui est permis ou demandé', rows: [
-          { label: 'On a le droit', cells: ['Wir', { text: 'dürfen', tone: 'verb' }, 'Wasser', { text: 'mitnehmen.', tone: 'tail' }] },
-          { label: 'C’est interdit', cells: ['Wir', { text: 'dürfen', tone: 'verb' }, 'im Zimmer nicht', { text: 'kochen.', tone: 'tail' }] },
-          { label: 'C’est obligatoire', cells: [{ text: 'Ab 22 Uhr', tone: 'time' }, { text: 'müssen', tone: 'verb' }, 'wir leise', { text: 'sein.', tone: 'tail' }] },
-        ], note: 'Dans ces phrases, le modal conjugué occupe la deuxième place. Le verbe de l’action reste à l’infinitif et va à la fin.' },
-        { label: 'Préparer le sac', rows: [
-          { label: 'der Pullover', cells: ['Ich nehme', { text: 'einen Pullover', tone: 'accusative' }, 'mit.'] },
-          { label: 'die Flasche', cells: ['Ich nehme', { text: 'eine Flasche', tone: 'accusative' }, 'mit.'] },
-        ], note: 'L’objet qu’on emporte est à l’accusatif. Ein devient einen au masculin. Eine garde sa forme au féminin.' },
+        { label: 'Lire les horaires', rows: [
+          { label: 'Rendez-vous · Treffpunkt', cells: ['Um 8 Uhr am Bahnhof.'] },
+          { label: 'Départ · Abfahrt', cells: ['Der Zug fährt um 8.20 Uhr ab.'] },
+          { label: 'Trajet de retour · Rückreise', cells: ['Am Freitag.'] },
+          { label: 'Arrivée · Ankunft', cells: ['Wir kommen um 17 Uhr an.'] },
+        ], note: 'Le départ du train peut être plus tard que l’heure du rendez-vous.' },
+        { label: 'Comprendre les règles', rows: [
+          { label: 'Permis', cells: ['Wir', { text: 'dürfen', label: 'Permission', tone: 'verb' }, 'Wasser mitnehmen.'] },
+          { label: 'Interdit', cells: ['Wir', { text: 'dürfen nicht', label: 'Interdiction', tone: 'verb' }, 'im Zimmer kochen.'] },
+          { label: 'Obligatoire', cells: ['Ab 22 Uhr', { text: 'müssen', label: 'Obligation', tone: 'verb' }, 'wir leise sein.'] },
+        ], note: 'Dans ces phrases, le modal conjugué vient en deuxième position et l’infinitif à la fin.' },
+        { label: 'Préparer sa valise', rows: [
+          { label: 'Der Pullover', cells: [
+            'Ich nehme',
+            { text: 'einen Pullover', label: 'Accusatif masculin', tone: 'accusative' },
+            'mit.',
+          ] },
+          { label: 'Die Flasche', cells: [
+            'Ich nehme',
+            { text: 'eine Flasche', label: 'Accusatif féminin', tone: 'accusative' },
+            'mit.',
+          ] },
+        ], note: 'À l’accusatif, ein change en einen au masculin. Au féminin, eine reste identique.' },
       ],
       links: [
         { label: 'Dürfen et müssen au présent', href: '/theorie/conjugaison/verbes-de-modalite/#les-verbes-de-modalité-au-présent' },
@@ -169,18 +178,19 @@ export const chapterSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 4 p. 54',
     objective: 'Tu choisis une formule pour demander si un service existe, si une activité est possible ou combien elle coûte.',
     rule: {
-      title: 'Choisir la question d’après l’information cherchée',
-      explanation: 'Utilise Gibt es …? pour demander si un service ou un équipement existe. Pour demander si on peut faire une activité, utilise Kann man …? et place le verbe de l’action à la fin. Pour le prix, commence par Wie viel kostet …?',
+      title: 'Demander un renseignement à l’auberge',
+      explanation: 'Choisis ton début de question selon la réponse que tu attends. Gibt es annonce un service ou un objet. Kann man annonce une activité, dont l’infinitif termine la question. Wie viel demande un prix.',
       examples: [
-        { label: 'Existence ou activité ?', rows: [
-          { label: 'Il y a une machine ?', cells: [{ text: 'Gibt', tone: 'verb' }, 'es hier eine Waschmaschine?'] },
-          { label: 'On peut laver du linge ?', cells: [{ text: 'Kann', tone: 'verb' }, 'man hier Wäsche', { text: 'waschen?', tone: 'tail' }] },
-        ], note: 'Ces deux questions portent sur le même service. La première cherche l’objet. La seconde parle d’une action.' },
-        { label: 'Vérifier le prix', rows: [
-          { label: 'Ma question', cells: ['Wie viel kostet ein Frühstück?'] },
-          { label: 'Si c’est compris', cells: ['Das Frühstück ist im Preis inbegriffen.'] },
-          { label: 'Si c’est gratuit', cells: ['Das WLAN ist gratis.'] },
-        ], note: 'Inbegriffen veut dire que c’est déjà payé dans le prix principal. Gratis indique qu’il n’y a rien à payer pour ce service.' },
+        { label: 'Poser une question', rows: [
+          { label: 'Y a-t-il un service ?', cells: ['Gibt es hier eine Waschmaschine?'] },
+          { label: 'Peut-on faire une activité ?', cells: ['Kann man hier Wäsche waschen?'] },
+          { label: 'Combien cela coûte-t-il ?', cells: ['Wie viel kostet das Frühstück?'] },
+        ] },
+        { label: 'Lire la réponse sur le prix', rows: [
+          { label: 'Sans frais', cells: ['Das WLAN ist', { text: 'gratis.', label: 'Gratuit' }] },
+          { label: 'Compris dans le prix', cells: ['Das Frühstück ist', { text: 'im Preis inbegriffen.', label: 'Compris' }] },
+          { label: 'Payant', cells: ['Ein Fahrrad', { text: 'kostet 10 Franken pro Tag.', label: 'Prix à la journée' }] },
+        ] },
       ],
       links: [{ label: 'Construire une question', href: '/theorie/syntaxe/les-questions/' }],
     },
@@ -239,19 +249,23 @@ export const chapterSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 5 p. 55',
     objective: 'Tu retrouves un lieu grâce à ses caractéristiques et tu proposes une visite à quelqu’un.',
     rule: {
-      title: 'Du détail observé à la proposition de visite',
-      explanation: 'Dans une fiche, cherche un mot qui distingue le lieu des autres. Fussball oriente vers un stade, Türme vers un bâtiment avec des tours. Compare ensuite ce détail avec les envies exprimées. Pour proposer la visite, dis Ich möchte … et invite l’autre avec Kommst du mit?',
+      title: 'Proposer une visite et inviter un camarade',
+      explanation: 'Pars de ce que quelqu’un veut voir ou faire. Cherche le mot qui correspond sur la fiche du lieu, puis propose la visite avec Ich möchte. Pour inviter quelqu’un, demande Kommst du mit?',
       examples: [
-        { label: 'Associer un lieu et un projet', rows: [
-          { label: 'Une envie', cells: ['Ich möchte Kunst sehen.'] },
-          { label: 'L’indice de la fiche', cells: ['Im Museum gibt es Bilder.'] },
-          { label: 'La proposition', cells: ['Ich möchte ins Kunstmuseum gehen.'] },
-        ], note: 'Le mot Bilder dans la fiche relie le lieu à l’envie de voir des œuvres.' },
+        { label: 'Choisir selon une envie', rows: [
+          { label: 'L’envie', cells: ['Nino möchte Kunst sehen.'] },
+          { label: 'Le détail de la fiche', cells: ['Im Museum gibt es viele Bilder.'] },
+          { label: 'La proposition', cells: [
+            'Ich möchte',
+            { text: 'ins Kunstmuseum', label: 'Destination', tone: 'tail' },
+            { text: 'gehen.', label: 'Infinitif', tone: 'verb' },
+          ] },
+        ] },
         { label: 'Inviter et répondre', rows: [
-          { label: 'L’invitation', cells: [{ text: 'Kommst', tone: 'verb' }, 'du', { text: 'mit?', tone: 'tail' }] },
-          { label: 'J’accepte', cells: ['Ja, gern. Ich komme mit.'] },
-          { label: 'J’ai une autre idée', cells: ['Ich möchte lieber in den Zoo gehen.'] },
-        ], note: 'Avec mitkommen, le début mit- se place à la fin de Kommst du mit? et de Ich komme mit.' },
+          { label: 'Inviter', cells: ['Kommst du mit?'] },
+          { label: 'Accepter', cells: ['Ja, gern. Ich komme mit.'] },
+          { label: 'Préférer autre chose', cells: ['Ich möchte lieber in den Zoo gehen.'] },
+        ], note: 'Mitkommen se sépare dans la question et dans la réponse. Mit vient à la fin.' },
       ],
       links: [{ label: 'Indiquer la direction avec une préposition', href: '/theorie/grammaire/les-prepositions/' }],
     },
@@ -319,30 +333,42 @@ export const chapterSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 6–7 p. 56 et ex. 8–9 p. 57',
     objective: 'Tu formes un participe régulier et tu places les deux verbes pour raconter un événement passé.',
     rule: {
-      title: 'Conjuguer haben et former le participe',
-      explanation: 'Pour raconter la fête, conjugue haben avec le sujet. Dans une phrase affirmative, haben occupe la deuxième position et le participe termine la phrase. Pour former le participe, vérifie si le verbe a une particule séparable, s’il finit en -ieren ou s’il commence par le préfixe be- ou er-.',
+      title: 'Construire le parfait avec haben et le participe',
+      explanation: 'Pour raconter la fête, utilise haben au présent et le participe passé. Le sujet indique la forme de haben. Le participe reste à la fin de la phrase.',
+      steps: [
+        { label: 'Conjugue haben.', text: 'Compare ich habe, ihr habt et wir haben. Dans une affirmation, le verbe haben conjugué est en deuxième position.' },
+        { label: 'Forme le participe.', text: 'Pour les verbes réguliers du tableau, repère si le verbe prend ge-, si ge- vient après une particule ou si le verbe se forme sans ge-.' },
+      ],
       table: {
-        caption: 'Les modèles réguliers du chapitre',
-        columns: ['Infinitif', 'Participe'],
+        caption: 'Les modèles du chapitre',
+        columns: ['Type de verbe', 'Infinitif', 'Participe'],
         rows: [
-          ['kaufen', { text: 'gekauft', tone: 'tail' }],
-          ['auspacken', { text: 'ausgepackt', tone: 'tail' }],
-          ['probieren', { text: 'probiert', tone: 'tail' }],
-          ['besuchen', { text: 'besucht', tone: 'tail' }],
-          ['erzählen', { text: 'erzählt', tone: 'tail' }],
+          [{ text: 'Régulier simple', lang: 'fr' }, 'kaufen', { text: 'gekauft', tone: 'verb' }],
+          [{ text: 'Particule séparable', lang: 'fr' }, 'auspacken', { text: 'ausgepackt', tone: 'verb' }],
+          [{ text: 'En -ieren', lang: 'fr' }, 'probieren', { text: 'probiert', tone: 'verb' }],
+          [{ text: 'Préfixes be- et er-', lang: 'fr' }, 'besuchen · erzählen', { text: 'besucht · erzählt', tone: 'verb' }],
         ],
       },
       examples: [
-        { label: 'Où mettre ge- ?', rows: [
-          { label: 'Verbe simple', cells: ['kaufen', { text: 'ge + kauf + t', tone: 'tail' }] },
-          { label: 'Particule séparable', cells: ['auspacken', { text: 'aus + ge + pack + t', tone: 'tail' }] },
-          { label: 'Avec -ieren, be- ou er-', cells: [{ text: 'probiert, besucht, erzählt', tone: 'tail' }] },
-        ], note: 'Avec auspacken, ge- se glisse après aus-. Les verbes en -ieren et ceux qui commencent par le préfixe be- ou er- gardent leur participe sans ge-.' },
-        { label: 'Où mettre les deux verbes ?', rows: [
-          { label: 'Le sujet d’abord', cells: [{ text: 'Wir', tone: 'nominative' }, { text: 'haben', tone: 'verb' }, 'Karten', { text: 'gespielt.', tone: 'tail' }] },
-          { label: 'Le moment d’abord', cells: [{ text: 'Am Abend', tone: 'time' }, { text: 'haben', tone: 'verb' }, 'wir Karten', { text: 'gespielt.', tone: 'tail' }] },
-          { label: 'Une question oui/non', cells: [{ text: 'Habt', tone: 'verb' }, 'ihr Karten', { text: 'gespielt?', tone: 'tail' }] },
-        ], note: 'Le participe reste à la fin dans les trois cas. Dans une question qui appelle oui ou non, l’auxiliaire vient en premier.' },
+        { rows: [
+          { label: 'Avec le sujet en tête', cells: [
+            { text: 'Wir', label: 'Sujet', tone: 'nominative' },
+            { text: 'haben', label: 'Auxiliaire', tone: 'verb' },
+            'Karten',
+            { text: 'gespielt.', label: 'Participe', tone: 'verb' },
+          ] },
+          { label: 'Avec le moment en tête', cells: [
+            { text: 'Am Abend', label: 'Moment', tone: 'time' },
+            { text: 'haben', label: 'Auxiliaire', tone: 'verb' },
+            'wir Karten',
+            { text: 'gespielt.', label: 'Participe', tone: 'verb' },
+          ] },
+          { label: 'Pour demander oui ou non', cells: [
+            { text: 'Habt', label: 'Auxiliaire', tone: 'verb' },
+            'ihr Karten',
+            { text: 'gespielt?', label: 'Participe', tone: 'verb' },
+          ] },
+        ] },
       ],
       links: [
         { label: 'Former le participe passé', href: '/theorie/conjugaison/passe-compose/' },
@@ -408,19 +434,22 @@ export const chapterSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 10 p. 58 et ex. 4 p. 60 (bilan)',
     objective: 'Tu passes d’un infinitif donné à une phrase où tu dois retrouver le verbe à partir du contexte.',
     rule: {
-      title: 'S’entraîner avec un exemple, puis s’en détacher',
-      explanation: 'Commence avec l’infinitif donné. Repère la famille du verbe et forme le participe. Passe ensuite à l’onglet « Retrouver le verbe » pour masquer le modèle. Dans les phrases suivantes, les détails du récit t’aident à choisir le verbe avant de le transformer.',
+      title: 'Retrouver un participe avec puis sans modèle',
+      explanation: 'Apprends d’abord quelques couples infinitif–participe. Pour compléter un récit sans liste, relie un détail de la scène à l’action, puis retrouve le participe.',
       examples: [
-        { label: 'Avec le modèle', rows: [
-          { label: 'Un verbe en -ieren', cells: ['telefonieren', { text: 'telefoniert', tone: 'tail' }] },
-          { label: 'Une base qui finit par -t', cells: ['warten', { text: 'gewartet', tone: 'tail' }] },
-          { label: 'Une base qui finit par -d', cells: ['reden', { text: 'geredet', tone: 'tail' }] },
-        ], note: 'Avec wart- et red-, on ajoute -et. Le e rend la fin du mot plus facile à prononcer.' },
-        { label: 'Retrouver le verbe', rows: [
-          { label: 'Le détail', cells: ['Am Abend liegt das Telefon auf dem Tisch. Lina spricht mit ihrer Mutter.'] },
-          { label: 'Le verbe à retrouver', cells: [{ text: 'Qu’est-ce que Lina fait avec le téléphone ?', lang: 'fr' }] },
-          { label: 'À compléter de mémoire', cells: ['Lina hat mit ihrer Mutter …'] },
-        ], note: 'Dis-toi d’abord le verbe à l’infinitif. Fais ensuite le participe et contrôle-le avec le premier onglet si tu en as besoin.' },
+        { label: 'Utiliser le modèle', rows: [
+          { label: 'Base en -t', cells: ['warten', { text: 'gewartet', label: 'ge- … -et', tone: 'verb' }] },
+          { label: 'Base en -d', cells: ['reden', { text: 'geredet', label: 'ge- … -et', tone: 'verb' }] },
+          { label: 'Verbe en -ieren', cells: ['fotografieren', { text: 'fotografiert', label: 'Sans ge-', tone: 'verb' }] },
+        ], note: 'Après les bases wart- et red-, le e de -et aide à prononcer le participe.' },
+        { label: 'Appliquer la méthode', rows: [
+          { label: 'Le détail', cells: ['Am Abend ruft Mia ihren Bruder an. Sie erzählt ihm von der Reise.'] },
+          { label: 'L’action', cells: [{ text: 'erzählen', label: 'Raconter' }] },
+          { label: 'La phrase complète', cells: [
+            'Mia hat ihrem Bruder von der Reise',
+            { text: 'erzählt.', label: 'Participe', tone: 'verb' },
+          ] },
+        ], note: 'Essaie de retrouver chaque forme de mémoire, puis vérifie-la.' },
       ],
       links: [{ label: 'Retrouver les familles de participes', href: '/theorie/conjugaison/passe-compose/' }],
     },
@@ -477,31 +506,43 @@ export const chapterSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 11–12 p. 58 et ex. 13 p. 59',
     objective: 'Tu choisis le pronom qui reprend ce qu’on cherche, visite ou photographie, en tenant compte de la personne qui parle.',
     rule: {
-      title: 'Repérer qui ou quoi le verbe vise',
-      explanation: 'Pour reprendre un nom, repère le genre et le nombre. Le plan de la ville, der Stadtplan, devient ihn dans Ich suche ihn. Dans un dialogue, demande-toi aussi qui parle et à qui. Pour « nous » on utilise uns, et pour le groupe à qui on parle, euch.',
+      title: 'Remplacer un complément par un pronom',
+      explanation: 'Pour reprendre une chose déjà nommée, choisis le pronom d’après son genre ou son pluriel. Dans un dialogue, repère de qui on parle et qui parle. Les pronoms de ce bloc reprennent le complément direct, à l’accusatif.',
       table: {
-        caption: 'Les pronoms personnels à l’accusatif',
-        columns: ['Nom ou sujet', 'Accusatif'],
+        caption: 'Reprendre un nom',
+        columns: ['Nom', 'Pronom'],
         rows: [
           ['der Koffer', { text: 'ihn', tone: 'accusative' }],
           ['das Museum', { text: 'es', tone: 'accusative' }],
           ['die Brücke', { text: 'sie', tone: 'accusative' }],
-          ['die Fahrkarten', { text: 'sie', tone: 'accusative' }],
-          ['ich / du', { text: 'mich / dich', tone: 'accusative' }],
-          ['wir / ihr', { text: 'uns / euch', tone: 'accusative' }],
-          ['Sie', { text: 'Sie', tone: 'accusative' }],
+          ['die Fahrkarten (Pl.)', { text: 'sie', tone: 'accusative' }],
         ],
       },
       examples: [
-        { label: 'Remplacer le nom', rows: [
-          { label: 'De quoi parle la question ?', cells: ['Hast du', { text: 'den Koffer', tone: 'accusative' }, 'geholt?'] },
-          { label: 'Le nom est masculin', cells: ['Ja, ich habe', { text: 'ihn', tone: 'accusative' }, 'geholt.'] },
-          { label: 'Avec une réponse négative', cells: ['Nein, ich habe', { text: 'ihn', tone: 'accusative' }, 'nicht geholt.'] },
-        ], note: 'Le pronom reprend le même objet. Dans ces réponses au parfait, place-le entre l’auxiliaire et le participe.' },
-        { label: 'Repérer qui parle', rows: [
-          { label: 'Deux élèves demandent', cells: ['Kannst du', { text: 'uns', tone: 'accusative', label: 'Les deux élèves' }, 'fotografieren?'] },
-          { label: 'On leur répond', cells: ['Ja, ich fotografiere', { text: 'euch.', tone: 'accusative', label: 'Toujours les deux élèves' }] },
-        ], note: 'Le groupe dit uns en parlant de lui-même. La personne qui s’adresse au groupe dit euch. Pour vouvoyer, écris Sie avec une majuscule.' },
+        { label: 'Reprendre un objet', rows: [
+          { label: 'La question', cells: ['Hast du den Koffer geholt?'] },
+          { label: 'La réponse', cells: ['Ja, ich habe', { text: 'ihn', label: 'Der Koffer', tone: 'accusative' }, 'geholt.'] },
+          { label: 'La réponse négative', cells: ['Nein, ich habe ihn nicht geholt.'] },
+        ], note: 'Dans ces phrases au parfait, le pronom se place entre haben et le participe.' },
+        { label: 'Répondre à quelqu’un', rows: [
+          { label: 'Un élève parle de lui', cells: [
+            'Kannst du',
+            { text: 'mich', label: 'Me', tone: 'accusative' },
+            'fotografieren?',
+          ] },
+          { label: 'On lui répond', cells: ['Ja, ich fotografiere', { text: 'dich.', label: 'Te', tone: 'accusative' }] },
+          { label: 'Deux élèves parlent d’eux', cells: [
+            'Kannst du',
+            { text: 'uns', label: 'Nous', tone: 'accusative' },
+            'fotografieren?',
+          ] },
+          { label: 'On leur répond', cells: ['Ja, ich fotografiere', { text: 'euch.', label: 'Vous', tone: 'accusative' }] },
+          { label: 'On vouvoie', cells: [
+            'Entschuldigung, ich verstehe',
+            { text: 'Sie', label: 'Vous de politesse', tone: 'accusative' },
+            'nicht.',
+          ] },
+        ] },
       ],
       links: [{ label: 'Les pronoms personnels à l’accusatif', href: '/theorie/grammaire/les-pronoms-personnels/' }],
     },
@@ -559,8 +600,8 @@ export const chapterSixPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 14–15 p. 59',
     objective: 'Tu choisis une formule pour demander un lieu, un chemin, un horaire, un prix ou un service.',
     rule: {
-      title: 'Choisir sa question et former zum ou zur',
-      explanation: 'Demande-toi de quoi tu as besoin. Wo ist …? demande où se trouve un lieu. Wie komme ich …? demande le chemin pour y aller. Dans cette formule, zu demande le datif. Au masculin et au neutre, zu dem devient zum. Au féminin, zu der devient zur.',
+      title: 'Poser la bonne question pour s’orienter',
+      explanation: 'Wo ist …? sert à localiser un lieu. Wie komme ich …? sert à demander le chemin. Pour nommer la destination après cette question, utilise zum avec les noms masculins ou neutres et zur avec les noms féminins.',
       table: {
         caption: 'Demander le chemin avec zu',
         columns: ['Destination', 'Dans la question'],

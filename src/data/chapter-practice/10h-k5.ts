@@ -13,21 +13,25 @@ export const chapterTenFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1 p. 45',
     objective: 'Tu nommes les aliments d’un buffet, tu les classes et tu décris leur goût à l’aide d’un indice.',
     rule: {
-      title: 'Du produit à sa catégorie et à son goût',
-      explanation: 'Pour retrouver un mot, rattache-le à un groupe comme les boissons ou les légumes. Pour décrire le goût, cherche un indice dans la préparation. Une sauce peut être scharf si elle contient beaucoup de piment.',
+      title: 'Nommer les aliments et décrire leur goût',
+      explanation: 'Regroupe les aliments pour retrouver leur nom. Pour décrire un goût, cherche l’indice dans les ingrédients. Après schmeckt, ist ou sind, l’adjectif garde sa forme de base.',
+      table: {
+        caption: 'Quelques familles d’aliments',
+        columns: ['Catégorie', 'Exemples'],
+        rows: [
+          ['die Getränke', 'der Apfelsaft · das Mineralwasser'],
+          ['die Früchte', 'die Birne · die Trauben'],
+          ['das Gemüse', 'die Gurke · die Karotte'],
+          ['die Süssigkeiten', 'die Schokolade · der Schokokeks'],
+        ],
+      },
       examples: [
-        { label: 'Classer les aliments', rows: [
-          { label: 'Boissons', cells: ['die Getränke → der Apfelsaft'] },
-          { label: 'Fruits', cells: ['die Früchte → die Birne'] },
-          { label: 'Légumes', cells: ['das Gemüse → die Gurke'] },
-          { label: 'Sucreries', cells: ['die Süssigkeiten → der Schokokeks'] },
-        ] },
-        { label: 'Décrire le goût', rows: [
-          { label: 'Beaucoup de piment', cells: ['Die Sauce ist scharf.'] },
+        { rows: [
+          { label: 'Beaucoup de piment', cells: ['Die Sauce schmeckt scharf.'] },
           { label: 'Du sel', cells: ['Die Pommes sind salzig.'] },
           { label: 'Du sucre', cells: ['Der Kuchen ist süss.'] },
           { label: 'Du citron', cells: ['Der Zitronensaft schmeckt sauer.'] },
-        ], note: 'Avec ist, sind ou schmeckt, écris l’adjectif sans terminaison. Compare Die Sauce ist scharf et Die Pommes sind salzig.' },
+        ] },
       ],
     },
     exercise: {
@@ -87,22 +91,33 @@ export const chapterTenFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 2 p. 46',
     objective: 'Tu exprimes une préférence ou un refus et tu accordes schmeckt ou schmecken avec l’aliment.',
     rule: {
-      title: 'Avec schmecken, repère l’aliment',
-      explanation: 'Dans Ich mag den Salat, c’est ich qui aime. Avec schmecken, c’est le nom de l’aliment qui donne la forme du verbe. Mir indique pour qui c’est bon. Si le nom est au singulier, écris schmeckt. S’il est au pluriel, écris schmecken.',
+      title: 'Dire ce qu’on aime avec mögen ou schmecken',
+      explanation: 'Avec mögen, la personne est le sujet. Avec schmecken, l’aliment est le sujet. Regarde s’il y en a un ou plusieurs pour choisir schmeckt ou schmecken. Mir veut dire « à moi », dir « à toi ».',
       examples: [
-        { label: 'Exprimer une préférence', rows: [
-          { label: 'J’aime la soupe', cells: [{ text: 'Ich', tone: 'nominative' }, { text: 'mag', tone: 'verb' }, { text: 'die Suppe.', tone: 'accusative' }] },
-          { label: 'Je trouve la soupe bonne', cells: [{ text: 'Mir', tone: 'dative', label: 'Pour qui ?' }, { text: 'schmeckt', tone: 'verb' },
-            { text: 'die Suppe.', tone: 'nominative', label: 'Singulier' }] },
-          { label: 'Je trouve les tomates bonnes', cells: [{ text: 'Mir', tone: 'dative' }, { text: 'schmecken', tone: 'verb' },
-            { text: 'die Tomaten.', tone: 'nominative', label: 'Pluriel' }] },
-          { label: 'Ce que je préfère', cells: ['Am besten schmeckt mir der Kuchen.'] },
+        { label: 'Accorder le verbe', rows: [
+          { label: 'La personne aime', cells: [
+            { text: 'Ich', label: 'Sujet', tone: 'nominative' },
+            { text: 'mag', label: 'Verbe', tone: 'verb' },
+            'die Suppe.',
+          ] },
+          { label: 'Un aliment plaît', cells: [
+            { text: 'Mir', label: 'À moi', tone: 'dative' },
+            { text: 'schmeckt', label: 'Verbe', tone: 'verb' },
+            { text: 'die Suppe.', label: 'Sujet singulier', tone: 'nominative' },
+          ] },
+          { label: 'Plusieurs aliments plaisent', cells: [
+            { text: 'Mir', label: 'À moi', tone: 'dative' },
+            { text: 'schmecken', label: 'Verbe', tone: 'verb' },
+            { text: 'die Tomaten.', label: 'Sujet pluriel', tone: 'nominative' },
+          ] },
         ] },
-        { label: 'Préciser un refus', rows: [
+        { label: 'Préciser ses goûts', rows: [
+          { label: 'Ce que je préfère manger', cells: ['Am liebsten esse ich Reis.'] },
+          { label: 'Ce que je trouve le meilleur', cells: ['Am besten schmeckt mir der Kuchen.'] },
+          { label: 'Ce que je n’aime pas du tout', cells: ['Die Sauce schmeckt mir gar nicht.'] },
           { label: 'Trop piquant à mon goût', cells: ['Die Sauce ist mir zu scharf.'] },
-          { label: 'Pas du tout à mon goût', cells: ['Die Sauce schmeckt mir gar nicht.'] },
-          { label: 'Je ne peux pas en manger', cells: ['Ich darf keine Nüsse essen.'] },
-        ], note: 'Zu + adjectif signifie « trop ». Ich darf keine … essen indique une interdiction ou une restriction.' },
+          { label: 'Ce que je ne peux pas manger', cells: ['Ich darf keine Nüsse essen.'] },
+        ] },
       ],
       links: [{ label: 'Les pronoms mir et dir', href: '/theorie/grammaire/les-pronoms-personnels/' }],
     },
@@ -157,30 +172,33 @@ export const chapterTenFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 3–4 p. 46, ex. 5–7 p. 47 et ex. 8 p. 48',
     objective: 'Tu repères ce qui demande le datif et tu accordes le déterminant possessif selon le nom qui suit.',
     rule: {
-      title: 'Repérer le datif, puis choisir la terminaison',
-      explanation: 'Regarde d’abord ce qui commande le datif. Avec schmecken, gehören ou geben, pose la question Wem? Les prépositions aus, bei, mit, nach, seit, von et zu demandent aussi le datif. Choisis ensuite le début du possessif selon la personne, puis sa terminaison selon le genre ou le pluriel du nom.',
+      title: 'Choisir la terminaison du possessif au datif',
+      explanation: 'Dans bei meiner Tante, mein indique de quelle tante on parle et -er marque le féminin au datif.',
+      steps: [
+        { label: 'Repère le datif.', text: 'Il suit aus, bei, mit, nach, seit, von et zu. Avec schmecken, gehören et geben, demande Wem? (« À qui ? »).' },
+        { label: 'Choisis le début du possessif.', text: 'Zara dit mein-. Quand tu parles de sa tante, tu dis ihr-.' },
+        { label: 'Ajoute la terminaison.', text: 'Cherche dans le tableau le genre ou le pluriel du nom.' },
+      ],
       table: {
-        caption: 'Les terminaisons de mein- au datif',
-        columns: ['Nom', 'Avec mit'],
+        caption: 'Exemples avec mit',
+        columns: ['Genre ou nombre', 'Forme au datif'],
         rows: [
-          ['der Bruder', { text: 'mit meinem Bruder', tone: 'dative' }],
-          ['das Kind', { text: 'mit meinem Kind', tone: 'dative' }],
-          ['die Tante', { text: 'mit meiner Tante', tone: 'dative' }],
-          ['die Freunde', { text: 'mit meinen Freunden', tone: 'dative' }],
+          [{ text: 'Masculin · -em', lang: 'fr' }, { text: 'mit meinem Bruder', tone: 'dative' }],
+          [{ text: 'Neutre · -em', lang: 'fr' }, { text: 'mit meinem Kind', tone: 'dative' }],
+          [{ text: 'Féminin · -er', lang: 'fr' }, { text: 'mit meiner Tante', tone: 'dative' }],
+          [{ text: 'Pluriel · -en', lang: 'fr' }, { text: 'mit meinen Freunden', tone: 'dative' }],
         ],
       },
       examples: [
-        { label: 'Pourquoi le datif ?', rows: [
-          { label: 'J’y mange · bei wem ?', cells: ['Ich esse', { text: 'bei', tone: 'preposition' }, { text: 'meiner Tante.', tone: 'dative' }] },
-          { label: 'J’y vais · zu wem ?', cells: ['Ich gehe', { text: 'zu', tone: 'preposition' }, { text: 'meiner Tante.', tone: 'dative' }] },
-          { label: 'À qui le plat plaît-il ?', cells: [{ text: 'Der Salat', tone: 'nominative' }, { text: 'schmeckt', tone: 'verb' },
-            { text: 'meiner Tante.', tone: 'dative' }] },
-        ], note: 'Bei indique chez qui on est. Zu indique chez qui on va. Dans les deux phrases, Tante est féminin et le possessif se termine en -er.' },
-        { label: 'Quel possessif ?', rows: [
-          { label: 'Samir parle de sa sœur', cells: ['Ich koche mit', { text: 'meiner Schwester.', tone: 'dative' }] },
-          { label: 'On parle de la sœur de Samir', cells: ['Samir kocht mit', { text: 'seiner Schwester.', tone: 'dative' }] },
-          { label: 'On parle de la sœur de Mira', cells: ['Mira kocht mit', { text: 'ihrer Schwester.', tone: 'dative' }] },
-        ], note: 'La personne change le début du mot. Le féminin de Schwester garde -er. Au pluriel, Freunde devient Freunden. Eltern se termine déjà par -n.' },
+        { label: 'Je suis chez elle ou j’y vais', rows: [
+          { label: 'Bei · chez qui je suis', cells: ['Ich esse', { text: 'bei meiner Tante.', label: 'Datif', tone: 'dative' }] },
+          { label: 'Zu · chez qui je vais', cells: ['Ich gehe', { text: 'zu meiner Tante.', label: 'Datif', tone: 'dative' }] },
+        ] },
+        { label: 'Changer de possesseur', rows: [
+          { label: 'Ma sœur', cells: ['Ich koche mit meiner Schwester.'] },
+          { label: 'Sa sœur à lui', cells: ['Samir kocht mit seiner Schwester.'] },
+          { label: 'Sa sœur à elle', cells: ['Zara kocht mit ihrer Schwester.'] },
+        ], note: 'Avec un pluriel au datif, Freunde devient Freunden. Eltern se termine déjà par -n.' },
       ],
       links: [
         { label: 'Accorder les déterminants possessifs', href: '/theorie/grammaire/les-pronoms-possessifs/' },
@@ -244,18 +262,18 @@ export const chapterTenFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 9 p. 48',
     objective: 'Tu vérifies une affirmation à l’aide des chiffres d’un texte et tu interprètes la légende de la pyramide.',
     rule: {
-      title: 'Comparer la même information',
-      explanation: 'Pour vérifier une affirmation sur deux plats, repère ce que le texte mesure et vérifie la taille des portions. Compare ensuite les nombres avec mehr … als ou weniger … als. Dans la pyramide du chapitre, regarde à quel groupe appartient l’aliment et lis à quelle fréquence la légende l’associe.',
+      title: 'Comparer des aliments à partir de chiffres ou d’une légende',
+      explanation: 'Pour comparer des produits, relève la même mesure pour des portions de même taille. Dans la pyramide, retrouve la famille de l’aliment, puis lis la fréquence dans la légende.',
       examples: [
-        { label: 'Comparer des chiffres', rows: [
-          { label: 'Deux portions de même taille', cells: ['Die Suppe hat 4 g Fett.', 'Die Quiche hat 11 g Fett.'] },
-          { label: 'Le plat qui en a le plus', cells: ['Die Quiche hat mehr Fett als die Suppe.'] },
-          { label: 'Le plat qui en a le moins', cells: ['Die Suppe hat weniger Fett als die Quiche.'] },
-        ], note: 'La comparaison porte ici sur la quantité de graisse. Pour comparer le sucre, il faudrait relever les chiffres du sucre.' },
-        { label: 'Lire la légende', rows: [
-          { label: 'Je repère le groupe', cells: ['Getränke ohne Zucker'] },
-          { label: 'Je lis la fréquence', cells: ['regelmässig'] },
-          { label: 'Je formule l’information', cells: ['In der Grafik steht, dass man regelmässig Getränke ohne Zucker trinken soll.'] },
+        { label: 'Comparer des portions', rows: [
+          { label: 'Les chiffres', cells: ['Die Suppe hat 4 g Fett. Die Quiche hat 11 g Fett.'] },
+          { label: 'Plus de … que', cells: ['Die Quiche hat', { text: 'mehr Fett als', label: 'Comparaison' }, 'die Suppe.'] },
+          { label: 'Moins de … que', cells: ['Die Suppe hat', { text: 'weniger Fett als', label: 'Comparaison' }, 'die Quiche.'] },
+        ], note: 'Pour comparer le sucre, relève de la même façon les deux chiffres du sucre.' },
+        { label: 'Lire une fréquence', rows: [
+          { label: 'Le groupe', cells: ['Getränke ohne Zucker'] },
+          { label: 'Ce que dit la légende', cells: ['regelmässig'] },
+          { label: 'Le conseil', cells: ['Man soll regelmässig Getränke ohne Zucker trinken.'] },
         ] },
       ],
       links: [
@@ -324,18 +342,23 @@ export const chapterTenFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 9 p. 48 et ex. 13 p. 50',
     objective: 'Tu reprends un avis sur la cantine, tu y réponds poliment et tu relies une opinion à sa raison.',
     rule: {
-      title: 'Donner son avis en s’appuyant sur une raison',
-      explanation: 'Commence par dire ce que tu penses. Ich finde, dass introduit ton avis. Weil introduit le détail qui explique ton choix. Pour répondre à quelqu’un, tu peux d’abord montrer que tu as compris son idée, puis ajouter la tienne.',
+      title: 'Donner un avis, le justifier et réagir',
+      explanation: 'Ich finde, dass introduit ton avis. Avec weil, cite un détail concret qui justifie ton choix. Après dass et weil, le verbe conjugué se place à la fin.',
       examples: [
-        { label: 'Opinion et raison', rows: [
-          { label: 'Mon avis', cells: ['Ich finde, dass die Cafeteria praktisch', { text: 'ist.', tone: 'verb', label: 'Verbe à la fin' }] },
-          { label: 'Ma raison', cells: ['Ich esse dort, weil ich mit meinen Freunden essen', { text: 'kann.', tone: 'verb', label: 'Modal à la fin' }] },
-          { label: 'Une autre solution', cells: ['Eine Alternative ist der Schulhof.'] },
-        ], note: 'Après dass et weil, place le verbe conjugué à la fin. Si ce verbe est kann, l’infinitif essen vient juste avant.' },
-        { label: 'Répondre poliment', rows: [
-          { label: 'L’avis de l’autre', cells: ['Die Cafeteria ist praktisch.'] },
-          { label: 'Si je partage l’avis', cells: ['Das finde ich auch.'] },
-          { label: 'Si j’ajoute une réserve', cells: ['Ja, aber ich finde, dass es dort zu laut ist.'] },
+        { label: 'Donner une raison', rows: [
+          { label: 'L’avis', cells: [
+            'Ich finde, dass die Kantine praktisch',
+            { text: 'ist.', label: 'Verbe final', tone: 'verb' },
+          ] },
+          { label: 'La raison', cells: [
+            'Ich esse dort, weil ich mit meinen Freunden',
+            { text: 'essen kann.', label: 'Infinitif puis modal', tone: 'verb' },
+          ] },
+        ] },
+        { label: 'Réagir à un avis', rows: [
+          { label: 'Je suis d’accord', cells: ['Das finde ich auch.'] },
+          { label: 'J’ajoute une réserve', cells: ['Ja, aber ich finde, dass es dort zu laut ist.'] },
+          { label: 'Je propose autre chose', cells: ['Eine Alternative ist der Schulhof.'] },
         ] },
       ],
       links: [
@@ -396,27 +419,39 @@ export const chapterTenFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 10 p. 48 et ex. 11 p. 49',
     objective: 'Tu désignes un produit précis et tu choisis la terminaison de son adjectif au nominatif ou à l’accusatif.',
     rule: {
-      title: 'L’article te donne un indice sur la terminaison',
-      explanation: 'Demande-toi d’abord si le produit est le sujet ou ce que la personne achète. Au masculin, l’article passe de der à den. Regarde ensuite l’article devant l’adjectif. Dans les cas du chapitre, ajoute -en après den et après die au pluriel. Après der, das et die au singulier, ajoute -e.',
+      title: 'Accorder l’adjectif après der, die ou das',
+      explanation: 'Pour accorder l’adjectif devant un nom, regarde l’article et le nombre. Après die, il faut distinguer une chose et plusieurs choses.',
       table: {
-        caption: 'La terminaison de l’adjectif au nominatif et à l’accusatif',
-        columns: ['Article', 'À ajouter'],
+        caption: 'Au nominatif et à l’accusatif',
+        columns: ['Article dans la phrase', 'Terminaison', 'Exemple'],
         rows: [
-          [{ text: 'der, das, die au singulier', lang: 'fr' }, '-e'],
-          [{ text: 'den au masculin', lang: 'fr' }, '-en'],
-          [{ text: 'die au pluriel', lang: 'fr' }, '-en'],
+          [{ text: 'der, die, das au singulier', lang: 'fr' }, '-e', 'der heisse Tee'],
+          [{ text: 'den au masculin', lang: 'fr' }, '-en', { text: 'den heissen Tee', tone: 'accusative' }],
+          [{ text: 'die au pluriel', lang: 'fr' }, '-en', 'die roten Tomaten'],
         ],
       },
       examples: [
-        { label: 'Le même produit dans deux phrases', rows: [
-          { label: 'Le thé est le sujet', cells: [{ text: 'Der heisse Tee', tone: 'nominative' }, 'steht auf dem Tisch.'] },
-          { label: 'Je prends le thé', cells: ['Ich nehme', { text: 'den heissen Tee.', tone: 'accusative' }] },
-        ], note: 'Au masculin, le passage de der à den change la terminaison. Le genre du nom, Tee, reste le même.' },
-        { label: 'Singulier et pluriel', rows: [
-          { label: 'Une tomate', cells: ['Ich nehme', { text: 'die rote Tomate.', tone: 'accusative', label: 'Féminin singulier' }] },
-          { label: 'Plusieurs tomates', cells: ['Ich nehme', { text: 'die roten Tomaten.', tone: 'accusative', label: 'Pluriel' }] },
-          { label: 'Après ist', cells: ['Die Milch ist frisch.'] },
-        ], note: 'Die sert au féminin singulier et au pluriel. Vérifie le nombre du nom pour décider. Après ist, l’adjectif reste sous sa forme de base.' },
+        { label: 'Der ou den ?', rows: [
+          { label: 'Le thé est le sujet', cells: [
+            { text: 'Der heisse Tee', label: 'Sujet', tone: 'nominative' },
+            'steht auf dem Tisch.',
+          ] },
+          { label: 'Le thé est ce que j’achète', cells: [
+            'Ich nehme',
+            { text: 'den heissen Tee.', label: 'Objet', tone: 'accusative' },
+          ] },
+        ] },
+        { label: 'Die au singulier et au pluriel', rows: [
+          { label: 'Une tomate', cells: [
+            'Ich nehme',
+            { text: 'die rote Tomate.', label: 'Féminin singulier', tone: 'accusative' },
+          ] },
+          { label: 'Plusieurs tomates', cells: [
+            'Ich nehme',
+            { text: 'die roten Tomaten.', label: 'Pluriel', tone: 'accusative' },
+          ] },
+          { label: 'Après ist', cells: ['Die Tomate ist rot.'] },
+        ], note: 'Quand l’adjectif se trouve après ist ou sind, il garde la forme de base.' },
       ],
       links: [{ label: 'Les tableaux de l’accord des adjectifs', href: '/theorie/grammaire/les-adjectifs/' }],
     },
@@ -482,21 +517,29 @@ export const chapterTenFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 12 p. 49 et ex. 13 p. 50',
     objective: 'Tu identifies qui mange quoi le matin et tu utilises zum Frühstück et bei uns gibt es pour rapporter une habitude.',
     rule: {
-      title: 'Repérer la personne, le moment et le repas',
-      explanation: 'Dans chaque témoignage, note qui parle, quel matin est décrit et ce qu’on mange ou boit. Pour présenter le menu d’une famille, tu peux commencer avec Bei uns gibt es. Pour dire ce que quelqu’un mange, commence par Zum Frühstück, puis place le verbe avant le sujet.',
+      title: 'Présenter les habitudes du petit-déjeuner',
+      explanation: 'Dans un témoignage, associe la personne, le moment et les aliments. Utilise bei uns gibt es pour dire ce qu’on sert chez soi. Avec zum Frühstück au début, place le verbe juste après.',
       examples: [
-        { label: 'Lire une fiche de petit-déjeuner', rows: [
-          { label: 'Le témoignage', cells: ['Am Samstag esse ich zu Hause oft Brot mit Konfitüre. Dazu trinke ich Tee.'] },
-          { label: 'Le moment et le repas', cells: [{ text: 'Am Samstag', label: 'Wann?', tone: 'time' },
-            { text: 'Brot mit Konfitüre', label: 'Was isst man?' }, { text: 'Tee', label: 'Was trinkt man?' }] },
-          { label: 'Dire ce qu’il y a chez soi', cells: [{ text: 'Bei uns', label: 'Chez nous' }, { text: 'gibt', tone: 'verb' }, 'es am Samstag oft Brot mit Konfitüre.'] },
-        ], note: 'Pour situer le lieu, compare in Italien et in der Türkei. Le nom die Türkei s’emploie avec un article.' },
-        { label: 'Commencer par le repas', rows: [
-          { label: 'Je parle de moi', cells: [{ text: 'Zum Frühstück', tone: 'time' }, { text: 'trinke', tone: 'verb' },
-            { text: 'ich', tone: 'nominative' }, 'Tee.'] },
-          { label: 'Je parle d’une camarade', cells: [{ text: 'Zum Frühstück', tone: 'time' }, { text: 'trinkt', tone: 'verb' },
-            { text: 'Zara', tone: 'nominative' }, 'Tee.'] },
-        ], note: 'Zum Frühstück forme le premier groupe. Le verbe conjugué reste en deuxième position.' },
+        { label: 'Parler de son petit-déjeuner', rows: [
+          { label: 'Ce qu’on sert chez nous', cells: ['Bei uns gibt es oft Brot mit Käse.'] },
+          { label: 'Ce que je mange', cells: [
+            { text: 'Zum Frühstück', label: 'Moment', tone: 'time' },
+            { text: 'esse', label: 'Verbe', tone: 'verb' },
+            { text: 'ich', label: 'Sujet', tone: 'nominative' },
+            'Brot.',
+          ] },
+          { label: 'Ce qu’une autre personne boit', cells: [
+            { text: 'Zum Frühstück', label: 'Moment', tone: 'time' },
+            { text: 'trinkt', label: 'Verbe', tone: 'verb' },
+            { text: 'Lina', label: 'Sujet', tone: 'nominative' },
+            'Kakao.',
+          ] },
+        ] },
+        { label: 'Lire le lieu et la fréquence', rows: [
+          { label: 'Le pays sans article', cells: ['Luca wohnt in Italien.'] },
+          { label: 'Le pays avec article', cells: ['Elif wohnt in der Türkei.'] },
+          { label: 'Fréquence', cells: ['Ich frühstücke oft früh. Meistens esse ich Brot.'] },
+        ] },
       ],
       links: [{ label: 'La place du verbe conjugué', href: '/theorie/syntaxe/la-place-du-verbe-principal/' }],
     },
@@ -553,20 +596,31 @@ export const chapterTenFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 14 p. 50 et ex. 15 p. 51',
     objective: 'Tu vérifies les ingrédients et leurs quantités, puis tu identifies et reformules les étapes de préparation.',
     rule: {
-      title: 'Lire la liste, puis suivre les actions',
-      explanation: 'Dans Zutaten, relève le produit avec sa quantité et son unité. Dans Zubereitung, cherche les mots qui donnent l’ordre (zuerst, dann) et la condition qui indique quand passer à l’étape suivante (wenn). Les actions d’une recette sont souvent à l’infinitif.',
+      title: 'Lire une recette et reconnaître les verbes d’action',
+      explanation: 'Dans Zutaten, relève ensemble l’aliment, la quantité et l’unité. Dans Zubereitung, cherche zuerst et dann pour l’ordre, puis wenn pour savoir à quel moment passer à l’étape suivante.',
       examples: [
-        { label: 'Ingrédients et étapes', rows: [
-          { label: 'Combien ?', cells: ['150 g Mehl', '200 ml Milch', 'eine Prise Salz'] },
-          { label: 'Le début', cells: [{ text: 'Zuerst', tone: 'time' }, 'Mehl und Salz mischen.'] },
-          { label: 'L’étape suivante', cells: [{ text: 'Dann', tone: 'time' }, 'die Milch dazugeben.'] },
-          { label: 'Le signal pour continuer', cells: ['Wenn das Öl heiss', { text: 'ist,', tone: 'verb', label: 'Verbe du groupe avec wenn' }, 'kommt der Teig in die Pfanne.'] },
-        ], note: 'Gramm (g) indique une masse, Milliliter (ml) un volume. Avec wenn, le verbe conjugué termine ce groupe.' },
-        { label: 'Le verbe dans une recette et dans une phrase', rows: [
-          { label: 'Action à faire', cells: ['Die Milch', { text: 'dazugeben.', tone: 'tail', label: 'Infinitif en un mot' }] },
-          { label: 'Je décris mon action', cells: ['Ich', { text: 'gebe', tone: 'verb' }, 'die Milch', { text: 'dazu.', tone: 'tail', label: 'Particule à la fin' }] },
-          { label: 'Je dis ce qu’il faut faire', cells: ['Ich', { text: 'muss', tone: 'verb' }, 'die Milch', { text: 'dazugeben.', tone: 'tail', label: 'Infinitif en un mot' }] },
-        ], note: 'Umdrehen suit le même modèle. Ich drehe den Pfannkuchen um. Quand on ajoute muss, on écrit Ich muss den Pfannkuchen umdrehen.' },
+        { label: 'Quantités et étapes', rows: [
+          { label: 'Les quantités', cells: ['150 g Mehl · 200 ml Milch · eine Prise Salz'] },
+          { label: 'L’ordre', cells: ['Zuerst Mehl und Salz mischen. Dann die Milch dazugeben.'] },
+          { label: 'Le signal pour continuer', cells: [
+            'Wenn das Öl heiss',
+            { text: 'ist,', label: 'Verbe de la condition', tone: 'verb' },
+            'kommt der Teig in die Pfanne.',
+          ] },
+        ], note: 'Avec wenn, le verbe conjugué termine le groupe qui donne la condition.' },
+        { label: 'Infinitif ou verbe conjugué ?', rows: [
+          { label: 'Dans la recette', cells: ['Die Milch', { text: 'dazugeben.', label: 'Infinitif en un mot', tone: 'verb' }] },
+          { label: 'Je décris mon action', cells: [
+            'Ich',
+            { text: 'gebe', label: 'Verbe conjugué', tone: 'verb' },
+            'die Milch',
+            { text: 'dazu.', label: 'Particule finale', tone: 'verb' },
+          ] },
+          { label: 'Je dis ce qu’il faut faire', cells: [
+            'Ich muss die Milch',
+            { text: 'dazugeben.', label: 'Infinitif en un mot', tone: 'verb' },
+          ] },
+        ], note: 'Umdrehen suit le même modèle. Compare Ich drehe den Pfannkuchen um et Ich muss den Pfannkuchen umdrehen.' },
       ],
       links: [
         { label: 'La place du verbe avec wenn', href: '/theorie/syntaxe/wenn/' },
@@ -632,19 +686,19 @@ export const chapterTenFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 16–17 p. 51',
     objective: 'Tu relies un témoignage à un moment et à un plat, puis tu utilises le contexte pour comprendre des mots régionaux.',
     rule: {
-      title: 'Relever les indices autour d’un mot nouveau',
-      explanation: 'Cherche d’abord quand la tradition a lieu et ce que les personnes font. Puis regarde les mots qui entourent le nom du plat. Les ingrédients ou les actions t’aident à comprendre, même si tu découvres un mot en suisse allemand.',
+      title: 'Comprendre des mots régionaux grâce au contexte',
+      explanation: 'Repère la fête ou le moment, puis relève un indice près du mot inconnu. Un verbe indique parfois le type de repas. Une description ou un autre nom peut préciser l’aliment.',
       examples: [
-        { label: 'Retrouver les faits', rows: [
-          { label: 'Le texte', cells: ['Am Neujahrstag kommt meine Familie zusammen. Zum Essen gibt es Suppe und frisches Brot.'] },
-          { label: 'Quand ?', cells: [{ text: 'Am Neujahrstag', tone: 'time' }] },
-          { label: 'Qu’est-ce qu’on mange ?', cells: ['Suppe und frisches Brot'] },
-        ], note: 'Dans les témoignages de l’exercice, guette aussi Im Advent, An Ostern, An der Fasnacht et Am Nachmittag.' },
-        { label: 'Comprendre un mot régional', rows: [
-          { label: 'Le mot nouveau', cells: ['Zum Zmorge gibt es ein Gipfeli.'] },
-          { label: 'L’indice', cells: ['Am Morgen frühstücken wir zusammen.'] },
-          { label: 'En allemand standard', cells: ['Zmorge → Frühstück', 'Gipfeli → Croissant'] },
-        ], note: 'Le verbe frühstücken permet de retrouver le moment du repas. Pour nommer précisément un aliment inconnu, cherche un ingrédient ou sa description.' },
+        { label: 'Relier une occasion à un plat', rows: [
+          { label: 'La phrase', cells: ['Am Neujahrstag kommt meine Familie zusammen. Zum Essen gibt es Suppe.'] },
+          { label: 'Le moment', cells: [{ text: 'Am Neujahrstag', label: 'Quand ?', tone: 'time' }] },
+          { label: 'Le repas', cells: [{ text: 'Suppe', label: 'Qu’est-ce qu’on mange ?' }] },
+        ] },
+        { label: 'Passer à l’allemand standard', rows: [
+          { label: 'Le contexte', cells: ['Am Morgen frühstücken wir. Zum Zmorge gibt es ein Gipfeli.'] },
+          { label: 'Le repas', cells: [{ text: 'Zmorge → Frühstück', label: 'Indice · frühstücken' }] },
+          { label: 'L’aliment', cells: [{ text: 'Gipfeli → Croissant', label: 'Mot régional et équivalent' }] },
+        ], note: 'Le verbe frühstücken permet d’identifier le repas. Pour un aliment, cherche aussi un ingrédient, une description ou un autre nom.' },
       ],
     },
     exercise: {
@@ -700,20 +754,22 @@ export const chapterTenFivePractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 3 et 5 p. 52 (réinvestissement)',
     objective: 'Tu examines un brouillon et tu relies chaque amélioration à la lisibilité, au thème ou à l’ordre des informations.',
     rule: {
-      title: 'Vérifier ce que le lecteur voit et dans quel ordre',
-      explanation: 'Imagine que tu découvres l’affiche de loin. Le titre doit te dire de quoi elle parle. De près, chaque rubrique doit t’apprendre une chose et chaque image doit aider à la comprendre. Une esquisse permet de tester l’ordre avant de coller les éléments.',
+      title: 'Relire une affiche comme son lecteur',
+      explanation: 'À distance, vérifie si on comprend le sujet. De près, vérifie que les titres, les textes et les images vont ensemble. Une esquisse permet de les déplacer facilement avant de coller.',
       examples: [
         { label: 'Faire ressortir le sujet', rows: [
-          { label: 'Un titre lisible en haut', cells: ['Unser Schulfrühstück'] },
-          { label: 'Une photo qui renseigne', cells: ['Das Foto zeigt, was es zu essen gibt.'] },
-          { label: 'Une courte légende', cells: ['Brot, Käse und Tee'] },
-        ], note: 'Sur un fond clair, une écriture foncée se lit de loin. Un titre grand, placé en haut, aide à repérer le sujet.' },
+          { label: 'Repérer le thème', cells: [
+            'Der Titel steht oben und ist gross.',
+            { text: 'Le titre annonce le sujet d’un coup d’œil.', lang: 'fr' },
+          ] },
+          { label: 'Vérifier que le texte se lit', cells: ['Auf hellem Papier liest man dunkle Schrift gut.'] },
+          { label: 'Relier le texte et l’image', cells: ['Zum Foto vom Frühstück passt die Überschrift «Brot und Tee».'] },
+        ] },
         { label: 'Mettre les idées en ordre', rows: [
-          { label: '1. Commencer par le moment', cells: ['Wann und wo frühstücken wir?'] },
-          { label: '2. Décrire le repas', cells: ['Was gibt es zum Frühstück?'] },
-          { label: 'Une couleur par idée', cells: ['Eine Farbe pro Aspekt.'] },
+          { label: 'Nommer les rubriques', cells: ['Zuerst: Das Fest. Danach: Das Gebäck.'] },
+          { label: 'Reconnaître les rubriques', cells: ['Eine Farbe pro Aspekt.'] },
           { label: 'Avant de coller', cells: ['Die Gruppe macht eine Skizze.'] },
-        ], note: 'Une couleur ou un symbole par rubrique aide à suivre l’ordre. Dans le brouillon ci-dessous, on présente la fête avant le plat.' },
+        ], note: 'Dans une Skizze, place les titres et les images sur un brouillon. Quand tout se lit dans l’ordre, tu peux les placer sur l’affiche.' },
       ],
     },
     exercise: {
