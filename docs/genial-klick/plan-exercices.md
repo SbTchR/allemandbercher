@@ -132,6 +132,23 @@ Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 61–68. Le Wortschat
 
 Les illustrations ImageGen dans `public/assets/exercices/9h-k7/` sont des objets de jeu d’aventure en 3D sur fond transparent. La consigne visuelle commune associe contours bleu nuit, accents rouges et dorés et silhouettes lisibles en petit. Les objets sont des bracelets, deux photos de fête, des cartes de révision, une trottinette et une maison, un casque audio, deux cartes d’humeur, un téléphone et des lunettes avec une écharpe. La planche séparée montre les mêmes personnages qui dansent à gauche et rangent des chaises à droite. Les vêtements permettent de les reconnaître dans les deux scènes.
 
+## 9H K8 · Bei uns zu Hause
+
+Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 69–76. Le Wortschatzheft `Voc 9H.pdf` donne le vocabulaire et les phrases-types aux p. 51–53, puis les exercices aux p. 54–55.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Wo bin ich am liebsten? | Ex. 1 p. 69 | Ex. 1–2 p. 69 | Repérer le lieu, l’activité et l’ambiance dans deux portraits. Reprendre un lieu avec `da` et annoncer une activité avec `Da kann ich …`. |
+| Was steht, liegt oder hängt? | Ex. 2 p. 70 | Ex. 3 p. 70 | Comparer des notes à une chambre illustrée. Choisir le nom de l’objet et le verbe selon sa position. |
+| Wo ist der Diamant? | Ex. 3–4 p. 71 | Ex. 4–6 p. 71 | Croiser les indices d’une chasse au diamant et employer les prépositions mixtes au datif, y compris au pluriel. |
+| Ordentlich oder chaotisch? | Ex. 5–6 p. 72 | Ex. 7 p. 72 | Relier chaque conseil au moment, à la musique ou à la méthode de rangement. Placer correctement la particule de `aufräumen`. |
+| Wo ist es? Wohin kommt es? | Ex. 7 p. 73 | Ex. 8–9 p. 73 | Distinguer lieu et destination, choisir datif ou accusatif et comparer `liegen/legen`, `stehen/stellen` et les deux emplois de `hängen`. |
+| Robo, räum bitte auf! | Ex. 8 p. 73 | Ex. 9–10 p. 73 et ex. 5 p. 76 (bilan) | Transformer une indication de rangement en ordre au robot, puis décrire la position obtenue. |
+| Hier wohnen wir | Ex. 9–10 p. 74 | Ex. 11 p. 74–75 et ex. 1 p. 76 (bilan) | Relever le lieu, le type de logement, un avantage et un inconvénient. Réemployer `in einem …`, `auf einem Bauernhof` et `leider`. |
+| Blick aus dem Fenster | Ex. 11 p. 75 | Ex. 12 p. 75 | Relier un court texte à une vue grâce à un détail précis. Employer `sehen` avec l’accusatif et `kein` pour une absence. |
+
+Les huit illustrations de partie produites avec ImageGen sont des objets 3D en WebP transparent, aux accents bleu nuit, rouge et doré. Elles représentent un hamac, du mobilier, un coffre au diamant, une boîte de rangement, le trajet d’un livre, un robot, des logements et une fenêtre. Deux planches distinctes servent d’indices. La première montre la chambre avec le bureau devant la fenêtre, le cahier, le tapis et les objets suspendus. La seconde oppose une rue avec un vélo rouge et une boulangerie à une ferme avec deux vaches. Les indices des deux planches disposent d’un équivalent textuel. Les images se trouvent dans `public/assets/exercices/9h-k8/`.
+
 ## 10H K4 · Kaufen, verkaufen, leihen
 
 Le Kursbuch couvre le chapitre aux p. 37–46 et l’Arbeitsbuch aux p. 31–38. Le Wortschatzheft `Voc 10H.pdf` donne le lexique et les phrases-types aux p. 24–27, puis les exercices aux p. 28–29. Les activités reprennent la stratégie de reconnaissance du type de texte et la réutilisation de phrases modèles.
@@ -196,10 +213,11 @@ Les huit illustrations et les deux supports de lecture ont été générés avec
 | 9H K5 | Sept blocs reconstruits à partir des trois supports. 73 phrases. |
 | 9H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
 | 9H K7 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
+| 9H K8 | Huit blocs reconstruits à partir des trois supports. 95 phrases. |
 | 10H K4 | Huit blocs reconstruits à partir des trois supports. 85 phrases. |
 | 10H K5 | Dix blocs reconstruits à partir des trois supports. 106 phrases. |
 | 10H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
-| 9H K8, 10H K1–K3 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 10H K1–K3 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
