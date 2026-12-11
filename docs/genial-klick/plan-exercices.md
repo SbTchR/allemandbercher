@@ -183,6 +183,23 @@ Le Kursbuch couvre le chapitre aux p. 17–26 et l’Arbeitsbuch aux p. 15–22.
 
 Les huit illustrations de partie produites avec ImageGen sont des objets de sport en WebP transparent dans les tons bleu nuit, brique et or. Une planche distincte réunit les quatre équipements utilisés dans l’exercice de déduction. Chaque case possède un équivalent textuel. Les fichiers sont dans `public/assets/exercices/10h-k2/`.
 
+## 10H K3 · Wie geht’s denn so?
+
+Le Kursbuch couvre le chapitre aux p. 27–36 et l’Arbeitsbuch aux p. 23–30. Le Wortschatzheft `Voc 10H.pdf` donne le vocabulaire, les phrases-types et les stratégies aux p. 18–21, puis les exercices aux p. 22–23. Les conversations, le scénario de la cour et le récit du concert ont été écrits pour ce parcours.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Bilder und Emotionen | Ex. 1–2 p. 27 | Ex. 1–2 p. 23 | Croiser les indices des scènes et des réactions. Distinguer le sentiment et ce qui le provoque. |
+| Na, wie geht’s? | Ex. 3–5 p. 28 | Ex. 3 p. 23, ex. 4–5 p. 24 et ex. 6 p. 25 | Adapter `Wie geht es …?` à l’interlocuteur et dire comment on va ou pourquoi. |
+| Was stört dich? Was magst du? | Ex. 6–7 p. 29 | Ex. 7–8 p. 25 et ex. 9 p. 26 | Placer le verbe à la fin du groupe avec `wenn` et ordonner la phrase principale quand ce groupe arrive en premier. |
+| Streit auf dem Schulhof | Ex. 8 p. 30 | Ex. 10–11 p. 26–27 (lexique et verbes de la scène) | Reconstituer le décor, les actions et la cause d’un malentendu dans un scénario original. |
+| Ich freue mich, du ärgerst dich | Ex. 9–11 p. 31 | Ex. 10–11 p. 26–27 | Choisir le pronom réflexif selon le sujet et l’employer au présent, au parfait et avec un modal. |
+| Tut mir leid! Stimmt nicht! | Ex. 12–13 p. 32 | Ex. 12–13 p. 27 et ex. 3 p. 30 (bilan) | S’appuyer sur les faits pour s’excuser, donner une explication ou contredire une affirmation. |
+| Ich soll, aber ich will nicht! | Ex. 14 p. 33 | Ex. 14 p. 27 et ex. 15–16 p. 28 | Rapporter une demande avec `sollen`, adapter les pronoms et distinguer les autres modaux repris dans le cahier. |
+| So geht es mir! | Ex. 15 p. 34, ex. 16–17 p. 35 et bilan p. 36 | Ex. 17–19 p. 29 | Distinguer l’expression visible, le sentiment exprimé et ce qui aide, puis réemployer `wenn` et `sollen`. |
+
+Les huit illustrations de partie produites avec ImageGen sont des objets détourés en WebP dans les tons bleu nuit, brique et or. La planche du premier exercice présente quatre scènes originales où les expressions et les gestes servent d’indices. Son texte alternatif décrit les quatre cases. Les fichiers sont dans `public/assets/exercices/10h-k3/`.
+
 ## 10H K4 · Kaufen, verkaufen, leihen
 
 Le Kursbuch couvre le chapitre aux p. 37–46 et l’Arbeitsbuch aux p. 31–38. Le Wortschatzheft `Voc 10H.pdf` donne le lexique et les phrases-types aux p. 24–27, puis les exercices aux p. 28–29. Les activités reprennent la stratégie de reconnaissance du type de texte et la réutilisation de phrases modèles.
@@ -250,10 +267,11 @@ Les huit illustrations et les deux supports de lecture ont été générés avec
 | 9H K8 | Huit blocs reconstruits à partir des trois supports. 95 phrases. |
 | 10H K1 | Huit blocs reconstruits à partir des trois supports. 94 phrases. |
 | 10H K2 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
+| 10H K3 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
 | 10H K4 | Huit blocs reconstruits à partir des trois supports. 85 phrases. |
 | 10H K5 | Dix blocs reconstruits à partir des trois supports. 106 phrases. |
 | 10H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
-| 10H K3 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 10H K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
