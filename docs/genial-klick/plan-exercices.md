@@ -149,6 +149,23 @@ Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 69–76. Le Wortschat
 
 Les huit illustrations de partie produites avec ImageGen sont des objets 3D en WebP transparent, aux accents bleu nuit, rouge et doré. Elles représentent un hamac, du mobilier, un coffre au diamant, une boîte de rangement, le trajet d’un livre, un robot, des logements et une fenêtre. Deux planches distinctes servent d’indices. La première montre la chambre avec le bureau devant la fenêtre, le cahier, le tapis et les objets suspendus. La seconde oppose une rue avec un vélo rouge et une boulangerie à une ferme avec deux vaches. Les indices des deux planches disposent d’un équivalent textuel. Les images se trouvent dans `public/assets/exercices/9h-k8/`.
 
+## 10H K1 · Los geht’s!
+
+Le Kursbuch couvre le chapitre aux p. 7–16 et l’Arbeitsbuch aux p. 7–14. Le Wortschatzheft `Voc 10H.pdf` donne le vocabulaire et les phrases-types aux p. 4–8, puis les exercices aux p. 9–10. Les séjours et le récit de rencontre ont été inventés pour le parcours.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Aus den Ferien mitgebracht | Ex. 1 p. 7 | Ex. 1–2 p. 7 | Partir d’un objet, formuler une supposition et la vérifier avec le lieu et l’activité dans une note. |
+| Wo warst du in den Ferien? | Ex. 2–3 p. 8 | Ex. 3–4 p. 8 et ex. 1 p. 14 (bilan) | Passer de mots-clés à un récit. Distinguer le cadre avec `war` ou `hatte` des activités au parfait. |
+| Was passt zu welcher Region? | Ex. 4–6 p. 9 | Ex. 5–6 p. 9 et ex. 4 p. 14 (bilan) | Classer des indices par thème et utiliser `In … gibt es …` ou `… ist … bekannt` pour présenter une région. |
+| Drei Berichte vom Austausch | Ex. 7 p. 10–11 | Ex. 7–8 p. 10–11 et ex. 2 p. 14 (bilan) | Relever le lieu, la durée et un détail marquant dans chacun des trois témoignages. |
+| Warum einen Austausch? | Ex. 8–11 p. 12 | Ex. 9–10 p. 12 et ex. 3 p. 14 (bilan) | Donner une raison avec `weil` et placer le verbe conjugué, seul ou associé à un infinitif. |
+| Der Koffer am Gleis | Ex. 12–13 p. 13 | Ex. 11 p. 13 (situation de rencontre) | Formuler une hypothèse à partir d’une couverture originale, puis suivre les indices pour comprendre une confusion de valises. |
+| Sprache und Alltag in D-A-CH | Ex. 14–16 p. 14 | Ex. 12–13 p. 13 | Reconnaître des variantes régionales et choisir `niemand`, `manche`, `viele` ou `alle` à partir des données d’un groupe. |
+| Das D-A-CH-Quiz | Ex. 17 p. 15 et bilan p. 16 | Ex. 2–5 p. 14 (bilan) | Réutiliser les questions, les groupes nom-verbe de l’échange et les raisons avec `weil`. |
+
+Les huit illustrations de partie produites avec ImageGen utilisent des objets de voyage aux proportions réalistes, une palette bleu nuit, brique et laiton et un fond transparent. Les objets sont une trousse de souvenirs, un appareil photo, une carte pliée, un sac d’échange, deux étiquettes liées, un roman, un détail de vélo et un jeu de parcours. Deux planches originales servent d’indices. La première présente un coquillage, un panier de champignons, des lunettes de natation et un livre ouvert. La seconde montre une valise rouge près d’un banc sur un quai. Les deux planches ont un équivalent textuel. Les fichiers sont dans `public/assets/exercices/10h-k1/`.
+
 ## 10H K4 · Kaufen, verkaufen, leihen
 
 Le Kursbuch couvre le chapitre aux p. 37–46 et l’Arbeitsbuch aux p. 31–38. Le Wortschatzheft `Voc 10H.pdf` donne le lexique et les phrases-types aux p. 24–27, puis les exercices aux p. 28–29. Les activités reprennent la stratégie de reconnaissance du type de texte et la réutilisation de phrases modèles.
@@ -214,10 +231,11 @@ Les huit illustrations et les deux supports de lecture ont été générés avec
 | 9H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
 | 9H K7 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
 | 9H K8 | Huit blocs reconstruits à partir des trois supports. 95 phrases. |
+| 10H K1 | Huit blocs reconstruits à partir des trois supports. 94 phrases. |
 | 10H K4 | Huit blocs reconstruits à partir des trois supports. 85 phrases. |
 | 10H K5 | Dix blocs reconstruits à partir des trois supports. 106 phrases. |
 | 10H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
-| 10H K1–K3 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 10H K2–K3 et K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
