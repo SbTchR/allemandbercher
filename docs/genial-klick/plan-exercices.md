@@ -253,6 +253,23 @@ Le Kursbuch couvre le chapitre aux p. 63–72 et l’Arbeitsbuch aux p. 53–60.
 
 Les huit illustrations et les deux supports de lecture ont été générés avec ImageGen et optimisés en WebP transparent dans `public/assets/exercices/10h-k6/`. Les motifs des trois couvertures et la vitrine vide fournissent les indices visuels utilisés dans les exercices. Le défi phrases du chapitre reste accessible depuis l’en-tête.
 
+## 10H K7 · Geld allein macht nicht glücklich
+
+Le Kursbuch couvre le chapitre aux p. 73–82 et l’Arbeitsbuch aux p. 61–68. Le Wortschatzheft `Voc 10H.pdf` donne le lexique, les phrases-types et les stratégies aux p. 43–46, puis les exercices aux p. 47–48. Les budgets, les annonces, l’action solidaire et la scène du marché d’échange sont fictifs. Le récit de Hans reprend les étapes du conte avec un texte original pour la page.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Mein Taschengeld | Ex. 1–2 p. 73 | Ex. 1–2 p. 61 et ex. 3 p. 62 | Lire des budgets mensuels et distinguer l’argent reçu, dépensé, gagné et économisé. Dire si la somme suffit. |
+| Wofür? Für wen? | Ex. 3–4 p. 74 | Ex. 4–5 p. 63 et ex. 6 p. 64 | Poser une question ouverte sur une dépense ou un destinataire et répondre avec `für` et l’accusatif. |
+| Jugendlohn statt Taschengeld? | Ex. 5 p. 75 | Ex. 1 et 6 p. 68 (bilan) | Décomposer les mots composés, lire les règles d’un budget fictif et comprendre deux avis. |
+| Was tun, wenn man Geld braucht? | Ex. 6–7 p. 76 et ex. 8 p. 77 | Ex. 7 p. 64 et ex. 8 p. 65 (activités) | Préparer les rubriques de compréhension et faire correspondre les annonces aux horaires et aux goûts des profils. |
+| Ich jobbe, damit ich mehr Geld habe | Ex. 9 p. 77 | Ex. 8c–d p. 65 et ex. 4 p. 68 (bilan) | Exprimer un but avec `damit` et placer le verbe conjugué, avec ou sans modal. |
+| Kinder helfen Kindern | Ex. 10 p. 78 et ex. 11–12 p. 79 | Ex. 9 p. 65 et ex. 10–11 p. 66 | Relier cause, conséquence et action, puis comprendre une répartition des tâches. |
+| Hans im Glück | Ex. 13 p. 80 | Ex. 12 p. 67 (repères de conte) | Retrouver les étapes du conte, illustrées par une planche originale, et employer `tauschen gegen`. |
+| Tauschen und teilen | Ex. 14–16 p. 81 et bilan p. 82 | Ex. 13–14 p. 67 et ex. 5 p. 68 (bilan) | Exprimer une opposition avec `trotzdem`, placer le verbe principal et réutiliser le lexique du partage et de l’échange. |
+
+Les huit illustrations de partie produites avec ImageGen sont des objets en WebP transparent aux accents bleu nuit, brique et laiton. La planche de Hans présente six indices à reconnaître, du morceau d’or à la pierre à aiguiser. Les six cases sont également décrites dans le texte alternatif. Les fichiers sont dans `public/assets/exercices/10h-k7/`.
+
 ## Suivi
 
 | Chapitre | État |
@@ -271,7 +288,8 @@ Les huit illustrations et les deux supports de lecture ont été générés avec
 | 10H K4 | Huit blocs reconstruits à partir des trois supports. 85 phrases. |
 | 10H K5 | Dix blocs reconstruits à partir des trois supports. 106 phrases. |
 | 10H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
-| 10H K7–K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 10H K7 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
+| 10H K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
