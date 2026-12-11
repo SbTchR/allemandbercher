@@ -68,6 +68,11 @@ const slug = entry.id.split('/').pop()?.replace(/\.md$/, '');
 const hasDassLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'dass';
 const hasWeilLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'weil';
 const hasWennLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'wenn';
+const practiceAnchorInLesson =
+  hasWeilLesson ||
+  hasDassLesson ||
+  hasWennLesson ||
+  (isLearningPage && entry.data.category === 'syntaxe' && slug === 'le-passif');
 const hasComparativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-comparatif';
 const hasSuperlativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-superlatif';
 const hasVerbPositionExercise =
@@ -323,7 +328,7 @@ const hasChapterDashboard =
       }
     </div>}
 
-    <div id={isLearningPage && !hasWeilLesson && !hasDassLesson && !hasWennLesson ? "practice" : undefined}>
+    <div id={isLearningPage && !practiceAnchorInLesson ? "practice" : undefined}>
     {hasComparativeExercise && <ComparativeExercise />}
     {hasSuperlativeExercise && <SuperlativeRuleLab />}
     {hasSuperlativeExercise && <SuperlativePracticeSuite />}

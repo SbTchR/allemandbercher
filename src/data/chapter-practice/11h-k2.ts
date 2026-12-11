@@ -13,16 +13,16 @@ export const chapterElevenTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 1 p. 15',
     objective: 'Tu identifies différents médias et tu dis à quoi ils servent ou à quelle fréquence on les utilise.',
     rule: {
-      title: 'Nommer un média et expliquer son usage',
-      explanation: 'Cherche d’abord une action ou un indice concret. Schallplatte et Musik hören permettent par exemple d’identifier un Plattenspieler.',
+      title: 'Parler des médias et de ses habitudes',
+      explanation: 'Pour identifier un appareil, cherche à quoi il sert. Si la personne écoute un disque vinyle (eine Schallplatte), elle utilise un tourne-disque (einen Plattenspieler).',
       examples: [
-        { label: 'Dire à quoi il sert', rows: [
-          { label: 'Avec quoi ?', cells: [{ text: 'Mit dem Radio', label: 'appareil', tone: 'preposition' }, { text: 'kann', label: 'verbe conjugué', tone: 'verb' }, { text: 'man', label: 'sujet', tone: 'nominative' }, { text: 'den Wetterbericht', label: 'bulletin météo', tone: 'accusative' }, { text: 'hören.', label: 'infinitif', tone: 'tail' }] },
-        ], note: 'Mit dem Radio kann man den Wetterbericht hören. Avec kann, l’infinitif termine la phrase.' },
-        { label: 'Situer un usage', rows: [
-          { label: 'Avant', cells: [{ text: 'Früher', label: 'autrefois', tone: 'time' }, { text: 'las', label: 'verbe', tone: 'verb' }, 'meine Oma oft die Zeitung.'] },
-          { label: 'Aujourd’hui', cells: [{ text: 'Heute', label: 'aujourd’hui', tone: 'time' }, { text: 'liest', label: 'verbe', tone: 'verb' }, 'sie die Nachrichten online.'] },
-        ], note: 'Früher et heute situent l’usage. Oft, manchmal et selten indiquent à quelle fréquence on le fait.' },
+        { label: 'Dire à quoi sert un appareil', rows: [
+          { label: 'Appareil et action', cells: [{ text: 'Mit dem Radio', label: 'appareil', tone: 'preposition' }, { text: 'kann', label: 'verbe conjugué', tone: 'verb' }, { text: 'man', label: 'on', tone: 'nominative' }, { text: 'den Wetterbericht', label: 'bulletin météo', tone: 'accusative' }, { text: 'hören.', label: 'infinitif', tone: 'tail' }] },
+        ], note: 'Mit dem Radio indique l’appareil. L’infinitif hören termine la phrase.' },
+        { label: 'Comparer deux habitudes', rows: [
+          { label: 'Avant', cells: [{ text: 'Früher', label: 'autrefois', tone: 'time' }, { text: 'las', label: 'lisait', tone: 'verb' }, 'meine Oma oft die Zeitung.'] },
+          { label: 'Aujourd’hui', cells: [{ text: 'Heute', label: 'aujourd’hui', tone: 'time' }, { text: 'liest', label: 'lit', tone: 'verb' }, 'sie die Nachrichten online.'] },
+        ], note: 'Quand tu commences par Früher ou Heute, place le verbe juste après. Pour préciser la fréquence, utilise oft (souvent), manchmal (parfois) ou selten (rarement).' },
       ],
       links: [
         { label: 'Les verbes de modalité dans la phrase', href: '/theorie/syntaxe/les-phrases-avec-verbe-de-modalite/' },
@@ -88,20 +88,21 @@ export const chapterElevenTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 2 p. 16 et ex. 2 p. 22',
     objective: 'Tu décris la fonction d’une app et tu expliques pourquoi tu t’en sers ou dans quel but.',
     rule: {
-      title: 'Présenter une fonction, un but ou une raison',
-      explanation: 'Pour dire ce que l’app permet de faire, commence par Mit dieser App kann ich. Pour dire dans quel but tu l’utilises, emploie damit. Pour expliquer pourquoi elle t’est utile, utilise weil.',
+      title: 'Dire à quoi sert une application',
+      explanation: 'Mit dieser App kann ich … indique ce que tu peux faire avec l’app. Pour expliquer dans quel but tu l’utilises, emploie damit. Pour donner une raison avec « parce que », emploie weil.',
       examples: [
-        { label: 'Fonction', rows: [
-          { label: 'Avec cette app', cells: [{ text: 'Mit dieser App', label: 'outil', tone: 'preposition' }, { text: 'kann', label: 'verbe conjugué', tone: 'verb' }, { text: 'ich', label: 'sujet', tone: 'nominative' }, { text: 'Schritte zählen.', label: 'action', tone: 'tail' }] },
-          { label: 'Sans cette app', cells: [{ text: 'Ohne diese App', label: 'outil', tone: 'preposition' }, { text: 'kann', label: 'verbe conjugué', tone: 'verb' }, 'ich keine Fotos', { text: 'bearbeiten.', label: 'infinitif', tone: 'tail' }] },
+        { label: 'Ce que je peux faire', rows: [
+          { label: 'Avec l’app', cells: [{ text: 'Mit dieser App', label: 'avec cette app', tone: 'preposition' }, { text: 'kann', label: 'verbe conjugué', tone: 'verb' }, { text: 'ich', label: 'je', tone: 'nominative' }, { text: 'Schritte zählen.', label: 'compter mes pas', tone: 'tail' }] },
+          { label: 'Sans l’app', cells: [{ text: 'Ohne diese App', label: 'sans cette app', tone: 'preposition' }, { text: 'kann', label: 'verbe conjugué', tone: 'verb' }, 'ich keine Fotos', { text: 'bearbeiten.', label: 'retoucher', tone: 'tail' }] },
         ] },
-        { label: 'But ou raison', rows: [
-          { label: 'Dans quel but ?', cells: ['Ich nutze sie,', { text: 'damit', label: 'pour que' }, 'ich zu Hause Vokabeln lernen', { text: 'kann.', label: 'verbe conjugué', tone: 'verb' }] },
-          { label: 'Pourquoi ?', cells: ['Sie ist praktisch,', { text: 'weil', label: 'parce que' }, 'ich schnell ein Ticket', { text: 'finde.', label: 'verbe conjugué', tone: 'verb' }] },
-        ], note: 'Après damit ou weil, le verbe conjugué se place à la fin. Avec un modal, on écrit par exemple lernen kann.' },
-        { label: 'Elle m’aide à…', rows: [
-          { label: 'Aide', cells: ['Die App hilft mir,', { text: 'Fotos', label: 'complément', tone: 'accusative' }, { text: 'zu bearbeiten.', label: 'zu + infinitif', tone: 'tail' }] },
-        ] },
+        { label: 'Mon but ou ma raison', rows: [
+          { label: 'Mon but', cells: ['Ich nutze sie,', { text: 'damit', label: 'pour que' }, 'ich zu Hause Vokabeln lernen', { text: 'kann.', label: 'verbe conjugué', tone: 'verb' }] },
+          { label: 'Ma raison', cells: ['Sie ist praktisch,', { text: 'weil', label: 'parce que' }, 'ich schnell ein Ticket', { text: 'finde.', label: 'verbe conjugué', tone: 'verb' }] },
+        ], note: 'Après damit ou weil, place le verbe conjugué à la fin. Dans lernen kann, c’est kann qui est conjugué.' },
+        { label: 'Cette app m’aide à…', rows: [
+          { label: 'Retoucher', cells: ['Die App hilft mir,', 'Fotos', { text: 'zu bearbeiten.', label: 'zu + infinitif', tone: 'tail' }] },
+          { label: 'Télécharger', cells: ['Die App hilft mir,', 'eine Fahrkarte', { text: 'herunterzuladen.', label: 'herunter + zu + laden', tone: 'tail' }] },
+        ], note: 'Après hilft mir, complète avec un infinitif et zu. Le verbe herunterzuladen s’écrit en un seul mot.' },
       ],
       links: [
         { label: 'Les phrases avec damit', href: '/theorie/syntaxe/damit-wahrend-bevor-nachdem-als-obwohl/' },
@@ -163,21 +164,21 @@ export const chapterElevenTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 3 p. 17 et ex. 5 p. 22',
     objective: 'Tu suis un récit au passé et tu retrouves l’infinitif de verbes grâce au contexte.',
     rule: {
-      title: 'Retrouver le sens d’un verbe au prétérit',
-      explanation: 'Dans un récit, commence par repérer qui agit, où et quand. Le prétérit du chapitre se travaille en lecture. Pour un verbe inconnu, essaie un infinitif dont le sens correspond à la scène.',
+      title: 'Comprendre un verbe au prétérit',
+      explanation: 'Le prétérit est un temps du passé qu’on rencontre dans les récits. Lis la phrase entière pour comprendre ce qui se passe, puis cherche l’infinitif du verbe.',
       examples: [
-        { label: 'Verbe reconnaissable', rows: [
-          { label: 'Forme du récit', cells: [{ text: 'Mila wartete am Bahnhof.', label: 'elle attendait à la gare', tone: 'verb' }] },
+        { label: 'Un indice dans le verbe', rows: [
+          { label: 'Dans le récit', cells: ['Mila', { text: 'wartete', label: 'attendait', tone: 'verb' }, 'am Bahnhof.'] },
           { label: 'Infinitif', cells: [{ text: 'warten', label: 'attendre', tone: 'tail' }] },
-        ], note: 'Les formes régulières en -te, comme wartete ou suchte, gardent un radical proche de l’infinitif.' },
-        { label: 'Radical modifié', rows: [
-          { label: 'Forme du récit', cells: [{ text: 'Das Handy lag auf dem Sitz.', label: 'lieu du natel', tone: 'verb' }] },
-          { label: 'Sens et infinitif', cells: [{ text: 'liegen', label: 'être posé', tone: 'tail' }] },
-        ], note: 'Sur le siège est l’indice. La phrase situe un objet, ce qui aide à donner du sens à lag.' },
-        { label: 'Verbe séparable', rows: [
-          { label: 'Forme du récit', cells: ['Eli', { text: 'rief', label: 'verbe', tone: 'verb' }, 'seine Freundin', { text: 'an.', label: 'particule', tone: 'tail' }] },
+        ], note: 'Dans wartete, le début wart- vient de warten (attendre). Le -te final indique ici le passé.' },
+        { label: 'Un indice dans la phrase', rows: [
+          { label: 'Dans le récit', cells: ['Das Handy', { text: 'lag', tone: 'verb' }, 'auf dem Sitz.'] },
+          { label: 'Infinitif', cells: [{ text: 'liegen', label: 'être posé', tone: 'tail' }] },
+        ], note: 'Auf dem Sitz veut dire « sur le siège ». Cet indice montre où était le natel et t’aide à comprendre que lag signifie « était posé ».' },
+        { label: 'Un verbe en deux morceaux', rows: [
+          { label: 'Dans le récit', cells: ['Eli', { text: 'rief', label: 'verbe', tone: 'verb' }, 'seine Freundin', { text: 'an.', label: 'particule', tone: 'tail' }] },
           { label: 'Infinitif', cells: [{ text: 'anrufen', label: 'appeler', tone: 'tail' }] },
-        ], note: 'Relie la particule après le complément au verbe du début.' },
+        ], note: 'La particule an va avec rief. À l’infinitif, elle revient au début du verbe.' },
       ],
       links: [
         { label: 'Le prétérit', href: '/theorie/conjugaison/preterit/' },
@@ -240,24 +241,24 @@ export const chapterElevenTwoPractice: ChapterPart[] = [
     image: `${illustrations}/netz.webp`,
     kursbuch: 'ex. 6–7 p. 18 et ex. 8a–d p. 19',
     arbeitsbuch: 'ex. 4–5 p. 18',
-    objective: 'Tu relies une action en ligne à ses effets et tu comprends quel conseil répond à un problème.',
+    objective: 'Tu expliques ce que quelqu’un a partagé en ligne et tu comprends comment réagir à un problème.',
     rule: {
-      title: 'Distinguer l’action, la trace et le conseil',
-      explanation: 'Quand tu lis une situation, demande-toi ce que la personne a fait, ce que les autres peuvent voir et ce qui peut l’aider. Ces trois questions donnent des indices pour choisir les mots qui conviennent.',
+      title: 'Des expressions pour parler d’Internet',
+      explanation: 'Pour dire avec qui tu partages une photo, utilise ein Foto mit … teilen. Pour réagir à un problème en ligne, choisis une réponse adaptée à ce qui se passe.',
       examples: [
-        { label: 'Une trace', rows: [
-          { label: 'Action', cells: ['Mara hat ein Bild vom Schulfest', { text: 'ins Netz gestellt.', label: 'mis en ligne', tone: 'tail' }] },
-          { label: 'Ce qu’on voit', cells: ['Andere können das Foto', { text: 'sehen.', label: 'voir', tone: 'tail' }] },
-        ], note: 'Ein Foto ins Netz stellen signifie le mettre en ligne. Fotos nur im Freundeskreis teilen précise avec qui on les partage.' },
-        { label: 'Un conseil', rows: [
-          { label: 'Problème', cells: ['Jemand schickt gemeine Kommentare.'] },
-          { label: 'Conseil', cells: ['Du kannst die Person', { text: 'blockieren.', label: 'bloquer', tone: 'tail' }] },
-          { label: 'Demande d’aide', cells: ['Du kannst eine Lehrperson', { text: 'um Hilfe bitten.', label: 'demander de l’aide', tone: 'tail' }] },
-        ], note: 'Relie le conseil au problème. Daten schützen sert par exemple à parler de protection des informations personnelles.' },
-        { label: 'Un avantage', rows: [
-          { label: 'Usage', cells: ['Man sieht sich ein Tutorial an.'] },
-          { label: 'Avantage', cells: ['Man findet schnell', { text: 'eine Anleitung.', label: 'un mode d’emploi' }] },
-        ], note: 'Repère ce que l’action permet de faire ou le risque qu’elle peut entraîner.' },
+        { label: 'Partager une photo', rows: [
+          { label: 'Mettre en ligne', cells: ['Mara hat ein Foto', { text: 'ins Netz gestellt.', label: 'mis en ligne', tone: 'tail' }] },
+          { label: 'Partager avec des amis', cells: ['Mara hat ein Foto nur mit Freunden', { text: 'geteilt.', label: 'partagé', tone: 'tail' }] },
+        ], note: 'Nur mit Freunden veut dire « seulement avec des amis » et précise qui peut voir la photo.' },
+        { label: 'Réagir à des commentaires', rows: [
+          { label: 'Le problème', cells: ['Jemand schreibt', { text: 'gemeine Kommentare', label: 'commentaires méchants', tone: 'accusative' }, 'unter mein Video.'] },
+          { label: 'Bloquer la personne', cells: ['Ich kann die Person', { text: 'blockieren.', label: 'bloquer', tone: 'tail' }] },
+          { label: 'Demander de l’aide', cells: ['Ich kann eine Lehrperson', { text: 'um Hilfe bitten.', label: 'demander de l’aide', tone: 'tail' }] },
+        ] },
+        { label: 'Vérifier une information', rows: [
+          { label: 'Un message dans le groupe', cells: ['Ich lese im Chat, dass wir morgen einen Test schreiben.'] },
+          { label: 'Vérifier', cells: ['Stimmt das?', 'Ich frage die Lehrerin.'] },
+        ], note: 'Pour dire que tu vérifies un message, tu peux utiliser eine Nachricht prüfen.' },
       ],
     },
     exercise: {
@@ -318,16 +319,16 @@ export const chapterElevenTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 6 p. 19',
     objective: 'Tu relies deux actions de la même personne avec statt ou anstatt et tu places correctement les verbes.',
     rule: {
-      title: 'Placer zu et le verbe dans une alternative',
-      explanation: 'Statt ou anstatt introduit l’action qu’on laisse de côté. Termine ce groupe par l’infinitif avec zu. Le groupe peut venir avant ou après la proposition principale.',
+      title: 'Dire « au lieu de » avec statt … zu',
+      explanation: 'Statt ou anstatt introduit l’action qu’on laisse de côté. Termine le groupe par le verbe à l’infinitif avec zu.',
       examples: [
-        { label: 'Zu et le verbe', rows: [
+        { label: 'Où mettre zu ?', rows: [
           { label: 'Verbe simple', cells: ['Ich telefoniere,', { text: 'statt', label: 'au lieu de' }, 'eine Nachricht', { text: 'zu schreiben.', label: 'zu + infinitif', tone: 'tail' }] },
           { label: 'Verbe séparable', cells: ['Ich streame den Film,', { text: 'anstatt', label: 'au lieu de' }, 'ihn', { text: 'herunterzuladen.', label: 'herunter + zu + laden', tone: 'tail' }] },
-        ], note: 'Avec un verbe séparable, insère zu entre la particule et le verbe. L’ensemble s’écrit en un mot.' },
+        ], note: 'Avec un verbe séparable, écris zu entre la particule et le verbe. Le tout forme un seul mot.' },
         { label: 'Quand statt ouvre la phrase', rows: [
-          { label: 'Groupe au début', cells: [{ text: 'Statt zu chatten,', label: 'action laissée de côté', tone: 'time' }, { text: 'rufe', label: 'verbe conjugué', tone: 'verb' }, { text: 'ich', label: 'sujet', tone: 'nominative' }, 'meinen Freund', { text: 'an.', label: 'particule', tone: 'tail' }] },
-        ], note: 'Tout le groupe compte comme une première position. Après la virgule viennent le verbe conjugué et le sujet.' },
+          { label: 'Groupe au début', cells: [{ text: 'Statt zu chatten,', label: 'au lieu de chatter', tone: 'time' }, { text: 'rufe', label: 'verbe conjugué', tone: 'verb' }, { text: 'ich', label: 'sujet', tone: 'nominative' }, 'meinen Freund', { text: 'an.', label: 'particule', tone: 'tail' }] },
+        ], note: 'Place le verbe conjugué juste après la virgule, puis écris le sujet.' },
       ],
       links: [
         { label: 'Les infinitives avec zu', href: '/theorie/syntaxe/les-infinitives/' },
@@ -389,20 +390,20 @@ export const chapterElevenTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 7 p. 19, ex. 8 p. 20 et ex. 3 p. 22',
     objective: 'Tu nommes le matériel concerné, tu ouvres un échange et tu proposes une solution adaptée.',
     rule: {
-      title: 'Décrire le problème, puis choisir une réplique',
-      explanation: 'Commence par nommer le problème. Pour demander une démonstration, utilise Kannst du mir … zeigen? Pour donner une première étape, utilise Zuerst … . Pour conseiller une solution, utilise Am besten … .',
+      title: 'Demander de l’aide et proposer un conseil',
+      explanation: 'Dans un dialogue, une personne dit ce qui ne marche plus, puis pose une question. L’autre indique ce qu’on peut essayer ou vérifier.',
       examples: [
         { label: 'Demander de l’aide', rows: [
-          { label: 'Décrire', cells: ['Mein Bildschirm bleibt schwarz.'] },
-          { label: 'Demander', cells: [{ text: 'Was soll ich jetzt machen?', label: 'que dois-je faire ?', tone: 'verb' }] },
+          { label: 'Décrire le souci', cells: ['Mein Bildschirm bleibt schwarz.'] },
+          { label: 'Demander quoi faire', cells: [{ text: 'Was soll ich jetzt machen?', label: 'que dois-je faire ?' }] },
           { label: 'Demander de montrer', cells: ['Kannst du mir das bitte', { text: 'zeigen?', label: 'montrer', tone: 'tail' }] },
         ] },
-        { label: 'Donner une piste', rows: [
+        { label: 'Donner un conseil', rows: [
           { label: 'D’abord', cells: [{ text: 'Zuerst', label: 'première étape', tone: 'time' }, { text: 'kontrollierst', label: 'verbe conjugué', tone: 'verb' }, { text: 'du', label: 'sujet', tone: 'nominative' }, 'das Kabel.'] },
-          { label: 'Un conseil', cells: [{ text: 'Am besten', label: 'le mieux est de', tone: 'time' }, { text: 'schaust', label: 'verbe conjugué', tone: 'verb' }, { text: 'du', label: 'sujet', tone: 'nominative' }, 'im Papierkorb', { text: 'nach.', label: 'particule', tone: 'tail' }] },
-          { label: 'Une autre option', cells: ['Probier es mal mit', 'einer anderen Maus.'] },
-        ], note: 'Après Zuerst ou Am besten, le verbe conjugué vient avant le sujet. Une particule comme nach termine la phrase.' },
-        { label: 'Cibler le matériel', rows: [
+          { label: 'Le mieux à faire', cells: [{ text: 'Am besten', label: 'le mieux est de', tone: 'time' }, { text: 'schaust', label: 'verbe conjugué', tone: 'verb' }, { text: 'du', label: 'sujet', tone: 'nominative' }, 'im Papierkorb', { text: 'nach.', label: 'particule', tone: 'tail' }] },
+          { label: 'Proposer d’essayer', cells: ['Probier es mal mit', 'einer anderen Maus.'] },
+        ], note: 'Après Zuerst ou Am besten, place le verbe conjugué avant le sujet.' },
+        { label: 'Nommer le matériel', rows: [
           { label: 'Écrire', cells: ['die Tastatur'] },
           { label: 'Se faire entendre', cells: ['das Mikrofon'] },
           { label: 'Voir l’autre personne', cells: ['die Webcam'] },
@@ -473,27 +474,27 @@ export const chapterElevenTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 9 p. 20 et ex. 4 p. 22',
     objective: 'Tu construis des messages qui indiquent ce qui arrive à un fichier, à un appareil ou à des données.',
     rule: {
-      title: 'Construire le passif au présent',
-      explanation: 'L’objet de l’action devient le sujet au nominatif. Dans les messages sur des appareils, des fichiers ou des données, emploie wird si ce sujet est au singulier et werden s’il est au pluriel. Le participe passé se place à la fin.',
+      title: 'Le passif dans un message d’ordinateur',
+      explanation: 'Au passif, tu annonces ce qui arrive à un document ou à un appareil. Utilise wird pour un sujet au singulier comme das Dokument, ou werden pour un sujet au pluriel comme die Dokumente. Place le participe passé à la fin.',
       examples: [
-        { label: 'Du complément au sujet', rows: [
-          { label: 'Quelqu’un agit', cells: ['Die Klasse', { text: 'schaltet', label: 'verbe', tone: 'verb' }, { text: 'den Bildschirm', label: 'complément', tone: 'accusative' }, { text: 'aus.', label: 'particule', tone: 'tail' }] },
-          { label: 'Ce qui se passe', cells: [{ text: 'Der Bildschirm', label: 'sujet', tone: 'nominative' }, { text: 'wird', label: 'singulier', tone: 'verb' }, { text: 'ausgeschaltet.', label: 'participe passé', tone: 'tail' }] },
-        ], note: 'Dans la deuxième phrase, der Bildschirm est le sujet au nominatif. Le message décrit ce qui lui arrive.' },
-        { label: 'Singulier ou pluriel', rows: [
+        { label: 'Un document ou plusieurs', rows: [
           { label: 'Un document', cells: [{ text: 'Das Dokument', label: 'sujet singulier', tone: 'nominative' }, { text: 'wird', label: 'verbe conjugué', tone: 'verb' }, 'jetzt', { text: 'gedruckt.', label: 'participe passé', tone: 'tail' }] },
           { label: 'Des documents', cells: [{ text: 'Die Dokumente', label: 'sujet pluriel', tone: 'nominative' }, { text: 'werden', label: 'verbe conjugué', tone: 'verb' }, 'jetzt', { text: 'gedruckt.', label: 'participe passé', tone: 'tail' }] },
-        ], note: 'Seul le verbe werden change quand le sujet passe du singulier au pluriel.' },
-        { label: 'Retrouver le participe', rows: [
-          { label: 'Verbe régulier', cells: ['drucken', { text: 'gedruckt', label: 'ge- au début', tone: 'tail' }] },
-          { label: 'Verbe séparable', cells: ['ausdrucken', { text: 'ausgedruckt', label: 'aus + ge + druckt', tone: 'tail' }] },
-          { label: 'Verbe en -ieren', cells: ['kopieren', { text: 'kopiert', label: 'sans ge-', tone: 'tail' }] },
-          { label: 'Verbe en be-', cells: ['bearbeiten', { text: 'bearbeitet', label: 'sans ge-', tone: 'tail' }] },
-        ], note: 'Le Partizip II est la même forme que celle utilisée au passé composé. Vérifie dans le Wortschatzheft si tu hésites.' },
+        ], note: 'Gedruckt (« imprimé ») garde la même forme dans les deux phrases.' },
+        { label: 'Repérer le nouveau sujet', rows: [
+          { label: 'Phrase active', cells: [{ text: 'Die Klasse', label: 'sujet', tone: 'nominative' }, { text: 'schaltet', label: 'verbe conjugué', tone: 'verb' }, { text: 'den Bildschirm', label: 'complément direct', tone: 'accusative' }, { text: 'aus.', label: 'particule', tone: 'tail' }] },
+          { label: 'Phrase passive', cells: [{ text: 'Der Bildschirm', label: 'sujet', tone: 'nominative' }, { text: 'wird', label: 'verbe conjugué', tone: 'verb' }, { text: 'ausgeschaltet.', label: 'participe passé', tone: 'tail' }] },
+        ], note: 'Au passif, l’écran devient le sujet. Den Bildschirm devient der Bildschirm.' },
+        { label: 'Trouver le participe', rows: [
+          { label: 'Imprimer', cells: ['drucken', { text: 'gedruckt', label: 'ge + druckt', tone: 'tail' }] },
+          { label: 'Éteindre', cells: ['ausschalten', { text: 'ausgeschaltet', label: 'aus + ge + schaltet', tone: 'tail' }] },
+          { label: 'Copier', cells: ['kopieren', { text: 'kopiert', label: 'verbe en -ieren', tone: 'tail' }] },
+          { label: 'Retoucher', cells: ['bearbeiten', { text: 'bearbeitet', label: 'préfixe be-', tone: 'tail' }] },
+        ], note: 'Le participe est le même qu’au passé composé. Pour une forme comme aufgenommen, tu peux vérifier dans le Wortschatzheft.' },
       ],
       links: [
+        { label: 'Le passif au présent', href: '/theorie/syntaxe/le-passif/' },
         { label: 'Former le participe passé', href: '/theorie/conjugaison/passe-compose/' },
-        { label: 'La place du verbe principal', href: '/theorie/syntaxe/la-place-du-verbe-principal/' },
       ],
     },
     exercise: {
@@ -561,21 +562,21 @@ export const chapterElevenTwoPractice: ChapterPart[] = [
     arbeitsbuch: 'ex. 10 p. 21',
     objective: 'Tu repères une prise de position et tu relies un avantage ou un inconvénient à un argument concret.',
     rule: {
-      title: 'Reconnaître un avis et formuler un argument',
-      explanation: 'Dans un témoignage, repère d’abord ce que la personne préfère. Cherche ensuite l’expérience ou l’exemple qui explique son choix. Pour formuler un avis ou un argument, choisis l’amorce qui correspond à ton intention.',
+      title: 'Donner son avis et expliquer pourquoi',
+      explanation: 'Quand tu lis un avis, repère ce que la personne préfère, puis cherche la raison qu’elle donne. Pour compléter un argument, appuie-toi sur un exemple concret du témoignage.',
       examples: [
         { label: 'Repérer un avis', rows: [
-          { label: 'Un avis', cells: ['Ich', { text: 'lerne lieber', label: 'je préfère apprendre', tone: 'verb' }, 'mit anderen im Klassenzimmer.'] },
-          { label: 'La raison', cells: ['Wenn ich eine Frage habe, kann ich gleich mit der Lehrerin sprechen.'] },
-        ], note: 'Dans un texte, für sein ou dagegen sein, lieber et ich finde signalent souvent une prise de position.' },
-        { label: 'Exprimer un avis', rows: [
-          { label: 'Un groupe', cells: [{ text: 'Unserer Meinung nach', label: 'à notre avis', tone: 'time' }, { text: 'sind', label: 'verbe conjugué', tone: 'verb' }, 'Bücher im Unterricht wichtig.'] },
-          { label: 'Une personne', cells: ['Ich finde,', { text: 'dass', label: 'que' }, 'ein Tablet im Unterricht praktisch', { text: 'ist.', label: 'verbe conjugué', tone: 'verb' }] },
-        ], note: 'Après Unserer Meinung nach, le verbe conjugué vient tout de suite. Dans le groupe introduit par dass, il vient à la fin.' },
+          { label: 'Ce que je préfère', cells: ['Ich', { text: 'lerne lieber', label: 'je préfère apprendre', tone: 'verb' }, 'mit anderen im Klassenzimmer.'] },
+          { label: 'Ma raison', cells: ['Wenn ich eine Frage habe, kann ich gleich mit der Lehrerin sprechen.'] },
+        ], note: 'Lieber indique ici la préférence. La deuxième phrase explique l’intérêt d’être en classe.' },
+        { label: 'Donner un avis', rows: [
+          { label: 'À notre avis', cells: [{ text: 'Unserer Meinung nach', label: 'à notre avis', tone: 'time' }, { text: 'sind', label: 'verbe conjugué', tone: 'verb' }, 'Bücher im Unterricht wichtig.'] },
+          { label: 'Je trouve que', cells: ['Ich finde,', { text: 'dass', label: 'que' }, 'ein Tablet im Unterricht praktisch', { text: 'ist.', label: 'verbe conjugué', tone: 'verb' }] },
+        ], note: 'Après Unserer Meinung nach, place le verbe tout de suite. Après dass, le verbe conjugué termine le groupe.' },
         { label: 'Présenter un argument', rows: [
-          { label: 'Avantage', cells: ['Dafür spricht, dass man zu Hause in Ruhe arbeiten', { text: 'kann.', label: 'verbe conjugué', tone: 'verb' }] },
-          { label: 'Inconvénient', cells: ['Ein Nachteil ist, dass manche Schüler keinen Internetzugang', { text: 'haben.', label: 'verbe conjugué', tone: 'verb' }] },
-        ], note: 'Dafür spricht introduit une raison en faveur d’une idée. Ein Nachteil présente un point négatif.' },
+          { label: 'Un avantage', cells: ['Dafür spricht, dass man zu Hause in Ruhe arbeiten', { text: 'kann.', label: 'verbe conjugué', tone: 'verb' }] },
+          { label: 'Un inconvénient', cells: ['Ein Nachteil ist, dass manche Schüler keinen Internetzugang', { text: 'haben.', label: 'verbe conjugué', tone: 'verb' }] },
+        ], note: 'Dafür spricht, dass … signifie « Un point positif, c’est que… ». Ein Nachteil ist, dass … signifie « Un inconvénient, c’est que… ».' },
       ],
       links: [
         { label: 'Les phrases avec dass', href: '/theorie/syntaxe/dass/' },
