@@ -338,6 +338,24 @@ Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 23–30. Le Wortschat
 
 Huit illustrations de partie et deux planches créées pour les exercices reprennent le style sérigraphié des 11H. Les planches montrent quatre scènes d’actualité et quatre transformations d’objets. Leurs descriptions textuelles donnent les mêmes indices. Les images WebP sont dans `public/assets/exercices/11h-k3/`.
 
+## 11H K4 · Ich, du, wir
+
+Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 31–38. Le Wortschatzheft `Voc 11H.pdf` rassemble le lexique et les expressions aux p. 26–30, puis les exercices aux p. 31–32. Les scènes, les messages et les portraits du parcours sont fictifs et ont été rédigés pour la page.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Schau dir das an! | Ex. 1 p. 31 | Ex. 1–2 p. 31 et ex. 6 p. 38 | Décrire des détails visibles sur quatre portraits et reconnaître un commentaire subjectif. |
+| Was glaubst du? | Ex. 2a–b p. 32 et bilan p. 38 | Ex. 3 p. 32 et ex. 1 p. 38 | Formuler une supposition avec `vielleicht` ou `dass`, expliquer avec `weil` et vérifier une impression grâce à un indice. |
+| Wie meinst du das genau? | Ex. 2c p. 32 et bilan p. 38 | Ex. 4 p. 33 et ex. 2 p. 38 | Rapporter une expérience et poser une question pour préciser ou vérifier un détail. |
+| Seitdem wir offen reden | Ex. 3 p. 33 et bilan p. 38 | Ex. 5 p. 33, ex. 6 p. 34 et ex. 4 p. 38 | Lire les changements dans un projet d’école et construire des phrases avec `seit(dem)`. |
+| Wer hört wem zu? | Ex. 4 p. 34 et ex. 6a p. 35 | Ex. 7 p. 34 | Suivre les voix d’une scène originale de répétition et reconnaître le vocabulaire des réactions et de la musique. |
+| Wir haben dieselben Interessen | Ex. 5 p. 35 et bilan p. 38 | Ex. 8 p. 35 et ex. 3 p. 38 | Comparer des profils et choisir les formes de `derselbe` au nominatif et à l’accusatif. |
+| Gefällt mir! Was meinst du? | Ex. 7a–e p. 36 et bilan p. 38 | Ex. 9 p. 36 et ex. 5 p. 38 | Comprendre des avis, employer `gefällt/gefallen` et compléter un conseil qui répond à la situation. |
+| Das lasse ich machen | Ex. 7 p. 36 et bilan p. 38 | Ex. 10 p. 36 | Dire qu’on confie une action à quelqu’un avec `lassen + infinitif`, conjuguer `lassen` et employer `mir/dir/sich` dans les exemples. |
+| Wir sind verschieden | Ex. 8 p. 37 | Ex. 11 p. 37 | Retrouver langues, intérêts, modèles et métiers souhaités dans deux portraits. |
+
+Les neuf illustrations transparentes et les deux planches ont été créées dans le style sérigraphié des 11H. Les planches montrent quatre portraits et deux moments d’une scène. Les descriptions textuelles donnent les mêmes indices que les images. Les WebP sont dans `public/assets/exercices/11h-k4/`.
+
 ## Suivi
 
 | Chapitre | État |
@@ -361,7 +379,8 @@ Huit illustrations de partie et deux planches créées pour les exercices repren
 | 11H K1 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
 | 11H K2 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
 | 11H K3 | Huit blocs construits à partir des trois supports. 96 phrases. |
-| 11H K4–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 11H K4 | Neuf blocs construits à partir des trois supports. 100 phrases. |
+| 11H K5–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
