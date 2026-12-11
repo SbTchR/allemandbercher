@@ -304,6 +304,23 @@ Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 7–14. Le Wortschatz
 
 Pour les illustrations 11H, le chapitre prend pour référence les affiches sérigraphiées. Les visuels utilisent des aplats en bleu outremer, corail, jaune et ivoire, une trame d’encre et des contours découpés. Les huit illustrations de partie créées avec ImageGen sont en WebP transparent. La première planche montre la collaboration, l’aide et l’endurance. La seconde relie quatre scènes aux usages du portrait plurilingue. Les deux planches ont un équivalent textuel. Les fichiers sont dans `public/assets/exercices/11h-k1/`.
 
+## 11H K2 · Wir und die Medien
+
+Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 15–22. Le Wortschatzheft `Voc 11H.pdf` présente le lexique et les expressions aux p. 12–16 et propose des exercices aux p. 17–18. Le récit du trajet, les situations en ligne et les avis sur l’école ont été rédigés pour ce parcours.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Medien früher und heute | Ex. 1 p. 15 | Ex. 1 p. 15 | Relier un média à son usage, puis situer des habitudes dans le temps. |
+| Mein Smartphone und ich | Ex. 2–3 p. 16 | Ex. 2 p. 16 et ex. 2 p. 22 | Décrire une fonction, un but ou une raison avec `kann`, `damit`, `weil` et `hilft mir … zu`. |
+| Eine Handygeschichte | Ex. 4–5 p. 17 et bilan p. 22 | Ex. 3 p. 17 et ex. 5 p. 22 | Comprendre la chronologie et retrouver les infinitifs des verbes au prétérit grâce au contexte. |
+| Spuren und Ärger im Netz | Ex. 6–7 p. 18 et ex. 8a–d p. 19 | Ex. 4–5 p. 18 | Relier une action en ligne, ce qu’elle rend visible et une réaction adaptée. |
+| Statt … zu … | Ex. 8e–f p. 19 et bilan p. 22 | Ex. 6 p. 19 | Placer `zu` avec un verbe simple ou séparable, puis ordonner le verbe et le sujet après le groupe initial. |
+| Was soll ich jetzt machen? | Ex. 9 p. 20 | Ex. 7 p. 19, ex. 8 p. 20 et ex. 3 p. 22 | Identifier le matériel, demander une démonstration et donner un conseil. |
+| Das meldet der Computer | Ex. 10 p. 20 et bilan p. 22 | Ex. 9 p. 20 et ex. 4 p. 22 | Employer `wird` ou `werden`, former le participe passé et identifier le sujet du message. |
+| Wie lernen wir in Zukunft? | Ex. 11 p. 21 et bilan p. 22 | Ex. 10 p. 21 | Repérer le point de vue et compléter un argument concret sur l’apprentissage en ligne. |
+
+Les huit illustrations transparentes et les deux planches ont été générées avec ImageGen dans le style sérigraphié des 11H. Les positions des objets des planches et leur description textuelle correspondent aux phrases à trous. Les dix fichiers WebP sont dans `public/assets/exercices/11h-k2/`.
+
 ## Suivi
 
 | Chapitre | État |
@@ -325,7 +342,8 @@ Pour les illustrations 11H, le chapitre prend pour référence les affiches sér
 | 10H K7 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
 | 10H K8 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
 | 11H K1 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
-| 11H K2–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 11H K2 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
+| 11H K3–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
