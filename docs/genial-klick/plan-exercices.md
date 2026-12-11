@@ -287,6 +287,23 @@ Le Kursbuch couvre le chapitre aux p. 83–92 et l’Arbeitsbuch aux p. 69–76.
 
 Les huit illustrations de partie produites avec ImageGen sont des objets détourés en WebP aux accents bleu nuit, brique et laiton. Une première planche montre les vêtements des trois candidats. La seconde situe le ballon sur la tête, la main, le pied et l’avant-bras. Les deux planches ont un équivalent textuel. Les fichiers sont dans `public/assets/exercices/10h-k8/`.
 
+## 11H K1 · Meine Stärken, meine Schwächen
+
+Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 7–14. Le Wortschatzheft `Voc 11H.pdf` donne le lexique, les phrases-types et les stratégies aux p. 4–9, puis les exercices aux p. 10–11. Le sondage, les témoignages, le forum et les projets d’affiches ont été créés pour ce parcours.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Eigenschaften, Stärken und Schwächen | Ex. 1 p. 7 et ex. 3 p. 8 | Ex. 1 p. 7 et ex. 1 p. 14 (bilan) | Associer un comportement à une qualité et utiliser `ich bin`, `ich kann` et `ich habe`. |
+| Das ist mein Vorbild! | Ex. 2 p. 8 | Ex. 2 p. 8 | Prendre des notes par rubriques, distinguer formation, métier et lieu de naissance, puis justifier l’admiration. |
+| Ist das der Sänger, den du magst? | Ex. 4 p. 9 | Ex. 3–4 p. 9 et ex. 2 p. 14 (bilan) | Relier des informations avec une relative au nominatif ou à l’accusatif et placer le verbe conjugué. |
+| Was mir wichtig ist | Ex. 5 p. 10 | Ex. 5 p. 10 | Lire un classement fictif, relier adjectifs et noms de valeurs et formuler des comparaisons. |
+| Ziele erreichen | Ex. 6–7 p. 11 | Ex. 6 p. 10, ex. 7 p. 11 et ex. 3 p. 14 (bilan) | Distinguer un objectif et une stratégie et placer `zu` avec les verbes simples ou séparables du chapitre. |
+| Unsere Sprachen | Ex. 8 p. 12 | Ex. 8–9 p. 12 | Relier les langues d’un portrait à des situations et à des usages. Reconnaître les deux langues d’un message. |
+| Warum lernen wir Sprachen? | Ex. 9 p. 13 | Ex. 10 p. 13 et ex. 4b p. 14 (bilan) | Comprendre des motivations et énoncer une conséquence avec `deshalb` ou `deswegen`. |
+| Werbung für eine Sprache | Ex. 10 p. 13 et bilan p. 14 | Ex. 10 p. 13 et ex. 4 p. 14 (bilan) | Retrouver le public et les avantages d’une affiche, puis compléter ses arguments et ses phrases d’entraînement. |
+
+Pour les illustrations 11H, le chapitre prend pour référence les affiches sérigraphiées. Les visuels utilisent des aplats en bleu outremer, corail, jaune et ivoire, une trame d’encre et des contours découpés. Les huit illustrations de partie créées avec ImageGen sont en WebP transparent. La première planche montre la collaboration, l’aide et l’endurance. La seconde relie quatre scènes aux usages du portrait plurilingue. Les deux planches ont un équivalent textuel. Les fichiers sont dans `public/assets/exercices/11h-k1/`.
+
 ## Suivi
 
 | Chapitre | État |
@@ -307,7 +324,8 @@ Les huit illustrations de partie produites avec ImageGen sont des objets détour
 | 10H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
 | 10H K7 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
 | 10H K8 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
-| 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 11H K1 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
+| 11H K2–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
