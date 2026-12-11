@@ -102,6 +102,7 @@ const { parts } = Astro.props;
                           {fragment}
                           {item.gaps[gapIndex] && (
                             <span class:list={['chapter-gap', {
+                              'chapter-gap-with-punctuation': /^[.,!?;:…]/.test(fragments[gapIndex + 1] ?? ''),
                               'chapter-gap-long': [item.gaps[gapIndex].answer, ...(item.gaps[gapIndex].variants ?? [])]
                                 .some((answer) => answer.includes(' ') || answer.length > 12),
                             }]}>
@@ -638,6 +639,7 @@ const { parts } = Astro.props;
   }
 
   .chapter-gap-long { width: min(100%, 21rem); }
+  .chapter-gap-with-punctuation { max-width: calc(100% - 1em); }
 
   .chapter-gap input {
     width: 100%;

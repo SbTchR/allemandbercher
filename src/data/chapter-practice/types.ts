@@ -9,7 +9,7 @@ type RuleCell = string | {
   text: string;
   label?: string;
   lang?: 'de' | 'fr';
-  tone?: 'nominative' | 'verb' | 'accusative' | 'dative' | 'preposition' | 'tail' | 'time';
+  tone?: 'nominative' | 'verb' | 'accusative' | 'dative' | 'genitive' | 'preposition' | 'tail' | 'time';
   omit?: true;
 };
 

@@ -321,6 +321,23 @@ Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 15–22. Le Wortschat
 
 Les huit illustrations transparentes et les deux planches ont été générées avec ImageGen dans le style sérigraphié des 11H. Les positions des objets des planches et leur description textuelle correspondent aux phrases à trous. Les dix fichiers WebP sont dans `public/assets/exercices/11h-k2/`.
 
+## 11H K3 · Für die Umwelt
+
+Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 23–30. Le Wortschatzheft `Voc 11H.pdf` fournit le lexique et les expressions aux p. 19–23, puis les exercices aux p. 24–25. Les titres d’actualité, le projet d’école, les annonces, les données de trajet et le journal ont été créés pour ce parcours.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Umwelt in den Schlagzeilen | Ex. 1 p. 23 | Ex. 1 p. 23 | Relier un titre à une scène et comprendre des mots composés comme `Windenergie`. |
+| Der Klimawandel und seine Folgen | Ex. 2 p. 24 et bilan p. 30 | Ex. 2–3 p. 24 et ex. 5c p. 25 | Repérer causes et conséquences, puis former le génitif avec `des` ou `der` et la terminaison du nom. |
+| Was können wir im Alltag tun? | Ex. 3–4 p. 25 | Ex. 4 p. 25 et ex. 1 p. 30 | Proposer un geste et expliquer son effet avec `wenn`, `dass` ou `versuchen … zu`. |
+| Ein Schulprojekt gegen Müll | Ex. 5 p. 26 | Ex. 6a p. 26, ex. 8 p. 27 et ex. 5 p. 30 | Retrouver les étapes d’un projet, choisir les verbes du tri et comparer deux pesées. |
+| Wozu machen wir das? | Ex. 6 p. 26 et bilan p. 30 | Ex. 6b–7 p. 26 et ex. 2 p. 30 | Formuler un but avec `um … zu`, notamment avec les verbes séparables. |
+| Wie findest du diese Aktion? | Ex. 7 p. 27 | Ex. 9–10 p. 28 et ex. 3 p. 30 | Lire une annonce, justifier un avis et comparer trois options de déplacement. |
+| Aus Alt mach Neu | Ex. 8 p. 28 et bilan p. 30 | Ex. 11 p. 29 et ex. 4 p. 30 | Nommer un objet de départ avec `aus` et le datif, puis décrire ce qu’on peut en faire. |
+| Unser Umwelttagebuch | Ex. 9 p. 29 et bilan p. 30 | Ex. 12 p. 29 | Relever des gestes dans un journal fictif, commenter une action et formuler un objectif. |
+
+Huit illustrations de partie et deux planches créées pour les exercices reprennent le style sérigraphié des 11H. Les planches montrent quatre scènes d’actualité et quatre transformations d’objets. Leurs descriptions textuelles donnent les mêmes indices. Les images WebP sont dans `public/assets/exercices/11h-k3/`.
+
 ## Suivi
 
 | Chapitre | État |
@@ -343,7 +360,8 @@ Les huit illustrations transparentes et les deux planches ont été générées 
 | 10H K8 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
 | 11H K1 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
 | 11H K2 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
-| 11H K3–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 11H K3 | Huit blocs construits à partir des trois supports. 96 phrases. |
+| 11H K4–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
