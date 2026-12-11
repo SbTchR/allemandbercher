@@ -1,0 +1,350 @@
+---
+import type { GuidedStage } from '../lib/guidedPractice';
+
+type Props = {
+  stages: GuidedStage[];
+};
+
+const { stages } = Astro.props;
+---
+
+<div class="guided-practice" data-guided-practice={JSON.stringify(stages)}>
+  <h2>Entraîne-toi</h2>
+  <div hidden data-ready>
+    <div class="guided-stages" role="group" aria-label="Phases d’entraînement">
+      {stages.map(({ title }, index) => (
+        <button class="grammar-choice" type="button" data-stage={index} aria-controls="guided-exercise" aria-pressed={index === 0}>
+          {index + 1}. {title}
+        </button>
+      ))}
+    </div>
+    <div id="guided-exercise" data-exercise>
+      <div class="guided-progress">
+        <h3 tabindex="-1" data-count></h3>
+        <progress data-progress aria-label="Position dans la phase"></progress>
+      </div>
+      <div class="guided-question">
+        <p class="guided-instruction" data-instruction></p>
+        <p class="guided-sentence" lang="de" data-sentence hidden><span data-before></span><strong data-gap><span data-preview></span><span data-target></span></strong><span data-after></span></p>
+        <p class="guided-french" data-french></p>
+        <p class="guided-clues" lang="de" data-clues hidden></p>
+      </div>
+      <form>
+        <div class="guided-fields" data-fields hidden></div>
+        <div class="guided-writing" data-writing hidden>
+          <label for="guided-answer" data-label></label>
+          <input id="guided-answer" type="text" lang="de" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="guided-feedback" />
+        </div>
+        <div class="guided-controls">
+          <button class="guided-check" type="submit" hidden data-check>Vérifier</button>
+          <button class="text-link" type="button" data-clear>Recommencer la phrase</button>
+        </div>
+        <p class="guided-feedback" id="guided-feedback" role="status" data-feedback></p>
+        <button class="text-link" type="button" aria-controls="guided-model" aria-expanded="false" data-reveal hidden>Voir le corrigé</button>
+        <div class="guided-model" id="guided-model" data-model hidden>
+          <strong lang="de" data-solution></strong>
+          <p data-explanation></p>
+        </div>
+      </form>
+      <nav class="guided-controls guided-nav" aria-label="Naviguer entre les phrases">
+        <button class="text-link" type="button" data-back>Précédente</button>
+        <button class="text-link" type="button" data-next>Suivante</button>
+      </nav>
+    </div>
+    <div class="guided-finish" data-finish hidden>
+      <h3 tabindex="-1" data-result></h3>
+      <button class="text-link" type="button" data-restart>Recommencer l’entraînement</button>
+    </div>
+  </div>
+  <noscript><p>Pour les exercices autocorrigés, active JavaScript dans ton navigateur.</p></noscript>
+  <slot />
+</div>
+
+<script>
+  import { normalizeGuidedAnswer, type GuidedStage } from '../lib/guidedPractice';
+
+  type Feedback = { state: 'correct' | 'retry' | 'incomplete'; text: string };
+  type Attempt = {
+    choices: string[];
+    written: string;
+    wrong: Set<string>;
+    feedback: Feedback | null;
+    expanded: boolean;
+  };
+
+  const newAttempt = (): Attempt => ({
+    choices: [], written: '', wrong: new Set(), feedback: null, expanded: false,
+  });
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-guided-practice]')) {
+    const stages = JSON.parse(root.dataset.guidedPractice!) as GuidedStage[];
+    const el = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const activity = el('[data-exercise]');
+    const count = el('[data-count]');
+    const progress = el<HTMLProgressElement>('[data-progress]');
+    const sentence = el('[data-sentence]');
+    const clues = el('[data-clues]');
+    const fields = el('[data-fields]');
+    const written = el<HTMLInputElement>('#guided-answer');
+    const feedback = el('[data-feedback]');
+    const reveal = el<HTMLButtonElement>('[data-reveal]');
+    const model = el('[data-model]');
+    const back = el<HTMLButtonElement>('[data-back]');
+    const next = el<HTMLButtonElement>('[data-next]');
+    const finish = el('[data-finish]');
+    const stageButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-stage]'));
+    const attempts = stages.map(({ items }) => items.map(newAttempt));
+    const positions = stages.map(() => 0);
+    let stage = 0;
+
+    const position = () => positions[stage];
+    const exercise = () => stages[stage].items[position()];
+    const attempt = () => attempts[stage][position()];
+
+    function showFeedback() {
+      const current = attempt();
+      const result = current.feedback;
+      feedback.textContent = result?.text ?? '';
+      feedback.dataset.state = result?.state ?? '';
+      if (exercise().kind === 'write' && result?.state === 'retry') written.setAttribute('aria-invalid', 'true');
+      else written.removeAttribute('aria-invalid');
+
+      reveal.hidden = current.wrong.size < 3 || result?.state === 'correct';
+      model.hidden = reveal.hidden || !current.expanded;
+      reveal.setAttribute('aria-expanded', String(!model.hidden));
+      reveal.textContent = model.hidden ? 'Voir le corrigé' : 'Masquer le corrigé';
+    }
+
+    function edit() {
+      const current = attempt();
+      current.feedback = null;
+      current.expanded = false;
+      showFeedback();
+    }
+
+    function grade(response: string, correct: boolean, hint: string) {
+      const current = attempt();
+      if (!correct) current.wrong.add(response);
+      current.expanded = false;
+      current.feedback = correct
+        ? { state: 'correct', text: 'Bien joué ! ' + exercise().explanation }
+        : { state: 'retry', text: 'Essaie encore. ' + hint };
+      showFeedback();
+    }
+
+    function incomplete(text: string) {
+      attempt().feedback = { state: 'incomplete', text };
+      showFeedback();
+    }
+
+    function showChoices() {
+      const item = exercise();
+      if (item.kind !== 'choice') return;
+      const current = attempt();
+      const checked = current.feedback?.state === 'correct' || current.feedback?.state === 'retry';
+      for (const button of fields.querySelectorAll<HTMLButtonElement>('button')) {
+        const index = Number(button.dataset.field);
+        const chosen = current.choices[index] === button.value;
+        const correct = item.fields[index].answer === button.value;
+        button.setAttribute('aria-pressed', String(chosen));
+        button.classList.toggle('is-correct', chosen && checked && correct);
+        button.classList.toggle('is-wrong', chosen && checked && !correct);
+      }
+      const germanField = item.fields.findIndex(({ lang }) => lang === 'de');
+      el('[data-preview]').textContent = current.choices[germanField] || '…';
+    }
+
+    function checkChoices() {
+      const item = exercise();
+      if (item.kind !== 'choice') return;
+      const current = attempt();
+      if (item.fields.some((_, index) => !current.choices[index])) {
+        incomplete('Fais les deux choix avant de vérifier.');
+        return;
+      }
+      const wrong = item.fields.find(({ answer }, index) => current.choices[index] !== answer);
+      grade(current.choices.join('|'), !wrong, wrong?.hint ?? '');
+    }
+
+    function renderChoices() {
+      const item = exercise();
+      if (item.kind !== 'choice') return;
+      const single = item.fields.length === 1;
+      fields.replaceChildren(...item.fields.map(({ label, lang, choices }, index) => {
+        const field = document.createElement('fieldset');
+        const legend = document.createElement('legend');
+        const buttons = document.createElement('div');
+        buttons.className = 'guided-choices';
+        legend.textContent = label;
+        if (single) legend.className = 'guided-sr';
+        field.append(legend, buttons);
+        for (const choice of choices) {
+          const button = document.createElement('button');
+          button.className = 'grammar-choice';
+          button.type = 'button';
+          button.value = choice;
+          button.dataset.field = String(index);
+          button.textContent = choice;
+          if (lang) button.lang = lang;
+          button.addEventListener('click', () => {
+            attempt().choices[index] = choice;
+            if (single) checkChoices();
+            else edit();
+            showChoices();
+          });
+          buttons.append(button);
+        }
+        return field;
+      }));
+      showChoices();
+    }
+
+    function render(focusCounter = false) {
+      const item = exercise();
+      const length = stages[stage].items.length;
+      const finalPhrase = position() === length - 1;
+      activity.hidden = false;
+      finish.hidden = true;
+      count.textContent = 'Phrase ' + (position() + 1) + ' sur ' + length;
+      progress.max = length;
+      progress.value = position() + 1;
+      stageButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(stage === index)));
+
+      el('[data-instruction]').textContent = stages[stage].instruction;
+      el('[data-french]').textContent = item.french;
+      const [before, after = ''] = item.sentence?.split('…') ?? [];
+      const target = item.target ?? '';
+      sentence.hidden = !item.sentence;
+      el('[data-before]').textContent = before ?? '';
+      el('[data-preview]').textContent = '…';
+      el('[data-target]').textContent = target;
+      el('[data-after]').textContent = after.slice(target.length);
+      clues.hidden = !item.clues;
+      clues.textContent = item.clues ?? '';
+      fields.hidden = item.kind !== 'choice';
+      el('[data-writing]').hidden = item.kind !== 'write';
+      el('[data-check]').hidden = item.kind === 'choice' && item.fields.length === 1;
+      written.value = attempt().written;
+      if (item.kind === 'choice') renderChoices();
+      else el('[data-label]').textContent = item.label;
+
+      el('[data-solution]').textContent = item.correction;
+      el('[data-explanation]').textContent = item.explanation;
+      showFeedback();
+      back.disabled = stage === 0 && position() === 0;
+      next.textContent = !finalPhrase ? 'Suivante' : stage < stages.length - 1 ? 'Phase suivante →' : 'Voir le bilan';
+      if (focusCounter) count.focus();
+    }
+
+    el('form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const item = exercise();
+      if (item.kind === 'choice') {
+        checkChoices();
+        showChoices();
+        return;
+      }
+      const response = normalizeGuidedAnswer(attempt().written);
+      if (!response) {
+        incomplete('Écris ta réponse avant de la vérifier.');
+        return;
+      }
+      grade(response, item.answers.some((answer) => normalizeGuidedAnswer(answer) === response), item.hint);
+    });
+    written.addEventListener('input', () => {
+      attempt().written = written.value;
+      edit();
+    });
+    reveal.addEventListener('click', () => {
+      attempt().expanded = model.hidden;
+      showFeedback();
+    });
+    el('[data-clear]').addEventListener('click', () => {
+      attempts[stage][position()] = newAttempt();
+      render();
+      if (exercise().kind === 'write') written.focus();
+      else fields.querySelector('button')?.focus();
+    });
+    back.addEventListener('click', () => {
+      if (position() > 0) positions[stage]--;
+      else if (stage > 0) {
+        stage--;
+        positions[stage] = stages[stage].items.length - 1;
+      }
+      render(true);
+    });
+    next.addEventListener('click', () => {
+      if (position() < stages[stage].items.length - 1) {
+        positions[stage]++;
+      } else if (stage < stages.length - 1) {
+        stage++;
+        positions[stage] = 0;
+      } else {
+        const scores = attempts.flat();
+        const total = scores.filter((item) => item.feedback?.state === 'correct').length;
+        const heading = el('[data-result]');
+        heading.textContent = total + (total === 1 ? ' phrase réussie sur ' : ' phrases réussies sur ') + scores.length;
+        activity.hidden = true;
+        finish.hidden = false;
+        heading.focus();
+        return;
+      }
+      render(true);
+    });
+    stageButtons.forEach((button, index) => button.addEventListener('click', () => {
+      stage = index;
+      render();
+    }));
+    el('[data-restart]').addEventListener('click', () => {
+      attempts.forEach((items) => items.forEach((_, index) => { items[index] = newAttempt(); }));
+      positions.fill(0);
+      stage = 0;
+      render(true);
+    });
+    render();
+    el('[data-ready]').hidden = false;
+  }
+</script>
+
+<style>
+  .guided-stages, .guided-controls, .guided-fields, .guided-fields :global(.guided-choices) { display: flex; flex-wrap: wrap; gap: 8px; }
+  .guided-stages { margin-bottom: 16px; }
+  .guided-stages .grammar-choice { flex: 1 1 auto; min-height: 44px; border-radius: 10px; background: white; }
+  .guided-stages .grammar-choice[aria-pressed="true"] { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 52%, white); color: var(--ink); }
+  .guided-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .guided-progress h3 { margin: 0; font-size: 1rem; scroll-margin-top: 110px; }
+  .guided-progress progress { width: min(140px, 31%); height: 10px; accent-color: var(--link); }
+  .guided-question { margin-bottom: 12px; padding: 11px 14px; border-radius: var(--radius-md); background: var(--bg-top); }
+  .guided-question p { margin: 0; }
+  .guided-instruction, .guided-clues { color: var(--muted); }
+  .guided-sentence, .guided-french { color: var(--ink); font-size: clamp(1.14rem, 2vw, 1.5rem); font-weight: 900; }
+  .guided-sentence:not([hidden]) + .guided-french { color: var(--muted); font-size: 1rem; font-weight: 500; }
+  [data-gap] { display: inline; padding-inline: .15em; border-radius: 4px; background: var(--accent-yellow-soft); color: var(--ink); box-decoration-break: clone; }
+  .guided-fields { gap: 8px 16px; }
+  .guided-fields :global(fieldset) { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .guided-fields :global(legend) { margin-bottom: 4px; padding: 0; color: var(--ink); font-weight: 800; }
+  .guided-fields :global(.guided-sr) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .guided-fields :global(button) { width: auto; min-width: 44px; min-height: 44px; padding-inline: 10px; }
+  .guided-fields :global(button[aria-pressed="true"]:not(.is-correct):not(.is-wrong)) { background: var(--accent-yellow-soft); border-color: var(--accent-2); }
+  .guided-writing label { display: block; font-weight: 800; }
+  .guided-writing input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 8px; font: inherit; color: var(--ink); }
+  .guided-controls { margin-top: 10px; }
+  .guided-practice button.text-link { min-height: 44px; font: inherit; font-weight: 800; cursor: pointer; }
+  .guided-practice button:disabled { opacity: .5; cursor: default; transform: none; }
+  .guided-check { min-height: 44px; padding: 7px 15px; border: 1px solid var(--link); border-radius: var(--radius-md); color: white; background: var(--link); cursor: pointer; font: inherit; font-weight: 900; }
+  .guided-check:hover { background: var(--grammar-verb); box-shadow: var(--shadow-hover); }
+  .guided-feedback, .guided-model { margin: 9px 0; padding: 7px 12px; border-radius: 8px; background: var(--bg); }
+  .guided-feedback:empty { margin: 0; padding: 0; }
+  .guided-feedback[data-state="correct"] { color: var(--grammar-dative); background: var(--grammar-dative-soft); }
+  .guided-feedback[data-state="retry"] { color: var(--grammar-verb); background: var(--grammar-verb-soft); }
+  .guided-model { border-inline-start: 3px solid var(--accent-2); }
+  .guided-model p { margin: 3px 0 0; }
+  .guided-nav { justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border); }
+  .guided-finish { margin-top: 16px; }
+
+  @media (max-width: 530px) {
+    .guided-stages .grammar-choice { flex: 1 1 calc(50% - 8px); padding-inline: 7px; }
+    .guided-fields { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .guided-controls .text-link { padding-inline: 8px; }
+  }
+</style>

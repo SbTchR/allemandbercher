@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import ComparativeExercise from './ComparativeExercise.astro';
 import ComparativeTheoryContent from './ComparativeTheoryContent.astro';
-import CasesPracticeSuite from './CasesPracticeSuite.astro';
+import CasesLesson from './CasesLesson.astro';
 import ConjugationAdvancedTheory from './ConjugationAdvancedTheory.astro';
 import ConjugationCoreTheory from './ConjugationCoreTheory.astro';
 import ConjugationSourceReference from './ConjugationSourceReference.astro';
@@ -13,6 +13,7 @@ import Layout from './Layout.astro';
 import ModalSentencePracticeSuite from './ModalSentencePracticeSuite.astro';
 import ModalSentenceTheoryContent from './ModalSentenceTheoryContent.astro';
 import ObjectiveBox from './ObjectiveBox.astro';
+import PerfectConjugationLesson from './PerfectConjugationLesson.astro';
 import PerfectSentencePracticeSuite from './PerfectSentencePracticeSuite.astro';
 import PerfectSentenceTheoryContent from './PerfectSentenceTheoryContent.astro';
 import SuperlativePracticeSuite from './SuperlativePracticeSuite.astro';
@@ -65,10 +66,14 @@ const hasObjectives = entry.data.objectives.length > 0;
 const hasAside = entry.data.externalLinks.length > 0;
 const primaryAction = entry.data.primaryAction;
 const slug = entry.id.split('/').pop()?.replace(/\.md$/, '');
+const hasCasesLesson = isLearningPage && entry.data.category === 'grammaire' && slug === 'les-cas-theorie-de-base';
+const hasPerfectConjugationLesson = isLearningPage && entry.data.category === 'conjugaison' && slug === 'passe-compose';
+const hasGuidedLesson = hasCasesLesson || hasPerfectConjugationLesson;
 const hasDassLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'dass';
 const hasWeilLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'weil';
 const hasWennLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'wenn';
 const practiceAnchorInLesson =
+  hasGuidedLesson ||
   hasWeilLesson ||
   hasDassLesson ||
   hasWennLesson ||
@@ -103,7 +108,7 @@ const customCoreConjugationSlug =
   coreConjugationSlugs.includes(slug as CoreConjugationSlug)
     ? (slug as CoreConjugationSlug)
     : undefined;
-const advancedConjugationSlugs = ['passe-compose', 'preterit', 'verbes-de-modalite', 'konjunktiv-ii'] as const;
+const advancedConjugationSlugs = ['preterit', 'verbes-de-modalite', 'konjunktiv-ii'] as const;
 type AdvancedConjugationSlug = (typeof advancedConjugationSlugs)[number];
 const customAdvancedConjugationSlug =
   entry.collection === 'theorie' &&
@@ -112,7 +117,7 @@ const customAdvancedConjugationSlug =
   advancedConjugationSlugs.includes(slug as AdvancedConjugationSlug)
     ? (slug as AdvancedConjugationSlug)
     : undefined;
-const extraResources = entry.collection === 'theorie' ? lessonResources[`${entry.data.category}/${slug}`] ?? [] : [];
+const extraResources = isLearningPage && !hasCasesLesson ? lessonResources[`${entry.data.category}/${slug}`] ?? [] : [];
 const hasHeaderCallout = hasObjectives;
 const hasDedicatedTheoryPractice =
   customGrammarSlug === 'les-prepositions' ||
@@ -124,7 +129,7 @@ const hasDedicatedTheoryPractice =
   hasVerbPositionExercise ||
   hasModalSentenceLesson ||
   hasPerfectSentenceLesson ||
-  customGrammarSlug === 'les-cas-theorie-de-base';
+  hasGuidedLesson;
 const theoryCategoryLabels = {
   grammaire: 'Grammaire',
   syntaxe: 'Syntaxe',
@@ -182,9 +187,9 @@ const hasChapterDashboard =
       </nav>
     )}
 
-    <header class:list={['resource-header', { 'resource-header-with-callout': hasHeaderCallout }]}>
+    <header class:list={['resource-header', { 'resource-header-with-callout': hasHeaderCallout, 'guided-lesson-header': hasGuidedLesson }]}>
       <div class:list={['resource-title-block', { 'resource-title-block-with-quest': primaryAction }]}>
-        <p class="eyebrow">{resourceEyebrow(entry)}</p>
+        {!hasGuidedLesson && <p class="eyebrow">{resourceEyebrow(entry)}</p>}
         <h1>{entry.data.title}</h1>
         {
           primaryAction ? (
@@ -247,8 +252,10 @@ const hasChapterDashboard =
       )
     }
 
-    {isLearningPage && <LessonSupport />}
-    {chapterPractice ? <ChapterPractice parts={chapterPractice} /> : <div id={isLearningPage ? 'lesson' : undefined} class:list={['resource-layout', { 'resource-layout-wide': !hasAside }]}>
+    {isLearningPage && <LessonSupport showShortcuts={!hasGuidedLesson} />}
+    {chapterPractice ? <ChapterPractice parts={chapterPractice} /> : hasCasesLesson ? <CasesLesson /> :
+      hasPerfectConjugationLesson ? <PerfectConjugationLesson sourceUrl={entry.data.sourceUrl}><Content /></PerfectConjugationLesson> :
+      <div id={isLearningPage ? 'lesson' : undefined} class:list={['resource-layout', { 'resource-layout-wide': !hasAside }]}>
       <div class="prose">
         {
           entry.collection === 'theorie' ? (
@@ -335,7 +342,6 @@ const hasChapterDashboard =
     {hasVerbPositionExercise && <VerbPositionPracticeSuite />}
     {hasModalSentenceLesson && <ModalSentencePracticeSuite />}
     {hasPerfectSentenceLesson && <PerfectSentencePracticeSuite />}
-    {customGrammarSlug === 'les-cas-theorie-de-base' && <CasesPracticeSuite />}
     {customGrammarSlug === 'les-prepositions' && <PrepositionPractice />}
     {
       entry.collection === 'theorie' && slug && !hasDedicatedTheoryPractice && (
@@ -398,6 +404,17 @@ const hasChapterDashboard =
 </Layout>
 
 <style>
+  .guided-lesson-header {
+    min-height: 0;
+    margin-bottom: 14px;
+    padding: clamp(14px, 2.1vw, 24px);
+    border: 1px solid var(--border);
+  }
+
+  .guided-lesson-header h1 {
+    font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+  }
+
   .exercise-return {
     padding-block: 0;
   }

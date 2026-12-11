@@ -1,1357 +1,389 @@
 ---
-import type { TheoryEntry } from '../lib/resources';
-import { resourceUrl } from '../lib/resources';
+import { theoryCategoryGuides, type TheoryCategory } from '../data/theoryCategoryGuides';
 import { withBase } from '../lib/paths';
-
-type Category = 'grammaire' | 'syntaxe' | 'conjugaison';
+import { resourceUrl, type TheoryEntry } from '../lib/resources';
 
 type Props = {
-  category: Category;
+  category: TheoryCategory;
   entries: TheoryEntry[];
 };
 
-type RouteCard = {
-  slug: string;
+type LinkedTopic = {
+  id: string;
   title: string;
-  problem: string;
-  example?: string;
+  lessons: {
+    title: string;
+    href: string;
+    note: string;
+    firstYear?: number;
+    lang?: 'de';
+    firstYearPreview?: { title: string; note: string };
+  }[];
 };
 
 const { category, entries } = Astro.props;
-const entryMap = new Map(entries.map((entry) => [entry.id.split('/').pop()?.replace(/\.md$/, ''), entry]));
+const guide = theoryCategoryGuides[category];
+const getSlug = (entry: TheoryEntry) => entry.id.split('/').pop()?.replace(/\.md$/, '');
+const entriesBySlug = new Map(entries.map((entry) => [getSlug(entry), entry]));
+const listedSlugs = new Set(guide.topics.flatMap((topic) => topic.lessons.map(({ slug }) => slug)));
+const topics: LinkedTopic[] = guide.topics.map(({ id, title, lessons }) => ({
+  id,
+  title,
+  lessons: lessons.flatMap(({ slug, ...lesson }) => {
+    const entry = entriesBySlug.get(slug);
+    return entry ? [{ ...lesson, href: resourceUrl(entry) }] : [];
+  }),
+})).filter(({ lessons }) => lessons.length > 0);
+const otherLessons = entries.filter((entry) => !listedSlugs.has(getSlug(entry) ?? ''));
+if (otherLessons.length) {
+  topics.push({
+    id: category === 'grammaire' ? 'grammar-group-other' : 'theory-topic-other',
+    title: 'Autres fiches',
+    lessons: otherLessons.map((entry) => ({
+      title: entry.data.title,
+      note: entry.data.description ?? '',
+      href: resourceUrl(entry),
+    })),
+  });
+}
 
-const routeCards: Record<Category, RouteCard[]> = {
-  grammaire: [
-    {
-      slug: 'les-pronoms-personnels',
-      title: 'Les pronoms personnels',
-      problem: 'Remplacer un groupe nominal sans le répéter.',
-      example: 'Ich gebe ihm einen Keks.',
-    },
-    {
-      slug: 'les-pronoms-possessifs',
-      title: 'Les déterminants possessifs',
-      problem: 'Dire à qui appartient un objet ou de qui on parle.',
-      example: 'mein Heft · euer Stift',
-    },
-    {
-      slug: 'les-cas-theorie-de-base',
-      title: 'Nominatif, accusatif, datif',
-      problem: 'Comprendre le rôle des groupes dans la phrase.',
-      example: 'der Hund · den Hund · dem Hund',
-    },
-    {
-      slug: 'les-prepositions',
-      title: 'Les prépositions',
-      problem: 'Choisir le cas demandé après une préposition.',
-      example: 'mit + datif · für + accusatif',
-    },
-    {
-      slug: 'tableaux-de-declinaisons',
-      title: 'Les tableaux de déclinaisons',
-      problem: 'Retrouver la bonne terminaison d’un déterminant ou d’un adjectif.',
-      example: 'der · den · dem',
-    },
-    {
-      slug: 'les-adjectifs',
-      title: 'Les adjectifs',
-      problem: 'Accorder ou décliner correctement un adjectif.',
-      example: 'der nette Hund',
-    },
-    {
-      slug: 'le-genitif',
-      title: 'Le génitif',
-      problem: 'Indiquer l’appartenance ou la possession.',
-      example: 'das Auto meines Vaters',
-    },
-    {
-      slug: 'le-comparatif',
-      title: 'Le comparatif',
-      problem: 'Comparer deux choses ou deux personnes.',
-      example: 'größer als · so klein wie',
-    },
-    {
-      slug: 'le-superlatif',
-      title: 'Le superlatif',
-      problem: 'Comparer un élément à tous les autres.',
-      example: 'am kleinsten · die größte Stadt',
-    },
-  ],
-  syntaxe: [
-    {
-      slug: 'la-place-du-verbe-principal',
-      title: 'Phrase affirmative',
-      problem: 'Verbe conjugué en 2e position',
-    },
-    {
-      slug: 'les-questions',
-      title: 'Questions',
-      problem: 'Mot interrogatif ou verbe en premier',
-    },
-    {
-      slug: 'les-phrases-avec-verbe-de-modalite',
-      title: 'Verbes de modalité',
-      problem: 'Modal en 2e position · infinitif à la fin',
-    },
-    {
-      slug: 'les-phrases-au-passe-compose',
-      title: 'Passé composé',
-      problem: 'Perfekt · auxiliaire et participe passé',
-    },
-    {
-      slug: 'le-passif',
-      title: 'Le passif au présent',
-      problem: 'wird ou werden · participe passé à la fin',
-    },
-    {
-      slug: 'und-oder-aber-denn-also',
-      title: 'und · oder · aber · denn',
-      problem: 'L’ordre habituel ne change pas',
-    },
-    {
-      slug: 'trotzdem-deshalb',
-      title: 'trotzdem · deshalb · also',
-      problem: 'Connecteur, puis verbe conjugué',
-    },
-    {
-      slug: 'weil',
-      title: 'weil',
-      problem: 'parce que · verbe à la fin',
-    },
-    {
-      slug: 'wenn',
-      title: 'wenn',
-      problem: 'si / quand · verbe à la fin',
-    },
-    {
-      slug: 'dass',
-      title: 'dass',
-      problem: 'que · verbe à la fin',
-    },
-    {
-      slug: 'damit-wahrend-bevor-nachdem-als-obwohl',
-      title: 'damit · während · bevor · nachdem · als · obwohl',
-      problem: 'But, temps ou opposition',
-    },
-    {
-      slug: 'les-infinitives',
-      title: 'zu · um … zu · anstatt … zu',
-      problem: 'Construire un groupe infinitif',
-    },
-    {
-      slug: 'les-subordonnees-relatives',
-      title: 'Relatives',
-      problem: 'Préciser un nom · verbe à la fin',
-    },
-    {
-      slug: 'les-questions-indirectes',
-      title: 'Questions indirectes',
-      problem: 'Rapporter une question · verbe à la fin',
-    },
-  ],
-  conjugaison: [
-    {
-      slug: 'present',
-      title: 'Präsens',
-      problem: 'Présent · maintenant ou régulièrement',
-    },
-    {
-      slug: 'preterit',
-      title: 'Präteritum',
-      problem: 'Prétérit · surtout sein et haben',
-    },
-    {
-      slug: 'passe-compose',
-      title: 'Perfekt',
-      problem: 'Passé composé · haben/sein + participe',
-    },
-    {
-      slug: 'imperatif',
-      title: 'Imperativ',
-      problem: 'Impératif · donner une consigne',
-    },
-    {
-      slug: 'futur',
-      title: 'Futur I',
-      problem: 'Futur · werden + infinitif',
-    },
-    {
-      slug: 'verbes-de-modalite',
-      title: 'Modalverben',
-      problem: 'Pouvoir, devoir, vouloir…',
-    },
-    {
-      slug: 'les-verbes-reflexifs',
-      title: 'Reflexive Verben',
-      problem: 'Avec mich, dich, sich…',
-    },
-    {
-      slug: 'konjunktiv-ii',
-      title: 'Konjunktiv II',
-      problem: 'Souhait, hypothèse ou politesse',
-    },
-  ],
-};
-
-const configuredCards = routeCards[category];
-const configuredSlugs = new Set(configuredCards.map((card) => card.slug));
-const fallbackCards: RouteCard[] = entries
-  .map((entry) => ({
-    entry,
-    slug: entry.id.split('/').pop()?.replace(/\.md$/, ''),
-  }))
-  .filter(({ slug }) => Boolean(slug) && !configuredSlugs.has(slug as string))
-  .map(({ entry, slug }) => ({
-    slug: slug as string,
-    title: entry.data.title,
-    problem: entry.data.description || 'Ouvrir cette fiche de théorie.',
-  }));
-const cards = [...configuredCards, ...fallbackCards];
-const grammarGroups = [
-  {
-    title: 'Comprendre les cas',
-    note: 'Pour choisir le bon déterminant ou la bonne terminaison.',
-    slugs: ['les-cas-theorie-de-base', 'les-prepositions', 'tableaux-de-declinaisons', 'le-genitif'],
-  },
-  {
-    title: 'Pronoms et possessifs',
-    note: 'Pour éviter les répétitions et dire à qui appartient quelque chose.',
-    slugs: ['les-pronoms-personnels', 'les-pronoms-possessifs'],
-  },
-  {
-    title: 'Décrire et comparer',
-    note: 'Pour accorder un adjectif et construire une comparaison.',
-    slugs: ['les-adjectifs', 'le-comparatif', 'le-superlatif'],
-  },
+const years = [
+  { value: 'all', label: 'Toutes' },
+  { value: '9', label: '9H' },
+  { value: '10', label: '10H' },
+  { value: '11', label: '11H' },
 ];
-const groupedGrammarSlugs = new Set(grammarGroups.flatMap((group) => group.slugs));
-const otherGrammarCards = cards.filter((card) => !groupedGrammarSlugs.has(card.slug));
-const syntaxGroups = [
-  {
-    number: '1',
-    title: 'Construire une phrase',
-    note: 'Affirmation, question ou phrase avec deux verbes.',
-    tone: 'build',
-    slugs: [
-      'la-place-du-verbe-principal',
-      'les-questions',
-      'les-phrases-avec-verbe-de-modalite',
-      'les-phrases-au-passe-compose',
-      'le-passif',
-    ],
-  },
-  {
-    number: '2',
-    title: 'Relier deux phrases',
-    note: 'Faut-il déplacer le verbe après le connecteur ?',
-    tone: 'connect',
-    slugs: ['und-oder-aber-denn-also', 'trotzdem-deshalb'],
-  },
-  {
-    number: '3',
-    title: 'Verbe à la fin',
-    note: 'Subordonnées introduites par une conjonction.',
-    tone: 'verb-end',
-    slugs: ['weil', 'wenn', 'dass', 'damit-wahrend-bevor-nachdem-als-obwohl'],
-  },
-  {
-    number: '4',
-    title: 'Structures avancées',
-    note: 'Préciser un nom, exprimer un but ou rapporter une question.',
-    tone: 'advanced',
-    slugs: ['les-infinitives', 'les-subordonnees-relatives', 'les-questions-indirectes'],
-  },
-] as const;
-const conjugationGroups = [
-  {
-    number: '1',
-    title: 'Présent et types de verbes',
-    note: 'Parler du quotidien ou donner une consigne.',
-    tone: 'now',
-    slugs: ['present', 'imperatif', 'verbes-de-modalite', 'les-verbes-reflexifs'],
-  },
-  {
-    number: '2',
-    title: 'Passé et futur',
-    note: 'Raconter ce qui s’est passé ou annoncer la suite.',
-    tone: 'time',
-    slugs: ['passe-compose', 'preterit', 'futur'],
-  },
-  {
-    number: '3',
-    title: 'Exprimer l’irréel',
-    note: 'Souhait, hypothèse ou politesse.',
-    tone: 'irrealis',
-    slugs: ['konjunktiv-ii'],
-  },
-] as const;
-const jumps = {
-  grammaire: grammarGroups.map(group => ({ label: group.title, id: 'grammar-group-' + group.slugs[0] })),
-  syntaxe: syntaxGroups.map(group => ({ label: group.title, id: 'syntax-group-' + group.number })),
-  conjugaison: conjugationGroups.map(group => ({ label: group.title, id: 'conjugation-group-' + group.number })),
-};
 ---
 
-<nav class="category-jumps" aria-label="Groupes de fiches">
-  {jumps[category].map(group => <a href={'#' + group.id}>{group.label} <span aria-hidden="true">↓</span></a>)}
-</nav>
+<div class="theory-category" data-theory-guide>
+  <fieldset class="year-picker" data-theory-year hidden>
+    <legend>Ton année</legend>
+    <div class="year-options">
+      {years.map(({ value, label }) => (
+        <label class="picker-choice">
+          <input type="radio" name="theory-year" value={value} checked={value === 'all'} />
+          <span>{label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
 
-{
-  category === 'grammaire' && (
-    <>
-      <section class="content-band theory-route-section grammar-route-section" aria-labelledby="grammaire-problem-title">
-        <div class="section-heading">
-          <div>
-            <h2 id="grammaire-problem-title">Les fiches de grammaire</h2>
-          </div>
-          <a class="text-link" href={withBase('/outils-en-ligne/nad-maschine/')}>Ouvrir la NAD-Maschine</a>
-        </div>
-
-        <div class="grammar-route-groups">
-          {
-            grammarGroups.map((group) => (
-              <section class="grammar-route-group" aria-labelledby={`grammar-group-${group.slugs[0]}`}>
-                <header>
-                  <h3 id={`grammar-group-${group.slugs[0]}`}>{group.title}</h3>
-                  <p>{group.note}</p>
-                </header>
-                <div class="theory-route-grid">
-                  {
-                    group.slugs.map((slug) => {
-                      const card = cards.find((candidate) => candidate.slug === slug);
-                      const entry = entryMap.get(slug);
-                      if (!card || !entry) return null;
-                      return (
-                        <a class="theory-route-card" href={resourceUrl(entry)}>
-                          <strong>{card.title}</strong>
-                          <span>{card.problem}</span>
-                          {card.example && <small lang="de">{card.example}</small>}
-                        </a>
-                      );
-                    })
-                  }
-                </div>
-              </section>
-            ))
-          }
-          {
-            otherGrammarCards.length > 0 && (
-              <section class="grammar-route-group" aria-labelledby="grammar-group-other">
-                <header>
-                  <h3 id="grammar-group-other">Autres fiches</h3>
-                  <p>D’autres points de grammaire à revoir selon ton texte.</p>
-                </header>
-                <div class="theory-route-grid">
-                  {
-                    otherGrammarCards.map((card) => {
-                      const entry = entryMap.get(card.slug);
-                      if (!entry) return null;
-                      return (
-                        <a class="theory-route-card" href={resourceUrl(entry)}>
-                          <strong>{card.title}</strong>
-                          <span>{card.problem}</span>
-                          {card.example && <small lang="de">{card.example}</small>}
-                        </a>
-                      );
-                    })
-                  }
-                </div>
-              </section>
-            )
-          }
-        </div>
-      </section>
-
-      <section class="grammar-method" aria-labelledby="grammar-guide-title">
-        <div class="grammar-method-copy">
-          <p class="home-section-label">La méthode en trois questions</p>
-          <h2 id="grammar-guide-title">Avant de choisir une terminaison</h2>
-          <ol class="grammar-method-steps">
-            <li><strong>Quel est le rôle du groupe ?</strong><span>Sujet, CVD, CVI ou possesseur.</span></li>
-            <li><strong>Quel est son genre et son nombre ?</strong><span>Masculin, féminin, neutre ou pluriel.</span></li>
-            <li><strong>Quel modèle faut-il suivre ?</strong><span>der, ein, possessif ou pronom.</span></li>
-          </ol>
-        </div>
-
-        <div class="grammar-method-example">
-          <p class="grammar-method-label">Lis les groupes, pas seulement les mots</p>
-          <p class="grammar-method-sentence">
-            <span class="case-chip case-chip-nominative"><small>Sujet</small><span lang="de">Mia</span></span>
-            <span class="case-chip case-chip-verb"><small>Verbe</small><span lang="de">schickt</span></span>
-            <span class="case-chip case-chip-dative"><small>CVI · datif</small><span lang="de">ihrer Freundin</span></span>
-            <span class="case-chip case-chip-accusative"><small>CVD · accusatif</small><span lang="de">einen Brief</span></span>.
-          </p>
-          <p class="grammar-method-translation">Mia envoie une lettre à son amie.</p>
-          <a href={withBase('/theorie/grammaire/les-cas-theorie-de-base/')}>Voir l’analyse complète <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-    </>
-  )
-}
-
-{
-  category === 'syntaxe' && (
-    <section class="syntax-problem-index" aria-labelledby="syntaxe-problem-title">
-      <header class="category-index-heading">
-        <h2 id="syntaxe-problem-title">Les fiches de syntaxe</h2>
-      </header>
-
-      <div class="syntax-route-groups">
-        {
-          syntaxGroups.map((group) => (
-            <section
-              class={`syntax-route-group syntax-route-group--${group.tone}`}
-              aria-labelledby={`syntax-group-${group.number}`}
-            >
-              <header class="syntax-route-group__intro">
-                <span class="syntax-route-group__number" aria-hidden="true">{group.number}</span>
-                <div>
-                  <h3 id={`syntax-group-${group.number}`}>{group.title}</h3>
-                  <p>{group.note}</p>
-                </div>
-              </header>
-
-              <div class={`syntax-route-list syntax-route-list--${group.tone}`}>
-                {
-                  group.slugs.map((slug) => {
-                    const card = cards.find((candidate) => candidate.slug === slug);
-                    const entry = entryMap.get(slug);
-                    if (!card || !entry) return null;
-
-                    const isFeatured = slug === 'weil';
-                    const isKeyword = ['weil', 'wenn', 'dass'].includes(slug);
-                    const isLong =
-                      slug === 'damit-wahrend-bevor-nachdem-als-obwohl' ||
-                      slug === 'les-infinitives';
-                    const isGermanTitle = [
-                      'und-oder-aber-denn-also',
-                      'trotzdem-deshalb',
-                      'weil',
-                      'wenn',
-                      'dass',
-                      'damit-wahrend-bevor-nachdem-als-obwohl',
-                      'les-infinitives',
-                    ].includes(slug);
-
-                    return (
-                      <a
-                        class:list={[
-                          'syntax-route-card',
-                          isFeatured && 'syntax-route-card--featured',
-                          isKeyword && 'syntax-route-card--keyword',
-                          isLong && 'syntax-route-card--long',
-                        ]}
-                        href={resourceUrl(entry)}
-                      >
-                        <span class="syntax-route-card__copy">
-                          <strong lang={isGermanTitle ? 'de' : undefined}>{card.title}</strong>
-                          <small>{card.problem}</small>
-                        </span>
-                        <svg
-                          class="syntax-route-card__arrow"
-                          viewBox="0 0 24 24"
-                          width="24"
-                          height="24"
-                          aria-hidden="true"
-                        >
-                          <path d="M5 12h13M13 6l6 6-6 6" />
-                        </svg>
-                      </a>
-                    );
-                  })
-                }
-              </div>
-            </section>
-          ))
-        }
-      </div>
-    </section>
-  )
-}
-
-{
-  category === 'conjugaison' && (
-    <section class="conjugation-problem-index" aria-labelledby="conjugaison-problem-title">
-      <header class="category-index-heading">
-        <h2 id="conjugaison-problem-title">Les fiches de conjugaison</h2>
-      </header>
-
-      <div class="conjugation-route-groups">
-        {
-          conjugationGroups.map((group) => (
-            <section
-              class={`conjugation-route-group conjugation-route-group--${group.tone}`}
-              aria-labelledby={`conjugation-group-${group.number}`}
-            >
-              <header class="conjugation-route-group__intro">
-                <span class="conjugation-route-group__number" aria-hidden="true">{group.number}</span>
-                <div>
-                  <h3 id={`conjugation-group-${group.number}`}>{group.title}</h3>
-                  <p>{group.note}</p>
-                </div>
-              </header>
-
-              <div class={`conjugation-route-list conjugation-route-list--${group.tone}`}>
-                {
-                  group.slugs.map((slug) => {
-                    const card = cards.find((candidate) => candidate.slug === slug);
-                    const entry = entryMap.get(slug);
-                    if (!card || !entry) return null;
-
-                    return (
-                      <a
-                        class:list={[
-                          'conjugation-route-card',
-                          slug === 'konjunktiv-ii' && 'conjugation-route-card--featured',
-                        ]}
-                        href={resourceUrl(entry)}
-                      >
-                        <span class="conjugation-route-card__copy">
-                          <strong lang="de">{card.title}</strong>
-                          <small>{card.problem}</small>
-                        </span>
-                        <svg
-                          class="conjugation-route-card__arrow"
-                          viewBox="0 0 24 24"
-                          width="24"
-                          height="24"
-                          aria-hidden="true"
-                        >
-                          <path d="M5 12h13M13 6l6 6-6 6" />
-                        </svg>
-                      </a>
-                    );
-                  })
-                }
-              </div>
-            </section>
-          ))
-        }
-      </div>
-    </section>
-  )
-}
-
-{
-  category === 'syntaxe' && (
-    <section class="content-band theory-category-guide" aria-labelledby="syntax-guide-title">
-      <h2 id="syntax-guide-title">Le verbe donne la structure</h2>
-      <p class="category-guide-lead">
-        Dans ces deux phrases, le verbe conjugué vient en deuxième position. Cherche l’autre partie du verbe à la fin.
-      </p>
-
-      <div class="syntax-role-legend" aria-label="Code couleur de la syntaxe">
-        <span><span class="role-chip mark-subject">sujet</span> jaune</span>
-        <span><span class="role-chip mark-verb">verbe conjugué</span> rouge</span>
-        <span><span class="role-chip mark-object">complément</span> bleu</span>
-        <span><span class="role-chip mark-verbal-tail">forme verbale finale</span> violet</span>
-      </div>
-
-      <div class="syntax-two-verb-grid">
-        <article>
-          <span>Passé composé</span>
-          <p>Peter <span class="mark-verb">hat</span> einen Apfel <span class="mark-verbal-tail">gegessen</span>.</p>
-          <small>Peter a mangé une pomme · auxiliaire + participe passé</small>
-        </article>
-        <article>
-          <span>Verbe de modalité</span>
-          <p>Peter <span class="mark-verb">muss</span> sein Zimmer <span class="mark-verbal-tail">aufräumen</span>.</p>
-          <small>Peter doit ranger sa chambre · verbe modal + infinitif</small>
-        </article>
-      </div>
-    </section>
-  )
-}
-
-{
-  category === 'conjugaison' && (
-    <section class="conjugation-overview" aria-labelledby="conjugation-guide-title">
-      <header class="conjugation-overview__header">
-        <h2 id="conjugation-guide-title">Conjuguer le verbe avec son sujet</h2>
-        <p>Retrouve les temps par année et deux outils pour réviser les formes.</p>
-      </header>
-
-      <div class="conjugation-overview__support">
-        <section class="conjugation-progress" aria-labelledby="conjugation-progress-title">
-          <h3 id="conjugation-progress-title">Progression</h3>
-          <div class="conjugation-progress__steps">
-            <p><strong>7–8H</strong><span lang="de">Präsens</span></p>
-            <p><strong>9H</strong><span lang="de">Imperativ · Perfekt</span></p>
-            <p><strong>11H</strong><span lang="de">Futur I · Konjunktiv II</span></p>
-          </div>
+  <div class="guide-layout">
+    <section class="topic-picker" aria-labelledby="theory-topics-heading">
+      <h2 id="theory-topics-heading">Choisis un thème</h2>
+      <nav class="topic-tabs" aria-label="Thèmes" data-theory-tabs>
+        {topics.map(({ id, title }) => (
+          <a class="topic-tab" id={'tab-' + id} href={'#' + id} data-theory-tab>{title}</a>
+        ))}
+      </nav>
+      <p class="guide-sr" data-theory-status aria-live="polite"></p>
+      {topics.map(({ id, title, lessons }) => (
+        <section class="topic-panel" id={id} aria-labelledby={'title-' + id}>
+          <h3 id={'title-' + id} data-topic-heading>{title}</h3>
+          <ul class="lesson-rows">
+            {lessons.map(({ href, title, note, lang, firstYear, firstYearPreview }) => (
+              <li data-theory-lesson data-from-year={firstYear}>
+                <a class="lesson-link" href={href}>
+                  <span data-theory-copy>
+                    <strong lang={lang}>{title}</strong>
+                    {note && <span class="lesson-note">{note}</span>}
+                  </span>
+                  {firstYearPreview && <span data-theory-preview-copy hidden>
+                    <strong lang={lang}>{firstYearPreview.title}</strong>
+                    <span class="lesson-note">{firstYearPreview.note}</span>
+                  </span>}
+                  <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
+                    <path d="M5 12h13M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
-
-        <aside class="conjugation-tools" aria-labelledby="conjugation-tools-title">
-          <div>
-            <h3 id="conjugation-tools-title">Réviser les verbes</h3>
-            <p>Une liste et des jeux rapides.</p>
-          </div>
-          <nav aria-label="Outils pour réviser les verbes">
-            <a href="https://quizlet.com/355592036/" rel="noreferrer" target="_blank">
-              <span><strong>Quizlet</strong><small>Liste de verbes</small></span>
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path d="M5 12h13M13 6l6 6-6 6" />
-              </svg>
-            </a>
-            <a href="https://www.blooket.com/set/62b174c039f42a8920c474b3" rel="noreferrer" target="_blank">
-              <span><strong>Blooket</strong><small>Jeux rapides</small></span>
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path d="M5 12h13M13 6l6 6-6 6" />
-              </svg>
-            </a>
-          </nav>
-        </aside>
-      </div>
+      ))}
     </section>
-  )
-}
+
+    <section class="example-panel" aria-labelledby="theory-demo-heading">
+      <h2 id="theory-demo-heading">{guide.demo.title}</h2>
+      <p class="example-question" id="theory-demo-question">{guide.demo.question}</p>
+      <fieldset class="example-options" aria-labelledby="theory-demo-question" data-theory-demo hidden>
+        {guide.demo.options.map(({ label }, index) => (
+          <label class="picker-choice">
+            <input type="radio" name="theory-demo" value={index} checked={index === 0} />
+            <span lang={category === 'conjugaison' ? 'de' : undefined}>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div class="example-result" aria-live="polite" aria-atomic="true">
+        {guide.demo.options.map(({ before, highlight, after, role, translation, note }, index) => (
+          <div data-theory-example hidden={index > 0}>
+            <p class="demo-sentence" lang="de">{before}<mark class={'demo-mark demo-mark--' + role}>{highlight}</mark>{after}</p>
+            <p class="demo-translation">{translation}</p>
+            <p class="demo-note">{note}</p>
+          </div>
+        ))}
+      </div>
+      {category === 'grammaire' && (
+        <a class="text-link demo-link" href={withBase('/outils-en-ligne/nad-maschine/')}>Ouvrir la NAD-Maschine <span aria-hidden="true">→</span></a>
+      )}
+      {category === 'conjugaison' && (
+        <nav class="demo-tools" aria-label="Outils pour réviser les verbes">
+          <a class="text-link demo-link" href="https://quizlet.com/355592036/" rel="noreferrer" target="_blank">Les verbes sur Quizlet</a>
+          <a class="text-link demo-link" href="https://www.blooket.com/set/62b174c039f42a8920c474b3" rel="noreferrer" target="_blank">Jouer sur Blooket</a>
+        </nav>
+      )}
+    </section>
+  </div>
+</div>
+
+<script>
+  const storageKey = 'allemandbercher:theory-year';
+
+  document.querySelectorAll<HTMLElement>('[data-theory-guide]').forEach((guide) => {
+    const yearPicker = guide.querySelector<HTMLFieldSetElement>('[data-theory-year]');
+    const yearInputs = Array.from(yearPicker?.querySelectorAll<HTMLInputElement>('input') ?? []);
+    const tabList = guide.querySelector('[data-theory-tabs]');
+    const status = guide.querySelector('[data-theory-status]');
+    const topics = Array.from(guide.querySelectorAll<HTMLAnchorElement>('[data-theory-tab]')).flatMap((tab) => {
+      const panel = document.getElementById(tab.hash.slice(1));
+      if (!panel) return [];
+      return [{
+        tab,
+        panel,
+        list: panel.querySelector('.lesson-rows'),
+        lessons: Array.from(panel.querySelectorAll<HTMLElement>('[data-theory-lesson]')),
+      }];
+    });
+    if (!yearPicker || !tabList || !topics.length) return;
+
+    type Topic = (typeof topics)[number];
+
+    function selectTopic(topic: Topic, updateHash = false) {
+      for (const candidate of topics) {
+        const selected = candidate === topic;
+        candidate.tab.setAttribute('aria-selected', String(selected));
+        candidate.tab.tabIndex = selected ? 0 : -1;
+        candidate.panel.hidden = !selected;
+      }
+      if (updateHash && location.hash !== topic.tab.hash) {
+        history.replaceState(history.state, '', topic.tab.hash);
+      }
+    }
+
+    function filterTopics(year: string, requestedHash = '') {
+      const limit = year === 'all' ? Infinity : Number(year);
+      let recommended = topics[0];
+      let bestCount = -1;
+      for (const topic of topics) {
+        for (const lesson of topic.lessons) {
+          lesson.hidden = Boolean(lesson.dataset.fromYear) && Number(lesson.dataset.fromYear) > limit;
+          const preview = lesson.querySelector<HTMLElement>('[data-theory-preview-copy]');
+          const fullCopy = lesson.querySelector<HTMLElement>('[data-theory-copy]');
+          if (preview && fullCopy) {
+            preview.hidden = lesson.dataset.fromYear !== year;
+            fullCopy.hidden = !preview.hidden;
+          }
+        }
+        topic.tab.hidden = topic.lessons.every((lesson) => lesson.hidden);
+        if (topic.tab.hidden) continue;
+        const currentLessons = topic.lessons.filter((lesson) => lesson.dataset.fromYear === year);
+        const otherLessons = topic.lessons.filter((lesson) => lesson.dataset.fromYear !== year);
+        topic.list?.append(...currentLessons, ...otherLessons);
+        if (currentLessons.length > bestCount) {
+          bestCount = currentLessons.length;
+          recommended = topic;
+        }
+      }
+      const topic = topics.find(({ tab }) => !tab.hidden && tab.hash === requestedHash) ?? recommended;
+      selectTopic(topic, Boolean(requestedHash) && requestedHash !== topic.tab.hash);
+      if (status) {
+        const count = topics.flatMap(({ lessons }) => lessons).filter((lesson) => !lesson.hidden).length;
+        status.textContent = count + (count === 1 ? ' fiche disponible.' : ' fiches disponibles.');
+      }
+    }
+
+    tabList.setAttribute('role', 'tablist');
+    for (const topic of topics) {
+      topic.tab.setAttribute('role', 'tab');
+      topic.tab.setAttribute('aria-controls', topic.panel.id);
+      topic.panel.setAttribute('role', 'tabpanel');
+      topic.panel.setAttribute('aria-labelledby', topic.tab.id);
+      const heading = topic.panel.querySelector<HTMLElement>('[data-topic-heading]');
+      if (heading) heading.hidden = true;
+      topic.tab.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectTopic(topic, true);
+      });
+      topic.tab.addEventListener('keydown', (event) => {
+        const available = topics.filter(({ tab }) => !tab.hidden);
+        const index = available.indexOf(topic);
+        const last = available.length - 1;
+        let next: Topic;
+        switch (event.key) {
+          case 'ArrowRight': next = available[index === last ? 0 : index + 1]; break;
+          case 'ArrowLeft': next = available[index === 0 ? last : index - 1]; break;
+          case 'Home': next = available[0]; break;
+          case 'End': next = available[last]; break;
+          case ' ': next = topic; break;
+          default: return;
+        }
+        event.preventDefault();
+        selectTopic(next, true);
+        next.tab.focus();
+      });
+    }
+
+    try {
+      const saved = yearInputs.find((input) => input.value === sessionStorage.getItem(storageKey));
+      if (saved) saved.checked = true;
+    } catch {
+      // The filter also works when the browser blocks storage.
+    }
+
+    let year = yearInputs.find((input) => input.checked)?.value ?? 'all';
+    filterTopics(year, location.hash);
+    yearPicker.hidden = false;
+    for (const input of yearInputs) {
+      input.addEventListener('change', () => {
+        year = input.value;
+        try {
+          sessionStorage.setItem(storageKey, year);
+        } catch {
+          // Keep the selection on this page.
+        }
+        filterTopics(year);
+        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      });
+    }
+
+    window.addEventListener('hashchange', () => filterTopics(year, location.hash));
+
+    const demo = guide.querySelector<HTMLFieldSetElement>('[data-theory-demo]');
+    const examples = Array.from(guide.querySelectorAll<HTMLElement>('[data-theory-example]'));
+    if (demo) {
+      demo.hidden = false;
+      const updateExample = () => {
+        const selected = demo.querySelector<HTMLInputElement>('input:checked');
+        examples.forEach((example, index) => { example.hidden = index !== Number(selected?.value); });
+      };
+      demo.addEventListener('change', updateExample);
+      updateExample();
+    }
+  });
+</script>
 
 <style>
-  .category-index-heading { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-  .category-jumps { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0 0 14px; padding-inline: 6px; }
-  .category-jumps a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 3px 1px; color: var(--link); font-weight: 700; line-height: 1.3; text-decoration: none; }
-  .category-jumps a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
-  .category-jumps span { color: var(--muted); }
-  h3[id] { scroll-margin-top: 110px; }
-  .grammar-route-section .theory-route-card { min-height: 112px; }
-  .grammar-route-section .theory-route-card span { font-weight: 500; }
-  @media (max-width: 760px) {
-    h3[id] { scroll-margin-top: 15px; }
-    .category-jumps { gap: 0 15px; }
-  }
-
-  .syntax-problem-index {
-    display: grid;
-    gap: 16px;
-    margin-top: 14px;
-  }
-
-
-
-
-  .syntax-route-groups {
-    display: grid;
-    gap: 18px;
-  }
-
-  .syntax-route-group {
-    --syntax-tone: #246cc8;
-    --syntax-tone-dark: #174c9a;
-    --syntax-tone-soft: #edf6ff;
-    display: grid;
-    grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
-    gap: clamp(18px, 2.4vw, 30px);
-    align-items: stretch;
-    padding: clamp(18px, 2.3vw, 26px);
-    border: 1px solid color-mix(in srgb, var(--syntax-tone) 15%, transparent);
-    border-left: 10px solid var(--syntax-tone);
-    border-radius: 18px;
-    background: var(--syntax-tone-soft);
-  }
-
-  .syntax-route-group--connect {
-    --syntax-tone: #d09200;
-    --syntax-tone-dark: #815600;
-    --syntax-tone-soft: #fff8e6;
-  }
-
-  .syntax-route-group--verb-end {
-    --syntax-tone: #6741b8;
-    --syntax-tone-dark: #4f2c9a;
-    --syntax-tone-soft: #f4f1ff;
-  }
-
-  .syntax-route-group--advanced {
-    --syntax-tone: #087f9e;
-    --syntax-tone-dark: #00627c;
-    --syntax-tone-soft: #eaf8fb;
-  }
-
-  .syntax-route-group__intro {
-    display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
-    gap: 12px;
-    align-content: center;
-  }
-
-  .syntax-route-group__number {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--syntax-tone);
-    box-shadow: inset 0 -3px 0 rgba(15, 26, 49, 0.14);
-    color: #fff;
-    font-size: 1.05rem;
-    font-weight: 950;
-  }
-
-  .syntax-route-group__intro h3 {
-    margin: 1px 0 8px;
-    color: #132555;
-    font-size: clamp(1.15rem, 2vw, 1.42rem);
-    line-height: 1.15;
-  }
-
-  .syntax-route-group__intro p {
-    margin: 0;
-    color: #43506d;
-    font-size: 0.88rem;
-    font-weight: 760;
-    line-height: 1.35;
-  }
-
-  .syntax-route-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .syntax-route-list--connect {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .syntax-route-list--verb-end {
-    grid-template-columns: minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.65fr);
-  }
-
-  .syntax-route-list--advanced {
-    grid-template-columns: 1.1fr 0.8fr 1.15fr;
-  }
-
-  .syntax-route-card {
-    position: relative;
-    display: flex;
-    min-width: 0;
-    min-height: 112px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 18px 18px 17px;
-    border: 2px solid color-mix(in srgb, var(--syntax-tone) 18%, #d8deea);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow:
-      0 5px 0 rgba(15, 26, 49, 0.05),
-      0 10px 24px rgba(24, 47, 91, 0.07);
-    color: var(--syntax-tone-dark);
-    text-decoration: none;
-    transition:
-      border-color 160ms ease,
-      box-shadow 160ms ease,
-      transform 160ms ease;
-  }
-
-  .syntax-route-card:hover {
-    border-color: color-mix(in srgb, var(--syntax-tone) 58%, transparent);
-    box-shadow:
-      0 7px 0 color-mix(in srgb, var(--syntax-tone) 10%, transparent),
-      0 16px 28px rgba(24, 47, 91, 0.12);
-    transform: translateY(-3px);
-  }
-
-  .syntax-route-card__copy {
-    display: grid;
-    gap: 9px;
-    min-width: 0;
-  }
-
-  .syntax-route-card strong {
-    overflow-wrap: normal;
-    color: inherit;
-    font-size: clamp(1.18rem, 1.75vw, 1.62rem);
-    font-weight: 950;
-    hyphens: none;
-    line-height: 1.14;
-  }
-
-  .syntax-route-list--build .syntax-route-card strong {
-    font-size: clamp(1.08rem, 1.45vw, 1.38rem);
-  }
-
-  .syntax-route-card small {
-    color: #53617f;
-    font-size: 0.78rem;
-    font-weight: 780;
-    line-height: 1.3;
-  }
-
-  .syntax-route-card__arrow {
-    flex: 0 0 auto;
-    color: var(--syntax-tone);
-    transition: transform 160ms ease;
-  }
-
-  .syntax-route-card__arrow path {
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2;
-  }
-
-  .syntax-route-card:hover .syntax-route-card__arrow {
-    transform: translateX(3px);
-  }
-
-  .syntax-route-card--featured {
-    border-color: var(--syntax-tone);
-    box-shadow:
-      0 6px 0 color-mix(in srgb, var(--syntax-tone) 14%, transparent),
-      0 15px 32px color-mix(in srgb, var(--syntax-tone) 15%, transparent);
-  }
-
-  .syntax-route-card--featured strong {
-    font-size: clamp(1.45rem, 2.1vw, 1.85rem);
-    letter-spacing: -0.04em;
-    line-height: 0.9;
-  }
-
-  .syntax-route-card--keyword strong {
-    overflow-wrap: normal;
+  .year-picker, .example-options { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .year-picker { margin-bottom: 18px; }
+  .year-picker legend { padding: 0; margin-bottom: 5px; color: var(--ink); font-weight: 800; }
+  .year-options, .topic-tabs, .demo-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .picker-choice { position: relative; display: grid; min-width: 0; font-weight: 800; cursor: pointer; }
+  .picker-choice input, .guide-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
     white-space: nowrap;
   }
-
-  @media (max-width: 1080px) {
-    .syntax-route-group {
-      grid-template-columns: 1fr;
-    }
-
-    .syntax-route-group__intro {
-      grid-template-columns: 42px minmax(0, 1fr);
-      align-items: center;
-    }
-
-    .syntax-route-group__intro h3 {
-      margin-bottom: 4px;
-    }
-  }
-
-  @media (max-width: 840px) {
-    .syntax-route-list,
-    .syntax-route-list--connect,
-    .syntax-route-list--verb-end,
-    .syntax-route-list--advanced {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .syntax-route-card--long {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (max-width: 580px) {
-    .syntax-problem-index {
-      gap: 18px;
-    }
-
-    .syntax-route-group {
-      gap: 16px;
-      padding: 17px 14px 17px 16px;
-      border-left-width: 7px;
-      border-radius: 15px;
-    }
-
-    .syntax-route-group__intro {
-      grid-template-columns: 36px minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .syntax-route-group__number {
-      width: 34px;
-      height: 34px;
-      font-size: 0.94rem;
-    }
-
-    .syntax-route-list,
-    .syntax-route-list--connect,
-    .syntax-route-list--verb-end,
-    .syntax-route-list--advanced {
-      grid-template-columns: 1fr;
-    }
-
-    .syntax-route-card,
-    .syntax-route-card--long {
-      grid-column: auto;
-      min-height: 104px;
-      padding: 16px;
-    }
-
-    .syntax-route-card--featured strong {
-      font-size: clamp(2.7rem, 15vw, 3.8rem);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .syntax-route-card,
-    .syntax-route-card__arrow {
-      transition: none;
-    }
-
-    .syntax-route-card:hover,
-    .syntax-route-card:hover .syntax-route-card__arrow {
-      transform: none;
-    }
-  }
-
-  .conjugation-overview {
+  .picker-choice input { margin: 0; }
+  .picker-choice span, .topic-tab {
     display: grid;
-    gap: 20px;
-    margin-top: 26px;
-    padding: clamp(22px, 3vw, 34px);
-    border: 2px solid rgba(36, 108, 200, 0.16);
-    border-radius: 20px;
-    background:
-      linear-gradient(135deg, rgba(36, 108, 200, 0.08), transparent 48%),
-      rgba(255, 255, 255, 0.9);
-    box-shadow: 0 10px 0 rgba(15, 26, 49, 0.05);
-  }
-
-  .conjugation-overview__header {
-    display: flex;
-    gap: 24px;
-    align-items: end;
-    justify-content: space-between;
-  }
-
-  .conjugation-overview__header h2 {
-    margin: 0;
-    color: #132555;
-    font-size: clamp(1.65rem, 3vw, 2.35rem);
-    line-height: 1.12;
-  }
-
-  .conjugation-overview__header p {
-    max-width: 45ch;
-    margin: 0;
-    color: #43506d;
-    font-weight: 760;
-    line-height: 1.45;
-  }
-
-  .conjugation-overview__support {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
-    gap: 14px;
-  }
-
-  .conjugation-progress,
-  .conjugation-tools {
-    min-width: 0;
-    padding: 16px;
-    border: 1px solid rgba(31, 42, 68, 0.11);
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.84);
-  }
-
-  .conjugation-progress h3,
-  .conjugation-tools h3 {
-    margin: 0;
-    color: #132555;
-    font-size: 0.95rem;
-    line-height: 1.2;
-  }
-
-  .conjugation-progress__steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 12px;
-    border: 1px solid rgba(36, 108, 200, 0.15);
-    border-radius: 12px;
-    background: #f4f8ff;
-  }
-
-  .conjugation-progress__steps p {
-    display: grid;
-    gap: 3px;
-    min-width: 0;
-    margin: 0;
-    padding: 10px 12px;
-  }
-
-  .conjugation-progress__steps p + p {
-    border-left: 1px solid rgba(36, 108, 200, 0.15);
-  }
-
-  .conjugation-progress__steps strong {
-    color: #174c9a;
-    font-size: 0.78rem;
-    font-weight: 950;
-  }
-
-  .conjugation-progress__steps span {
-    color: #23375d;
-    font-size: 0.86rem;
-    font-weight: 850;
-    line-height: 1.25;
-  }
-
-  .conjugation-tools {
-    display: grid;
-    grid-template-columns: minmax(110px, 0.55fr) minmax(0, 1fr);
-    gap: 12px;
-    align-items: center;
-    background: #fff8e6;
-  }
-
-  .conjugation-tools > div p {
-    margin: 4px 0 0;
-    color: #5c5264;
-    font-size: 0.8rem;
-    font-weight: 720;
-    line-height: 1.3;
-  }
-
-  .conjugation-tools nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .conjugation-tools a {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 10px 11px;
-    border: 1px solid rgba(208, 146, 0, 0.3);
-    border-radius: 11px;
-    background: #fff;
-    color: #815600;
-    text-decoration: none;
-    transition:
-      border-color 160ms ease,
-      box-shadow 160ms ease,
-      transform 160ms ease;
-  }
-
-  .conjugation-tools a span {
-    display: grid;
-    min-width: 0;
-  }
-
-  .conjugation-tools a strong {
-    font-size: 0.9rem;
-    line-height: 1.2;
-  }
-
-  .conjugation-tools a small {
-    color: #665b70;
-    font-size: 0.7rem;
-    font-weight: 760;
-  }
-
-  .conjugation-tools a:hover {
-    border-color: #d09200;
-    box-shadow: 0 5px 0 rgba(208, 146, 0, 0.1);
-    transform: translateY(-2px);
-  }
-
-  .conjugation-tools svg {
-    flex: 0 0 auto;
-  }
-
-  .conjugation-tools svg path,
-  .conjugation-route-card__arrow path {
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2;
-  }
-
-  .conjugation-problem-index {
-    display: grid;
-    gap: 16px;
-    margin-top: 14px;
-  }
-
-
-
-
-  .conjugation-route-groups {
-    display: grid;
-    gap: 18px;
-  }
-
-  .conjugation-route-group {
-    --conjugation-tone: #246cc8;
-    --conjugation-tone-dark: #174c9a;
-    --conjugation-tone-soft: #edf6ff;
-    display: grid;
-    grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
-    gap: clamp(18px, 2.4vw, 30px);
-    align-items: stretch;
-    padding: clamp(18px, 2.3vw, 26px);
-    border: 1px solid color-mix(in srgb, var(--conjugation-tone) 15%, transparent);
-    border-left: 10px solid var(--conjugation-tone);
-    border-radius: 18px;
-    background: var(--conjugation-tone-soft);
-  }
-
-  .conjugation-route-group--time {
-    --conjugation-tone: #d09200;
-    --conjugation-tone-dark: #815600;
-    --conjugation-tone-soft: #fff8e6;
-  }
-
-  .conjugation-route-group--irrealis {
-    --conjugation-tone: #6741b8;
-    --conjugation-tone-dark: #4f2c9a;
-    --conjugation-tone-soft: #f4f1ff;
-  }
-
-  .conjugation-route-group__intro {
-    display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
-    gap: 12px;
-    align-content: center;
-  }
-
-  .conjugation-route-group__number {
-    display: grid;
-    width: 38px;
-    height: 38px;
+    min-height: 44px;
     place-items: center;
-    border-radius: 50%;
-    background: var(--conjugation-tone);
-    box-shadow: inset 0 -3px 0 rgba(15, 26, 49, 0.14);
+    padding: 8px 13px;
+    border: 1px solid color-mix(in srgb, var(--muted) 46%, transparent);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    line-height: 1.25;
+    text-align: center;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  .picker-choice:hover span, .topic-tab:hover { background: var(--bg-top); }
+  .picker-choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .year-options span { min-width: 52px; }
+  .year-options input:checked + span, .example-options input:checked + span {
+    border-color: var(--ink);
+    background: var(--ink);
     color: #fff;
-    font-size: 1.05rem;
-    font-weight: 950;
   }
 
-  .conjugation-route-group__intro h3 {
-    margin: 1px 0 8px;
-    color: #132555;
-    font-size: clamp(1.15rem, 2vw, 1.42rem);
-    line-height: 1.15;
-  }
-
-  .conjugation-route-group__intro p {
-    margin: 0;
-    color: #43506d;
-    font-size: 0.88rem;
-    font-weight: 760;
-    line-height: 1.35;
-  }
-
-  .conjugation-route-list {
+  .guide-layout {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
   }
-
-  .conjugation-route-list--time {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .conjugation-route-list--irrealis {
-    grid-template-columns: 1fr;
-  }
-
-  .conjugation-route-card {
-    display: flex;
+  .topic-picker, .example-panel {
     min-width: 0;
-    min-height: 112px;
+    padding: clamp(16px, 2.1vw, 26px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .topic-picker { background: #fff; }
+  .topic-picker h2, .example-panel h2 { margin-bottom: 12px; font-size: clamp(1.55rem, 2.7vw, 2.1rem); }
+  .topic-tabs { margin-bottom: 13px; }
+  .topic-tab { font-weight: 800; text-decoration: none; }
+  .topic-tab[aria-selected="true"] {
+    border-color: var(--accent-2);
+    background: color-mix(in srgb, var(--accent-2) 52%, #fff);
+  }
+  .topic-panel { scroll-margin-top: 100px; }
+  .topic-panel h3 { margin: 14px 0 2px; }
+  .lesson-rows { margin: 0; padding: 0; list-style: none; }
+  .lesson-rows li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid var(--border); }
+  .lesson-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 18px;
-    border: 2px solid color-mix(in srgb, var(--conjugation-tone) 18%, #d8deea);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow:
-      0 5px 0 rgba(15, 26, 49, 0.05),
-      0 10px 24px rgba(24, 47, 91, 0.07);
-    color: var(--conjugation-tone-dark);
-    text-decoration: none;
-    transition:
-      border-color 160ms ease,
-      box-shadow 160ms ease,
-      transform 160ms ease;
-  }
-
-  .conjugation-route-card:hover {
-    border-color: color-mix(in srgb, var(--conjugation-tone) 58%, transparent);
-    box-shadow:
-      0 7px 0 color-mix(in srgb, var(--conjugation-tone) 10%, transparent),
-      0 16px 28px rgba(24, 47, 91, 0.12);
-    transform: translateY(-3px);
-  }
-
-  .conjugation-route-card__copy {
-    display: grid;
-    gap: 9px;
-    min-width: 0;
-  }
-
-  .conjugation-route-card strong {
-    overflow-wrap: normal;
-    color: inherit;
-    font-size: clamp(1.25rem, 1.75vw, 1.66rem);
-    font-weight: 950;
-    hyphens: none;
-    line-height: 1.12;
-  }
-
-  .conjugation-route-card small {
-    color: #53617f;
-    font-size: 0.78rem;
-    font-weight: 780;
+    gap: 10px;
+    min-height: 55px;
+    padding: 9px 6px;
+    border-radius: 8px;
+    color: var(--ink);
     line-height: 1.3;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    transition: background-color 150ms ease;
   }
+  .lesson-link:hover { background: var(--bg); }
+  .lesson-link strong { font-size: clamp(1.02rem, 1.55vw, 1.24rem); }
+  .lesson-note { display: block; margin-top: 2px; color: var(--muted); font-size: .91rem; }
+  .lesson-link svg { fill: none; stroke: var(--link); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 150ms ease; }
+  .lesson-link:hover svg { transform: translateX(3px); }
 
-  .conjugation-route-card__arrow {
-    flex: 0 0 auto;
-    color: var(--conjugation-tone);
-    transition: transform 160ms ease;
+  .example-panel { background: color-mix(in srgb, var(--accent-2) 12%, var(--panel-strong)); }
+  .example-panel h2 { margin-bottom: 4px; }
+  .example-question { margin-bottom: 13px; color: var(--muted); }
+  .example-options { display: flex; gap: 6px; margin-bottom: 14px; }
+  .example-options .picker-choice { flex: 1; }
+  .example-result { padding: clamp(13px, 2vw, 19px); border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; }
+  .demo-sentence { margin-bottom: 6px; font-size: clamp(1.45rem, 2.45vw, 2.06rem); color: var(--ink); font-weight: 900; line-height: 1.4; }
+  .demo-mark { border-radius: 6px; padding: 0 .15em; box-decoration-break: clone; }
+  .demo-mark--nominative { background: var(--grammar-nominative-soft); color: var(--grammar-nominative); }
+  .demo-mark--accusative { background: var(--grammar-accusative-soft); color: var(--grammar-accusative); }
+  .demo-mark--verb { background: var(--grammar-verb-soft); color: var(--grammar-verb); }
+  .demo-translation, .demo-note { margin: 0; color: var(--muted); }
+  .demo-note { margin-top: 8px; font-size: .91rem; }
+  .demo-link { gap: 10px; justify-content: center; min-height: 44px; }
+  .example-panel > .demo-link { width: 100%; margin-top: 14px; }
+  .demo-tools { margin-top: 14px; }
+  .theory-category [hidden] { display: none; }
+
+  @media (max-width: 800px) {
+    .guide-layout { grid-template-columns: minmax(0, 1fr); }
   }
-
-  .conjugation-route-card:hover .conjugation-route-card__arrow {
-    transform: translateX(3px);
+  @media (max-width: 530px) {
+    .year-picker { margin-bottom: 13px; }
+    .topic-tab { flex: 1 1 calc(50% - 8px); min-width: 0; padding-inline: 7px; }
+    .topic-panel { scroll-margin-top: 14px; }
   }
-
-  .conjugation-route-card--featured {
-    border-color: var(--conjugation-tone);
-    box-shadow:
-      0 6px 0 color-mix(in srgb, var(--conjugation-tone) 14%, transparent),
-      0 15px 32px color-mix(in srgb, var(--conjugation-tone) 15%, transparent);
-  }
-
-  .conjugation-route-card--featured strong {
-    font-size: clamp(1.45rem, 2.1vw, 1.85rem);
-  }
-
-  .conjugation-route-list--now .conjugation-route-card {
-    gap: 7px;
-    padding-inline: 14px;
-  }
-
-  .conjugation-route-list--now .conjugation-route-card strong {
-    font-size: clamp(1.15rem, 1.5vw, 1.48rem);
-  }
-
-  @media (max-width: 1080px) {
-    .conjugation-route-group {
-      grid-template-columns: 1fr;
-    }
-
-    .conjugation-route-group__intro {
-      align-items: center;
-    }
-
-    .conjugation-route-group__intro h3 {
-      margin-bottom: 4px;
-    }
-  }
-
-  @media (max-width: 900px) {
-    .conjugation-overview__header {
-      display: grid;
-      gap: 8px;
-    }
-
-    .conjugation-overview__support {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 840px) {
-    .conjugation-route-list,
-    .conjugation-route-list--time {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .conjugation-route-list--irrealis {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 580px) {
-    .conjugation-overview {
-      gap: 16px;
-      padding: 18px 15px;
-      border-radius: 16px;
-    }
-
-    .conjugation-progress,
-    .conjugation-tools {
-      padding: 13px;
-    }
-
-    .conjugation-progress__steps p {
-      padding: 9px 7px;
-    }
-
-    .conjugation-progress__steps strong {
-      font-size: 0.72rem;
-    }
-
-    .conjugation-progress__steps span {
-      font-size: 0.74rem;
-    }
-
-    .conjugation-tools {
-      grid-template-columns: 1fr;
-    }
-
-    .conjugation-tools nav {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .conjugation-problem-index {
-      gap: 18px;
-    }
-
-    .conjugation-route-group {
-      gap: 16px;
-      padding: 17px 14px 17px 16px;
-      border-left-width: 7px;
-      border-radius: 15px;
-    }
-
-    .conjugation-route-group__intro {
-      grid-template-columns: 36px minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .conjugation-route-group__number {
-      width: 34px;
-      height: 34px;
-      font-size: 0.94rem;
-    }
-
-    .conjugation-route-list,
-    .conjugation-route-list--time,
-    .conjugation-route-list--irrealis {
-      grid-template-columns: 1fr;
-    }
-
-    .conjugation-route-card {
-      min-height: 104px;
-      padding: 16px;
-    }
-
-    .conjugation-route-card--featured strong {
-      font-size: clamp(1.8rem, 9vw, 2.4rem);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .conjugation-tools a,
-    .conjugation-route-card,
-    .conjugation-route-card__arrow {
-      transition: none;
-    }
-
-    .conjugation-tools a:hover,
-    .conjugation-route-card:hover,
-    .conjugation-route-card:hover .conjugation-route-card__arrow {
-      transform: none;
-    }
+    .picker-choice span, .topic-tab, .lesson-link, .lesson-link svg { transition: none; }
+    .lesson-link:hover svg { transform: none; }
   }
 </style>

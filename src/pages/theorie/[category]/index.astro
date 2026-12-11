@@ -40,6 +40,12 @@ const entries = (await getCollection('theorie', (entry) => entry.data.category =
 </Layout>
 
 <style>
-  .theory-category-header { min-height: 0; padding: clamp(16px,2.4vw,26px); gap: 5px; margin-bottom: 12px; }
+  .theory-category-header {
+    min-height: 0;
+    margin-bottom: 14px;
+    padding: clamp(16px, 2.4vw, 26px);
+    gap: 5px;
+    border: 1px solid var(--border);
+  }
   .theory-category-header h1 { font-size: clamp(2.2rem,4.5vw,3.4rem); }
 </style>

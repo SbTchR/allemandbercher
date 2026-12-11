@@ -1,0 +1,48 @@
+---
+import type { ComponentProps } from 'astro/types';
+import SentenceRole from './WeilSentenceRole.astro';
+
+type Piece = { text: string; role: ComponentProps<typeof SentenceRole>['role']; initial?: boolean };
+type Props = { de: readonly Piece[]; fr: readonly Piece[] };
+const { de, fr } = Astro.props;
+---
+
+<div class="sentence-pair">
+  {[{ lang: 'de', parts: de }, { lang: 'fr', parts: fr }].map(({ lang, parts }) => (
+    <p lang={lang}>
+      {parts.map(({ text, role, initial }) => <SentenceRole role={role} initial={initial} label={text}>{text}</SentenceRole>)}
+    </p>
+  ))}
+</div>
+<p class="sentence-pair-hint" data-sentence-pair-hint hidden>Clique sur un groupe pour afficher ou masquer son rôle.</p>
+
+<script>
+  for (const instruction of document.querySelectorAll<HTMLElement>('[data-sentence-pair-hint]')) {
+    instruction.hidden = false;
+  }
+</script>
+
+<style>
+  .sentence-pair { display: grid; justify-items: center; gap: 8px; padding: clamp(10px, 1.6vw, 18px); border-radius: var(--radius-md); background: var(--bg-top); }
+  .sentence-pair p { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; font-size: clamp(1rem, 2.35vw, 1.72rem); line-height: 1.2; }
+  .sentence-pair p[lang="fr"] { font-size: clamp(.96rem, 2.05vw, 1.43rem); }
+  .sentence-pair :global(.sentence-role) {
+    min-height: 46px;
+    justify-content: center;
+    padding: 5px 10px;
+    border: 1px solid color-mix(in srgb, var(--muted) 48%, transparent);
+    border-radius: 10px;
+    background: #fff;
+    font-weight: 800;
+    text-align: center;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  .sentence-pair :global(.sentence-role[data-active="true"]) { border-color: var(--role-ink); background: var(--role-soft); }
+  .sentence-pair :global(.sentence-role[data-active="false"]:hover) { border-color: var(--role-ink); background: var(--panel-strong); }
+  .sentence-pair :global(.role-status) { margin-top: 3px; font-size: max(.73rem, .61em); }
+  .sentence-pair-hint { margin: 6px 0 12px; color: var(--muted); font-size: .89rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sentence-pair :global(.sentence-role) { transition: none; }
+  }
+</style>

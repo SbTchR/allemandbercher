@@ -1,0 +1,207 @@
+---
+import CasesPracticeSuite from './CasesPracticeSuite.astro';
+import GrammarMatrix from './GrammarMatrix.astro';
+import GuidedLesson from './GuidedLesson.astro';
+import SentencePair from './SentencePair.astro';
+import { declensionTables, type GrammarTable } from '../data/grammarTheory';
+import { withBase } from '../lib/paths';
+
+const steps = [
+  {
+    title: 'Le sujet',
+    name: 'Nominatif',
+    tone: 'nominative',
+    prompt: 'Repère le verbe « lit ». Qui est-ce qui lit ?',
+    de: [{ text: 'Der Lehrer', role: 'subject', initial: true }, { text: 'liest.', role: 'verb' }],
+    fr: [{ text: 'Le professeur', role: 'subject' }, { text: 'lit.', role: 'verb' }],
+    takeaway: 'Le professeur est le sujet. En allemand, le sujet se met au nominatif.',
+  },
+  {
+    title: 'Le complément direct',
+    name: 'Accusatif',
+    tone: 'accusative',
+    prompt: 'Pars du sujet et du verbe. Je vois qui ? Le professeur.',
+    de: [{ text: 'Ich', role: 'subject' }, { text: 'sehe', role: 'verb' }, { text: 'den Lehrer.', role: 'direct-object', initial: true }],
+    fr: [{ text: 'Je', role: 'subject' }, { text: 'vois', role: 'verb' }, { text: 'le professeur.', role: 'direct-object' }],
+    takeaway: 'Ici, « le professeur » est le complément de verbe direct (CVD). Après sehen, il se met à l’accusatif et der devient den.',
+  },
+  {
+    title: 'Le destinataire',
+    name: 'Datif',
+    tone: 'dative',
+    prompt: 'Je donne quoi ? Un cahier. Je donne le cahier à qui ? Au professeur.',
+    de: [
+      { text: 'Ich', role: 'subject' }, { text: 'gebe', role: 'verb' },
+      { text: 'dem Lehrer', role: 'indirect-object', initial: true }, { text: 'ein Heft.', role: 'direct-object' },
+    ],
+    fr: [
+      { text: 'Je', role: 'subject' }, { text: 'donne', role: 'verb' },
+      { text: 'un cahier', role: 'direct-object' }, { text: 'au professeur.', role: 'indirect-object' },
+    ],
+    takeaway: 'Le destinataire est un complément de verbe indirect (CVI). Avec geben, il se met au datif et der devient dem.',
+  },
+  {
+    title: 'Les prépositions',
+    name: 'Après mit',
+    tone: 'preposition',
+    prompt: 'Comment est-ce que je vais à l’école ? En bus.',
+    de: [
+      { text: 'Ich', role: 'subject' }, { text: 'fahre', role: 'verb' },
+      { text: 'mit dem Bus', role: 'prepositional-group', initial: true }, { text: 'zur Schule.', role: 'prepositional-group' },
+    ],
+    fr: [
+      { text: 'Je', role: 'subject' }, { text: 'vais', role: 'verb' },
+      { text: 'à l’école', role: 'prepositional-group' }, { text: 'en bus.', role: 'prepositional-group' },
+    ],
+    takeaway: 'Mit impose le datif. On dit donc mit dem Bus. Regarde la préposition pour savoir quel cas elle demande.',
+  },
+] as const;
+
+const indefinite: GrammarTable = {
+  title: 'Articles indéfinis',
+  note: 'Ein n’a pas de forme au pluriel.',
+  columns: declensionTables.definiteDeterminers.columns,
+  rows: [
+    ['Nominatif', 'ein', 'ein', 'eine', '—'],
+    ['Accusatif', 'einen', 'ein', 'eine', '—'],
+    ['Datif', 'einem', 'einem', 'einer', '—'],
+  ],
+  rowTones: ['nominative', 'accusative', 'dative'],
+};
+
+const tables = [
+  { title: 'Articles définis', table: { ...declensionTables.definiteDeterminers, title: 'Articles définis', note: undefined } },
+  { title: 'Articles indéfinis', table: indefinite },
+  { title: 'Pronoms personnels', table: { ...declensionTables.personalPronouns, note: undefined } },
+];
+---
+
+<GuidedLesson topic="les cas">
+  <Fragment slot="lesson">
+    <div class="cases-step-options" role="group" aria-label="Étapes de la leçon" data-case-steps hidden>
+      {steps.map(({ title }, index) => (
+        <button class="grammar-choice" type="button" data-case-step={index} aria-controls={'cases-step-' + index} aria-pressed={index === 0}>{title}</button>
+      ))}
+    </div>
+    {steps.map(({ title, name, tone, prompt, de, fr, takeaway }, index) => (
+      <section class="cases-step" id={'cases-step-' + index} data-case-step-panel aria-labelledby={'cases-heading-' + index}>
+        <div class="cases-step-heading">
+          <h2 id={'cases-heading-' + index} tabindex="-1">{title}</h2>
+          <span class={'case-chip case-chip-' + tone}>{name}</span>
+        </div>
+        <p class="cases-prompt">{prompt}</p>
+        <SentencePair de={de} fr={fr} />
+        <p class={'cases-takeaway cases-takeaway--' + tone}>{takeaway}</p>
+        {tone === 'preposition' && <a class="text-link" href={withBase('/theorie/grammaire/les-prepositions/')}>Revoir les prépositions</a>}
+      </section>
+    ))}
+    <div class="cases-step-footer" data-case-step-footer hidden>
+      <button class="text-link" type="button" data-open-case-help aria-haspopup="dialog" aria-controls="case-help">Qu’est-ce qu’un cas ?</button>
+      <button class="cases-primary" type="button" data-case-step-next>Étape suivante →</button>
+    </div>
+    <dialog class="resource-modal cases-help" id="case-help" aria-labelledby="case-help-title">
+      <div class="resource-modal-panel">
+        <div class="resource-modal-header">
+          <h2 id="case-help-title">Qu’est-ce qu’un cas ?</h2>
+          <form method="dialog"><button class="resource-modal-close" autofocus>Fermer</button></form>
+        </div>
+        <div class="cases-help-copy">
+          <p>Dans une phrase, un groupe de mots peut être sujet, complément direct ou encore destinataire. En allemand, sa forme peut changer selon son rôle. On appelle ces formes des <strong>cas</strong>.</p>
+          <p>Un <strong>groupe nominal</strong> s’organise autour d’un nom. Par exemple, « le petit chien » contient le nom « chien », le déterminant « le » et l’adjectif « petit ».</p>
+        </div>
+      </div>
+    </dialog>
+  </Fragment>
+
+  <Fragment slot="memory">
+    <h2 id="cases-memory-title" tabindex="-1">Les formes à mémoriser</h2>
+    <div class="cases-step-options" role="group" aria-label="Choisir un tableau" data-case-tables hidden>
+      {tables.map(({ title }, index) => (
+        <button class="grammar-choice" type="button" data-case-table={index} aria-controls={'cases-table-' + index} aria-pressed={index === 0}>{title}</button>
+      ))}
+    </div>
+    {tables.map(({ table }, index) => (
+      <div id={'cases-table-' + index} data-case-table-panel>
+        <GrammarMatrix table={table} compact memorize />
+      </div>
+    ))}
+    <div class="cases-memory-links">
+      <a class="text-link" href={withBase('/theorie/grammaire/tableaux-de-declinaisons/')}>Tableaux complets</a>
+      <a class="text-link" href={withBase('/outils-en-ligne/nad-maschine/')}>Ouvrir la NAD-Maschine</a>
+    </div>
+  </Fragment>
+
+  <CasesPracticeSuite slot="practice" />
+</GuidedLesson>
+
+<script>
+  for (const picker of document.querySelectorAll<HTMLElement>('[data-case-steps]')) {
+    const lesson = picker.closest<HTMLElement>('[data-guided-lesson]')!;
+    const stepButtons = Array.from(lesson.querySelectorAll<HTMLButtonElement>('[data-case-step]'));
+    const stepPanels = Array.from(lesson.querySelectorAll<HTMLElement>('[data-case-step-panel]'));
+    const stepNext = lesson.querySelector<HTMLButtonElement>('[data-case-step-next]')!;
+    const tableButtons = Array.from(lesson.querySelectorAll<HTMLButtonElement>('[data-case-table]'));
+    const tablePanels = Array.from(lesson.querySelectorAll<HTMLElement>('[data-case-table-panel]'));
+    let step = 0;
+
+    function showStep(index: number, focusTitle = false) {
+      step = index;
+      stepPanels.forEach((panel, i) => { panel.hidden = i !== step; });
+      stepButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === step)));
+      stepNext.textContent = step < stepPanels.length - 1 ? 'Étape suivante →' : 'Passer aux tableaux →';
+      if (focusTitle) stepPanels[step].querySelector('h2')?.focus();
+    }
+
+    function showTable(index: number) {
+      tablePanels.forEach((panel, i) => { panel.hidden = i !== index; });
+      tableButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    }
+
+    stepButtons.forEach((button, index) => button.addEventListener('click', () => showStep(index)));
+    tableButtons.forEach((button, index) => button.addEventListener('click', () => showTable(index)));
+    stepNext.addEventListener('click', () => {
+      if (step < stepPanels.length - 1) {
+        showStep(step + 1, true);
+      } else {
+        lesson.querySelector<HTMLAnchorElement>('[data-guided-mode][href="#memory"]')?.click();
+        lesson.querySelector<HTMLElement>('#cases-memory-title')?.focus();
+      }
+    });
+    showStep(0);
+    showTable(0);
+
+    const help = lesson.querySelector<HTMLDialogElement>('#case-help');
+    lesson.querySelector('[data-open-case-help]')?.addEventListener('click', () => help?.showModal());
+    const controls = '[data-case-steps], [data-case-tables], [data-case-step-footer]';
+    for (const control of lesson.querySelectorAll<HTMLElement>(controls)) control.hidden = false;
+  }
+</script>
+
+<style>
+  .cases-step-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .cases-step-options .grammar-choice { flex: 1 1 auto; min-height: 44px; border-radius: 10px; background: white; line-height: 1.2; }
+  .cases-step-options .grammar-choice[aria-pressed="true"] { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 52%, white); color: var(--ink); }
+  .cases-step:not([hidden]) + .cases-step:not([hidden]) { margin-top: 22px; }
+  .cases-step-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 6px; }
+  .cases-step-heading h2 { margin: 0; scroll-margin-top: 110px; }
+  .cases-step-heading .case-chip { animation: none; }
+  .cases-prompt { margin-bottom: 12px; }
+  .cases-takeaway { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; font-weight: 780; }
+  .cases-takeaway--nominative { background: var(--grammar-nominative-soft); color: var(--grammar-nominative); }
+  .cases-takeaway--accusative { background: var(--grammar-accusative-soft); color: var(--grammar-accusative); }
+  .cases-takeaway--dative { background: var(--grammar-dative-soft); color: var(--grammar-dative); }
+  .cases-takeaway--preposition { background: var(--grammar-preposition-soft); color: var(--grammar-preposition); }
+  .cases-step > .text-link { margin-top: 12px; }
+  .cases-step-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 9px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .cases-step-footer .text-link { min-height: 44px; cursor: pointer; font: inherit; font-weight: 800; }
+  .cases-primary { min-height: 44px; padding: 7px 15px; border: 1px solid var(--link); border-radius: var(--radius-md); color: white; background: var(--link); cursor: pointer; font: inherit; font-weight: 900; }
+  .cases-primary:hover { background: var(--grammar-verb); box-shadow: var(--shadow-hover); }
+  .cases-help { width: min(520px, calc(100% - 32px)); height: auto; max-height: calc(100dvh - 32px); overflow: auto; }
+  .cases-help-copy { padding: 14px 18px; }
+  .cases-help-copy p:last-child { margin-bottom: 0; }
+  .cases-memory-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 640px) {
+    .cases-step-options .grammar-choice { flex: 1 1 calc(50% - 8px); padding-inline: 6px; }
+  }
+</style>

@@ -785,30 +785,6 @@ export const theoryPracticePages: Record<string, TheoryPracticePage> = {
       ],
     },
   },
-  'conjugaison/passe-compose': {
-    title: 'Passé composé',
-    intro: 'Choisis l’auxiliaire et place le participe passé à la fin.',
-    level: '9H',
-    choices: {
-      title: 'Auxiliaire',
-      intro: 'Haben ou sein ?',
-      items: [
-        { prompt: 'Activité', sentence: 'Wir ___ im Park gespielt.', choices: ['haben', 'sind'], answer: 'haben', hint: 'spielen ne marque pas un déplacement.', feedback: 'spielen : haben.' },
-        { prompt: 'Déplacement sans CVD', sentence: 'Sie ___ nach Zürich gefahren.', choices: ['hat', 'ist'], answer: 'ist', hint: 'Ici, fahren indique un changement de lieu et n’a pas de CVD.', feedback: 'Sie ist nach Zürich gefahren.' },
-        { prompt: 'État', sentence: 'Ich ___ krank gewesen.', choices: ['habe', 'bin'], answer: 'bin', hint: 'sein au parfait prend sein.', feedback: 'gewesen se construit avec sein.' },
-      ],
-    },
-    gaps: {
-      title: 'Complète le participe',
-      intro: 'Écris la forme finale.',
-      items: [
-        { prompt: 'Nous avons visité le musée.', parts: ['Wir haben das Museum ', '.'], gaps: [{ answer: 'besucht' }], hint: 'Le préfixe inséparable be- bloque ge- : besucht.' },
-        { prompt: 'Je suis allé à l’école.', parts: ['Ich bin in die Schule ', '.'], gaps: [{ answer: 'gegangen' }], hint: 'gehen -> gegangen.' },
-        { prompt: 'Il a apporté son livre.', parts: ['Er hat sein Buch ', '.'], gaps: [{ answer: 'gebracht' }], hint: 'bringen est un verbe mixte : gebracht.' },
-        { prompt: 'Elle a étudié à Berne.', parts: ['Sie hat in Bern ', '.'], gaps: [{ answer: 'studiert' }], hint: 'Les verbes en -ieren ne prennent pas ge-.' },
-      ],
-    },
-  },
   'conjugaison/preterit': {
     title: 'Prétérit',
     intro: 'Au secondaire, les formes les plus utiles sont souvent war, hatte et les modaux.',

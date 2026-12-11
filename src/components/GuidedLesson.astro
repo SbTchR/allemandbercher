@@ -1,0 +1,64 @@
+---
+type Props = { topic: string };
+const { topic } = Astro.props;
+const modes = [
+  { id: 'lesson', title: 'Comprendre' },
+  { id: 'memory', title: 'Mémoriser' },
+  { id: 'practice', title: 'S’entraîner' },
+];
+---
+
+<div class="guided-lesson content-band" data-guided-lesson>
+  <nav class="lesson-shortcuts guided-modes" aria-label="Dans cette fiche">
+    {modes.map(({ id, title }) => <a href={'#' + id} data-guided-mode>{title}</a>)}
+  </nav>
+  <section id="lesson" data-guided-panel aria-label={'Comprendre ' + topic}><slot name="lesson" /></section>
+  <section id="memory" data-guided-panel aria-label="Mémoriser les formes"><slot name="memory" /></section>
+  <section id="practice" data-guided-panel aria-label={'S’entraîner sur ' + topic}><slot name="practice" /></section>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-guided-lesson]')) {
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-guided-mode]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-guided-panel]'));
+
+    function showMode(id: string) {
+      const target = document.getElementById(id);
+      const mode = panels.find((panel) => panel === target || panel.contains(target)) ?? panels[0];
+      for (const panel of panels) panel.hidden = panel !== mode;
+      for (const link of links) {
+        if (link.hash === '#' + mode.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    const followHash = () => showMode(location.hash.slice(1));
+    followHash();
+    window.addEventListener('hashchange', followHash);
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        history.replaceState(history.state, '', link.hash);
+        followHash();
+      });
+    }
+  }
+</script>
+
+<style>
+  .guided-lesson { margin-top: 0; overflow: visible; }
+  .guided-modes { justify-content: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .guided-lesson .guided-modes a { flex: 1 1 0; justify-content: center; min-width: 0; padding-inline: 10px; line-height: 1.2; text-align: center; }
+  .guided-lesson .guided-modes a[aria-current="location"] { background: var(--ink); border-color: var(--ink); color: white; }
+  .guided-lesson #memory { scroll-margin-top: 110px; }
+
+  @media (max-width: 640px) {
+    .guided-lesson { padding: 14px; }
+    .guided-lesson .guided-modes { margin-bottom: 16px; gap: 6px; }
+    .guided-lesson .guided-modes a { padding-inline: 4px; font-size: .88rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .guided-lesson :global(.grammar-choice) { transition: none; transform: none; }
+  }
+</style>

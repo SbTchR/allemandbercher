@@ -1,0 +1,342 @@
+---
+import ConjugationSourceReference from './ConjugationSourceReference.astro';
+import GrammarMatrix from './GrammarMatrix.astro';
+import GuidedLesson from './GuidedLesson.astro';
+import GuidedPractice from './GuidedPractice.astro';
+import SentencePair from './SentencePair.astro';
+import { perfectConjugationStages } from '../data/perfectConjugationPractice';
+import { withBase } from '../lib/paths';
+
+type Props = { sourceUrl?: string };
+const { sourceUrl } = Astro.props;
+
+type Example = {
+  label: string;
+  de: [subject: string, auxiliary: string, complement: string, participle: string];
+  fr: [subject: string, auxiliary: string, participle: string, complement: string];
+  object?: boolean;
+  pieces?: string[];
+  note: string;
+};
+
+const steps: { label: string; title: string; prompt: string; examples: Example[] }[] = [
+  {
+    label: 'Les deux morceaux',
+    title: 'Deux morceaux pour un verbe',
+    prompt: 'Quels mots allemands correspondent à « avons joué » ?',
+    examples: [
+      {
+        label: 'Jouer',
+        de: ['Wir', 'haben', 'im Park', 'gespielt.'],
+        fr: ['Nous', 'avons', 'joué', 'dans le parc.'],
+        note: 'L’auxiliaire se conjugue avec le sujet. Dans cette phrase, le participe passé est à la fin.',
+      },
+    ],
+  },
+  {
+    label: 'Haben ou sein',
+    title: 'Quel auxiliaire choisir ?',
+    prompt: 'Regarde le sens du verbe dans la phrase. Compare une activité, un trajet et un verbe à retenir.',
+    examples: [
+      {
+        label: 'Une activité',
+        de: ['Mia', 'hat', 'im Hostel', 'getanzt.'],
+        fr: ['Mia', 'a', 'dansé', 'à l’auberge.'],
+        note: 'La plupart des verbes prennent haben. Ici, danser est une activité qui se déroule à l’auberge.',
+      },
+      {
+        label: 'Un trajet',
+        de: ['Wir', 'sind', 'zum Bahnhof', 'gegangen.'],
+        fr: ['Nous', 'sommes', 'allés', 'à la gare.'],
+        note: 'Beaucoup de verbes prennent sein lorsqu’ils indiquent un déplacement ou un changement d’état sans complément direct.',
+      },
+      {
+        label: 'Un verbe à retenir',
+        de: ['Noah', 'ist', 'im Kino', 'gewesen.'],
+        fr: ['Noah', 'a', 'été', 'au cinéma.'],
+        note: 'Compare « a été » et « ist gewesen ». En allemand, sein, bleiben et werden se construisent avec sein.',
+      },
+    ],
+  },
+  {
+    label: 'Le participe',
+    title: 'Comment former le participe ?',
+    prompt: 'Pour un verbe régulier comme spielen, enlève -en. Ajoute ge devant le radical et -t à la fin.',
+    examples: [
+      {
+        label: 'spielen',
+        de: ['Wir', 'haben', 'im Park', 'gespielt.'],
+        fr: ['Nous', 'avons', 'joué', 'dans le parc.'],
+        pieces: ['ge', 'spiel', 't'],
+        note: 'Le radical spiel reste le même. Le participe garde cette forme avec tous les sujets.',
+      },
+      {
+        label: 'warten',
+        de: ['Wir', 'haben', 'am Bahnhof', 'gewartet.'],
+        fr: ['Nous', 'avons', 'attendu', 'à la gare.'],
+        pieces: ['ge', 'wart', 'et'],
+        note: 'Après un radical régulier qui finit par t ou d, la terminaison est -et.',
+      },
+      {
+        label: 'essen',
+        de: ['Wir', 'haben', 'im Hostel', 'gegessen.'],
+        fr: ['Nous', 'avons', 'mangé', 'à l’auberge.'],
+        pieces: ['ge', 'gess', 'en'],
+        note: 'Le radical change et le participe finit par -en. Apprends essen avec hat gegessen.',
+      },
+      {
+        label: 'bringen',
+        de: ['Mia', 'hat', 'das Buch', 'gebracht.'],
+        fr: ['Mia', 'a', 'apporté', 'le livre.'],
+        object: true,
+        pieces: ['ge', 'brach', 't'],
+        note: 'Certains verbes changent de radical et gardent -t. Apprends bringen avec hat gebracht.',
+      },
+    ],
+  },
+  {
+    label: 'Les cas particuliers',
+    title: 'Que devient ge ?',
+    prompt: 'Choisis un verbe pour observer où apparaît ge dans son participe passé.',
+    examples: [
+      {
+        label: 'abholen',
+        de: ['Wir', 'haben', 'die Fahrkarten', 'abgeholt.'],
+        fr: ['Nous', 'avons', 'récupéré', 'les billets.'],
+        object: true,
+        pieces: ['ab', 'ge', 'hol', 't'],
+        note: 'Ab est une particule séparable. Place ge juste après ab.',
+      },
+      {
+        label: 'besuchen',
+        de: ['Mia', 'hat', 'das Museum', 'besucht.'],
+        fr: ['Mia', 'a', 'visité', 'le musée.'],
+        object: true,
+        pieces: ['besuch', 't'],
+        note: 'Les préfixes inséparables be-, emp-, ent-, er-, ge-, miss-, ver- et zer- bloquent l’ajout de ge.',
+      },
+      {
+        label: 'fotografieren',
+        de: ['Lina', 'hat', 'die Stadt', 'fotografiert.'],
+        fr: ['Lina', 'a', 'photographié', 'la ville.'],
+        object: true,
+        pieces: ['fotografier', 't'],
+        note: 'Pour un verbe en -ieren, ajoute simplement -t au radical.',
+      },
+    ],
+  },
+];
+
+function getPair(example: Example, emphasizeBoth: boolean) {
+  const [subjectDE, auxDE, complementDE, participleDE] = example.de;
+  const [subjectFR, auxFR, participleFR, complementFR] = example.fr;
+  const complementRole = example.object ? 'direct-object' : 'prepositional-group';
+  const highlightAuxiliary = !example.pieces;
+  const highlightParticiple = emphasizeBoth || Boolean(example.pieces);
+  return {
+    de: [
+      { text: subjectDE, role: 'subject' },
+      { text: auxDE, role: 'auxiliary', initial: highlightAuxiliary },
+      { text: complementDE, role: complementRole },
+      { text: participleDE, role: 'participle', initial: highlightParticiple },
+    ],
+    fr: [
+      { text: subjectFR, role: 'subject' },
+      { text: auxFR, role: 'auxiliary', initial: highlightAuxiliary },
+      { text: participleFR, role: 'participle', initial: highlightParticiple },
+      { text: complementFR, role: complementRole },
+    ],
+  } as const;
+}
+
+const tables = [
+  {
+    label: 'Auxiliaires au présent',
+    table: {
+      title: 'Haben et sein au présent',
+      columns: ['Sujet', 'haben', 'sein'],
+      rows: [
+        ['ich', 'habe', 'bin'],
+        ['du', 'hast', 'bist'],
+        ['er / sie / es', 'hat', 'ist'],
+        ['wir', 'haben', 'sind'],
+        ['ihr', 'habt', 'seid'],
+        ['sie / Sie', 'haben', 'sind'],
+      ],
+    },
+  },
+  {
+    label: 'Participes à retenir',
+    table: {
+      title: 'Participes à retenir avec leur auxiliaire',
+      note: 'Apprends chaque verbe avec la forme du passé composé à la 3e personne du singulier.',
+      columns: ['Infinitif', 'Auxiliaire et participe'],
+      rows: [
+        ['gehen', 'ist gegangen'],
+        ['fahren (trajet)', 'ist gefahren'],
+        ['aufstehen', 'ist aufgestanden'],
+        ['bleiben', 'ist geblieben'],
+        ['sein', 'ist gewesen'],
+        ['werden', 'ist geworden'],
+        ['passieren', 'ist passiert'],
+        ['essen', 'hat gegessen'],
+        ['bringen', 'hat gebracht'],
+        ['verlieren', 'hat verloren'],
+      ],
+    },
+  },
+];
+---
+
+<GuidedLesson topic="le passé composé">
+  <div slot="lesson" data-perfect-lesson data-perfect-picker>
+    <div class="perfect-pickers" role="group" aria-label="Étapes de la leçon" data-perfect-options hidden>
+      {steps.map(({ label }, index) => (
+        <button class="grammar-choice" type="button" aria-pressed={index === 0} aria-controls={'perfect-lesson-' + index}>{label}</button>
+      ))}
+    </div>
+    {steps.map(({ label, title, prompt, examples }, step) => (
+      <section class="perfect-step" id={'perfect-lesson-' + step} data-perfect-panel aria-labelledby={'perfect-heading-' + step}>
+        <h2 id={'perfect-heading-' + step} tabindex="-1">{title}</h2>
+        <p class="perfect-prompt">{prompt}</p>
+        <div data-perfect-picker>
+          {examples.length > 1 && (
+            <div class="perfect-pickers perfect-examples" role="group" aria-label={label} data-perfect-options hidden>
+              {examples.map(({ label: exampleLabel }, index) => (
+                <button class="grammar-choice" type="button" aria-pressed={index === 0} aria-controls={'perfect-example-' + step + '-' + index} lang={step >= 2 ? 'de' : undefined}>{exampleLabel}</button>
+              ))}
+            </div>
+          )}
+          {examples.map((example, index) => {
+            const { de, fr } = getPair(example, step === 0);
+            const sentenceId = 'perfect-sentence-' + step + '-' + index;
+            return (
+              <div class="perfect-example" id={'perfect-example-' + step + '-' + index} data-perfect-panel>
+                {example.pieces && (
+                  <div class="perfect-build" data-perfect-build>
+                    <p class="perfect-pieces" lang="de" data-pieces>
+                      {example.pieces.map((piece, pieceIndex) => (
+                        <>
+                          {pieceIndex > 0 && <span aria-hidden="true">+</span>}
+                          <span class:list={['perfect-piece', ['ge', 't', 'et', 'en'].includes(piece) && 'perfect-marker']}>{piece}</span>
+                        </>
+                      ))}
+                    </p>
+                    <strong class="perfect-joined" lang="de" data-joined hidden>{example.pieces.join('')}</strong>
+                    <button class="text-link" type="button" data-assemble aria-expanded="false" aria-controls={sentenceId} hidden>Assembler le participe</button>
+                  </div>
+                )}
+                <div id={sentenceId} data-perfect-sentence>
+                  <SentencePair de={de} fr={fr} />
+                </div>
+                <p class="perfect-rule">{example.note}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+    <div class="perfect-lesson-footer">
+      <a class="text-link" href={withBase('/theorie/syntaxe/les-phrases-au-passe-compose/')}>Voir la place des verbes</a>
+      <button class="perfect-next" type="button" data-perfect-next hidden>Étape suivante →</button>
+    </div>
+  </div>
+
+  <div slot="memory" data-perfect-picker>
+    <h2 id="perfect-memory-title" tabindex="-1">Les formes à mémoriser</h2>
+    <div class="perfect-pickers" role="group" aria-label="Choisir un tableau" data-perfect-options hidden>
+      {tables.map(({ label }, index) => (
+        <button class="grammar-choice" type="button" aria-pressed={index === 0} aria-controls={'perfect-table-' + index}>{label}</button>
+      ))}
+    </div>
+    {tables.map(({ table }, index) => (
+      <div id={'perfect-table-' + index} data-perfect-panel>
+        <GrammarMatrix table={table} compact memorize />
+      </div>
+    ))}
+  </div>
+
+  <Fragment slot="practice">
+    <GuidedPractice stages={perfectConjugationStages}>
+      <ConjugationSourceReference sourceUrl={sourceUrl}><slot /></ConjugationSourceReference>
+    </GuidedPractice>
+  </Fragment>
+</GuidedLesson>
+
+<script>
+  for (const picker of document.querySelectorAll<HTMLElement>('[data-perfect-picker]')) {
+    const control = picker.querySelector<HTMLElement>(':scope > [data-perfect-options]');
+    if (!control) continue;
+    const buttons = Array.from(control.querySelectorAll<HTMLButtonElement>('button'));
+    const panels = Array.from(picker.querySelectorAll<HTMLElement>(':scope > [data-perfect-panel]'));
+    const next = picker.querySelector<HTMLButtonElement>('[data-perfect-next]');
+    let active = 0;
+
+    function show(index: number, focusHeading = false) {
+      active = index;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+      if (next) next.textContent = index === panels.length - 1 ? 'Passer aux tableaux →' : 'Étape suivante →';
+      if (focusHeading) panels[index].querySelector('h2')?.focus();
+    }
+
+    buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
+    next?.addEventListener('click', () => {
+      if (active < panels.length - 1) {
+        show(active + 1, true);
+        return;
+      }
+      const lesson = picker.closest('[data-guided-lesson]');
+      lesson?.querySelector<HTMLAnchorElement>('[data-guided-mode][href="#memory"]')?.click();
+      lesson?.querySelector<HTMLElement>('#perfect-memory-title')?.focus();
+    });
+    show(0);
+    control.hidden = false;
+    if (next) next.hidden = false;
+  }
+
+  for (const build of document.querySelectorAll<HTMLElement>('[data-perfect-build]')) {
+    const button = build.querySelector<HTMLButtonElement>('[data-assemble]')!;
+    const pieces = build.querySelector<HTMLElement>('[data-pieces]')!;
+    const joined = build.querySelector<HTMLElement>('[data-joined]')!;
+    const sentence = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    if (!sentence) continue;
+    button.addEventListener('click', () => {
+      const assembled = sentence.hidden;
+      sentence.hidden = !assembled;
+      pieces.hidden = assembled;
+      joined.hidden = !assembled;
+      button.setAttribute('aria-expanded', String(assembled));
+      button.textContent = assembled ? 'Revoir les morceaux' : 'Assembler le participe';
+    });
+    sentence.hidden = true;
+    button.hidden = false;
+  }
+</script>
+
+<style>
+  .perfect-pickers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .perfect-pickers .grammar-choice { flex: 1 1 auto; width: auto; min-height: 44px; border-radius: 10px; background: white; line-height: 1.2; }
+  .perfect-pickers .grammar-choice[aria-pressed="true"] { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 52%, white); color: var(--ink); }
+  .perfect-step:not([hidden]) + .perfect-step:not([hidden]), .perfect-example:not([hidden]) + .perfect-example:not([hidden]) { margin-top: 14px; }
+  .perfect-step h2 { margin-bottom: 6px; scroll-margin-top: 110px; }
+  .perfect-prompt { margin-bottom: 12px; }
+  .perfect-examples { margin-bottom: 10px; }
+  .perfect-rule { margin: 10px 0; padding: 8px 12px; border-radius: 8px; background: var(--grammar-tail-soft); color: var(--grammar-tail); font-weight: 780; }
+  .perfect-build { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .perfect-pieces { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 1.24rem; font-weight: 900; }
+  .perfect-piece, .perfect-joined { padding: 4px 10px; border-radius: 8px; color: var(--grammar-tail); background: var(--grammar-tail-soft); }
+  .perfect-marker { color: var(--grammar-ending); background: var(--grammar-ending-soft); }
+  .perfect-joined { display: inline-flex; font-size: 1.24rem; animation: grammarTextPop 200ms ease both; }
+  .perfect-build button, .perfect-lesson-footer a { min-height: 44px; font: inherit; font-weight: 800; cursor: pointer; }
+  .perfect-lesson-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .perfect-next { min-height: 44px; padding: 7px 15px; border: 1px solid var(--link); border-radius: var(--radius-md); color: white; background: var(--link); cursor: pointer; font: inherit; font-weight: 900; }
+  .perfect-next:hover { background: var(--grammar-verb); box-shadow: var(--shadow-hover); }
+
+  @media (max-width: 640px) {
+    .perfect-pickers .grammar-choice { flex: 1 1 calc(50% - 8px); padding-inline: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .perfect-joined { animation: none; }
+  }
+</style>

@@ -1,13 +1,11 @@
 ---
 title: "Passé composé"
-description: "Construis le Perfekt avec haben ou sein et un participe passé final."
+description: "Raconte ce que tu as fait avec le Perfekt."
 section: "theorie"
 category: "conjugaison"
 sourceUrl: "https://www.allemandbercher.ch/th%C3%A9orie/conjugaison/pass%C3%A9-compos%C3%A9"
 pageType: "theorie"
-objectives:
-  - "Choisir entre haben et sein"
-  - "Former et placer le participe passé"
+objectives: []
 externalLinks: []
 images: []
 migrationNotes: []
@@ -27,7 +25,7 @@ Les formes fortes et mixtes doivent être apprises avec l’infinitif et l’aux
 - **gehen – ist gegangen**
 - **bringen – hat gebracht**
 
-## Deux familles sans ge- initial
+## La place de ge-
 
 1. Avec une particule séparable, **ge-** se glisse entre la particule et le radical : **abholen → abgeholt** · *Wir haben Lina abgeholt.*
 2. Les préfixes inséparables **be-, emp-, ent-, er-, ge-, miss-, ver-, zer-** et les verbes en **-ieren** ne prennent pas **ge-** : **verlieren → verloren** · **telefonieren → telefoniert**
@@ -42,15 +40,9 @@ Quelques exercices pour entraîner la conjugaison des verbes au passé composé.
 <a href="https://learningapps.org/watch?v=putfredzn19" target="_blank" rel="noreferrer">LearningApps · exercice 5</a>
 <a href="https://learningapps.org/view649376" target="_blank" rel="noreferrer">LearningApps · exercice 6</a>
 </div>
-Pour mémoriser les formes, alterne reconnaissance et production écrite. Les exercices natifs ci-dessous vérifient les deux.
-
-Quelques exercices pour entraîner le passé composé.
-
 <div class="external-button-grid">
-<a href="https://learningapps.org/display?v=p0w3yd70v19" target="_blank" rel="noreferrer">LearningApps · exercice 1</a>
-<a href="https://learningapps.org/display?v=putfredzn19" target="_blank" rel="noreferrer">LearningApps · exercice 2</a>
-<a href="https://www.schubert-verlag.de/aufgaben/xg/xg04_08.htm" target="_blank" rel="noreferrer">Schubert · exercice 3</a>
-<a href="https://www.schubert-verlag.de/aufgaben/xg/xg04_09.htm" target="_blank" rel="noreferrer">Schubert · exercice 4</a>
-<a href="https://www.schubert-verlag.de/aufgaben/xg/xg04_10.htm" target="_blank" rel="noreferrer">Schubert · exercice 5</a>
-<a href="https://www.schubert-verlag.de/aufgaben/xg/xg04_11.htm" target="_blank" rel="noreferrer">Schubert · exercice 6</a>
+<a href="https://www.schubert-verlag.de/aufgaben/xg/xg04_08.htm" target="_blank" rel="noreferrer">Schubert · exercice 1</a>
+<a href="https://www.schubert-verlag.de/aufgaben/xg/xg04_09.htm" target="_blank" rel="noreferrer">Schubert · exercice 2</a>
+<a href="https://www.schubert-verlag.de/aufgaben/xg/xg04_10.htm" target="_blank" rel="noreferrer">Schubert · exercice 3</a>
+<a href="https://www.schubert-verlag.de/aufgaben/xg/xg04_11.htm" target="_blank" rel="noreferrer">Schubert · exercice 4</a>
 </div>

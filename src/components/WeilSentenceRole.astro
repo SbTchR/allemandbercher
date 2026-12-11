@@ -1,12 +1,14 @@
 ---
-type Role = 'subject' | 'verb' | 'direct-object' | 'indirect-object' | 'predicate' | 'connector' | 'participle' | 'infinitive';
+type Role = 'subject' | 'verb' | 'auxiliary' | 'direct-object' | 'indirect-object' | 'prepositional-group' | 'predicate' | 'connector' | 'participle' | 'infinitive';
 type Props = { role: Role; initial?: boolean; label: string };
 const { role, initial = false, label } = Astro.props;
 const names: Record<Role, string> = {
   subject: 'Sujet',
   verb: 'Verbe conjugué',
+  auxiliary: 'Auxiliaire',
   'direct-object': 'CVD',
   'indirect-object': 'CVI',
+  'prepositional-group': 'Groupe prépositionnel',
   predicate: 'Groupe comparatif',
   connector: 'Mot de liaison',
   participle: 'Participe passé',
@@ -49,9 +51,10 @@ const names: Record<Role, string> = {
     --role-soft: #eeeaff;
   }
   [data-sentence-role="subject"] { --role-ink: var(--grammar-nominative); --role-soft: var(--grammar-nominative-soft); }
-  [data-sentence-role="verb"] { --role-ink: var(--grammar-verb); --role-soft: var(--grammar-verb-soft); }
+  :is([data-sentence-role="verb"], [data-sentence-role="auxiliary"]) { --role-ink: var(--grammar-verb); --role-soft: var(--grammar-verb-soft); }
   [data-sentence-role="direct-object"] { --role-ink: var(--grammar-accusative); --role-soft: var(--grammar-accusative-soft); }
   [data-sentence-role="indirect-object"] { --role-ink: var(--grammar-dative); --role-soft: var(--grammar-dative-soft); }
+  [data-sentence-role="prepositional-group"] { --role-ink: var(--grammar-preposition); --role-soft: var(--grammar-preposition-soft); }
   [data-sentence-role="connector"] { --role-ink: var(--ink); --role-soft: var(--accent-yellow-soft); }
   :is([data-sentence-role="participle"], [data-sentence-role="infinitive"]) {
     --role-ink: var(--grammar-tail);

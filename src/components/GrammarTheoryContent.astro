@@ -14,130 +14,11 @@ type Props = {
 
 const { slug } = Astro.props;
 const linkGroups = externalLinkGroups[slug] ?? [];
-const isCases = slug === 'les-cas-theorie-de-base';
 const isDeclensions = slug === 'tableaux-de-declinaisons';
 const isGenitive = slug === 'le-genitif';
 ---
 
 <div class="grammar-page">
-  {
-    isCases && (
-      <>
-        <section
-          class="case-role-legend"
-          aria-label="Les trois cas de base"
-          data-source-image-replacement="schéma des trois cas de base"
-        >
-          <article class="case-role-card case-role-card-nominative">
-            <strong>Nominatif</strong>
-            <p>Le sujet : qui fait l’action ?</p>
-          </article>
-          <article class="case-role-card case-role-card-accusative">
-            <strong>Accusatif</strong>
-            <p>Souvent le CVD : qui ou quoi ?</p>
-          </article>
-          <article class="case-role-card case-role-card-dative">
-            <strong>Datif</strong>
-            <p>Souvent le CVI : à qui ou à quoi ?</p>
-          </article>
-        </section>
-
-        <section class="grammar-core-section" aria-labelledby="case-example-title">
-          <h2 id="case-example-title">Une phrase, trois cas</h2>
-          <p>
-            Un groupe nominal peut contenir un <span class="mark-determiner">déterminant</span>, un{' '}
-            <span class="mark-adjective">adjectif</span> et un nom. Sa forme dépend de son rôle dans la phrase.
-          </p>
-
-          <div
-            class="sentence-lab"
-            aria-label="Phrase allemande analysée"
-            data-source-image-replacement="phrase allemande analysée par groupes"
-          >
-            <p>
-              Heute <span class="case-chip case-chip-verb">schickt</span>{' '}
-              <span class="case-chip case-chip-nominative">Mia</span>{' '}
-              <span class="case-chip case-chip-dative">ihrer Freundin</span>{' '}
-              <span class="case-chip case-chip-accusative">einen Brief</span>.
-            </p>
-            <p>Aujourd’hui, Mia envoie une lettre à son amie.</p>
-          </div>
-
-          <div class="mini-table-grid" data-source-image-replacement="rôles des trois groupes nominaux">
-            <article>
-              <strong>Mia</strong>
-              <p>fait l’action : nominatif.</p>
-            </article>
-            <article>
-              <strong>einen Brief</strong>
-              <p>Mia envoie quoi ? Accusatif.</p>
-            </article>
-            <article>
-              <strong>ihrer Freundin</strong>
-              <p>Mia envoie la lettre à qui ? Datif.</p>
-            </article>
-          </div>
-
-          <div class="grammar-callout" data-source-image-replacement="préposition et cas du groupe nominal">
-            <strong>Et après une préposition ?</strong>
-            <p>
-              La préposition choisit le cas : <span class="case-chip case-chip-preposition">mit</span>{' '}
-              <span class="case-chip case-chip-dative">meinem Freund</span>, mais{' '}
-              <span class="case-chip case-chip-preposition">für</span>{' '}
-              <span class="case-chip case-chip-accusative">meinen Freund</span>.
-            </p>
-            <a href={withBase('/theorie/grammaire/les-prepositions/')}>Revoir les prépositions</a>
-          </div>
-
-          <GrammarMatrix table={declensionTables.shortcut} compact />
-
-          <div class="case-tool-callout">
-            <div>
-              <strong>Deux outils pour continuer</strong>
-              <p>Utilise la NAD-Maschine pour raisonner ou consulte les tableaux complets.</p>
-            </div>
-            <div class="chapter-actions">
-              <a class="case-tool-link" href={withBase('/outils-en-ligne/nad-maschine/')}>NAD-Maschine</a>
-              <a class="case-tool-link" href={withBase('/theorie/grammaire/tableaux-de-declinaisons/')}>Tableaux complets</a>
-            </div>
-          </div>
-        </section>
-
-        <details class="lesson-card">
-          <summary>Méthode : repérer les groupes</summary>
-          <div class="lesson-card-content">
-            <ol class="grammar-steps">
-              <li>
-                <span>Verbe</span>
-                <strong>schickt</strong>
-                <small>Commence par le mot conjugué.</small>
-              </li>
-              <li>
-                <span>Sujet</span>
-                <strong>Mia</strong>
-                <small>Qui est-ce qui envoie ?</small>
-              </li>
-              <li>
-                <span>CVD</span>
-                <strong>einen Brief</strong>
-                <small>Mia envoie quoi ?</small>
-              </li>
-              <li>
-                <span>CVI</span>
-                <strong>ihrer Freundin</strong>
-                <small>Mia envoie une lettre à qui ?</small>
-              </li>
-            </ol>
-            <p>
-              En 9H, il faut surtout maîtriser les déterminants et les pronoms personnels. Les déclinaisons des
-              adjectifs sont approfondies en 10H.
-            </p>
-          </div>
-        </details>
-      </>
-    )
-  }
-
   {
     isDeclensions && (
       <>
@@ -290,7 +171,7 @@ const isGenitive = slug === 'le-genitif';
   }
 
   {
-    linkGroups.length > 0 && !isCases && (
+    linkGroups.length > 0 && (
       <details class="external-quest">
         <summary>Exercices externes supplémentaires</summary>
         <div class="external-link-sections">
