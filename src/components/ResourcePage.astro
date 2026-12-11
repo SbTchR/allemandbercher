@@ -46,6 +46,7 @@ import { chapterTenFourPractice } from '../data/chapter-practice/10h-k4';
 import { chapterTenFivePractice } from '../data/chapter-practice/10h-k5';
 import { chapterTenSixPractice } from '../data/chapter-practice/10h-k6';
 import { chapterTenSevenPractice } from '../data/chapter-practice/10h-k7';
+import { chapterTenEightPractice } from '../data/chapter-practice/10h-k8';
 import { grammarTheoryPageSlugs, type GrammarTheoryPageSlug } from '../data/grammarTheory';
 import { lessonResources } from '../data/lessonResources';
 import { withBase } from '../lib/paths';
@@ -140,6 +141,7 @@ const chapterPractices = new Map([
   ['10H/k5-schmeckts', chapterTenFivePractice],
   ['10H/k6-lies-mal-wieder', chapterTenSixPractice],
   ['10H/k7-geld-allein-macht-nicht-glucklich', chapterTenSevenPractice],
+  ['10H/k8-talente-gesucht', chapterTenEightPractice],
 ]);
 const chapterPractice = entry.collection === 'exercices'
   ? chapterPractices.get(`${entry.data.level}/${slug}`)

@@ -270,6 +270,23 @@ Le Kursbuch couvre le chapitre aux p. 73–82 et l’Arbeitsbuch aux p. 61–68.
 
 Les huit illustrations de partie produites avec ImageGen sont des objets en WebP transparent aux accents bleu nuit, brique et laiton. La planche de Hans présente six indices à reconnaître, du morceau d’or à la pierre à aiguiser. Les six cases sont également décrites dans le texte alternatif. Les fichiers sont dans `public/assets/exercices/10h-k7/`.
 
+## 10H K8 · Talente gesucht
+
+Le Kursbuch couvre le chapitre aux p. 83–92 et l’Arbeitsbuch aux p. 69–76. Le Wortschatzheft `Voc 10H.pdf` donne le lexique, les phrases-types et les conseils de présentation aux p. 49–53, puis les exercices aux p. 54–55. Les films, les profils, les auditions, l’invention et les notes du jury ont été créés pour le parcours.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Shows und Wettbewerbe | Ex. 1 p. 83 | Ex. 1 p. 69 | Associer un concours au talent qu’il demande et identifier le public, le jury et la personne qui présente. |
+| Endlich ein Star | Ex. 2 p. 84 | Ex. 2–3 p. 70 et ex. 4 p. 71 | Lire deux parcours et conjuguer `werden` pour exprimer un métier, un âge et un changement d’état. |
+| Alles nur Show? | Ex. 3 p. 85 | Ex. 5 p. 71 | Distinguer des avantages et des inconvénients et appuyer un avis sur les faits d’un débat fictif. |
+| Vor der Jury | Ex. 4 p. 85 | Ex. 6 p. 71, ex. 7 p. 72 et ex. 3 p. 76 (bilan) | Identifier les candidats grâce à leurs vêtements et accorder les adjectifs au datif. |
+| Filme und Talente | Ex. 5 p. 86 et ex. 6 p. 87 | Ex. 8 p. 72 | Relever le genre, le lieu et le talent du personnage, puis distinguer l’obstacle et le dénouement. |
+| Junge Forschende zeigen Talent | Ex. 7–8 p. 88 | Ex. 9 p. 72 et ex. 10–11 p. 73 | Comprendre une invention et rapporter des questions avec le mot interrogatif d’origine ou avec `ob`. |
+| Ballakrobatik | Ex. 9 p. 89 | Ex. 12–13 p. 74 | Nommer les parties du corps et écrire la position du ballon avec `auf` ou le moyen avec `mit`. |
+| Die Talentshow – wer macht mit? | Ex. 10 p. 90, ex. 11 p. 91 et bilan p. 92 | Ex. 14 p. 74–75, ex. 15–16 p. 75 et ex. 1 p. 76 (bilan) | Utiliser les mots du profil et les critères de présentation pour justifier un retour et formuler un conseil précis. |
+
+Les huit illustrations de partie produites avec ImageGen sont des objets détourés en WebP aux accents bleu nuit, brique et laiton. Une première planche montre les vêtements des trois candidats. La seconde situe le ballon sur la tête, la main, le pied et l’avant-bras. Les deux planches ont un équivalent textuel. Les fichiers sont dans `public/assets/exercices/10h-k8/`.
+
 ## Suivi
 
 | Chapitre | État |
@@ -289,7 +306,8 @@ Les huit illustrations de partie produites avec ImageGen sont des objets en WebP
 | 10H K5 | Dix blocs reconstruits à partir des trois supports. 106 phrases. |
 | 10H K6 | Huit blocs reconstruits à partir des trois supports. 90 phrases. |
 | 10H K7 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
-| 10H K8, 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 10H K8 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
+| 11H K1–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
