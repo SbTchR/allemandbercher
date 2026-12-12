@@ -1,0 +1,240 @@
+---
+import GrammarMatrix from './GrammarMatrix.astro';
+import GuidedLesson from './GuidedLesson.astro';
+import GuidedPractice from './GuidedPractice.astro';
+import SentencePair from './SentencePair.astro';
+import { declensionTables } from '../data/grammarTheory';
+import { personalPronounStages } from '../data/personalPronounPractice';
+import { withBase } from '../lib/paths';
+
+type Props = { resources: { label: string; url: string }[] };
+const { resources } = Astro.props;
+
+type Role = 'subject' | 'verb' | 'direct-object' | 'indirect-object' | 'prepositional-group';
+type Group = [text: string, role: Role, highlighted?: boolean];
+type Example = { de: Group[]; fr: Group[] };
+
+const steps: {
+  label: string;
+  title: string;
+  grammaticalCase: string;
+  tone: 'nominative' | 'accusative' | 'dative';
+  prompt: string;
+  original: Example;
+  replacement: Example;
+  rule: string;
+}[] = [
+  {
+    label: 'Le sujet',
+    title: 'Qui attend à la gare ?',
+    grammaticalCase: 'Nominatif',
+    tone: 'nominative',
+    prompt: 'Un pronom est un petit mot qui peut remplacer un groupe. Essaie avec « mon ami ».',
+    original: {
+      de: [['Mein Freund', 'subject', true], ['wartet', 'verb'], ['am Bahnhof.', 'prepositional-group']],
+      fr: [['Mon ami', 'subject', true], ['attend', 'verb'], ['à la gare.', 'prepositional-group']],
+    },
+    replacement: {
+      de: [['Er', 'subject', true], ['wartet', 'verb'], ['am Bahnhof.', 'prepositional-group']],
+      fr: [['Il', 'subject', true], ['attend', 'verb'], ['à la gare.', 'prepositional-group']],
+    },
+    rule: 'En français, « mon ami » devient « il ». En allemand, « mein Freund » devient er. Le pronom est sujet, donc au nominatif.',
+  },
+  {
+    label: 'Le complément direct',
+    title: 'Je vois qui ?',
+    grammaticalCase: 'Accusatif',
+    tone: 'accusative',
+    prompt: 'C’est toujours mon ami. Cette fois, il est la personne que je vois.',
+    original: {
+      de: [['Ich', 'subject'], ['sehe', 'verb'], ['meinen Freund.', 'direct-object', true]],
+      fr: [['Je', 'subject'], ['vois', 'verb'], ['mon ami.', 'direct-object', true]],
+    },
+    replacement: {
+      de: [['Ich', 'subject'], ['sehe', 'verb'], ['ihn.', 'direct-object', true]],
+      fr: [['Je', 'subject'], ['le', 'direct-object', true], ['vois.', 'verb']],
+    },
+    rule: '« Meinen Freund » est le complément direct. Au masculin accusatif, il devient ihn. Dans cet exemple, « le » vient avant « vois » en français, et ihn vient après sehe en allemand.',
+  },
+  {
+    label: 'Le destinataire',
+    title: 'Je donne le livre à qui ?',
+    grammaticalCase: 'Datif',
+    tone: 'dative',
+    prompt: 'Le livre est ce que je donne. Mon ami est celui qui le reçoit.',
+    original: {
+      de: [['Ich', 'subject'], ['gebe', 'verb'], ['meinem Freund', 'indirect-object', true], ['ein Buch.', 'direct-object']],
+      fr: [['Je', 'subject'], ['donne', 'verb'], ['un livre', 'direct-object'], ['à mon ami.', 'indirect-object', true]],
+    },
+    replacement: {
+      de: [['Ich', 'subject'], ['gebe', 'verb'], ['ihm', 'indirect-object', true], ['ein Buch.', 'direct-object']],
+      fr: [['Je', 'subject'], ['lui', 'indirect-object', true], ['donne', 'verb'], ['un livre.', 'direct-object']],
+    },
+    rule: 'Avec geben, le destinataire se met au datif. « Meinem Freund » devient ihm, comme « à mon ami » devient « lui ».',
+  },
+  {
+    label: 'Avec helfen',
+    title: 'Le verbe peut imposer un cas',
+    grammaticalCase: 'Datif',
+    tone: 'dative',
+    prompt: 'Mia aide ses amis. Observe le rôle des groupes dans chaque langue.',
+    original: {
+      de: [['Mia', 'subject'], ['hilft', 'verb'], ['ihren Freunden.', 'indirect-object', true]],
+      fr: [['Mia', 'subject'], ['aide', 'verb'], ['ses amis.', 'direct-object', true]],
+    },
+    replacement: {
+      de: [['Mia', 'subject'], ['hilft', 'verb'], ['ihnen.', 'indirect-object', true]],
+      fr: [['Mia', 'subject'], ['les', 'direct-object', true], ['aide.', 'verb']],
+    },
+    rule: 'En français, « aider quelqu’un » a un complément direct. En allemand, helfen demande le datif. Pour reprendre plusieurs personnes, on emploie ihnen.',
+  },
+];
+
+function sentenceParts({ de, fr }: Example) {
+  const groups = (parts: Group[]) => parts.map(([text, role, initial]) => ({ text, role, initial }));
+  return { de: groups(de), fr: groups(fr) };
+}
+
+const table = {
+  ...declensionTables.personalPronouns,
+  title: 'Tableau des pronoms personnels',
+  note: 'Repère la ligne de la personne et la colonne du cas.',
+};
+---
+
+<GuidedLesson topic="les pronoms personnels">
+  <div slot="lesson" data-pronoun-lesson>
+    <div class="pronoun-steps" role="group" aria-label="Étapes de la leçon" data-pronoun-picker hidden>
+      {steps.map(({ label }, index) => (
+        <button type="button" class="grammar-choice" data-pronoun-step={index} aria-controls={'pronom-etape-' + index} aria-pressed={index === 0}>{label}</button>
+      ))}
+    </div>
+    {steps.map(({ title, grammaticalCase, tone, prompt, original, replacement, rule }, index) => (
+      <section class="pronoun-step" id={'pronom-etape-' + index} data-pronoun-panel aria-labelledby={'pronom-titre-' + index}>
+        <header class="pronoun-heading">
+          <h2 id={'pronom-titre-' + index} tabindex="-1">{title}</h2>
+          <span class:list={['case-chip', 'case-chip-' + tone]}>{grammaticalCase}</span>
+        </header>
+        <p class="pronoun-prompt">{prompt}</p>
+        <button type="button" class="text-link pronoun-transform" data-pronoun-transform aria-expanded="false" aria-controls={'pronom-transforme-' + index} hidden>Remplacer le groupe</button>
+        <div data-pronoun-original><SentencePair {...sentenceParts(original)} /></div>
+        <div id={'pronom-transforme-' + index} data-pronoun-replacement hidden><SentencePair {...sentenceParts(replacement)} /></div>
+        <p class:list={['pronoun-rule', 'pronoun-rule--' + tone]} data-pronoun-rule>{rule}</p>
+      </section>
+    ))}
+    <div class="pronoun-lesson-footer">
+      <a class="text-link" href={withBase('/theorie/grammaire/les-cas-theorie-de-base/')}>Revoir les cas</a>
+      <button type="button" class="pronoun-next" data-pronoun-next hidden>Étape suivante →</button>
+    </div>
+  </div>
+
+  <div slot="memory">
+    <h2 id="personal-pronouns-caption" tabindex="-1">Les formes à mémoriser</h2>
+    <GrammarMatrix table={table} compact memorize />
+    <details class="external-quest pronoun-details">
+      <summary>Comment distinguer <span lang="de">sie</span> et <span lang="de">Sie</span> ?</summary>
+      <div class="pronoun-memory-note">
+        <p><span lang="de">sie</span> reprend « elle », « ils » ou « elles ». En début de phrase, il s’écrit aussi <span lang="de">Sie</span>. Regarde de qui on parle et, pour un sujet, la forme du verbe.</p>
+        <p>Pour vouvoyer une ou plusieurs personnes, écris <span lang="de">Sie</span> au nominatif et à l’accusatif, <span lang="de">Ihnen</span> au datif. Ces deux formes gardent leur majuscule en milieu de phrase.</p>
+      </div>
+    </details>
+  </div>
+
+  <Fragment slot="practice">
+    <GuidedPractice stages={personalPronounStages}>
+      <details class="external-quest pronoun-details">
+        <summary>Exercices externes supplémentaires</summary>
+        <div class="pronoun-resources">
+          <slot />
+          <div class="external-button-grid">
+            {resources.map(({ label, url }) => <a href={url} target="_blank" rel="noreferrer">{label}</a>)}
+          </div>
+        </div>
+      </details>
+    </GuidedPractice>
+  </Fragment>
+</GuidedLesson>
+
+<script>
+  for (const lesson of document.querySelectorAll<HTMLElement>('[data-pronoun-lesson]')) {
+    const buttons = Array.from(lesson.querySelectorAll<HTMLButtonElement>('[data-pronoun-step]'));
+    const panels = Array.from(lesson.querySelectorAll<HTMLElement>('[data-pronoun-panel]'));
+    const picker = lesson.querySelector<HTMLElement>('[data-pronoun-picker]')!;
+    const next = lesson.querySelector<HTMLButtonElement>('[data-pronoun-next]')!;
+    let active = 0;
+
+    function showStep(index: number, focusHeading = false) {
+      active = index;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+      next.textContent = index === panels.length - 1 ? 'Passer au tableau →' : 'Étape suivante →';
+      if (focusHeading) panels[index].querySelector('h2')?.focus();
+    }
+
+    buttons.forEach((button, index) => button.addEventListener('click', () => showStep(index)));
+    next.addEventListener('click', () => {
+      if (active < panels.length - 1) {
+        showStep(active + 1, true);
+        return;
+      }
+      const guidedLesson = lesson.closest('[data-guided-lesson]');
+      guidedLesson?.querySelector<HTMLAnchorElement>('[data-guided-mode][href="#memory"]')?.click();
+      guidedLesson?.querySelector<HTMLElement>('#personal-pronouns-caption')?.focus();
+    });
+
+    for (const panel of panels) {
+      const transform = panel.querySelector<HTMLButtonElement>('[data-pronoun-transform]')!;
+      const original = panel.querySelector<HTMLElement>('[data-pronoun-original]')!;
+      const replacement = panel.querySelector<HTMLElement>('[data-pronoun-replacement]')!;
+      const rule = panel.querySelector<HTMLElement>('[data-pronoun-rule]')!;
+      rule.hidden = true;
+      transform.hidden = false;
+      transform.addEventListener('click', () => {
+        const transformed = replacement.hidden;
+        original.hidden = transformed;
+        replacement.hidden = !transformed;
+        rule.hidden = !transformed;
+        transform.setAttribute('aria-expanded', String(transformed));
+        transform.textContent = transformed ? 'Revoir la phrase de départ' : 'Remplacer le groupe';
+      });
+    }
+    showStep(0);
+    picker.hidden = false;
+    next.hidden = false;
+  }
+</script>
+
+<style>
+  .pronoun-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .pronoun-steps .grammar-choice {
+    flex: 1 1 auto;
+    width: auto;
+    min-height: 44px;
+    border-radius: 10px;
+    background: white;
+    line-height: 1.2;
+  }
+  .pronoun-steps .grammar-choice[aria-pressed="true"] { border-color: var(--accent-2); background: var(--accent-yellow-soft); }
+  .pronoun-step:not([hidden]) + .pronoun-step:not([hidden]) { margin-top: 20px; }
+  .pronoun-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 8px; }
+  .pronoun-heading h2 { margin: 0; scroll-margin-top: 110px; }
+  .pronoun-heading .case-chip { animation: none; }
+  .pronoun-prompt { margin-bottom: 8px; }
+  .pronoun-transform { min-height: 44px; margin-bottom: 12px; cursor: pointer; font: inherit; font-weight: 900; }
+  .pronoun-rule { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; font-weight: 780; }
+  .pronoun-rule--nominative { background: var(--grammar-nominative-soft); color: var(--grammar-nominative); }
+  .pronoun-rule--accusative { background: var(--grammar-accusative-soft); color: var(--grammar-accusative); }
+  .pronoun-rule--dative { background: var(--grammar-dative-soft); color: var(--grammar-dative); }
+  .pronoun-lesson-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .pronoun-lesson-footer .text-link { min-height: 44px; }
+  .pronoun-next { min-height: 44px; padding: 7px 15px; border: 1px solid var(--link); border-radius: var(--radius-md); color: white; background: var(--link); cursor: pointer; font: inherit; font-weight: 900; }
+  .pronoun-next:hover { background: var(--grammar-verb); box-shadow: var(--shadow-hover); }
+  .pronoun-details { margin-top: 16px; }
+  .pronoun-memory-note { padding: 0 13px 12px; }
+  .pronoun-memory-note p:last-child { margin-bottom: 0; }
+  .pronoun-resources { display: grid; gap: 8px; padding: 0 10px 12px; }
+
+  @media (max-width: 640px) {
+    .pronoun-steps .grammar-choice { flex: 1 1 calc(50% - 8px); padding-inline: 6px; }
+  }
+</style>

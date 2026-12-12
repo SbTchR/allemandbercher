@@ -1,8 +1,8 @@
 ---
-type Role = 'subject' | 'verb' | 'auxiliary' | 'direct-object' | 'indirect-object' | 'prepositional-group' | 'predicate' | 'connector' | 'participle' | 'infinitive';
+type Role = keyof typeof names;
 type Props = { role: Role; initial?: boolean; label: string };
 const { role, initial = false, label } = Astro.props;
-const names: Record<Role, string> = {
+const names = {
   subject: 'Sujet',
   verb: 'Verbe conjugué',
   auxiliary: 'Auxiliaire',
@@ -13,6 +13,17 @@ const names: Record<Role, string> = {
   connector: 'Mot de liaison',
   participle: 'Participe passé',
   infinitive: 'Infinitif',
+  genitive: 'Complément du nom',
+  time: 'Temps',
+  complement: 'Complément',
+  question: 'Interrogatif',
+  reflexive: 'Pronom réfléchi',
+  'reflexive-accusative': 'Réfléchi · accusatif',
+  'reflexive-dative': 'Réfléchi · datif',
+  superlative: 'Superlatif',
+  equality: 'Égalité',
+  attribute: 'Attribut',
+  particle: 'Particule',
 };
 ---
 <span class="sentence-role" data-sentence-role={role} data-initial={String(initial)} data-active={String(initial)}>
@@ -52,11 +63,17 @@ const names: Record<Role, string> = {
   }
   [data-sentence-role="subject"] { --role-ink: var(--grammar-nominative); --role-soft: var(--grammar-nominative-soft); }
   :is([data-sentence-role="verb"], [data-sentence-role="auxiliary"]) { --role-ink: var(--grammar-verb); --role-soft: var(--grammar-verb-soft); }
-  [data-sentence-role="direct-object"] { --role-ink: var(--grammar-accusative); --role-soft: var(--grammar-accusative-soft); }
-  [data-sentence-role="indirect-object"] { --role-ink: var(--grammar-dative); --role-soft: var(--grammar-dative-soft); }
+  :is([data-sentence-role="direct-object"], [data-sentence-role="reflexive-accusative"]) { --role-ink: var(--grammar-accusative); --role-soft: var(--grammar-accusative-soft); }
+  :is([data-sentence-role="indirect-object"], [data-sentence-role="reflexive-dative"]) { --role-ink: var(--grammar-dative); --role-soft: var(--grammar-dative-soft); }
   [data-sentence-role="prepositional-group"] { --role-ink: var(--grammar-preposition); --role-soft: var(--grammar-preposition-soft); }
   [data-sentence-role="connector"] { --role-ink: var(--ink); --role-soft: var(--accent-yellow-soft); }
-  :is([data-sentence-role="participle"], [data-sentence-role="infinitive"]) {
+  [data-sentence-role="genitive"] { --role-ink: var(--grammar-genitive); --role-soft: var(--grammar-genitive-soft); }
+  [data-sentence-role="time"] { --role-ink: var(--grammar-time); --role-soft: var(--grammar-time-soft); }
+  [data-sentence-role="superlative"] { --role-ink: var(--grammar-superlative); --role-soft: var(--grammar-superlative-soft); }
+  [data-sentence-role="equality"] { --role-ink: var(--grammar-equality); --role-soft: var(--grammar-equality-soft); }
+  [data-sentence-role="predicate"] { --role-ink: var(--grammar-difference); --role-soft: var(--grammar-difference-soft); }
+  [data-sentence-role="question"] { --role-ink: var(--ink); --role-soft: var(--accent-yellow-soft); }
+  :is([data-sentence-role="participle"], [data-sentence-role="infinitive"], [data-sentence-role="particle"]) {
     --role-ink: var(--grammar-tail);
     --role-soft: var(--grammar-tail-soft);
   }

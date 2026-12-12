@@ -8,7 +8,7 @@ type Props = {
 };
 
 const { table, compact = false, memorize = false } = Astro.props;
-const captionId = `grammar-matrix-${table.title
+const captionId = `grammar-matrix-${memorize ? 'test-' : ''}${table.title
   .normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '')
   .toLowerCase()
@@ -37,6 +37,7 @@ const getCellTone = (
     <div class="matrix-test-controls" data-matrix-controls hidden>
       <button class="text-link" type="button" data-matrix-toggle aria-controls={captionId + '-table'}>Masquer les réponses</button>
       <p data-matrix-guide hidden>Trouve la forme de mémoire, puis clique sur la case.</p>
+      <p data-matrix-scroll-hint hidden>↔ Fais défiler le tableau pour voir les autres colonnes.</p>
     </div>
   )}
   <div class="grammar-matrix-scroll" role="region" tabindex="0" aria-labelledby={captionId}>
@@ -116,6 +117,13 @@ const getCellTone = (
     const controls = matrix.querySelector<HTMLElement>('[data-matrix-controls]')!;
     const toggle = matrix.querySelector<HTMLButtonElement>('[data-matrix-toggle]')!;
     const guide = matrix.querySelector<HTMLElement>('[data-matrix-guide]')!;
+    const scroller = matrix.querySelector<HTMLElement>('.grammar-matrix-scroll')!;
+    const hint = matrix.querySelector<HTMLElement>('[data-matrix-scroll-hint]')!;
+    const widths = new ResizeObserver(() => {
+      hint.hidden = scroller.scrollWidth <= scroller.clientWidth + 1;
+    });
+    widths.observe(scroller);
+    widths.observe(scroller.querySelector('table')!);
     const references = matrix.querySelectorAll<HTMLElement>('[data-matrix-reference]');
     const cells = Array.from(matrix.querySelectorAll<HTMLButtonElement>('[data-matrix-cell]')).map((button) => ({
       button,
@@ -161,10 +169,13 @@ const getCellTone = (
   }
   [data-matrix-test] { min-width: 0; margin-bottom: 13px; }
   [data-matrix-test] figcaption:not(:has(> span)) { position: absolute; }
-  [data-matrix-test].grammar-matrix-card-compact .grammar-matrix { width: 100%; min-width: 256px; }
+  [data-matrix-test].grammar-matrix-card-compact .grammar-matrix { width: 100%; min-width: 256px; table-layout: auto; }
+  [data-matrix-test] .grammar-matrix :is(th, td) { overflow-wrap: normal; word-break: normal; }
+  [data-matrix-test] .grammar-matrix tbody th { max-width: 12rem; }
   [data-matrix-test] td { vertical-align: middle; }
-  .matrix-test-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 12px; }
+  .matrix-test-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .matrix-test-controls p { margin: 0; color: var(--muted); }
+  .matrix-test-controls [data-matrix-scroll-hint] { font-size: .86rem; }
   .matrix-test-controls button { min-height: 44px; cursor: pointer; font: inherit; font-weight: 800; }
   .matrix-test-controls[hidden], .matrix-test-controls [hidden], .matrix-reveal[hidden] { display: none; }
   .matrix-reveal {
@@ -183,7 +194,9 @@ const getCellTone = (
   }
   .matrix-reveal:is(:hover, [aria-expanded="true"]) { background: var(--bg-top); }
   @media (max-width: 600px) {
-    [data-matrix-test] .grammar-matrix :is(th, td) { padding: 6px 4px; }
+    [data-matrix-test] .grammar-matrix :is(th, td) { padding: 6px 5px; }
+    [data-matrix-test] .grammar-matrix td { min-width: 60px; font-size: .88rem; }
+    [data-matrix-test] .grammar-matrix tbody th { max-width: 7rem; }
     [data-matrix-test] .grammar-matrix thead th { font-size: .7rem; letter-spacing: 0; text-transform: none; }
     [data-matrix-test] .grammar-matrix tbody th { font-size: .78rem; }
     .matrix-reveal { padding-inline: 2px; }

@@ -1,5 +1,6 @@
 type ItemText = {
-  french: string;
+  french?: string;
+  source?: { before: string; focus: string; after: string };
   sentence?: string;
   target?: string;
   clues?: string;
@@ -17,12 +18,14 @@ export type ChoiceField = {
 
 export type GuidedItem = ItemText & (
   | { kind: 'choice'; fields: ChoiceField[] }
-  | { kind: 'write'; label: string; answers: string[]; hint: string }
+  | { kind: 'order'; pieces: string[]; hint: string }
+  | { kind: 'write'; label: string; answers: string[]; hint: string; caseSensitive?: boolean }
 );
 
 export type GuidedStage = { title: string; instruction: string; items: GuidedItem[] };
 
-export function normalizeGuidedAnswer(text: string) {
-  return text.normalize('NFC').trim().toLocaleLowerCase('de')
-    .replace(/[.!?]+$/, '').replace(/ß/g, 'ss').replace(/\s+/g, ' ').trim();
+export function normalizeGuidedAnswer(text: string, caseSensitive = false) {
+  const trimmed = text.normalize('NFC').trim();
+  const value = caseSensitive ? trimmed : trimmed.toLocaleLowerCase('de');
+  return value.replace(/[.!?]+$/, '').replace(/ß/g, 'ss').replace(/\s+/g, ' ').trim();
 }

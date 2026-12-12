@@ -35,19 +35,24 @@ const modes = [
     const followHash = () => showMode(location.hash.slice(1));
     followHash();
     window.addEventListener('hashchange', followHash);
-    for (const link of links) {
+    for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-guided-mode], [data-guided-next]')) {
       link.addEventListener('click', (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         history.replaceState(history.state, '', link.hash);
         followHash();
+        if (link.hasAttribute('data-guided-next')) {
+          const active = links.find((mode) => mode.hash === link.hash);
+          active?.focus({ preventScroll: true });
+          root.scrollIntoView({ block: 'start' });
+        }
       });
     }
   }
 </script>
 
 <style>
-  .guided-lesson { margin-top: 0; overflow: visible; }
+  .guided-lesson { margin-top: 0; overflow: visible; scroll-margin-top: 90px; }
   .guided-modes { justify-content: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
   .guided-lesson .guided-modes a { flex: 1 1 0; justify-content: center; min-width: 0; padding-inline: 10px; line-height: 1.2; text-align: center; }
   .guided-lesson .guided-modes a[aria-current="location"] { background: var(--ink); border-color: var(--ink); color: white; }

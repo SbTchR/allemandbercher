@@ -48,7 +48,7 @@ Le passif au présent se forme avec **werden** et le **participe passé**.
 
 Au passif, l’imprimante devient le sujet. Le complément **den Drucker** devient donc **der Drucker** au nominatif.
 
-<h2 id="practice">Pour t’entraîner</h2>
+<h2 id="passif-practice">Pour t’entraîner</h2>
 
 Tu peux réutiliser le participe passé que tu connais déjà au Perfekt. Par exemple, **drucken** donne **gedruckt**.
 

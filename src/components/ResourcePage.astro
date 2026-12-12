@@ -16,12 +16,17 @@ import ObjectiveBox from './ObjectiveBox.astro';
 import PerfectConjugationLesson from './PerfectConjugationLesson.astro';
 import PerfectSentencePracticeSuite from './PerfectSentencePracticeSuite.astro';
 import PerfectSentenceTheoryContent from './PerfectSentenceTheoryContent.astro';
+import PersonalPronounsLesson from './PersonalPronounsLesson.astro';
 import SuperlativePracticeSuite from './SuperlativePracticeSuite.astro';
 import SuperlativeRuleLab from './SuperlativeRuleLab.astro';
 import SuperlativeTheoryContent from './SuperlativeTheoryContent.astro';
 import SyntaxQuestionsLesson from './SyntaxQuestionsLesson.astro';
 import SyntaxVerbPositionLesson from './SyntaxVerbPositionLesson.astro';
 import TheoryBox from './TheoryBox.astro';
+import TheoryJourney from './TheoryJourney.astro';
+import { guidedGrammar } from '../data/guidedGrammar';
+import { guidedConjugation } from '../data/guidedConjugation';
+import { guidedSyntax } from '../data/guidedSyntax';
 import DassLesson from './DassLesson.astro';
 import WeilLesson from './WeilLesson.astro';
 import WennLesson from './WennLesson.astro';
@@ -74,16 +79,17 @@ const primaryAction = entry.data.primaryAction;
 const slug = entry.id.split('/').pop()?.replace(/\.md$/, '');
 const hasCasesLesson = isLearningPage && entry.data.category === 'grammaire' && slug === 'les-cas-theorie-de-base';
 const hasPerfectConjugationLesson = isLearningPage && entry.data.category === 'conjugaison' && slug === 'passe-compose';
-const hasGuidedLesson = hasCasesLesson || hasPerfectConjugationLesson;
+const hasPersonalPronounsLesson = isLearningPage && entry.data.category === 'grammaire' && slug === 'les-pronoms-personnels';
+const journeys = { grammaire: guidedGrammar, conjugaison: guidedConjugation, syntaxe: guidedSyntax, general: undefined };
+const journey = entry.collection === 'theorie' && slug ? journeys[entry.data.category]?.[slug] : undefined;
+const standaloneLesson = hasCasesLesson || hasPerfectConjugationLesson || hasPersonalPronounsLesson;
+const hasGuidedLesson = standaloneLesson || Boolean(journey);
 const hasDassLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'dass';
 const hasWeilLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'weil';
 const hasWennLesson = entry.collection === 'theorie' && entry.data.category === 'syntaxe' && slug === 'wenn';
-const practiceAnchorInLesson =
-  hasGuidedLesson ||
-  hasWeilLesson ||
-  hasDassLesson ||
-  hasWennLesson ||
-  (isLearningPage && entry.data.category === 'syntaxe' && slug === 'le-passif');
+const embeddedPractice = hasWeilLesson || hasDassLesson || hasWennLesson
+  ? `#${slug}-practice`
+  : slug === 'le-passif' ? '#passif-practice' : undefined;
 const hasComparativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-comparatif';
 const hasSuperlativeExercise = entry.collection === 'theorie' && entry.data.category === 'grammaire' && slug === 'le-superlatif';
 const hasVerbPositionExercise =
@@ -135,7 +141,7 @@ const hasDedicatedTheoryPractice =
   hasVerbPositionExercise ||
   hasModalSentenceLesson ||
   hasPerfectSentenceLesson ||
-  hasGuidedLesson;
+  standaloneLesson;
 const theoryCategoryLabels = {
   grammaire: 'Grammaire',
   syntaxe: 'Syntaxe',
@@ -211,15 +217,9 @@ const hasChapterDashboard =
               {primaryAction.label}
             </button>
           ) : (
-            !chapterPractice && entry.data.description && <p class="lead">{entry.data.description}</p>
+            !chapterPractice && !journey && entry.data.description && <p class="lead">{entry.data.description}</p>
           )
         }
-        {hasPerfectSentenceLesson && (
-          <div class="category-example-board">
-            <p lang="de"><span class="mark-time">Am Montag</span> <strong class="mark-verb">hat</strong> Lina das Museum <strong class="mark-verbal-tail">besucht</strong>.</p>
-            <small>Lundi, Lina a visité le musée.</small>
-          </div>
-        )}
       </div>
 
       {hasObjectives && <ObjectiveBox title={isExerciseChapter ? 'Objectifs du chapitre' : 'Objectifs'} objectives={entry.data.objectives} />}
@@ -265,6 +265,7 @@ const hasChapterDashboard =
     }
 
     {isLearningPage && <LessonSupport showShortcuts={!hasGuidedLesson} />}
+    <TheoryJourney lesson={journey} topic={entry.data.title} embeddedPractice={embeddedPractice}>
     {chapterPractice ? (
       <>
         <ChapterPractice parts={chapterPractice} />
@@ -272,7 +273,8 @@ const hasChapterDashboard =
       </>
     ) : hasCasesLesson ? <CasesLesson /> :
       hasPerfectConjugationLesson ? <PerfectConjugationLesson sourceUrl={entry.data.sourceUrl}><Content /></PerfectConjugationLesson> :
-      <div id={isLearningPage ? 'lesson' : undefined} class:list={['resource-layout', { 'resource-layout-wide': !hasAside }]}>
+      hasPersonalPronounsLesson ? <PersonalPronounsLesson resources={extraResources}><Content /></PersonalPronounsLesson> :
+      <div id={isLearningPage && !journey ? 'lesson' : undefined} class:list={['resource-layout', { 'resource-layout-wide': !hasAside }]}>
       <div class="prose">
         {
           entry.collection === 'theorie' ? (
@@ -352,7 +354,8 @@ const hasChapterDashboard =
       }
     </div>}
 
-    <div id={isLearningPage && !practiceAnchorInLesson ? "practice" : undefined}>
+    <Fragment slot="practice">
+    <div id={isLearningPage && !hasGuidedLesson ? "practice" : undefined}>
     {hasComparativeExercise && <ComparativeExercise />}
     {hasSuperlativeExercise && <SuperlativeRuleLab />}
     {hasSuperlativeExercise && <SuperlativePracticeSuite />}
@@ -367,11 +370,13 @@ const hasChapterDashboard =
     }
 
     </div>
-    {extraResources.length > 0 && <section class="content-band">
+    {!hasPersonalPronounsLesson && extraResources.length > 0 && <section class="content-band">
       <h2>D’autres exercices pour continuer</h2>
       <div class="external-button-grid">{extraResources.map(link => <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}</div>
     </section>}
     <ImageGallery images={customGrammarSlug ? [] : entry.data.images} />
+    </Fragment>
+    </TheoryJourney>
 
     {
       primaryAction && (

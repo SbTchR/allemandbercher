@@ -265,30 +265,6 @@ export const theoryPracticePages: Record<string, TheoryPracticePage> = {
       ],
     },
   },
-  'grammaire/les-pronoms-personnels': {
-    title: 'Remplacer par un pronom',
-    intro: 'Le pronom dépend de la personne et du cas.',
-    level: '9H',
-    cards: {
-      title: 'Cartes pronoms',
-      intro: 'Entraîne les formes qui se ressemblent.',
-      items: [
-        { front: 'ich à l’accusatif', back: 'mich : Sie sieht mich.' },
-        { front: 'ich au datif', back: 'mir : Er hilft mir.' },
-        { front: 'er à l’accusatif', back: 'ihn : Ich kenne ihn.' },
-        { front: 'er au datif', back: 'ihm : Ich antworte ihm.' },
-      ],
-    },
-    gaps: {
-      title: 'Choisis le pronom',
-      intro: 'Écris le pronom qui remplace le groupe.',
-      items: [
-        { prompt: 'Remplace den Lehrer.', parts: ['Ich sehe ', '.'], gaps: [{ answer: 'ihn' }], hint: 'den Lehrer est masculin accusatif.' },
-        { prompt: 'Remplace meiner Freundin.', parts: ['Ich helfe ', '.'], gaps: [{ answer: 'ihr' }], hint: 'meiner Freundin est féminin datif.' },
-        { prompt: 'Remplace Anna und Paul.', parts: ['Wir treffen ', ' im Park.'], gaps: [{ answer: 'sie' }], hint: 'Deux personnes en CVD : sie.' },
-      ],
-    },
-  },
   'grammaire/les-pronoms-possessifs': {
     title: 'Déterminants possessifs',
     intro: 'Choisis d’abord le possesseur, puis accorde le déterminant avec le nom.',
@@ -949,13 +925,6 @@ export const theoryPracticePages: Record<string, TheoryPracticePage> = {
 
 // Observations used next to the rule on pages without a dedicated theory workshop.
 const extraObservations: Record<string, TheoryPracticePage['lab']> = {
-  'grammaire/les-pronoms-personnels': {
-    title: 'Remplace le groupe, garde son rôle', intro: 'Choisis la fonction du pronom.', options: [
-      {label:'Sujet',sentenceHtml:'<span class="mark-subject">Der Junge → Er</span> spielt.',note:'Sujet, nominatif : der Junge devient er.'},
-      {label:'CVD',sentenceHtml:'Ich sehe <span class="case-chip case-chip-accusative">den Jungen → ihn</span>.',note:'La personne vue est le CVD : accusatif, ihn.'},
-      {label:'CVI',sentenceHtml:'Ich helfe <span class="case-chip case-chip-dative">dem Jungen → ihm</span>.',note:'helfen demande le datif : ihm.'},
-    ],
-  },
   'syntaxe/und-oder-aber-denn-also': {
     title:'Le connecteur ne prend pas de place',intro:'Compare une affirmation et une question.',options:[
       {label:'Affirmation',sentenceHtml:'Ich lese, aber <span class="mark-subject">du</span> <span class="mark-verb">spielst</span>.',note:'Après aber : sujet en 1, verbe en 2.'},

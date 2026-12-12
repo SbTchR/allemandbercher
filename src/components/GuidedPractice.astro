@@ -25,6 +25,7 @@ const { stages } = Astro.props;
       </div>
       <div class="guided-question">
         <p class="guided-instruction" data-instruction></p>
+        <p class="guided-source" lang="de" data-source hidden><span data-source-before></span><mark data-source-focus></mark><span data-source-after></span></p>
         <p class="guided-sentence" lang="de" data-sentence hidden><span data-before></span><strong data-gap><span data-preview></span><span data-target></span></strong><span data-after></span></p>
         <p class="guided-french" data-french></p>
         <p class="guided-clues" lang="de" data-clues hidden></p>
@@ -199,6 +200,71 @@ const { stages } = Astro.props;
       showChoices();
     }
 
+    function placePiece(index: string) {
+      const item = exercise();
+      if (item.kind !== 'order') return;
+      const selected = attempt().choices;
+      const previous = selected.indexOf(index);
+      if (previous < 0) selected.push(index);
+      else selected.splice(previous, 1);
+      edit();
+      if (selected.length === item.pieces.length) {
+        const answer = selected.map((key) => item.pieces[Number(key)]).join(' ');
+        grade(answer, answer === item.pieces.join(' '), item.hint);
+      }
+      showOrder();
+    }
+
+    function showOrder() {
+      const item = exercise();
+      if (item.kind !== 'order') return;
+      const selected = attempt().choices;
+      const words = selected.map((key) => item.pieces[Number(key)]);
+      if (words.length < item.pieces.length) words.push('…');
+      el('[data-preview]').textContent = words.join(' ');
+      for (const button of fields.querySelectorAll('button')) {
+        const index = selected.indexOf(button.value);
+        button.setAttribute('aria-pressed', String(index >= 0));
+        button.textContent = (index < 0 ? '' : (index + 1) + ' · ') + item.pieces[Number(button.value)];
+      }
+    }
+
+    function renderOrder(pieces: string[]) {
+      const bank = document.createElement('div');
+      bank.className = 'guided-choices';
+      const indices = pieces.map((_, index) => index);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      if (indices.every((index, i) => index === i)) indices.reverse();
+      for (const index of indices) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'grammar-choice';
+        button.lang = 'de';
+        button.value = String(index);
+        button.draggable = true;
+        button.addEventListener('click', () => placePiece(button.value));
+        button.addEventListener('dragstart', (event) => {
+          event.dataTransfer?.setData('application/x-phrase-piece', button.value);
+        });
+        bank.append(button);
+      }
+      fields.replaceChildren(bank);
+      showOrder();
+    }
+
+    sentence.addEventListener('dragover', (event) => {
+      if (event.dataTransfer?.types.includes('application/x-phrase-piece')) event.preventDefault();
+    });
+    sentence.addEventListener('drop', (event) => {
+      const key = event.dataTransfer?.getData('application/x-phrase-piece');
+      if (!key || !Array.from(fields.querySelectorAll('button')).some((button) => button.value === key)) return;
+      event.preventDefault();
+      if (!attempt().choices.includes(key)) placePiece(key);
+    });
+
     function render(focusCounter = false) {
       const item = exercise();
       const length = stages[stage].items.length;
@@ -211,7 +277,13 @@ const { stages } = Astro.props;
       stageButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(stage === index)));
 
       el('[data-instruction]').textContent = stages[stage].instruction;
-      el('[data-french]').textContent = item.french;
+      const french = el('[data-french]');
+      french.textContent = item.french ?? '';
+      french.hidden = !item.french;
+      el('[data-source]').hidden = !item.source;
+      el('[data-source-before]').textContent = item.source?.before ?? '';
+      el('[data-source-focus]').textContent = item.source?.focus ?? '';
+      el('[data-source-after]').textContent = item.source?.after ?? '';
       const [before, after = ''] = item.sentence?.split('…') ?? [];
       const target = item.target ?? '';
       sentence.hidden = !item.sentence;
@@ -221,11 +293,15 @@ const { stages } = Astro.props;
       el('[data-after]').textContent = after.slice(target.length);
       clues.hidden = !item.clues;
       clues.textContent = item.clues ?? '';
-      fields.hidden = item.kind !== 'choice';
+      fields.hidden = item.kind === 'write';
+      sentence.classList.toggle('guided-drop', item.kind === 'order');
+      if (item.kind === 'order') sentence.setAttribute('aria-live', 'polite');
+      else sentence.removeAttribute('aria-live');
       el('[data-writing]').hidden = item.kind !== 'write';
-      el('[data-check]').hidden = item.kind === 'choice' && item.fields.length === 1;
+      el('[data-check]').hidden = item.kind === 'order' || (item.kind === 'choice' && item.fields.length === 1);
       written.value = attempt().written;
       if (item.kind === 'choice') renderChoices();
+      else if (item.kind === 'order') renderOrder(item.pieces);
       else el('[data-label]').textContent = item.label;
 
       el('[data-solution]').textContent = item.correction;
@@ -239,17 +315,18 @@ const { stages } = Astro.props;
     el('form').addEventListener('submit', (event) => {
       event.preventDefault();
       const item = exercise();
+      if (item.kind === 'order') return;
       if (item.kind === 'choice') {
         checkChoices();
         showChoices();
         return;
       }
-      const response = normalizeGuidedAnswer(attempt().written);
+      const response = normalizeGuidedAnswer(attempt().written, item.caseSensitive);
       if (!response) {
         incomplete('Écris ta réponse avant de la vérifier.');
         return;
       }
-      grade(response, item.answers.some((answer) => normalizeGuidedAnswer(answer) === response), item.hint);
+      grade(response, item.answers.some((answer) => normalizeGuidedAnswer(answer, item.caseSensitive) === response), item.hint);
     });
     written.addEventListener('input', () => {
       attempt().written = written.value;
@@ -317,10 +394,21 @@ const { stages } = Astro.props;
   .guided-question { margin-bottom: 12px; padding: 11px 14px; border-radius: var(--radius-md); background: var(--bg-top); }
   .guided-question p { margin: 0; }
   .guided-instruction, .guided-clues { color: var(--muted); }
-  .guided-sentence, .guided-french { color: var(--ink); font-size: clamp(1.14rem, 2vw, 1.5rem); font-weight: 900; }
+  .guided-source, .guided-sentence, .guided-french { color: var(--ink); font-size: clamp(1.14rem, 2vw, 1.5rem); font-weight: 900; }
+  .guided-source:not([hidden]) + .guided-sentence:not([hidden]) { margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border); }
+  .guided-source mark {
+    padding-inline: .12em;
+    border-radius: 4px 4px 0 0;
+    border-bottom: 2px solid var(--muted);
+    color: inherit;
+    background: white;
+    box-decoration-break: clone;
+  }
   .guided-sentence:not([hidden]) + .guided-french { color: var(--muted); font-size: 1rem; font-weight: 500; }
   [data-gap] { display: inline; padding-inline: .15em; border-radius: 4px; background: var(--accent-yellow-soft); color: var(--ink); box-decoration-break: clone; }
   .guided-fields { gap: 8px 16px; }
+  .guided-question .guided-drop { margin-block: 8px; padding: 10px; border: 2px dashed var(--link); border-radius: 10px; background: white; }
+  .guided-fields :global(button[draggable="true"]) { cursor: grab; }
   .guided-fields :global(fieldset) { min-width: 0; margin: 0; padding: 0; border: 0; }
   .guided-fields :global(legend) { margin-bottom: 4px; padding: 0; color: var(--ink); font-weight: 800; }
   .guided-fields :global(.guided-sr) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }

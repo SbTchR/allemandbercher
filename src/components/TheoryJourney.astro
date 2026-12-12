@@ -1,0 +1,219 @@
+---
+import GuidedLesson from './GuidedLesson.astro';
+import GuidedPractice from './GuidedPractice.astro';
+import SentencePair from './SentencePair.astro';
+import GrammarMatrix from './GrammarMatrix.astro';
+import { groups, type Theory } from '../data/guidedTheory';
+
+type Props = { topic: string; lesson?: Theory; embeddedPractice?: string };
+const { topic, lesson, embeddedPractice } = Astro.props;
+---
+
+{lesson ? (
+  <GuidedLesson topic={topic}>
+    <div slot="lesson" class="journey" data-journey>
+      <div class="journey-picker" role="group" aria-label="Étapes de la leçon" data-picker hidden>
+        {lesson.steps.map(([title], index) => (
+          <button type="button" class="grammar-choice" title={title} aria-label={`Étape ${index + 1} sur ${lesson.steps.length} · ${title}`}
+            aria-controls={'discovery-' + index} aria-pressed={index === 0}>{index + 1}</button>
+        ))}
+      </div>
+      {lesson.steps.map(([title, rule, de, fr, question, answer, alternative, feedback, change], index) => (
+        <section id={'discovery-' + index} aria-labelledby={'discovery-title-' + index} data-step>
+          <h2 id={'discovery-title-' + index} tabindex="-1">{title}</h2>
+          <p class="journey-rule">{rule}</p>
+          <div id={'example-' + index} aria-live={change ? 'polite' : undefined}>
+            <div data-original><SentencePair de={groups(de)} fr={groups(fr)} /></div>
+            {change && (
+              <div data-changed hidden>
+                <SentencePair de={groups(change.de)} fr={groups(change.fr)} />
+                <p class="journey-rule">{change.note}</p>
+              </div>
+            )}
+          </div>
+          {change && (
+            <button type="button" class="text-link journey-transform" data-change={change.action}
+              aria-controls={'example-' + index} aria-expanded="false" hidden>{change.action}</button>
+          )}
+          <fieldset hidden>
+            <legend>{question}</legend>
+            <div class="grammar-choice-row">
+              {((index + title.length) % 2 ? [alternative, answer] : [answer, alternative]).map((choice) => (
+                <button class="grammar-choice" type="button" aria-pressed="false" data-right={choice === answer || undefined}>{choice}</button>
+              ))}
+            </div>
+            <p class="journey-feedback" role="status" data-feedback-text={feedback}></p>
+          </fieldset>
+        </section>
+      ))}
+      <div class="journey-nav" hidden>
+        <button class="text-link" type="button" data-previous>← Retour</button>
+        <button class="journey-next" type="button" data-forward>Étape suivante →</button>
+        <a class="journey-next" href="#memory" data-guided-next data-to-memory>Mémoriser →</a>
+      </div>
+      <details class="external-quest" data-extra>
+        <summary>Aller plus loin dans la théorie</summary>
+        <slot />
+      </details>
+    </div>
+    <div slot="memory" class="journey" data-journey>
+      {lesson.memory.length > 1 && (
+        <div class="journey-picker journey-tables" role="group" aria-label="Tableaux à réviser" data-picker hidden>
+          {lesson.memory.map(({ title }, index) => (
+            <button type="button" class="grammar-choice" aria-controls={'revision-' + index} aria-pressed={index === 0}>{title}</button>
+          ))}
+        </div>
+      )}
+      {lesson.memory.map((table, index) => (
+        <section id={'revision-' + index} data-step>
+          <h2 tabindex="-1">{table.title}</h2>
+          <GrammarMatrix table={table} memorize compact />
+        </section>
+      ))}
+      <a class="journey-next" href="#practice" data-guided-next>S’entraîner →</a>
+    </div>
+    <div slot="practice">
+      <GuidedPractice stages={lesson.stages} />
+      {embeddedPractice ? (
+        <a class="text-link journey-extra-link" href={embeddedPractice}>Autres exercices →</a>
+      ) : (
+        <details class="external-quest" data-extra>
+          <summary>Autres exercices et ressources</summary>
+          <slot name="practice" />
+        </details>
+      )}
+    </div>
+  </GuidedLesson>
+) : (
+  <Fragment>
+    <slot />
+    <slot name="practice" />
+  </Fragment>
+)}
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-journey]')) {
+    const panels = Array.from(root.querySelectorAll<HTMLElement>(':scope > [data-step]'));
+    const picker = root.querySelector<HTMLElement>('[data-picker]');
+    const buttons = picker?.querySelectorAll('button');
+    const nav = root.querySelector<HTMLElement>('.journey-nav');
+    const previous = nav?.querySelector<HTMLButtonElement>('[data-previous]');
+    const forward = nav?.querySelector<HTMLButtonElement>('[data-forward]');
+    const memory = nav?.querySelector<HTMLAnchorElement>('[data-to-memory]');
+    let step = 0;
+
+    function showStep(index: number, focus = false) {
+      step = index;
+      panels.forEach((panel, i) => { panel.hidden = index !== i; });
+      buttons?.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+      if (previous) previous.disabled = index === 0;
+      if (forward) forward.hidden = index === panels.length - 1;
+      if (memory) memory.hidden = index !== panels.length - 1;
+      if (focus) panels[index].querySelector('h2')?.focus();
+    }
+
+    buttons?.forEach((button, i) => button.addEventListener('click', () => showStep(i)));
+    previous?.addEventListener('click', () => showStep(step - 1, true));
+    forward?.addEventListener('click', () => showStep(step + 1, true));
+    if (picker) picker.hidden = false;
+    if (nav) nav.hidden = false;
+
+    for (const panel of panels) {
+      const quiz = panel.querySelector('fieldset');
+      if (!quiz) continue;
+      const change = panel.querySelector<HTMLButtonElement>('[data-change]');
+      if (change) {
+        const original = panel.querySelector<HTMLElement>('[data-original]')!;
+        const changed = panel.querySelector<HTMLElement>('[data-changed]')!;
+        change.hidden = false;
+        change.addEventListener('click', () => {
+          const active = changed.hidden;
+          original.hidden = active;
+          changed.hidden = !active;
+          quiz.hidden = active;
+          change.setAttribute('aria-expanded', String(active));
+          change.textContent = active ? '← Revenir à l’exemple' : change.dataset.change!;
+        });
+      }
+      const choices = quiz.querySelectorAll('button');
+      const status = quiz.querySelector<HTMLElement>('[role="status"]')!;
+      for (const button of choices) {
+        button.addEventListener('click', () => {
+          const correct = button.hasAttribute('data-right');
+          for (const option of choices) {
+            option.setAttribute('aria-pressed', String(option === button));
+            option.classList.toggle('is-correct', option === button && correct);
+            option.classList.toggle('is-wrong', option === button && !correct);
+          }
+          status.dataset.result = correct ? 'yes' : 'no';
+          status.textContent = correct ? 'Bien vu ! ' + status.dataset.feedbackText : 'Essaie encore. Compare les deux phrases et la règle.';
+        });
+      }
+      quiz.hidden = false;
+    }
+
+    const followStep = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      const match = panels.findIndex((panel) => panel.contains(target));
+      if (match !== -1) showStep(match);
+    };
+    showStep(0);
+    followStep();
+    window.addEventListener('hashchange', followStep);
+  }
+
+  // Les liens des chapitres peuvent cibler un atelier de la fiche détaillée.
+  function openReference() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.closest('[data-extra]')) return;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent instanceof HTMLDetailsElement) parent.open = true;
+    }
+    requestAnimationFrame(() => target.scrollIntoView());
+  }
+  openReference();
+  window.addEventListener('hashchange', openReference);
+</script>
+
+<style>
+  .journey [hidden] { display: none; }
+  .journey-picker, .journey-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .journey-picker { margin-bottom: 14px; }
+  .journey-picker .grammar-choice { width: auto; min-width: 44px; min-height: 44px; font-size: .94rem; padding: 8px 12px; }
+  .journey-picker [aria-pressed="true"] { border-color: var(--accent-2); background: var(--accent-yellow-soft); }
+  .journey h2 { margin: 0 0 8px; scroll-margin-top: 110px; }
+  .journey-rule { max-width: 74ch; margin: 0 0 12px; }
+  .journey-transform { min-height: 44px; margin-bottom: 12px; font: inherit; font-weight: 900; cursor: pointer; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-changed]:not([hidden]) { animation: change-example 180ms ease-out; }
+    @keyframes change-example { from { opacity: .4; transform: translateY(4px); } }
+  }
+  .journey fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .journey legend { padding: 0; margin-bottom: 8px; font-weight: 850; }
+  .journey fieldset .grammar-choice { min-height: 44px; }
+  .journey-feedback { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; font-weight: 750; }
+  .journey-feedback:empty { display: none; }
+  .journey-feedback[data-result="yes"] { background: var(--grammar-dative-soft); color: var(--grammar-dative); }
+  .journey-feedback[data-result="no"] { background: var(--grammar-verb-soft); color: var(--grammar-verb); }
+  .journey-nav { justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .journey-nav button { cursor: pointer; min-height: 44px; font: inherit; font-weight: 900; }
+  .journey-nav button:disabled { visibility: hidden; }
+  .journey .journey-next {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 7px 15px; border: 1px solid var(--link);
+    border-radius: var(--radius-md); color: white; background: var(--link); text-decoration: none; font-weight: 900; line-height: 1.25;
+  }
+  .journey-next:hover { background: var(--grammar-verb); box-shadow: var(--shadow-hover); }
+  .journey .journey-next[hidden] { display: none; }
+  .journey-extra-link { margin-top: 18px; }
+  [data-extra] { margin-bottom: 0; }
+  [data-extra] > summary:focus-visible { outline-offset: -3px; }
+  @media (max-width: 540px) {
+    .journey-picker { gap: 5px; }
+    .journey-picker .grammar-choice { flex: 1 1 0; min-width: 38px; padding-inline: 5px; font-size: .86rem; }
+    .journey-tables:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .journey-tables button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .journey fieldset .grammar-choice-row { display: flex; }
+    .journey fieldset .grammar-choice { flex: 1 1 120px; width: auto; }
+    .journey-nav .text-link, .journey-nav .journey-next { padding-inline: 8px; font-size: .92rem; }
+  }
+</style>
