@@ -356,6 +356,21 @@ Le Kursbuch et l’Arbeitsbuch couvrent le chapitre aux p. 31–38. Le Wortschat
 
 Les neuf illustrations transparentes et les deux planches ont été créées dans le style sérigraphié des 11H. Les planches montrent quatre portraits et deux moments d’une scène. Les descriptions textuelles donnent les mêmes indices que les images. Les WebP sont dans `public/assets/exercices/11h-k4/`.
 
+## 11H K5 · Ich wünsche mir …
+
+Kursbuch et Arbeitsbuch p. 45–52, Wortschatzheft p. 33–36 et entraînement p. 37–38. La planche des rêves, les témoignages, l’enquête et le projet de concert sont originaux.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Wovon träumst du? | ex. 1 p. 45 | ex. 1 p. 45 | Tu exprimes le même souhait avec sich wünschen et träumen von. |
+| Was für eine Überraschung! | ex. 2 p. 46 | ex. 2–3 p. 46 et ex. 1 p. 52 | Tu repères dans un témoignage qui a offert quoi et comment la personne a réagi. |
+| Wem schenkst du was? | ex. 3 p. 47 | ex. 4–5 p. 47 | Tu remplaces le cadeau ou la personne par un pronom et tu adaptes leur ordre. |
+| Online oder im Laden? | ex. 4 p. 48 et ex. 5 p. 48–49 | ex. 6 et 7a–b p. 48 | Tu repères ce qui attire chaque personne dans les achats en ligne et ce qui la fait hésiter. |
+| Warum kaufst du das? | ex. 6 p. 49 | ex. 7c–d et 8 p. 49 | Tu relies un achat à sa raison avec weil ou à un obstacle qui n’empêche pas l’achat avec obwohl. |
+| Weniger Platz, mehr Zeit? | ex. 7 p. 50 | ex. 9 p. 50 | Tu repères ce que les habitants d’une petite maison décident de garder et tu dis à quoi ils renoncent. |
+| So würde ich gern leben | ex. 8 p. 50 | ex. 10 p. 50 et ex. 3 p. 52 | Tu exprimes ce que tu aimerais avoir, où tu aimerais être et ce que tu aimerais faire. |
+| Was wäre, wenn …? | ex. 9–10 p. 51 | ex. 11–12 p. 51 et ex. 4 p. 52 | Tu construis une hypothèse avec wenn et tu en déduis une conséquence au Konjunktiv II. |
+
 ## Suivi
 
 | Chapitre | État |
@@ -380,7 +395,8 @@ Les neuf illustrations transparentes et les deux planches ont été créées dan
 | 11H K2 | Huit blocs reconstruits à partir des trois supports. 96 phrases. |
 | 11H K3 | Huit blocs construits à partir des trois supports. 96 phrases. |
 | 11H K4 | Neuf blocs construits à partir des trois supports. 100 phrases. |
-| 11H K5–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 11H K5 | Huit blocs construits à partir des trois supports. 96 phrases. |
+| 11H K6–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
