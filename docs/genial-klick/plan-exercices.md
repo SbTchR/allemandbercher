@@ -371,6 +371,21 @@ Kursbuch et Arbeitsbuch p. 45–52, Wortschatzheft p. 33–36 et entraînement p
 | So würde ich gern leben | ex. 8 p. 50 | ex. 10 p. 50 et ex. 3 p. 52 | Tu exprimes ce que tu aimerais avoir, où tu aimerais être et ce que tu aimerais faire. |
 | Was wäre, wenn …? | ex. 9–10 p. 51 | ex. 11–12 p. 51 et ex. 4 p. 52 | Tu construis une hypothèse avec wenn et tu en déduis une conséquence au Konjunktiv II. |
 
+## 11H K6 · Wir tun was!
+
+Kursbuch et Arbeitsbuch p. 53–60, Wortschatzheft p. 39–42 et entraînement p. 43–44. Les actions illustrées, le sondage, les témoignages et la pétition pour une piste cyclable sont fictifs.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Dafür machen wir uns stark! | ex. 1 p. 53 | ex. 1 p. 53 et ex. 2 p. 54 | Tu identifies une action bénévole et tu précises qui fait quoi, pour qui et à quelle fréquence. |
+| Wer hilft wem? | ex. 2 p. 54 | ex. 3 p. 54 et ex. 4 p. 55 | Tu identifies qui aide qui et tu sais quand ajouter un -n ou un -en au nom de la personne. |
+| Wo engagieren sich Jugendliche? | ex. 3 p. 55 | ex. 5 p. 56 | Tu compares les chiffres d’un sondage et tu décris combien de jeunes s’engagent dans chaque domaine. |
+| Wer hilft bei Problemen? | ex. 4 p. 56 | ex. 6–7 p. 57 | Tu expliques comment une déléguée défend les intérêts de sa classe et comment un médiateur aide deux élèves à s’entendre. |
+| Lass uns darüber reden! | ex. 5 p. 57 et bilan p. 60 | ex. 8 p. 58 et ex. 2 p. 60 | Tu dis ce qui te dérange, tu réponds à un reproche et tu proposes une solution à une ou plusieurs personnes. |
+| Genau dieses Projekt! | ex. 5a–b p. 57 et bilan p. 60 | ex. 9 p. 58 | Tu choisis la bonne forme de dies- pour préciser de quel objet ou de quelle action tu parles. |
+| Ein Radweg zur Schule! | ex. 6a–b p. 58 et ex. 7–8 p. 59 | ex. 10a et 10e p. 59 et ex. 3 p. 60 | Tu repères ce que demandent les élèves, tu expliques pourquoi et tu reconnais les arguments pour ou contre leur projet. |
+| Warten, träumen, sich engagieren | ex. 6c–d p. 58 | ex. 10b–d p. 59 | Tu retrouves la préposition qui va avec le verbe et tu mets le groupe nominal au bon cas. |
+
 ## Suivi
 
 | Chapitre | État |
@@ -396,7 +411,8 @@ Kursbuch et Arbeitsbuch p. 45–52, Wortschatzheft p. 33–36 et entraînement p
 | 11H K3 | Huit blocs construits à partir des trois supports. 96 phrases. |
 | 11H K4 | Neuf blocs construits à partir des trois supports. 100 phrases. |
 | 11H K5 | Huit blocs construits à partir des trois supports. 96 phrases. |
-| 11H K6–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 11H K6 | Huit blocs construits à partir des trois supports. 96 phrases. |
+| 11H K7–K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
