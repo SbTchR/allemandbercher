@@ -402,6 +402,22 @@ Kursbuch et Arbeitsbuch p. 61–68, Wortschatzheft p. 45–48 et entraînement p
 | Wilhelm Tell und der Hut | ex. 9 p. 66–67 | ex. 14c p. 67 (qualités d’un héros) | Tu relies les actions de la légende grâce aux personnages, aux verbes et aux mots qui marquent leur ordre. |
 | Wer war Henry Dunant? | ex. 10 p. 67 | ex. 14 p. 67 | Tu utilises des dates et des mots-clés pour reconstituer les étapes de la vie d’Henry Dunant. |
 
+## 11H K8 · Wie geht’s weiter?
+
+Kursbuch et Arbeitsbuch p. 69–76, Wortschatzheft p. 51–53 et entraînement p. 54–55. Les annonces, le blog du camp de cinéma et la bande dessinée sur la journée de Lea sont originaux.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Nach der Schule | ex. 1 p. 69 | ex. 1 p. 69 et ex. 1 p. 76 | Tu distingues stage, emploi de vacances et formation, puis tu exprimes une intention ou un espoir. |
+| Woran oder an wen? | ex. 2 p. 70 | ex. 2–3 p. 70 | Tu demandes de quoi ou de qui on parle en gardant la préposition du verbe. |
+| Unser Souvenirbuch | ex. 2c p. 70 et ex. 3–4 p. 71 | ex. 2c–d p. 70 | Tu reprends un évènement ou une personne sans répéter son nom et tu précises ce que les élèves ont appris. |
+| Welches Angebot passt zu mir? | ex. 5 p. 72 | ex. 4 p. 71 et ex. 5 p. 72 | Tu choisis un séjour qui répond à tes besoins et tu demandes les renseignements qui te manquent. |
+| Entweder … oder … | ex. 5 p. 72 | ex. 6 p. 72 | Tu présentes deux possibilités avec entweder … oder … et tu évites de répéter les mots communs aux deux choix. |
+| Ein Tag im Filmcamp | ex. 6 p. 73 | ex. 7 p. 73 | Tu retrouves le programme du camp dans un blog et tu utilises une relative pour préciser qui fait quoi. |
+| Meine Traumreise | ex. 6c et 7 p. 73 et bilan p. 76 | ex. 8 p. 73 et ex. 2 p. 76 | Tu utilises une préposition suivie d’un pronom relatif pour préciser où tu vas, où tu séjournes et avec qui tu voyages. |
+| Wie werden wir leben? | ex. 8a p. 74 et bilan p. 76 | ex. 9a et 9d p. 74 | Tu annonces ce qui arrivera en utilisant le présent avec un repère de temps ou le futur avec werden. |
+| Ein Montag im Jahr 2045 | ex. 8b–d p. 74 et ex. 9 p. 75 | ex. 9b–c p. 74, ex. 10 p. 75 et ex. 3 p. 76 | Tu décris la journée de Lea en 2045 et tu réagis à des prévisions en exprimant ton accord, ton incertitude ou ton désaccord. |
+
 ## Suivi
 
 | Chapitre | État |
@@ -429,7 +445,7 @@ Kursbuch et Arbeitsbuch p. 61–68, Wortschatzheft p. 45–48 et entraînement p
 | 11H K5 | Huit blocs construits à partir des trois supports. 96 phrases. |
 | 11H K6 | Huit blocs construits à partir des trois supports. 96 phrases. |
 | 11H K7 | Neuf blocs construits à partir des trois supports. 108 phrases. |
-| 11H K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 11H K8 | Neuf blocs construits à partir des trois supports. 108 phrases. |
 
 ## Message à réutiliser
 
