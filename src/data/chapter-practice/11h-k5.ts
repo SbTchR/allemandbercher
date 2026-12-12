@@ -463,8 +463,8 @@ export const chapterElevenFivePractice: ChapterPart[] = [
         {
           label: 'Facile ou impossible ?',
           rows: [
-            { label: 'Sans problème', cells: ['Ich kann', { text: 'gut', label: 'facilement', tone: 'verb' }, 'auf einen Fernseher', { text: 'verzichten.', label: 'infinitif', tone: 'tail' }] },
-            { label: 'Hors de question', cells: ['Ich kann', { text: 'auf keinen Fall', label: 'en aucun cas', tone: 'verb' }, 'auf mein Handy', { text: 'verzichten.', label: 'infinitif', tone: 'tail' }] },
+            { label: 'Sans problème', cells: ['Ich kann', { text: 'gut', label: 'facilement' }, 'auf einen Fernseher', { text: 'verzichten.', label: 'infinitif', tone: 'tail' }] },
+            { label: 'Hors de question', cells: ['Ich kann', { text: 'auf keinen Fall', label: 'en aucun cas' }, 'auf mein Handy', { text: 'verzichten.', label: 'infinitif', tone: 'tail' }] },
           ],
           note: 'Dans la deuxième phrase, auf apparaît deux fois. Auf keinen Fall indique que c’est impossible. Auf mein Handy désigne l’objet dont on parle.',
         },
