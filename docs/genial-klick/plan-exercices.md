@@ -386,6 +386,22 @@ Kursbuch et Arbeitsbuch p. 53–60, Wortschatzheft p. 39–42 et entraînement p
 | Ein Radweg zur Schule! | ex. 6a–b p. 58 et ex. 7–8 p. 59 | ex. 10a et 10e p. 59 et ex. 3 p. 60 | Tu repères ce que demandent les élèves, tu expliques pourquoi et tu reconnais les arguments pour ou contre leur projet. |
 | Warten, träumen, sich engagieren | ex. 6c–d p. 58 | ex. 10b–d p. 59 | Tu retrouves la préposition qui va avec le verbe et tu mets le groupe nominal au bon cas. |
 
+## 11H K7 · So war es – so ist es jetzt
+
+Kursbuch et Arbeitsbuch p. 61–68, Wortschatzheft p. 45–48 et entraînement p. 49–50. La légende de Tell est étudiée comme un récit. Le lexique et les questions sur les héros de l’Arbeitsbuch sont repris dans les deux derniers blocs. Les repères sur la fondation du comité et le prix partagé par Dunant sont vérifiés dans l’[historique du CICR](https://www.icrc.org/fr/document/fondation-et-premieres-annees-du-cicr-1863-1914). L’Escape Game Berliner Mauer reste accessible après le parcours.
+
+| Bloc | Kursbuch | Arbeitsbuch | Ce que l’exercice fait travailler |
+| --- | --- | --- | --- |
+| Was hat sich verändert? | ex. 1 p. 61 | ex. 1 p. 61 | Tu repères des détails sur deux images et tu décris ce qui a changé en utilisant früher et heute. |
+| Was hat sich verändert? | ex. 2–3 p. 62 | ex. 2 p. 61 et ex. 3–4 p. 62 | Tu utilises les formes courantes du prétérit pour raconter ce qui a changé dans tes goûts, tes rêves ou tes habitudes. |
+| Als ich zehn war … | ex. 4 p. 63 | ex. 5–6 p. 63 | Tu relies un événement à un âge ou à un moment du passé en plaçant les deux verbes conjugués de part et d’autre de la virgule. |
+| Meine erste Konzertkarte | ex. 5 p. 63 | ex. 5–6 p. 63 | Tu expliques qui a offert un objet, à quelle occasion et pourquoi il compte encore aujourd’hui. |
+| Vom geteilten Deutschland zur Einheit | ex. 6 p. 64 | ex. 7–8 p. 64 et ex. 9–10 p. 65 | Tu retrouves les grandes étapes de l’histoire allemande de 1945 à 1990 et tu reconnais les mots d’une même famille. |
+| Wann war das? | ex. 6d–e p. 64 et bilan p. 68 | ex. 11 p. 65 et ex. 3 p. 68 | Tu adaptes la terminaison du jour à la phrase et tu écris les années en lettres. |
+| Berlin früher und heute | ex. 7–8 p. 65 et bilan p. 68 | ex. 12–13 p. 66 et ex. 4 p. 68 | Tu annonces les étapes d’un exposé, tu commentes une image et tu donnes un conseil précis à un camarade. |
+| Wilhelm Tell und der Hut | ex. 9 p. 66–67 | ex. 14c p. 67 (qualités d’un héros) | Tu relies les actions de la légende grâce aux personnages, aux verbes et aux mots qui marquent leur ordre. |
+| Wer war Henry Dunant? | ex. 10 p. 67 | ex. 14 p. 67 | Tu utilises des dates et des mots-clés pour reconstituer les étapes de la vie d’Henry Dunant. |
+
 ## Suivi
 
 | Chapitre | État |
@@ -412,7 +428,8 @@ Kursbuch et Arbeitsbuch p. 53–60, Wortschatzheft p. 39–42 et entraînement p
 | 11H K4 | Neuf blocs construits à partir des trois supports. 100 phrases. |
 | 11H K5 | Huit blocs construits à partir des trois supports. 96 phrases. |
 | 11H K6 | Huit blocs construits à partir des trois supports. 96 phrases. |
-| 11H K7–K8 | À traiter un chapitre à la fois à partir des trois supports. |
+| 11H K7 | Neuf blocs construits à partir des trois supports. 108 phrases. |
+| 11H K8 | À traiter un chapitre à la fois à partir des trois supports. |
 
 ## Message à réutiliser
 
