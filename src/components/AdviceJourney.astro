@@ -3,7 +3,6 @@ import type { AdviceEntry } from '../lib/resources';
 import { withBase } from '../lib/paths';
 import { adviceTopics, type AdviceTopic } from '../data/adviceTopics';
 import LessonSupport from './LessonSupport.astro';
-import ListeningPractice from './ListeningPractice.astro';
 import TheoryPracticeSuite from './TheoryPracticeSuite.astro';
 import WritingExerciseLab from './WritingExerciseLab.astro';
 import WritingReview from './WritingReview.astro';
@@ -15,6 +14,7 @@ const slug = entry.id as AdviceTopic;
 const topic = adviceTopics[slug];
 const writing = slug === 'expression-ecrite';
 const listening = slug === 'comprehension-orale';
+const reading = slug === 'comprehension-ecrite';
 ---
 
 <article class="advice-guide learning-page" data-advice-guide>
@@ -32,8 +32,14 @@ const listening = slug === 'comprehension-orale';
   </header>
 
   <LessonSupport showShortcuts={false} />
+  {(reading || listening) && (
+    <section class="guide-practice" id="genial-klick" aria-labelledby="genial-klick-title">
+      <h2 id="genial-klick-title">S’entraîner avec Geni@l Klick</h2>
+      <p>Sur le site de la méthode, choisis le livre utilisé en classe (9, 10/11 1 ou 10/11 2), puis ton chapitre. Dans <strong lang="de">Übungen &amp; Spiele</strong>, cherche un exercice {listening ? 'd’écoute (Hören)' : 'de lecture (Lesen)'}.</p>
+      <a class="text-link" href="https://genialklick.ch/">{listening ? 'Exercices d’écoute sur Geni@l Klick' : 'Exercices de lecture sur Geni@l Klick'} <span aria-hidden="true">↗</span></a>
+    </section>
+  )}
   <div class="guide-body" id="lesson">
-    {listening && <div id="practice" class="guide-listening"><ListeningPractice /></div>}
     <slot />
     {writing && <WritingReview />}
   </div>
@@ -41,8 +47,9 @@ const listening = slug === 'comprehension-orale';
   {!listening && (
     <section class="guide-practice" id="practice" aria-labelledby="advice-practice-title">
       <h2 id="advice-practice-title">À toi d’essayer</h2>
-      {writing && <div id="atelier"><WritingExerciseLab /></div>}
-      <div id="strategies"><TheoryPracticeSuite category="conseils" slug={slug} /></div>
+      <div id="strategies">
+        {writing ? <div id="atelier"><WritingExerciseLab /></div> : <TheoryPracticeSuite category="conseils" slug={slug} />}
+      </div>
     </section>
   )}
 </article>

@@ -1,6 +1,6 @@
 import { practice, syntax, table, type Theory } from './guidedTheory';
 
-const verbPlaces = ['En première place', 'En deuxième place', 'À la fin'];
+const verbPlaces = ['En première place', 'En deuxième place'];
 const verbQuestion = 'Où est le verbe conjugué surligné ? Compte les groupes de la proposition qui le contient.';
 const secondPosition = table('La place du verbe conjugué', 'Phrase|Début|Verbe|Suite', [
   'Affirmation|Ich|spiele|Tennis.', 'Temps en tête|Am Montag|spiele|ich Tennis.',
@@ -29,7 +29,15 @@ export const guidedSyntax: Record<string, Theory> = {
         'Avec wann, comment commencer ?', 'Wann spielst du', 'Wann du spielst', 'Wann occupe la première place dans la question directe.'],
     ],
     memory: [secondPosition],
-    stages: syntax({ identify: verbQuestion, categories: verbPlaces, write: 'Écris la phrase en commençant par le premier groupe indiqué. Observe le signe final.' }, [
+    stages: syntax({
+      identify: verbQuestion,
+      categories: verbPlaces,
+      write: 'Écris la phrase en commençant par le premier groupe indiqué. Observe le signe final.',
+      transfer: [
+        ['Après le repas, nous jouons aux cartes.', 'nach dem Essen · wir · Karten spielen', 'Nach dem Essen spielen wir Karten.', 'Le groupe de temps entier occupe la première position.'],
+        ['Est-ce que ton père travaille ici ?', 'arbeiten · dein Vater · hier ?', 'Arbeitet dein Vater hier?', 'Une question sans mot interrogatif commence par le verbe conjugué.'],
+      ],
+    }, [
       ['Ich ~[spiele]|Tennis.', 'Je joue au tennis.', 'Ich · Tennis · spielen', 'En deuxième place', 'Après le sujet, place le verbe conjugué.'],
       ['Am Montag ~[habe]|ich|Sport.', 'Lundi, j’ai du sport.', 'Am Montag · ich · Sport · haben', 'En deuxième place', 'Am Montag forme un seul groupe.'],
       ['~[Kommst]|du|heute?', 'Tu viens aujourd’hui ?', 'kommen · du · heute ?', 'En première place', 'La réponse peut être oui ou non. Commence par le verbe.'],
@@ -60,15 +68,23 @@ export const guidedSyntax: Record<string, Theory> = {
         'q Wann|v kannst|s du|i kommen?', 'q Quand|v peux-|s tu|i venir ?',
         'Retire wann pour poser une question oui/non.', 'Kannst du kommen?', 'Kommen kannst du?', 'Kannst ouvre la question neutre. Kommen reste à la fin.'],
     ],
-    memory: [table('Les mots pour interroger', 'Information|Mot allemand|Réponse possible', ['personne|wer|Mia', 'chose|was|ein Buch', 'lieu|wo|in Bern', 'destination|wohin|nach Berlin', 'origine|woher|aus Basel', 'moment|wann|morgen', 'manière|wie|mit dem Bus', 'raison|warum|weil ich müde bin', 'quantité|wie viel|zwei Liter', 'heure|um wie viel Uhr|um acht Uhr']), secondPosition],
-    stages: syntax({ identify: 'Quel type de réponse attends-tu avec ce début de question ?', categories: ['Oui ou non', 'Un lieu', 'Un moment', 'Une personne', 'Une raison', 'Une chose'], write: 'Pose la question en allemand. Choisis le début qui correspond à l’information demandée.' }, [
+    memory: [table('Les mots pour interroger', 'Information|Mot allemand|Réponse possible', ['personne|wer|Mia', 'chose|was|ein Buch', 'lieu|wo|in Bern', 'destination|wohin|nach Berlin', 'origine|woher|aus Basel', 'moment|wann|morgen', 'manière|wie|mit dem Bus', 'raison|warum|weil ich müde bin', 'quantité|wie viel|zwei Liter', 'heure|um wie viel Uhr|um acht Uhr'], [9, 9, 9, 9, 9, 9, 9, 10, 9, 9]), secondPosition],
+    stages: syntax({
+      identify: 'Quel type de réponse attends-tu avec ce début de question ?',
+      categories: ['Oui ou non', 'Un lieu', 'Un moment', 'Une personne', 'Une raison', 'Une chose'],
+      write: 'Pose la question en allemand. Choisis le début qui correspond à l’information demandée.',
+      transfer: [
+        ['Où habite ton frère ?', 'dein Bruder · wohnen', 'Wo wohnt dein Bruder?', 'Demande le lieu où il habite. Place le verbe devant le sujet.'],
+        ['Vous avez faim ?', 'ihr · Hunger haben', 'Habt ihr Hunger?', 'Pour une réponse par oui ou non, commence par le verbe accordé avec ihr.'],
+      ],
+    }, [
       ['~[Spielst]|du|Tennis?', 'Tu joues au tennis ?', 'du · Tennis · spielen', 'Oui ou non', 'Une question sans mot interrogatif commence par le verbe.'],
       ['[Wo] ~wohnst|du?', 'Où habites-tu ?', 'du · wohnen', 'Un lieu', 'On attend le nom du lieu où tu habites.'],
       ['[Wann] ~kommt|der Bus?', 'Quand arrive le bus ?', 'der Bus · kommen', 'Un moment', 'Demande le moment, puis place le verbe.'],
       ['[Wer] ~spielt|Gitarre?', 'Qui joue de la guitare ?', 'Gitarre · spielen', 'Une personne', 'Le mot interrogatif remplace ici le sujet.'],
       ['~[Hast]|du|Zeit?', 'As-tu le temps ?', 'du · Zeit · haben', 'Oui ou non', 'Commence par la forme de haben pour du.'],
       ['[Was] ~liest|Mia?', 'Que lit Mia ?', 'Mia · lesen', 'Une chose', 'La réponse pourrait être ein Buch.'],
-      ['[Warum] ~bist|du|müde?', 'Pourquoi es-tu fatigué ?', 'du · müde · sein', 'Une raison', 'On pourrait répondre avec weil.'],
+      ['[Warum] ~bist|du|müde?', 'Pourquoi es-tu fatigué ?', 'du · müde · sein', 'Une raison', 'Warum demande la raison. En 10H, tu apprends à répondre avec weil.'],
       ['[Wohin] ~fahrt|ihr?', 'Où allez-vous en voiture ?', 'ihr · fahren · destination', 'Un lieu', 'Demande la destination et conjugue fahren avec ihr.'],
       ['[Um wie viel Uhr] ~beginnt|die Schule?', 'À quelle heure commence l’école ?', 'um … Uhr · die Schule · beginnen', 'Un moment', 'Toute la demande d’heure se place avant le verbe.', ['Um wieviel Uhr beginnt die Schule?']],
       ['~[Kannst]|du|schwimmen?', 'Sais-tu nager ?', 'du · können · schwimmen', 'Oui ou non', 'Seul le modal se conjugue et passe devant le sujet.'],
@@ -92,13 +108,21 @@ export const guidedSyntax: Record<string, Theory> = {
         'v Darf|s ich|a das Fenster|i aufmachen?', 'v Puis-|s je|i ouvrir|a la fenêtre ?',
         'Quelle fin pour « Kannst du mich … ? » avec anrufen ?', 'anrufen', 'rufen an', 'À l’infinitif après le modal, la particule reste attachée.'],
     ],
-    memory: [table('Le cadre de la phrase', 'Type|Début|Milieu|Fin', ['Sujet en tête|Ich muss|heute|lernen.', 'Temps en tête|Heute muss|ich|lernen.', 'Oui/non|Muss|ich heute|lernen?', 'Avec wann|Wann muss|ich|lernen?', 'Avec weil|weil|ich heute|lernen muss'])],
-    stages: syntax({ identify: 'Quelle est la fonction du verbe surligné ?', categories: ['Modal conjugué', 'Action à l’infinitif'], write: 'Écris la phrase. Garde le début indiqué, conjugue le modal et place l’action.' }, [
+    memory: [table('Le cadre de la phrase', 'Type|Début|Milieu|Fin', ['Sujet en tête|Ich muss|heute|lernen.', 'Temps en tête|Heute muss|ich|lernen.', 'Oui/non|Muss|ich heute|lernen?', 'Avec wann|Wann muss|ich|lernen?', 'Avec weil|weil|ich heute|lernen muss'], [9, 9, 9, 9, 10])],
+    stages: syntax({
+      identify: 'Quelle est la fonction du verbe surligné ?',
+      categories: ['Modal conjugué', 'Action à l’infinitif'],
+      write: 'Écris la phrase. Garde le début indiqué, conjugue le modal et place l’action.',
+      transfer: [
+        ['Samedi, nous pouvons cuisiner ensemble.', 'am Samstag · wir · können · zusammen · kochen', 'Am Samstag können wir zusammen kochen.', 'Am Samstag compte comme un seul groupe. Place le modal juste après.'],
+        ['As-tu le droit de venir avec nous ?', 'dürfen · du · mitkommen ?', 'Darfst du mitkommen?', 'Commence par le modal conjugué. La particule mit reste attachée à l’infinitif.'],
+      ],
+    }, [
       ['Ich ~[kann]|gut|schwimmen.', 'Je sais bien nager.', 'Ich · können · gut · schwimmen', 'Modal conjugué', 'La capacité se conjugue avec ich, l’action ferme la phrase.'],
       ['Wir ~müssen|Deutsch|[lernen].', 'Nous devons apprendre l’allemand.', 'Wir · müssen · Deutsch · lernen', 'Action à l’infinitif', 'L’action se place après la matière.'],
       ['Heute ~[will]|Ben|Tennis|spielen.', 'Aujourd’hui, Ben veut jouer au tennis.', 'Heute · Ben · wollen · Tennis · spielen', 'Modal conjugué', 'Après Heute, le verbe qui exprime la volonté précède Ben.'],
       ['~[Darf]|ich|das Fenster|öffnen?', 'Puis-je ouvrir la fenêtre ?', 'dürfen · ich · das Fenster · öffnen ?', 'Modal conjugué', 'La demande de permission commence par le modal.'],
-      ['Du ~sollst|deine Mutter|[anrufen].', 'Tu dois appeler ta mère.', 'Du · sollen · deine Mutter · anrufen', 'Action à l’infinitif', 'La particule an reste attachée à l’infinitif.'],
+      ['Du ~sollst|deine Mutter|[anrufen].', 'Tu dois appeler ta mère.', 'Du · sollen · deine Mutter · anrufen', 'Action à l’infinitif', 'La particule an reste attachée à l’infinitif.', undefined, 10],
       ['Wann ~[könnt]|ihr|kommen?', 'Quand pouvez-vous venir ?', 'Wann · ihr · können · kommen ?', 'Modal conjugué', 'Après le mot interrogatif vient le modal de ihr.'],
       ['Am Freitag ~wollen|wir|ins Kino|[gehen].', 'Vendredi, nous voulons aller au cinéma.', 'Am Freitag · wir · wollen · ins Kino · gehen', 'Action à l’infinitif', 'Le lieu va avant l’infinitif. Le modal suit le groupe de temps.'],
       ['Lina ~[möchte]|ein Eis|essen.', 'Lina aimerait manger une glace.', 'Lina · möchte · ein Eis · essen', 'Modal conjugué', 'La forme du souhait occupe la deuxième place.'],
@@ -126,7 +150,15 @@ export const guidedSyntax: Record<string, Theory> = {
     ],
     memory: [table('Les places au Perfekt', 'Construction|Début|Milieu|Fin', ['Sujet en tête|Ich habe|Tennis|gespielt.', 'Temps en tête|Gestern habe|ich Tennis|gespielt.', 'Déplacement|Ben ist|nach Bern|gefahren.', 'Question oui/non|Hast|du Tennis|gespielt?', 'Question précise|Wann hast|du Tennis|gespielt?']),
       table('La paire à retenir', 'Infinitif|Auxiliaire avec er|Participe', ['spielen|hat|gespielt', 'lesen|hat|gelesen', 'machen|hat|gemacht', 'besuchen|hat|besucht', 'gehen|ist|gegangen', 'fahren (voyage)|ist|gefahren', 'bleiben|ist|geblieben', 'kommen|ist|gekommen'])],
-    stages: syntax({ identify: 'Dans le Perfekt, quelle partie est surlignée ?', categories: ['Auxiliaire', 'Participe passé'], write: 'Écris la phrase au Perfekt en gardant le début proposé.' }, [
+    stages: syntax({
+      identify: 'Dans le Perfekt, quelle partie est surlignée ?',
+      categories: ['Auxiliaire', 'Participe passé'],
+      write: 'Écris la phrase au Perfekt en gardant le début proposé.',
+      transfer: [
+        ['Hier, nous avons joué au foot.', 'gestern · wir · Fussball · spielen', 'Gestern haben wir Fussball gespielt.', 'Place l’auxiliaire juste après le moment et le participe à la fin.'],
+        ['Est-ce que Lena est venue en train ?', 'sein · Lena · mit dem Zug · kommen ?', 'Ist Lena mit dem Zug gekommen?', 'Dans la question, commence par l’auxiliaire de kommen.'],
+      ],
+    }, [
       ['Ich ~[habe]|Tennis|gespielt.', 'J’ai joué au tennis.', 'Ich · Tennis · spielen', 'Auxiliaire', 'Avec spielen, conjugue haben en deuxième place.'],
       ['Gestern ~ist|Lina|nach Bern|[gefahren].', 'Hier, Lina est allée à Berne.', 'Gestern · Lina · nach Bern · fahren', 'Participe passé', 'Le voyage se raconte avec sein. La forme de fahren ferme la phrase.'],
       ['~[Hast]|du|das Buch|gelesen?', 'As-tu lu le livre ?', 'haben · du · das Buch · lesen ?', 'Auxiliaire', 'La question oui/non commence par la forme conjuguée de haben.'],
@@ -158,7 +190,15 @@ export const guidedSyntax: Record<string, Theory> = {
         'Que places-tu après « Weil es regnet, » ?', 'bleibe ich hier.', 'ich bleibe hier.', 'Les deux verbes conjugués se retrouvent de part et d’autre de la virgule.'],
     ],
     memory: [subordinate, table('Deux ordres pour une raison', 'Début|Suite', ['Ich bleibe hier,|weil es regnet.', 'Weil es regnet,|bleibe ich hier.'])],
-    stages: syntax({ identify: 'Le groupe surligné indique-t-il ce qui se passe ou pourquoi cela se passe ?', categories: ['Ce qui se passe', 'La raison'], write: 'Relie les idées avec weil. Respecte le début indiqué et place la virgule.' }, [
+    stages: syntax({
+      identify: 'Le groupe surligné indique-t-il ce qui se passe ou pourquoi cela se passe ?',
+      categories: ['Ce qui se passe', 'La raison'],
+      write: 'Relie les idées avec weil. Respecte le début indiqué et place la virgule.',
+      transfer: [
+        ['Je prends le bus parce que mon vélo est cassé.', 'Ich nehme den Bus / mein Rad ist kaputt', 'Ich nehme den Bus, weil mein Rad kaputt ist.', 'Après weil, termine la raison par la forme de sein.'],
+        ['Comme elle a froid, Mia ferme la fenêtre.', 'Weil · ihr ist kalt / Mia macht das Fenster zu', 'Weil ihr kalt ist, macht Mia das Fenster zu.', 'Termine la raison par ist. Le verbe de la principale suit la virgule et sa particule reste à la fin.'],
+      ],
+    }, [
       ['Ich bleibe hier, [weil ~es|regnet].', 'Je reste ici parce qu’il pleut.', 'Ich bleibe hier / es regnet', 'La raison', 'La raison suit weil. Le verbe de cette partie ferme la phrase.'],
       ['[Mia trinkt], weil ~sie|Durst|hat.', 'Mia boit parce qu’elle a soif.', 'Mia trinkt / sie hat Durst', 'Ce qui se passe', 'Boire est l’action. Dans la raison, déplace hat après Durst.'],
       ['Ben schläft, [weil ~er|müde|ist].', 'Ben dort parce qu’il est fatigué.', 'Ben schläft / er ist müde', 'La raison', 'La fatigue explique le sommeil. Place la forme de sein en dernier.'],
@@ -190,7 +230,15 @@ export const guidedSyntax: Record<string, Theory> = {
         'Avec « du hast gewonnen », quelle fin après dass ?', 'gewonnen hast', 'hast gewonnen', 'Au Perfekt, l’auxiliaire conjugué se place en dernier.'],
     ],
     memory: [table('Introduire une idée', 'Français|Début allemand|Fin possible', ['je pense que|ich denke, dass|du recht hast', 'je crois que|ich glaube, dass|Mia kommt', 'je sais que|ich weiss, dass|er hier ist', 'elle dit que|sie sagt, dass|sie Zeit hat', 'j’espère que|ich hoffe, dass|du kommen kannst'])],
-    stages: syntax({ identify: 'Que fait la personne avec les mots surlignés ?', categories: ['Une opinion', 'Un savoir', 'Un espoir', 'Des paroles rapportées'], write: 'Rapporte l’idée avec dass. Transforme l’ordre de la deuxième partie.' }, [
+    stages: syntax({
+      identify: 'Que fait la personne avec les mots surlignés ?',
+      categories: ['Une opinion', 'Un savoir', 'Un espoir', 'Des paroles rapportées'],
+      write: 'Rapporte l’idée avec dass. Transforme l’ordre de la deuxième partie.',
+      transfer: [
+        ['Nous pensons que Léa a le temps.', 'Wir denken / Lea hat Zeit', 'Wir denken, dass Lea Zeit hat.', 'Garde Lea après dass et déplace le verbe derrière Zeit.'],
+        ['Paul dit qu’il doit travailler.', 'Paul sagt / er muss arbeiten', 'Paul sagt, dass er arbeiten muss.', 'Le modal conjugué se place après l’infinitif dans cette subordonnée.'],
+      ],
+    }, [
       ['[Ich denke], dass ~Mia|recht|hat.', 'Je pense que Mia a raison.', 'Ich denke / Mia hat recht', 'Une opinion', 'Denken introduit une pensée. Hat vient après recht.'],
       ['[Ben sagt], dass ~er|müde|ist.', 'Ben dit qu’il est fatigué.', 'Ben sagt / er ist müde', 'Des paroles rapportées', 'Sagen rapporte des paroles. Termine avec ist.'],
       ['[Ich weiss], dass ~du|gerne|liest.', 'Je sais que tu aimes lire.', 'Ich weiss / du liest gerne', 'Un savoir', 'Wissen indique ce que l’on sait. Le verbe de du vient après gerne.', ['Ich weiss, dass du gern liest.']],
@@ -213,7 +261,7 @@ export const guidedSyntax: Record<string, Theory> = {
           note: 'La condition garde son ordre. Dans la principale, komme passe devant ich.' }],
       ['Quand… à chaque fois', 'Wenn peut aussi signifier « quand » pour une habitude. Imagine que la même chose se reproduit plusieurs fois.',
         'm Immer|c wenn|s es|v regnet,|v lese|s ich.', 'c Chaque fois qu’|s il|v pleut,|s je|v lis.',
-        'Quel mot souligne la répétition ?', 'immer', 'es', 'Immer wenn signifie « chaque fois que ». Pour une occasion unique passée, pense à als.'],
+        'Quel mot souligne la répétition ?', 'immer', 'es', 'Immer wenn signifie « chaque fois que ». L’action se répète.'],
       ['La condition devant', 'Tu peux commencer par la condition. Elle compte comme une seule place, donc la principale commence par son verbe.',
         'c Wenn|s ich|a Zeit|v habe,|v komme|s ich.', 'c Si|s j’|v ai|a le temps,|s je|v viens.',
         'Que places-tu juste après la virgule ?', 'komme ich', 'ich komme', 'Habe finit la condition. Komme commence la principale.'],
@@ -221,8 +269,16 @@ export const guidedSyntax: Record<string, Theory> = {
         's Ich|v bleibe|x hier,|c wenn|s ich|i warten|v muss.', 's Je|v reste|x ici|c si|s je|v dois|i attendre.',
         'Avec « du kannst kommen », quelle fin choisir ?', 'kommen kannst', 'kannst kommen', 'Le verbe qui s’accorde avec du ferme la condition.'],
     ],
-    memory: [table('Choisir et placer wenn', 'Sens|Début|Suite', ['si|Ich spiele,|wenn ich Zeit habe.', 'si en tête|Wenn ich Zeit habe,|spiele ich.', 'chaque fois que|Immer wenn es regnet,|lese ich.', 'quand, une fois passée|Als ich zehn war,|wohnte ich in Bern.'])],
-    stages: syntax({ identify: 'D’après le contexte français, quel sens a le groupe surligné ?', categories: ['Une condition', 'Une habitude'], write: 'Relie les deux idées avec wenn ou immer wenn. Garde le début indiqué.' }, [
+    memory: [table('Choisir et placer wenn', 'Sens|Début|Suite', ['si|Ich spiele,|wenn ich Zeit habe.', 'si en tête|Wenn ich Zeit habe,|spiele ich.', 'chaque fois que|Immer wenn es regnet,|lese ich.', 'quand, une fois passée|Als ich zehn war,|wohnte ich in Bern.'], [10, 10, 10, 11])],
+    stages: syntax({
+      identify: 'D’après le contexte français, quel sens a le groupe surligné ?',
+      categories: ['Une condition', 'Une habitude'],
+      write: 'Relie les deux idées avec wenn ou immer wenn. Garde le début indiqué.',
+      transfer: [
+        ['Si tu veux, nous allons au parc.', 'Wenn · du willst / wir gehen in den Park', 'Wenn du willst, gehen wir in den Park.', 'Toute la condition est en tête. Le verbe de la principale vient juste après la virgule.'],
+        ['J’écoute de la musique chaque fois que je cuisine.', 'Ich höre Musik / immer wenn · ich koche', 'Ich höre Musik, immer wenn ich koche.', 'La répétition se marque avec immer wenn.', ['Ich höre immer Musik, wenn ich koche.']],
+      ],
+    }, [
       ['Ich komme, [wenn] ~ich|Zeit|habe.', 'Je viens si j’ai le temps.', 'Ich komme / wenn · ich habe Zeit', 'Une condition', 'Il faut avoir le temps pour venir. Le verbe de la condition vient après Zeit.'],
       ['[Immer wenn] es regnet, ~lese|ich|ein Buch.', 'Chaque fois qu’il pleut, je lis un livre.', 'Immer wenn · es regnet / ich lese ein Buch', 'Une habitude', 'Immer signale la répétition. Après la virgule, place le verbe avant le sujet.'],
       ['Wir spielen, [wenn] ~du|Lust|hast.', 'Nous jouons si tu en as envie.', 'Wir spielen / wenn · du hast Lust', 'Une condition', 'Le jeu dépend de ton envie. Ferme la condition avec le verbe de du.'],
@@ -237,6 +293,7 @@ export const guidedSyntax: Record<string, Theory> = {
   },
 
   'und-oder-aber-denn-also': {
+    memoryYears: [9, 10],
     steps: [
       ['Ajouter une idée', 'Comme « et », und permet de relier deux idées. Pars de deux phrases simples et conserve leur ordre.',
         's Ben|v liest|c und|s Mia|v malt.', 's Ben|v lit|c et|s Mia|v dessine.',
@@ -247,17 +304,21 @@ export const guidedSyntax: Record<string, Theory> = {
       ['Opposer deux idées', 'Comme « mais », aber annonce un contraste. Mets une virgule avant aber et garde l’ordre habituel après.',
         's Ich|v komme,|c aber|s Ben|v bleibt|x hier.', 's Je|v viens,|c mais|s Ben|v reste|x ici.',
         'Quelle suite convient après « aber » ?', 'er ist müde', 'er müde ist', 'Aber est en dehors des places de la nouvelle phrase.'],
-      ['Donner une raison', 'Denn signifie « car ». Après la virgule, la nouvelle phrase garde son verbe en deuxième place. Avec weil, le verbe se déplace à la fin.',
+      ['Donner une raison', 'Denn signifie « car ». Après la virgule, la nouvelle phrase garde son verbe en deuxième place. En 10H, compare avec weil, qui envoie le verbe à la fin.',
         's Ich|v esse|a einen Apfel,|c denn|s ich|v habe|a Hunger.', 's Je|v mange|a une pomme,|c car|s j’|v ai|a faim.',
         'Comment dire « car il pleut » ?', 'denn es regnet', 'denn regnet es', 'Après denn, es est premier et regnet deuxième.',
         { action: 'Remplacer denn par weil', de: 's Ich|v esse|a einen Apfel,|*c weil|s ich|a Hunger|*v habe.', fr: 's Je|v mange|a une pomme|*c parce que|s j’|v ai|a faim.',
           note: 'La raison reste la même. Avec weil, habe passe après Hunger.' }],
     ],
     memory: [table('Les quatre liens', 'Intention|Mot|Sens', ['ajouter|und|et', 'choisir|oder|ou', 'opposer|aber|mais', 'expliquer|denn|car']),
-      table('Quelle place après le lien ?', 'Début|Lien|Suite', ['Ich bleibe,|denn|ich bin müde.', 'Ich bleibe,|weil|ich müde bin.', 'Ich bin müde.|Deshalb|bleibe ich.'])],
+      table('Quelle place après le lien ?', 'Début|Lien|Suite', ['Ich bleibe,|denn|ich bin müde.', 'Ich bleibe,|weil|ich müde bin.', 'Ich bin müde.|Deshalb|bleibe ich.'], [9, 10, 11])],
     stages: practice({
       identify: 'Quel lien logique le mot surligné exprime-t-il ?', categories: ['Addition', 'Choix', 'Contraste', 'Raison'],
       complete: 'Choisis entre und, oder, aber et denn selon le sens et l’ordre des mots.', write: 'Relie les idées avec und, oder, aber ou denn. Utilise la virgule avant aber et denn.',
+      transfer: [
+        ['Je viens, mais mon frère reste à la maison.', 'Ich komme / mein Bruder bleibt zu Hause', 'Ich komme, aber mein Bruder bleibt zu Hause.', 'Après la virgule et le mot qui marque le contraste, conserve l’ordre sujet puis verbe.', ['Ich komme, aber mein Bruder bleibt zuhause.']],
+        ['Nous prenons le bus, car il neige.', 'Wir nehmen den Bus / es schneit', 'Wir nehmen den Bus, denn es schneit.', 'Choisis le mot qui signifie car. Il laisse le sujet avant le verbe.'],
+      ],
     }, [
       ['Mia singt [und] Tom tanzt.', 'Mia chante et Tom danse.', 'Mia singt / Tom tanzt', 'Addition', 'oder|aber', 'Les deux actions ont lieu.', ['Mia singt, und Tom tanzt.']],
       ['Möchtest du Tee [oder] Wasser?', 'Tu voudrais du thé ou de l’eau ?', 'Möchtest du · Tee / Wasser', 'Choix', 'und|denn', 'La question propose deux boissons au choix.'],
@@ -273,6 +334,27 @@ export const guidedSyntax: Record<string, Theory> = {
   },
 
   'trotzdem-deshalb': {
+    stepYears: [11, 11, 10, 10],
+    stages10H: syntax({
+      identify: 'Qu’est-ce qui commence la deuxième phrase ? Observe le groupe surligné et la place du verbe.',
+      categories: ['Le sujet', 'Trotzdem'],
+      write: 'Garde la première phrase. Commence la deuxième comme dans l’indice.',
+      transfer: [
+        ['Il fait nuit. Malgré cela, nous jouons dehors.', 'Es ist dunkel. Trotzdem · wir · draussen · spielen', 'Es ist dunkel. Trotzdem spielen wir draussen.', 'Trotzdem compte déjà comme premier groupe. Place le verbe avant wir.'],
+        ['Le sac est lourd. Je le porte quand même.', 'Die Tasche ist schwer. Ich · sie · trotzdem · tragen', 'Die Tasche ist schwer. Ich trage sie trotzdem.', 'Commence par le sujet et place le pronom sie juste après le verbe.'],
+      ],
+    }, [
+      ['Es schneit. [Trotzdem] ~fahre|ich|Rad.', 'Il neige. Malgré cela, je fais du vélo.', 'Es schneit. Trotzdem · ich · Rad fahren', 'Trotzdem', 'Le connecteur prend la première place. Le verbe suit.'],
+      ['Mia ist müde. [Sie] ~liest|trotzdem|weiter.', 'Mia est fatiguée. Elle continue quand même à lire.', 'Mia ist müde. Sie · trotzdem · weiterlesen', 'Le sujet', 'Sie reprend Mia. La particule weiter va à la fin.'],
+      ['Der Pulli ist teuer. [Ben] ~kauft|ihn|trotzdem.', 'Le pull est cher. Ben l’achète quand même.', 'Der Pulli ist teuer. Ben · ihn · trotzdem · kaufen', 'Le sujet', 'Ben fait l’action. Place le pronom ihn juste après le verbe.'],
+      ['Ich habe wenig Zeit. [Trotzdem] ~helfe|ich|dir.', 'J’ai peu de temps. Malgré cela, je t’aide.', 'Ich habe wenig Zeit. Trotzdem · ich · dir · helfen', 'Trotzdem', 'Après le connecteur viennent le verbe, le sujet puis le pronom au datif.'],
+      ['Es ist spät. [Trotzdem] ~spielen|wir|noch.', 'Il est tard. Malgré cela, nous jouons encore.', 'Es ist spät. Trotzdem · wir · noch · spielen', 'Trotzdem', 'Le verbe vient avant le sujet wir.'],
+      ['Der Bus ist voll. [Wir] ~steigen|trotzdem|ein.', 'Le bus est plein. Nous montons quand même.', 'Der Bus ist voll. Wir · trotzdem · einsteigen', 'Le sujet', 'Avec wir au début, le verbe vient avant trotzdem. Sépare ein.'],
+      ['Ich habe keinen Hunger. [Trotzdem] ~esse|ich|etwas.', 'Je n’ai pas faim. Malgré cela, je mange quelque chose.', 'Ich habe keinen Hunger. Trotzdem · ich · etwas · essen', 'Trotzdem', 'Le sujet ich vient après le verbe conjugué.'],
+      ['Es regnet. [Lena] ~geht|trotzdem|raus.', 'Il pleut. Léna sort quand même.', 'Es regnet. Lena · trotzdem · rausgehen', 'Le sujet', 'Lena est le sujet. La particule raus ferme la phrase.'],
+      ['Ben hat wenig Geld. [Er] ~spart|trotzdem.', 'Ben a peu d’argent. Il économise quand même.', 'Ben hat wenig Geld. Er · trotzdem · sparen', 'Le sujet', 'Commence par er, puis conjugue sparen.'],
+      ['Die Aufgabe ist schwer. [Trotzdem] ~löst|Mia|sie.', 'La tâche est difficile. Malgré cela, Mia la résout.', 'Die Aufgabe ist schwer. Trotzdem · Mia · sie · lösen', 'Trotzdem', 'Le verbe vient juste après le lien. Mia est le sujet de lösen.'],
+    ]),
     steps: [
       ['La conséquence', 'Lis la première idée. Ce qui suit en est la conséquence logique. Utilise deshalb, « c’est pourquoi ». Le verbe vient juste après.',
         's Es|v regnet.|c Deshalb|v bleibe|s ich|p zu Hause.', 's Il|v pleut.|c C’est pourquoi|s je|v reste|p à la maison.',
@@ -284,13 +366,21 @@ export const guidedSyntax: Record<string, Theory> = {
         'Que signifie also dans cet exemple ?', 'donc', 'aussi', 'Pour dire « aussi », on utilise auch.'],
       ['Un résultat inattendu', 'Avec trotzdem, la suite surprend. En français, pense à « malgré cela » ou à « quand même ».',
         's Es|v regnet.|c Trotzdem|v spiele|s ich|x draussen.', 's Il|v pleut.|c Malgré cela,|s je|v joue|x dehors.',
-        'Il fait froid. Je nage quand même. Quel lien choisir ?', 'trotzdem', 'deshalb', 'On s’attendait à ce que le froid empêche de nager.'],
+        'Il fait froid. Je nage quand même. Quel lien choisir ?', 'trotzdem', 'denn', 'On s’attendait à ce que le froid empêche de nager.'],
       ['Déplacer trotzdem', 'Tu peux garder le sujet au début et mettre trotzdem après le verbe conjugué. Le verbe reste à sa place.',
         's Ich|v spiele|c trotzdem|x draussen.', 's Je|v joue|c quand même|x dehors.',
         'En commençant par trotzdem, quel ordre retrouves-tu ?', 'Trotzdem spiele ich', 'Trotzdem ich spiele', 'Le verbe garde la deuxième place quel que soit le premier groupe.'],
     ],
-    memory: [table('Du lien au verbe', 'Sens|Lien|Suite', ['c’est pourquoi|Deshalb|bleibe ich hier.', 'donc|Also|bleibe ich hier.', 'malgré cela|Trotzdem|bleibe ich hier.', 'quand même|Ich|bleibe trotzdem hier.'])],
-    stages: syntax({ identify: 'La deuxième idée est-elle logique ou surprenante par rapport à la première ?', categories: ['Conséquence logique', 'Résultat inattendu'], write: 'Écris les deux phrases avec le connecteur indiqué. Observe sa place.' }, [
+    memory: [table('Du lien au verbe', 'Sens|Lien|Suite', ['c’est pourquoi|Deshalb|bleibe ich hier.', 'donc|Also|bleibe ich hier.', 'malgré cela|Trotzdem|bleibe ich hier.', 'quand même|Ich|bleibe trotzdem hier.'], [11, 11, 10, 10])],
+    stages: syntax({
+      identify: 'La deuxième idée est-elle logique ou surprenante par rapport à la première ?',
+      categories: ['Conséquence logique', 'Résultat inattendu'],
+      write: 'Écris les deux phrases avec le connecteur indiqué. Observe sa place.',
+      transfer: [
+        ['Le train est en retard. C’est pourquoi je téléphone.', 'Der Zug hat Verspätung. Deshalb · ich · anrufen', 'Der Zug hat Verspätung. Deshalb rufe ich an.', 'Après Deshalb, conjugue le verbe. Garde la particule à la fin.'],
+        ['Mila est fatiguée. Malgré cela, elle danse.', 'Mila ist müde. Trotzdem · sie · tanzen', 'Mila ist müde. Trotzdem tanzt sie.', 'Le résultat est inattendu. Commence la seconde phrase par le connecteur indiqué.'],
+      ],
+    }, [
       ['Es regnet. [Deshalb] ~bleibe|ich|hier.', 'Il pleut. C’est pourquoi je reste ici.', 'Es regnet. Deshalb · ich · hier · bleiben', 'Conséquence logique', 'La pluie explique la décision. Après Deshalb, place le verbe.'],
       ['Ich bin müde. [Trotzdem] ~lese|ich|weiter.', 'Je suis fatigué. Malgré cela, je continue à lire.', 'Ich bin müde. Trotzdem · ich · weiterlesen', 'Résultat inattendu', 'La fatigue ne m’arrête pas. Sépare weiter du verbe.'],
       ['Wir haben Zeit. [Also] ~spielen|wir|Tennis.', 'Nous avons le temps. Donc nous jouons au tennis.', 'Wir haben Zeit. Also · wir · Tennis · spielen', 'Conséquence logique', 'Le temps disponible permet de jouer. Le verbe suit Also.'],
@@ -305,10 +395,37 @@ export const guidedSyntax: Record<string, Theory> = {
   },
 
   'damit-wahrend-bevor-nachdem-als-obwohl': {
+    stepYears: [10, 10, 11, 11, 11, 11, 11],
+    memoryYears: [10, 11],
+    stages10H: syntax({
+      identify: 'Le groupe surligné indique-t-il ce que la personne fait ou ce qu’elle veut obtenir ?',
+      categories: ['L’action', 'Le but'],
+      write: 'Relie les deux idées avec damit. Garde le début proposé et termine la deuxième partie par le verbe conjugué.',
+      transfer: [
+        ['Je parle fort pour que vous m’entendiez.', 'Ich spreche laut / ihr hört mich', 'Ich spreche laut, damit ihr mich hört.', 'Après la virgule et damit, garde le sujet ihr et termine par la forme qui lui correspond.'],
+        ['Lina économise pour pouvoir acheter un billet.', 'Lina spart / sie kann eine Fahrkarte kaufen', 'Lina spart, damit sie eine Fahrkarte kaufen kann.', 'Place l’infinitif avant le modal conjugué.'],
+      ],
+    }, [
+      ['Ich warte, [damit ~du|mitkommen|kannst].', 'J’attends pour que tu puisses venir avec moi.', 'Ich warte / du kannst mitkommen', 'Le but', 'Ce que tu pourras faire est le résultat souhaité. Le modal vient après l’infinitif.'],
+      ['[Wir sparen], damit ~wir|reisen|können.', 'Nous économisons pour pouvoir voyager.', 'Wir sparen / wir können reisen', 'L’action', 'Économiser est l’action. Termine le but par le modal conjugué.'],
+      ['[Mia ruft an], damit ~Tom|Bescheid|weiss.', 'Mia téléphone pour que Tom soit au courant.', 'Mia ruft an / Tom weiss Bescheid', 'L’action', 'Mia téléphone. Dans le but, place weiss après Bescheid.'],
+      ['Ich schreibe gross, [damit ~ihr|alles|lesen|könnt].', 'J’écris en grand pour que vous puissiez tout lire.', 'Ich schreibe gross / ihr könnt alles lesen', 'Le but', 'Le but commence par damit. Avec ihr, le modal conjugué termine le groupe.'],
+      ['Wir üben, [damit ~wir|das Spiel|gewinnen].', 'Nous nous entraînons pour gagner le match.', 'Wir üben / wir gewinnen das Spiel', 'Le but', 'La victoire est ce que l’on souhaite. Le complément précède le verbe final.'],
+      ['[Ich öffne die Tür], damit ~der Hund|rausgehen|kann.', 'J’ouvre la porte pour que le chien puisse sortir.', 'Ich öffne die Tür / der Hund kann rausgehen', 'L’action', 'Ouvrir la porte est l’action. Rausgehen reste en un seul mot avant le modal.'],
+      ['Lena spart Geld, [damit ~sie|ein Handy|kaufen|kann].', 'Léna économise de l’argent pour pouvoir acheter un portable.', 'Lena spart Geld / sie kann ein Handy kaufen', 'Le but', 'Garde ein Handy ensemble. Place l’infinitif puis le modal.'],
+      ['[Ben spricht langsam], damit ~wir|ihn|verstehen.', 'Ben parle lentement pour que nous le comprenions.', 'Ben spricht langsam / wir verstehen ihn', 'L’action', 'Ce que fait Ben est avant la virgule. Le pronom ihn précède le verbe final.'],
+      ['[Wir sind leise], damit ~das Baby|schlafen|kann.', 'Nous faisons silence pour que le bébé puisse dormir.', 'Wir sind leise / das Baby kann schlafen', 'L’action', 'Le silence est le moyen choisi. Le but se termine par le verbe conjugué.'],
+      ['Ich helfe dir, [damit ~du|früher|fertig|bist].', 'Je t’aide pour que tu aies fini plus tôt.', 'Ich helfe dir / du bist früher fertig', 'Le but', 'Finir plus tôt est le but. Garde früher fertig ensemble et termine par bist.'],
+    ]),
     steps: [
       ['Pour que', 'Tu aides une personne dans un but précis. Si le sujet change entre les deux actions, utilise damit, puis place le verbe à la fin.',
         's Ich|v helfe|d dir,|c damit|s du|a den Test|v bestehst.', 's Je|a t’|v aide|c pour que|s tu|v réussisses|a le test.',
         'Qui doit réussir le test ?', 'du', 'ich', 'La personne aidée réalise le but. Le verbe bestehst s’accorde avec du.'],
+      ['Un but avec un modal', 'Le sujet peut aussi rester le même. Après damit, l’infinitif précède le verbe de modalité conjugué.',
+        's Ich|v spare|a Geld,|c damit|s ich|a ein Fahrrad|i kaufen|v kann.', 's J’|v économise|a de l’argent|c pour|i pouvoir acheter|a un vélo.',
+        'Quel mot finit la partie avec damit ?', 'kann', 'kaufen', 'Le modal s’accorde avec ich. Il vient juste après kaufen.',
+        { action: 'Changer la personne qui achète le vélo', de: 's Ich|v spare|a Geld,|c damit|*s meine Schwester|a ein Fahrrad|i kaufen|v kann.', fr: 's J’|v économise|a de l’argent|c pour que|*s ma sœur|v puisse|i acheter|a un vélo.',
+          note: 'C’est maintenant ma sœur qui pourra acheter le vélo. Le verbe conjugué reste à la fin.' }],
       ['En même temps', 'Pendant que relie deux actions simultanées. En allemand, choisis während puis termine cette partie par le verbe.',
         's Ich|v lese,|c während|s du|a Musik|v hörst.', 's Je|v lis|c pendant que|s tu|v écoutes|a de la musique.',
         'Quand les deux actions ont-elles lieu ?', 'En même temps', 'L’une après l’autre', 'Während montre ici que les deux activités se déroulent en parallèle.'],
@@ -327,10 +444,18 @@ export const guidedSyntax: Record<string, Theory> = {
         's Ich|v komme,|c obwohl|s ich|b müde|v bin.', 's Je|v viens|c bien que|s je|v sois|b fatigué.',
         'Après obwohl, quelle fin convient ?', 'ich müde bin', 'ich bin müde', 'Comme après damit ou während, le verbe conjugué finit la subordonnée.'],
     ],
-    memory: [table('Quel lien choisir ?', 'Français|Mot allemand|Idée', ['pour que|damit|but', 'pendant que|während|simultanéité', 'avant que|bevor|action à venir', 'après que|nachdem|action terminée', 'quand|als|occasion unique passée', 'bien que|obwohl|opposition', 'dès que|sobald|déclenchement', 'depuis que|seitdem|point de départ'])],
+    memory: [
+      table('Construire le but', 'Action|Lien|Sujet et compléments|Fin', [
+        'Ich warte,|damit|du|mitkommst.', 'Wir üben,|damit|wir besser|spielen.', 'Ich spare,|damit|ich ein Rad|kaufen kann.',
+      ]),
+      table('Quel lien choisir ?', 'Français|Mot allemand|Idée', ['pour que|damit|but', 'pendant que|während|simultanéité', 'avant que|bevor|action à venir', 'après que|nachdem|action terminée', 'quand|als|occasion unique passée', 'bien que|obwohl|opposition', 'dès que|sobald|déclenchement', 'depuis que|seitdem|point de départ'])],
     stages: practice({
       identify: 'Quelle relation le mot surligné exprime-t-il entre les actions ?', categories: ['But', 'Temps', 'Opposition'],
       complete: 'Choisis le mot qui traduit précisément le lien français.', write: 'Relie les deux parties. Utilise le sens français et place le verbe de la subordonnée.',
+      transfer: [
+        ['Je ferme la porte pour que le bébé puisse dormir.', 'Ich schliesse die Tür / das Baby kann schlafen', 'Ich schliesse die Tür, damit das Baby schlafen kann.', 'Le deuxième groupe exprime le but. Le modal suit l’infinitif.'],
+        ['Lina va à pied bien qu’elle ait un vélo.', 'Lina geht zu Fuss / sie hat ein Rad', 'Lina geht zu Fuss, obwohl sie ein Rad hat.', 'Le deuxième groupe exprime un contraste. Place haben à la fin.'],
+      ],
     }, [
       ['Ich helfe dir, [damit] du den Test bestehst.', 'Je t’aide pour que tu réussisses le test.', 'Ich helfe dir / du bestehst den Test', 'But', 'obwohl|während', 'La réussite au test est le but de l’aide.'],
       ['Ben liest, [während] Mia malt.', 'Ben lit pendant que Mia dessine.', 'Ben liest / Mia malt', 'Temps', 'bevor|damit', 'Les deux activités se passent en même temps.'],
@@ -363,7 +488,15 @@ export const guidedSyntax: Record<string, Theory> = {
         'Quel signe après « Weisst du, wann der Bus kommt » ?', '?', '.', 'La première partie est elle-même une question.'],
     ],
     memory: [table('De la question directe à la question indirecte', 'Question de départ|Lien|Fin', ['Wo ist Mia?|wo|Mia ist', 'Wann fährt der Zug?|wann|der Zug fährt', 'Wie geht es dir?|wie|es dir geht', 'Kommt Mia?|ob|Mia kommt', 'Kann er spielen?|ob|er spielen kann'])],
-    stages: syntax({ identify: 'La question de départ appelle-t-elle oui/non ou une information précise ?', categories: ['Oui ou non', 'Information précise'], write: 'Intègre la question directe après l’introduction. Garde les personnes proposées et choisis ob si nécessaire.' }, [
+    stages: syntax({
+      identify: 'La question de départ appelle-t-elle oui/non ou une information précise ?',
+      categories: ['Oui ou non', 'Information précise'],
+      write: 'Intègre la question directe après l’introduction. Garde les personnes proposées et choisis ob si nécessaire.',
+      transfer: [
+        ['Sais-tu quand le magasin ouvre ?', 'Weisst du / Wann öffnet der Laden?', 'Weisst du, wann der Laden öffnet?', 'Garde le mot qui interroge sur le moment. La phrase entière est une question.'],
+        ['Je demande si nous pouvons rester.', 'Ich frage / Können wir bleiben?', 'Ich frage, ob wir bleiben können.', 'La réponse serait oui ou non. Termine par le modal au pluriel.'],
+      ],
+    }, [
       ['Ich frage, [ob] ~Mia|kommt.', 'Je demande si Mia vient.', 'Ich frage / Kommt Mia?', 'Oui ou non', 'Sans mot interrogatif dans la question de départ, ajoute le lien qui signifie « si ».'],
       ['Weisst du, [wo] ~der Bahnhof|ist?', 'Sais-tu où est la gare ?', 'Weisst du / Wo ist der Bahnhof?', 'Information précise', 'Garde le mot qui demande le lieu. Place ist après le sujet.'],
       ['Ben fragt, [wann] ~der Film|beginnt.', 'Ben demande quand commence le film.', 'Ben fragt / Wann beginnt der Film?', 'Information précise', 'On attend une heure ou un moment. Place le verbe de la question à la fin.'],
@@ -390,7 +523,7 @@ export const guidedSyntax: Record<string, Theory> = {
       ['Cherche son rôle', 'Dans « le garçon que je connais », c’est moi qui connais le garçon. Le pronom remplace l’objet direct et passe à l’accusatif.',
         's Das|v ist|b der Junge,|a den|s ich|v kenne.', 'x Voilà|x le garçon|a que|s je|v connais.',
         'Qui fait l’action de connaître ?', 'ich', 'den', 'Le sujet est ich. Au masculin accusatif, der devient den.'],
-      ['Regarde le verbe ou la préposition', 'Helfen exige le datif, même si le français dit « aider quelqu’un ». Après mit aussi, cherche le datif.',
+      ['Pour aller plus loin · la préposition au chapitre 8', 'Helfen exige le datif, même si le français dit « aider quelqu’un ». Après mit aussi, cherche le datif.',
         's Das|v ist|b die Frau,|d der|s ich|v helfe.', 'x Voilà|x la femme|a que|s j’|v aide.',
         'Pour « la femme avec qui je parle » ?', 'mit der ich spreche', 'mit die ich spreche', 'Place mit avant le pronom féminin au datif.'],
       ['Referme la relative', 'Si tu ajoutes une précision au milieu de la phrase, encadre-la de deux virgules. Le verbe principal reprend ensuite sa place.',
@@ -402,6 +535,10 @@ export const guidedSyntax: Record<string, Theory> = {
       identify: 'Quel cas le pronom relatif a-t-il dans la partie après la virgule ?', categories: ['Nominatif', 'Accusatif', 'Datif'],
       complete: 'Trouve le cas dans la relative, puis choisis le pronom qui reprend le nom.', checkCase: true,
       write: 'Réunis les deux phrases. Remplace le nom répété par un pronom relatif et déplace le verbe.',
+      transfer: [
+        ['Voilà le chien qui joue dans le jardin.', 'Das ist der Hund. Der Hund spielt im Garten.', 'Das ist der Hund, der im Garten spielt.', 'Dans la relative, le chien fait l’action. Cherche le masculin au nominatif.'],
+        ['Voilà le garçon que Léa invite.', 'Das ist der Junge. Lea lädt den Jungen ein.', 'Das ist der Junge, den Lea einlädt.', 'Léa fait l’action. L’invité est à l’accusatif et la particule rejoint le verbe final.'],
+      ],
     }, [
       ['Das ist der Mann, [der] hier wohnt.', 'Voilà l’homme qui habite ici.', 'Das ist der Mann. Der Mann wohnt hier.', 'Nominatif', 'den|dem', 'L’homme est celui qui habite ici.'],
       ['Das ist der Film, [den] ich mag.', 'Voilà le film que j’aime.', 'Das ist der Film. Ich mag den Film.', 'Accusatif', 'der|dem', 'Ich est déjà sujet. Le film est ce que j’aime.'],
@@ -440,6 +577,10 @@ export const guidedSyntax: Record<string, Theory> = {
     stages: practice({
       identify: 'Quel type de construction reconnais-tu dans le groupe surligné ?', categories: ['Infinitif seul', 'Avec zu simple', 'But', 'Absence', 'Remplacement'],
       complete: 'Choisis la fin qui convient au verbe et au sens français.', write: 'Écris la phrase. Choisis la construction infinitive selon le sens français.',
+      transfer: [
+        ['Nous essayons de nous lever tôt.', 'wir · versuchen / früh · aufstehen', 'Wir versuchen, früh aufzustehen.', 'Insère zu entre la particule et le verbe.'],
+        ['Mila lit au lieu de regarder la télévision.', 'Mila · lesen / fernsehen', 'Mila liest, statt fernzusehen.', 'Une activité en remplace une autre. Glisse zu entre fern et sehen.', ['Mila liest, anstatt fernzusehen.']],
+      ],
     }, [
       ['Ich kann gut [schwimmen].', 'Je sais bien nager.', 'Ich · können · gut · schwimmen', 'Infinitif seul', 'zu schwimmen|schwimme', 'Après un modal, l’action reste à l’infinitif seul.'],
       ['Ich versuche, Deutsch [zu sprechen].', 'J’essaie de parler allemand.', 'Ich · versuchen / Deutsch · sprechen', 'Avec zu simple', 'sprechen|spreche', 'Apprends versuchen avec la construction qui correspond ici à « essayer de ».'],
@@ -476,6 +617,10 @@ export const guidedSyntax: Record<string, Theory> = {
     stages: practice({
       identify: 'Quel est le nombre du sujet qui subit l’action ?', categories: ['Singulier', 'Pluriel'],
       complete: 'Choisis la bonne forme de werden et le participe qui termine le passif au présent.', write: 'Transforme la phrase active au passif présent. Commence par l’objet et laisse de côté la personne qui agit.',
+      transfer: [
+        ['Le message est envoyé.', 'Tom schickt die Nachricht.', 'Die Nachricht wird geschickt.', 'Die Nachricht est au singulier. Termine par le participe de schicken.'],
+        ['Les livres sont lus.', 'Die Kinder lesen die Bücher.', 'Die Bücher werden gelesen.', 'Les livres deviennent le sujet. Vérifie le pluriel de werden et le participe de lesen.'],
+      ],
     }, [
       ['Die Datei [wird kopiert].', 'Le fichier est copié.', 'Lina kopiert die Datei.', 'Singulier', 'werden kopiert|wird kopieren', 'Datei désigne un seul fichier. Le participe de kopieren se forme sans ge-.'],
       ['Die Fotos [werden gespeichert].', 'Les photos sont enregistrées.', 'Ben speichert die Fotos.', 'Pluriel', 'wird gespeichert|werden speichern', 'Plusieurs photos sont concernées. Utilise le participe de speichern.'],

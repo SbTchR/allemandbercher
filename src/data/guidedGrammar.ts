@@ -14,6 +14,8 @@ function fromFrench(table: GrammarTable): GrammarTable {
 
 export const guidedGrammar: Record<string, Theory> = {
   'dates-et-rangs': {
+    stepYears: [9, 9, 10, 11],
+    memoryYears: [9, 10],
     steps: [
       ['9H · Le mois ou le jour ?', 'Si tu donnes le mois seul, choisis im. Pour un jour précis, choisis am et mets un point après le chiffre.',
         's Mia|v hat|*m im Mai|a Geburtstag.', 's Mia|v fête|a son anniversaire|*m en mai.',
@@ -38,28 +40,29 @@ export const guidedGrammar: Record<string, Theory> = {
         'Aujourd’hui, le 2 mai|Heute ist der zweite Mai.', 'Le 2 mai (quand ?)|am zweiten Mai', 'À la 2e place|auf dem zweiten Platz',
         'Aujourd’hui, le 4 mai|Heute ist der vierte Mai.', 'Le 4 mai (quand ?)|am vierten Mai', 'À la 4e place|auf dem vierten Platz',
         'Aujourd’hui, le 21 mai|Heute ist der einundzwanzigste Mai.', 'Le 21 mai (quand ?)|am einundzwanzigsten Mai', 'À la 21e place|auf dem einundzwanzigsten Platz',
-      ]),
+      ], [11, 9, 10, 11, 9, 10, 11, 9, 10]),
     ],
     stages: practice({
       identify: 'Que précise le groupe surligné ? Lis aussi le début de la phrase.',
       categories: ['Mois seul', 'Jour d’un événement', 'Classement', 'Date du jour'],
       complete: 'Choisis le groupe qui convient. Lis le nombre à voix haute s’il y en a un.',
-      write: 'Dès la 10H, écris les nombres en toutes lettres. Commence par le premier indice. En 9H, entraîne-toi d’abord à dire les dates dans « Mémoriser ».',
+      write: 'Commence par le premier indice. Écris les nombres en lettres. Après am, tu peux aussi écrire le jour en chiffres avec un point.',
       transfer: [
-        ['Nous jouons le 8 mai.', 'wir · spielen · 8. Mai', 'Wir spielen am achten Mai.', 'Le jour du match répond à wann. Acht a déjà un t.'],
-        ['Nous sommes le 20 juin.', 'heute · sein · 20. Juni', 'Heute ist der zwanzigste Juni.', 'Donne la date du jour. Dès vingt, pense au s.'],
+        ['Nous jouons le 8 mai.', 'wir · spielen · 8. Mai', 'Wir spielen am achten Mai.', 'Le jour du match répond à wann. Acht a déjà un t.', ['Wir spielen am 8. Mai.']],
+        ['Mon frère fête son anniversaire en mars.', 'mein Bruder · Geburtstag haben · März', 'Mein Bruder hat im März Geburtstag.', 'Devant le mois seul, choisis im.', ['Mein Bruder hat Geburtstag im März.']],
+        ['Nous sommes le 20 juin.', 'heute · sein · 20. Juni', 'Heute ist der zwanzigste Juni.', 'Donne la date du jour. Dès vingt, pense au s.', undefined, 11],
       ],
     }, [
       ['Nina hat [im Mai] Geburtstag.', 'Nina fête son anniversaire en mai.', 'Nina · Geburtstag haben · Mai', 'Mois seul', 'am Mai|in Mai', 'Aucun jour précis n’est donné.'],
-      ['Wir feiern [am dritten Juni].', 'Nous faisons la fête le 3 juin.', 'wir · feiern · 3. Juni', 'Jour d’un événement', 'am dreiten Juni|im dritten Juni', 'Pour le jour de la fête, pars de dritt- et ajoute la terminaison après am.'],
+      ['Wir feiern [am dritten Juni].', 'Nous faisons la fête le 3 juin.', 'wir · feiern · 3. Juni', 'Jour d’un événement', 'am dreiten Juni|im dritten Juni', 'Pour le jour de la fête, pars de dritt- et ajoute la terminaison après am.', ['Wir feiern am 3. Juni.']],
       ['Die Schule beginnt [im August].', 'L’école commence en août.', 'die Schule · beginnen · August', 'Mois seul', 'am August|in August', 'Le mois seul répond à la question « en quel mois ? ».'],
-      ['Max kommt [am ersten Juli].', 'Max vient le 1er juillet.', 'Max · kommen · 1. Juli', 'Jour d’un événement', 'am einsten Juli|am erste Juli', 'Le premier jour se construit avec erst-. Après am, pense au n final.'],
-      ['Das Fest ist [am zwanzigsten Mai].', 'La fête a lieu le 20 mai.', 'das Fest · sein · 20. Mai', 'Jour d’un événement', 'am zwanzigten Mai|am zwanzigste Mai', 'À partir de vingt, ajoute un s avant le t. Après am, garde le n final.'],
-      ['Lara ist [auf dem zweiten Platz].', 'Lara est à la deuxième place.', 'Lara · sein · auf · 2. Platz', 'Classement', 'auf den zweiten Platz|auf dem zweite Platz', 'La position de Lara dans le classement se donne avec le datif.'],
-      ['Wir sind [auf dem dritten Platz].', 'Nous sommes à la troisième place.', 'wir · sein · auf · 3. Platz', 'Classement', 'auf dem dreiten Platz|auf der dritten Platz', 'Platz est masculin. Pour le rang, pars de dritt-.'],
-      ['Heute ist [der vierte Mai].', 'Nous sommes le 4 mai.', 'heute · sein · 4. Mai', 'Date du jour', 'der vierten Mai|am vierten Mai', 'Après Heute ist, utilise der avec la forme courte du rang.'],
-      ['Heute ist [der einundzwanzigste Juni].', 'Nous sommes le 21 juin.', 'heute · sein · 21. Juni', 'Date du jour', 'der einundzwanzigte Juni|der einundzwanzigsten Juni', 'Le rang dépasse vingt. Vérifie le s et la terminaison après der.'],
-      ['Der Kurs beginnt [am siebten April].', 'Le cours commence le 7 avril.', 'der Kurs · beginnen · 7. April', 'Jour d’un événement', 'im siebten April|am siebte April', 'Pour le jour du cours, utilise am avec la forme de siebt- terminée par n.', ['Der Kurs beginnt am siebenten April.']],
+      ['Max kommt [am ersten Juli].', 'Max vient le 1er juillet.', 'Max · kommen · 1. Juli', 'Jour d’un événement', 'am einsten Juli|am erste Juli', 'Le premier jour se construit avec erst-. Après am, pense au n final.', ['Max kommt am 1. Juli.']],
+      ['Das Fest ist [am zwanzigsten Mai].', 'La fête a lieu le 20 mai.', 'das Fest · sein · 20. Mai', 'Jour d’un événement', 'am zwanzigten Mai|am zwanzigste Mai', 'À partir de vingt, ajoute un s avant le t. Après am, garde le n final.', ['Das Fest ist am 20. Mai.']],
+      ['Lara ist [auf dem zweiten Platz].', 'Lara est à la deuxième place.', 'Lara · sein · auf · 2. Platz', 'Classement', 'auf den zweiten Platz|auf dem zweite Platz', 'La position de Lara dans le classement se donne avec le datif.', undefined, 10],
+      ['Wir sind [auf dem dritten Platz].', 'Nous sommes à la troisième place.', 'wir · sein · auf · 3. Platz', 'Classement', 'auf dem dreiten Platz|auf der dritten Platz', 'Platz est masculin. Pour le rang, pars de dritt-.', undefined, 10],
+      ['Heute ist [der vierte Mai].', 'Nous sommes le 4 mai.', 'heute · sein · 4. Mai', 'Date du jour', 'der vierten Mai|am vierten Mai', 'Après Heute ist, utilise der avec la forme courte du rang.', undefined, 11],
+      ['Heute ist [der einundzwanzigste Juni].', 'Nous sommes le 21 juin.', 'heute · sein · 21. Juni', 'Date du jour', 'der einundzwanzigte Juni|der einundzwanzigsten Juni', 'Le rang dépasse vingt. Vérifie le s et la terminaison après der.', undefined, 11],
+      ['Der Kurs beginnt [am siebten April].', 'Le cours commence le 7 avril.', 'der Kurs · beginnen · 7. April', 'Jour d’un événement', 'im siebten April|am siebte April', 'Pour le jour du cours, utilise am avec la forme de siebt- terminée par n.', ['Der Kurs beginnt am siebenten April.', 'Der Kurs beginnt am 7. April.']],
     ]),
   },
   'verbes-a-preposition': {
@@ -134,6 +137,10 @@ export const guidedGrammar: Record<string, Theory> = {
     stages: practice({
       identify: 'Quelle relation le groupe surligné exprime-t-il ?', categories: ['Plus', 'Autant', 'Moins'],
       complete: 'Choisis la comparaison qui correspond au français.', write: 'Écris la comparaison en allemand. Commence par le premier groupe indiqué.',
+      transfer: [
+        ['Mon frère est plus jeune que moi.', 'mein Bruder · sein · jung · ich', 'Mein Bruder ist jünger als ich.', 'Jung prend un tréma au comparatif. La différence s’exprime avec als.', ['Mein Bruder ist jünger als ich es bin.', 'Mein Bruder ist jünger als ich bin.']],
+        ['Lina court aussi vite que Tim.', 'Lina · laufen · schnell · Tim', 'Lina läuft so schnell wie Tim.', 'Pour une égalité, encadre l’adjectif avec so et wie.', ['Lina läuft genauso schnell wie Tim.']],
+      ],
     }, [
       ['Mia ist [schneller als] Ben.', 'Mia est plus rapide que Ben.', 'Mia · sein · schnell · Ben', 'Plus', 'so schnell wie|schneller wie', 'Cherche la terminaison de différence et le mot qui va avec.'],
       ['Mein Rad ist [so alt wie] dein Rad.', 'Mon vélo est aussi vieux que ton vélo.', 'Mein Rad · sein · alt · dein Rad', 'Autant', 'älter als|so alt als', 'À égalité, garde alt entre les deux petits mots.', ['Mein Rad ist genauso alt wie dein Rad.']],
@@ -170,6 +177,10 @@ export const guidedGrammar: Record<string, Theory> = {
     stages: practice({
       identify: 'Le superlatif accompagne-t-il un nom ou décrit-il le record avec am ?', categories: ['Devant un nom', 'Avec am'],
       complete: 'Choisis la forme qui exprime le record.', write: 'Écris la phrase au superlatif avec les mots proposés.',
+      transfer: [
+        ['Nina nage le plus vite.', 'Nina · schwimmen · schnell', 'Nina schwimmt am schnellsten.', 'Il s’agit de la manière de nager. Commence le groupe par am.'],
+        ['C’est le plus petit chien.', 'das · sein · klein · der Hund', 'Das ist der kleinste Hund.', 'Le superlatif est devant un nom masculin au nominatif.'],
+      ],
     }, [
       ['Leo läuft [am schnellsten].', 'Léo court le plus vite.', 'Leo · laufen · schnell', 'Avec am', 'schneller|der schnellste', 'Pour décrire la façon de courir, encadre l’adjectif.'],
       ['Das ist [die beste] Pizza.', 'C’est la meilleure pizza.', 'Das ist · die · gut · Pizza', 'Devant un nom', 'am besten|die bessere', 'Devant Pizza, garde die et utilise le radical de best-.'],
@@ -185,7 +196,11 @@ export const guidedGrammar: Record<string, Theory> = {
   },
 
   'les-pronoms-possessifs': {
+    stepYears: [9, 9, 9, 10],
     steps: [
+      ['Quel nom suit ?', 'Regarde le nom qui suit le possessif. Au nominatif, mein prend un -e au féminin et au pluriel.',
+        's Meine Schwester|v spielt|a Tennis.', 's Ma sœur|v joue|p au tennis.',
+        'Avec das Kind, au nominatif ?', 'mein Kind', 'meine Kind', 'Le neutre au nominatif a la même forme que ein Kind.'],
       ['À qui est le sac ?', 'Mon, ton et son disent à qui appartient un objet. Commence par la personne qui possède cet objet.',
         's Ich|v suche|a meinen Rucksack.', 's Je|v cherche|a mon sac à dos.',
         'Si le sac est à toi, par quoi commence le possessif ?', 'dein-', 'mein-', 'À ich correspond mein-, à du correspond dein-.'],
@@ -194,17 +209,18 @@ export const guidedGrammar: Record<string, Theory> = {
         'Pour le frère de Tim, quelle base choisir ?', 'sein-', 'ihr-', 'Tim correspond à er. Pour Léa, sie donne ihr-.',
         { action: 'Passer du frère de Léa à celui de Tim', de: '*s Tim|v besucht|*a seinen Bruder.', fr: '*s Tim|v rend visite|d à son frère.',
           note: 'En français, « son » reste identique. En allemand, ihren devient seinen. La terminaison -en reste la même.' }],
-      ['Quel nom suit ?', 'Regarde ensuite le nom de la chose possédée. Au nominatif, mein prend un -e au féminin et au pluriel.',
-        's Meine Schwester|v spielt|a Tennis.', 's Ma sœur|v joue|p au tennis.',
-        'Avec das Kind, au nominatif ?', 'mein Kind', 'meine Kind', 'Le neutre au nominatif a la même forme que ein Kind.'],
       ['Quel est son rôle ?', 'La terminaison suit le modèle de ein. Le masculin prend -en comme objet direct et -em après mit.',
         's Ich|v spiele|p mit meinem Bruder.', 's Je|v joue|p avec mon frère.',
         'Complète « Ich sehe … Bruder ».', 'meinen', 'meinem', 'Le frère est la personne que je vois. C’est un accusatif masculin.'],
     ],
-    memory: [table('La personne qui possède', 'Personne|Base|Exemple', ['ich|mein-|mein Buch', 'du|dein-|dein Buch', 'er / es|sein-|sein Buch', 'sie (elle)|ihr-|ihr Buch', 'wir|unser-|unser Buch', 'ihr|euer-|euer Buch / eure Bücher', 'sie (ils, elles)|ihr-|ihr Buch', 'Sie (politesse)|Ihr-|Ihr Buch']), declensionTables.possessiveDeterminers],
+    memory: [table('La personne qui possède', 'Personne|Base|Exemple', ['ich|mein-|mein Buch', 'du|dein-|dein Buch', 'er / es|sein-|sein Buch', 'sie (elle)|ihr-|ihr Buch', 'wir|unser-|unser Buch', 'ihr|euer-|euer Buch / eure Bücher', 'sie (ils, elles)|ihr-|ihr Buch', 'Sie (politesse)|Ihr-|Ihr Buch']), { ...declensionTables.possessiveDeterminers, rowYears: [9, 9, 10] }],
     stages: practice({
       identify: 'À qui renvoie le possessif surligné ? Aide-toi du français.', categories: ['À moi', 'À toi', 'À lui', 'À elle', 'À nous', 'À vous'],
       complete: 'Choisis la base et la terminaison du possessif.', write: 'Écris la phrase avec le possessif. La personne entre parenthèses indique à qui appartient le nom.',
+      transfer: [
+        ['Mon chat dort.', '(ich) die Katze · schlafen', 'Meine Katze schläft.', 'Katze est féminin en allemand. Au nominatif, ajoute un e au possessif.'],
+        ['Léa cherche son frère.', 'Lea · suchen · (sie, Lea) der Bruder', 'Lea sucht ihren Bruder.', 'La personne cherchée est à l’accusatif. Choisis la base du possessif pour Léa.'],
+      ],
     }, [
       ['Ich suche [meinen] Ball.', 'Je cherche mon ballon.', 'Ich · suchen · (ich) der Ball', 'À moi', 'mein|meinem', 'Suchen a ici un objet masculin à l’accusatif.'],
       ['Du liest [dein] Buch.', 'Tu lis ton livre.', 'Du · lesen · (du) das Buch', 'À toi', 'deinen|deine', 'À l’accusatif neutre, la base suffit.'],
@@ -212,9 +228,9 @@ export const guidedGrammar: Record<string, Theory> = {
       ['Mia zeigt [ihren] Pass.', 'Mia montre son passeport.', 'Mia · zeigen · (sie, Mia) der Pass', 'À elle', 'seinen|ihr', 'Le passeport de Mia est un objet masculin à l’accusatif.'],
       ['Wir lieben [unsere] Schule.', 'Nous aimons notre école.', 'Wir · lieben · (wir) die Schule', 'À nous', 'unser|eure', 'Le possesseur est wir et Schule est féminin.'],
       ['Ihr packt [eure] Taschen.', 'Vous faites vos sacs.', 'Ihr · packen · (ihr) die Taschen', 'À vous', 'euer|unsere', 'Devant la terminaison du pluriel, euer se raccourcit en eur-.'],
-      ['Ich fahre mit [meinem] Vater.', 'Je pars avec mon père.', 'Ich · fahren · mit · (ich) der Vater', 'À moi', 'meinen|mein', 'Mit demande le datif masculin.'],
-      ['Du hilfst [deiner] Mutter.', 'Tu aides ta mère.', 'Du · helfen · (du) die Mutter', 'À toi', 'deine|deinen', 'Helfen demande le datif. Mutter est féminin.'],
-      ['Anna fährt mit [ihrem] Rad.', 'Anna se déplace à vélo.', 'Anna · fahren · mit · (sie, Anna) das Rad', 'À elle', 'seinem|ihr', 'Choisis la base pour Anna, puis le datif neutre après mit.'],
+      ['Ich fahre mit [meinem] Vater.', 'Je pars avec mon père.', 'Ich · fahren · mit · (ich) der Vater', 'À moi', 'meinen|mein', 'Mit demande le datif masculin.', undefined, 10],
+      ['Du hilfst [deiner] Mutter.', 'Tu aides ta mère.', 'Du · helfen · (du) die Mutter', 'À toi', 'deine|deinen', 'Helfen demande le datif. Mutter est féminin.', undefined, 10],
+      ['Anna fährt mit [ihrem] Rad.', 'Anna se déplace à vélo.', 'Anna · fahren · mit · (sie, Anna) das Rad', 'À elle', 'seinem|ihr', 'Choisis la base pour Anna, puis le datif neutre après mit.', undefined, 10],
       ['Leon findet [seinen] Schlüssel.', 'Léon trouve sa clé.', 'Leon · finden · (er) der Schlüssel', 'À lui', 'seine|ihren', 'Der Schlüssel est masculin et objet direct.'],
     ]),
   },
@@ -232,7 +248,7 @@ export const guidedGrammar: Record<string, Theory> = {
       ['Quand ein laisse la place', 'Ein ne montre pas si le nom est masculin ou neutre. Au nominatif, l’adjectif le montre avec -er ou -es.',
         's Ein rotes Hemd|v liegt|p auf dem Bett.', 's Une chemise rouge|v se trouve|p sur le lit.',
         'Et avec der Schal comme sujet ?', 'ein roter Schal', 'ein rotes Schal', 'Le masculin de der se retrouve dans la terminaison de roter.'],
-      ['La terminaison -en', 'Après den masculin à l’accusatif, ajoute -en à l’adjectif. Tu retrouves aussi -en après dem et après die au pluriel.',
+      ['La terminaison -en et le datif du chapitre 8', 'Après den masculin à l’accusatif, ajoute -en à l’adjectif. Tu retrouves aussi -en après dem et après die au pluriel.',
         's Ich|v trage|a den roten Schal.', 's Je|v porte|a l’écharpe rouge.',
         'Complète « mit dem … Schal ».', 'roten', 'rote', 'Après dem au datif, retiens la terminaison -en.'],
     ],
@@ -241,6 +257,10 @@ export const guidedGrammar: Record<string, Theory> = {
     stages: practice({
       identify: 'Où se trouve l’adjectif surligné ?', categories: ['Après sein', 'Devant un nom'],
       complete: 'Regarde la place, puis le déterminant. Choisis la bonne forme.', write: 'Écris toute la phrase en accordant l’adjectif si nécessaire.',
+      transfer: [
+        ['Je cherche une veste bleue.', 'ich · suchen · eine · blau · Jacke', 'Ich suche eine blaue Jacke.', 'Après eine, l’adjectif prend la marque du féminin.'],
+        ['Nous voyageons avec le nouveau train.', 'wir · fahren · mit · der · neu · Zug', 'Wir fahren mit dem neuen Zug.', 'Mit demande le datif. Regarde la fin de l’adjectif après dem.', ['Mit dem neuen Zug fahren wir.']],
+      ],
     }, [
       ['Die Schuhe sind [neu].', 'Les chaussures sont neuves.', 'Die Schuhe · sein · neu', 'Après sein', 'neue|neuen', 'L’adjectif décrit le sujet après sind.'],
       ['Der [blaue] Pulli ist schön.', 'Le pull bleu est beau.', 'Der · blau · Pulli · sein · schön', 'Devant un nom', 'blau|blauen', 'Der signale déjà le masculin nominatif.'],
@@ -256,6 +276,8 @@ export const guidedGrammar: Record<string, Theory> = {
   },
 
   'les-prepositions': {
+    stepYears: [9, 10, 9, 9],
+    memoryYears: [10, 10, 9, 9],
     steps: [
       ['Le petit mot qui relie', 'Dans « avec mon frère », le mot « avec » introduit tout un groupe. En allemand, la préposition peut aussi changer la forme de l’article.',
         's Ich|v spiele|p mit dem Hund.', 's Je|v joue|p avec le chien.',
@@ -278,17 +300,21 @@ export const guidedGrammar: Record<string, Theory> = {
       identify: 'Quel cas reconnais-tu dans le groupe surligné ?', categories: ['Accusatif', 'Datif'],
       complete: 'Choisis le cas, puis complète le groupe prépositionnel.', checkCase: true,
       write: 'Écris la phrase. Vérifie si la préposition impose un cas ou si le lieu décide.',
+      transfer: [
+        ['Le chat dort sur la chaise.', 'die Katze · schlafen · auf · der Stuhl', 'Die Katze schläft auf dem Stuhl.', 'La chaise est le lieu où dort le chat. Pose la question wo.', ['Auf dem Stuhl schläft die Katze.']],
+        ['Je pose le sac sous la chaise.', 'ich · stellen · die Tasche · unter · der Stuhl', 'Ich stelle die Tasche unter den Stuhl.', 'La chaise indique la destination du sac. Pose la question wohin.', ['Unter den Stuhl stelle ich die Tasche.']],
+      ],
     }, [
       ['Wir spielen [mit dem] Hund.', 'Nous jouons avec le chien.', 'Wir · spielen · mit · der Hund', 'Datif', 'mit den|für den', 'Mit impose son cas. Hund est masculin singulier.'],
-      ['Das Geschenk ist [für den] Vater.', 'Le cadeau est pour le père.', 'Das Geschenk · sein · für · der Vater', 'Accusatif', 'für dem|von dem', 'Für appartient à la même famille que ohne.'],
-      ['Ich gehe [durch den] Park.', 'Je traverse le parc à pied.', 'Ich · gehen · durch · der Park', 'Accusatif', 'durch dem|im', 'Durch indique ici le passage à travers le parc et impose son cas.'],
-      ['Mia wohnt [bei ihrer] Tante.', 'Mia habite chez sa tante.', 'Mia · wohnen · bei · ihre Tante', 'Datif', 'bei ihre|für ihre', 'Bei fonctionne comme mit. Tante est féminin.'],
+      ['Das Geschenk ist [für den] Vater.', 'Le cadeau est pour le père.', 'Das Geschenk · sein · für · der Vater', 'Accusatif', 'für dem|von dem', 'Für appartient à la même famille que ohne.', undefined, 10],
+      ['Ich gehe [durch den] Park.', 'Je traverse le parc à pied.', 'Ich · gehen · durch · der Park', 'Accusatif', 'durch dem|im', 'Durch indique ici le passage à travers le parc et impose son cas.', undefined, 10],
+      ['Mia wohnt [bei ihrer] Tante.', 'Mia habite chez sa tante.', 'Mia · wohnen · bei · ihre Tante', 'Datif', 'bei ihre|für ihre', 'Bei fonctionne comme mit. Tante est féminin.', undefined, 10],
       ['Der Ball liegt [unter dem] Tisch.', 'Le ballon est sous la table.', 'Der Ball · liegen · unter · der Tisch', 'Datif', 'unter den|auf dem', 'Le ballon est déjà à sa place. Pose la question wo.'],
       ['Ich lege das Buch [auf den] Tisch.', 'Je pose le livre sur la table.', 'Ich · legen · das Buch · auf · der Tisch', 'Accusatif', 'auf dem|unter dem', 'La table est la destination du livre. Pose la question wohin.'],
       ['Die Kinder spielen [im] Garten.', 'Les enfants jouent dans le jardin.', 'Die Kinder · spielen · in · der Garten', 'Datif', 'in den|ins', 'Le jeu se déroule à cet endroit. Pense à la forme courte de in dem.', ['Die Kinder spielen in dem Garten.']],
       ['Wir gehen [ins] Kino.', 'Nous allons au cinéma.', 'Wir · gehen · in · das Kino', 'Accusatif', 'im|aus dem', 'Le cinéma est la destination. Utilise la forme courte avec das.', ['Wir gehen in das Kino.']],
-      ['Paul kommt [aus der] Schule.', 'Paul sort de l’école.', 'Paul · kommen · aus · die Schule', 'Datif', 'aus die|in die', 'Aus indique la provenance et fonctionne comme bei.'],
-      ['Wir fahren [ohne den] Lehrer.', 'Nous partons sans le professeur.', 'Wir · fahren · ohne · der Lehrer', 'Accusatif', 'ohne dem|mit dem', 'Ohne impose le même cas que für.'],
+      ['Paul kommt [aus der] Schule.', 'Paul sort de l’école.', 'Paul · kommen · aus · die Schule', 'Datif', 'aus die|in die', 'Aus indique la provenance et fonctionne comme bei.', undefined, 10],
+      ['Wir fahren [ohne den] Lehrer.', 'Nous partons sans le professeur.', 'Wir · fahren · ohne · der Lehrer', 'Accusatif', 'ohne dem|mit dem', 'Ohne impose le même cas que für.', undefined, 10],
     ]),
   },
 
@@ -313,6 +339,10 @@ export const guidedGrammar: Record<string, Theory> = {
     stages: practice({
       identify: 'Observe le possesseur au génitif. Quel est son genre ou son nombre ?', categories: ['Masculin', 'Neutre', 'Féminin', 'Pluriel', 'Prénom'],
       complete: 'Complète le groupe en vérifiant le déterminant et la fin du nom.', write: 'Relie les deux noms au génitif et écris la phrase complète.',
+      transfer: [
+        ['La porte de la maison est bleue.', 'die Tür · das Haus · sein · blau', 'Die Tür des Hauses ist blau.', 'Haus est neutre et se termine par s. Vérifie l’article et la fin du nom.'],
+        ['Le jardin de la famille est petit.', 'der Garten · die Familie · sein · klein', 'Der Garten der Familie ist klein.', 'Familie est féminin en allemand. Au génitif, seul l’article change.'],
+      ],
     }, [
       ['Das Auto [des Vaters] ist neu.', 'La voiture du père est neuve.', 'Das Auto · der Vater · sein · neu', 'Masculin', 'der Vater|des Vater', 'Der Vater prend une marque sur le déterminant et sur le nom.'],
       ['Der Ball [des Kindes] ist rot.', 'Le ballon de l’enfant est rouge.', 'Der Ball · das Kind · sein · rot', 'Neutre', 'der Kind|des Kind', 'Das Kind suit le modèle masculin. Pense à la fin du nom.', ['Der Ball des Kinds ist rot.']],
@@ -328,6 +358,8 @@ export const guidedGrammar: Record<string, Theory> = {
   },
 
   'tableaux-de-declinaisons': {
+    stepYears: [9, 9, 10, 9],
+    memoryYears: [9, 9, 10, 10, 9, 11],
     steps: [
       ['Choisir la ligne', 'Une déclinaison, c’est un changement de forme selon le rôle du groupe. Dans le tableau des déterminants, cherche d’abord la ligne du cas.',
         's Der Lehrer|v sieht|a den Hund.', 's Le professeur|v voit|a le chien.',
@@ -344,22 +376,26 @@ export const guidedGrammar: Record<string, Theory> = {
         's Ich|v helfe|d ihm.', 's Je|a l’|v aide.',
         'Quelle forme remplace der Mutter après helfen ?', 'ihr', 'sie', 'Dans le tableau des pronoms, croise « elle » avec la colonne du datif.'],
     ],
-    memory: [declensionTables.definiteDeterminers, declensionTables.possessiveDeterminers, declensionTables.adjectiveAfterDefinite, declensionTables.adjectiveAfterPossessive, declensionTables.personalPronouns, genitiveTable],
+    memory: [declensionTables.definiteDeterminers, { ...declensionTables.possessiveDeterminers, rowYears: [9, 9, 10] }, declensionTables.adjectiveAfterDefinite, declensionTables.adjectiveAfterPossessive, declensionTables.personalPronouns, genitiveTable],
     stages: practice({
       identify: 'De quel cas as-tu besoin pour le groupe surligné ?', categories: ['Nominatif', 'Accusatif', 'Datif', 'Génitif'],
       complete: 'Trouve le cas, puis la forme qui correspond au genre et au nombre du groupe.', checkCase: true,
       write: 'Décline les groupes indiqués et écris la phrase.',
+      transfer: [
+        ['Le garçon cherche le ballon.', 'der Junge · suchen · der Ball', 'Der Junge sucht den Ball.', 'Le garçon est sujet. Cherche le ballon dans la colonne du masculin à l’accusatif.'],
+        ['Nous lui donnons une pomme.', 'wir · geben · sie (elle) · ein Apfel', 'Wir geben ihr einen Apfel.', 'La personne qui reçoit est au datif. La pomme est l’objet direct.'],
+      ],
     }, [
       ['[Der Hund] schläft.', 'Le chien dort.', 'der Hund · schlafen', 'Nominatif', 'Den Hund|Dem Hund', 'Cherche qui fait l’action. Hund est masculin.'],
       ['Mia sieht [den Lehrer].', 'Mia voit le professeur.', 'Mia · sehen · der Lehrer', 'Accusatif', 'der Lehrer|dem Lehrer', 'Lehrer est l’objet direct de sehen.'],
       ['Wir helfen [der Frau].', 'Nous aidons la femme.', 'Wir · helfen · die Frau', 'Datif', 'die Frau|dem Frau', 'Helfen demande le datif, même si « aider » est direct en français.'],
-      ['[Mein rotes Rad] ist neu.', 'Mon vélo rouge est neuf.', 'mein · rot · das Rad · sein · neu', 'Nominatif', 'Mein roter Rad|Meinen roten Rad', 'Rad est un sujet neutre. L’adjectif doit porter la marque du neutre.'],
-      ['Ich trage [den blauen Pulli].', 'Je porte le pull bleu.', 'Ich · tragen · der · blau · Pulli', 'Accusatif', 'der blaue Pulli|den blaue Pulli', 'Au masculin objet direct, le déterminant et l’adjectif prennent -en.'],
-      ['Er fährt mit [seiner Schwester].', 'Il part avec sa sœur.', 'Er · fahren · mit · seine Schwester', 'Datif', 'seine Schwester|seinem Schwester', 'Mit impose le cas. Cherche la colonne du féminin.'],
-      ['Das Rad [des Kindes] ist rot.', 'Le vélo de l’enfant est rouge.', 'Das Rad · das Kind · sein · rot', 'Génitif', 'dem Kind|das Kind', 'Le deuxième nom indique le possesseur du vélo.', ['Das Rad des Kinds ist rot.']],
+      ['[Mein rotes Rad] ist neu.', 'Mon vélo rouge est neuf.', 'mein · rot · das Rad · sein · neu', 'Nominatif', 'Mein roter Rad|Meinen roten Rad', 'Rad est un sujet neutre. L’adjectif doit porter la marque du neutre.', undefined, 10],
+      ['Ich trage [den blauen Pulli].', 'Je porte le pull bleu.', 'Ich · tragen · der · blau · Pulli', 'Accusatif', 'der blaue Pulli|den blaue Pulli', 'Au masculin objet direct, le déterminant et l’adjectif prennent -en.', undefined, 10],
+      ['Er fährt mit [seiner Schwester].', 'Il part avec sa sœur.', 'Er · fahren · mit · seine Schwester', 'Datif', 'seine Schwester|seinem Schwester', 'Mit impose le cas. Cherche la colonne du féminin.', undefined, 10],
+      ['Das Rad [des Kindes] ist rot.', 'Le vélo de l’enfant est rouge.', 'Das Rad · das Kind · sein · rot', 'Génitif', 'dem Kind|das Kind', 'Le deuxième nom indique le possesseur du vélo.', ['Das Rad des Kinds ist rot.'], 11],
       ['Ich sehe [ihn].', 'Je le vois.', 'Ich · sehen · er', 'Accusatif', 'er|ihm', 'Remplace le garçon que tu vois par un pronom objet direct.'],
       ['Lea gibt [mir] das Buch.', 'Léa me donne le livre.', 'Lea · geben · ich · das Buch', 'Datif', 'mich|ich', 'Le pronom représente la personne qui reçoit le livre.'],
-      ['[Die neuen Schuhe] sind teuer.', 'Les nouvelles chaussures sont chères.', 'die · neu · Schuhe · sein · teuer', 'Nominatif', 'Die neue Schuhe|Den neuen Schuhen', 'Le groupe est sujet. Après die au pluriel, pense à -en.'],
+      ['[Die neuen Schuhe] sind teuer.', 'Les nouvelles chaussures sont chères.', 'die · neu · Schuhe · sein · teuer', 'Nominatif', 'Die neue Schuhe|Den neuen Schuhen', 'Le groupe est sujet. Après die au pluriel, pense à -en.', undefined, 10],
     ]),
   },
 };

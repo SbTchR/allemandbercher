@@ -83,6 +83,10 @@ export const guidedConjugation: Record<string, Theory> = {
     stages: practice({
       identify: 'Quel pronom sujet commande la forme surlignée ?', categories: ['er', 'sie (elle)', 'es', 'wir', 'ihr', 'sie (ils / elles)'],
       complete: 'Conjugue le verbe au présent avec le sujet proposé.', write: 'Écris la phrase au présent en gardant les personnes indiquées.',
+      transfer: [
+        ['Nora et moi, nous lisons un livre.', 'Nora und ich · lesen · ein Buch', 'Nora und ich lesen ein Buch.', 'Nora et moi correspond à wir. Garde le radical de l’infinitif.'],
+        ['Mon frère prend le bus.', 'mein Bruder · nehmen · den Bus', 'Mein Bruder nimmt den Bus.', 'Le sujet correspond à er. Le radical de nehmen change au singulier.'],
+      ],
     }, [
       ['Ben [wohnt] in Bern.', 'Ben habite à Berne.', 'Ben · wohnen · in Bern', 'er', 'wohne|wohnst', 'Ben est un garçon. Cherche la troisième personne du singulier.'],
       ['Mia und ich [spielen] Tennis.', 'Mia et moi jouons au tennis.', 'Mia und ich · spielen · Tennis', 'wir', 'spielt|spiele', 'Le groupe comprend la personne qui parle.'],
@@ -118,6 +122,10 @@ export const guidedConjugation: Record<string, Theory> = {
     stages: practice({
       identify: 'Quel temps allemand annonce ce projet ? Observe la forme surlignée et la fin de la phrase.', categories: ['Présent', 'Futur I'],
       complete: 'Choisis la forme conjuguée. Regarde si un infinitif est déjà placé à la fin.', write: 'Écris au temps indiqué entre parenthèses. Garde le premier groupe dans une affirmation. Pour une question oui/non, commence par le verbe conjugué.',
+      transfer: [
+        ['En été, nous travaillerons à Bâle.', 'im Sommer · wir · in Basel · arbeiten (Futur I)', 'Im Sommer werden wir in Basel arbeiten.', 'Le moment occupe la première place. Conjugue werden avant le sujet.'],
+        ['Viendras-tu demain ?', 'du · morgen · kommen ? (Futur I)', 'Wirst du morgen kommen?', 'Place la forme de werden pour du en tête de la question.'],
+      ],
     }, [
       ['Morgen [spiele] ich Tennis.', 'Demain, je joue au tennis.', 'Morgen · ich · spielen · Tennis (Präsens)', 'Présent', 'werde|spielt', 'Le mot de temps suffit ici. Le verbe spielen porte la terminaison de ich.'],
       ['Ich [werde] Deutsch lernen.', 'J’apprendrai l’allemand.', 'Ich · Deutsch · lernen (Futur I)', 'Futur I', 'wirst|wird', 'L’action à la fin est un infinitif. Accorde l’auxiliaire avec ich.'],
@@ -133,12 +141,19 @@ export const guidedConjugation: Record<string, Theory> = {
   },
 
   preterit: {
+    stepYears: [9, 9, 11, 11, 10],
+    memoryYears: [9, 10, 11, 11],
     steps: [
       ['Reconnaître le passé', 'Le prétérit raconte le passé avec un verbe conjugué. Tu rencontres souvent war pour « j’étais » ou « il était ».',
         'm Gestern|v war|s ich|b krank.', 'm Hier,|s j’|v étais|b malade.',
         'Quel est l’infinitif de war ?', 'sein', 'haben', 'Compare ich bin et ich war. Pour « j’avais », utilise ich hatte.',
         { action: 'Revenir au présent', de: '*m Heute|*v bin|s ich|b krank.', fr: '*m Aujourd’hui,|s je|*v suis|b malade.',
           note: 'Passe du passé au présent en changeant le moment et la forme de sein.' }],
+      ['Raconter avec haben', 'Pour parler de ce que tu avais, utilise hatte. Avec wir, ajoute un n. Avec du, ajoute st.',
+        's Wir|v hatten|a Besuch.', 's Nous|v avions|a de la visite.',
+        'Pour « tu avais faim », quelle forme convient ?', 'du hattest', 'du warst', 'En allemand aussi, tu utilises avoir pour dire que tu as faim.',
+        { action: 'Parler de moi', de: '*s Ich|*v hatte|a Besuch.', fr: '*s J’|*v avais|a de la visite.',
+          note: 'Avec ich, la terminaison du pluriel disparaît.' }],
       ['Le modèle régulier', 'Pour un verbe comme spielen, ajoute -te au radical avec ich ou er. Avec wir, ajoute encore -n.',
         's Wir|v spielten|a Tennis.', 's Nous|v jouions|p au tennis.',
         'Avec ich, quelle forme choisir ?', 'spielte', 'spielten', 'Ich et er ont la même forme au prétérit.'],
@@ -149,26 +164,35 @@ export const guidedConjugation: Record<string, Theory> = {
         's Ich|v musste|p zu Hause|i bleiben.', 's Je|v devais|i rester|p à la maison.',
         'Können perd son tréma. Comment dire « il pouvait » ?', 'er konnte', 'er könnte', 'Konnte raconte le passé. Könnte exprime par exemple « pourrait ».'],
     ],
-    memory: [table('Être, avoir et raconter', 'Sujet|sein|haben|spielen|fahren', ['ich / er / sie / es|war|hatte|spielte|fuhr', 'du|warst|hattest|spieltest|fuhrst', 'wir / sie / Sie|waren|hatten|spielten|fuhren', 'ihr|wart|hattet|spieltet|fuhrt']),
-      table('Des verbes fréquents du récit', 'Infinitif|ich / er|wir', ['gehen|ging|gingen', 'kommen|kam|kamen', 'sehen|sah|sahen', 'lesen|las|lasen', 'finden|fand|fanden', 'geben|gab|gaben', 'bleiben|blieb|blieben', 'bringen|brachte|brachten']), pastModals],
+    memory: [
+      table('Être et avoir', 'Sujet|sein|haben', ['ich / er / sie / es|war|hatte', 'du|warst|hattest', 'wir / sie / Sie|waren|hatten', 'ihr|wart|hattet']),
+      pastModals,
+      table('Deux modèles du récit', 'Sujet|spielen|fahren', ['ich / er / sie / es|spielte|fuhr', 'du|spieltest|fuhrst', 'wir / sie / Sie|spielten|fuhren', 'ihr|spieltet|fuhrt']),
+      table('Des verbes fréquents du récit', 'Infinitif|ich / er|wir', ['gehen|ging|gingen', 'kommen|kam|kamen', 'sehen|sah|sahen', 'lesen|las|lasen', 'finden|fand|fanden', 'geben|gab|gaben', 'bleiben|blieb|blieben', 'bringen|brachte|brachten'])],
     stages: practice({
       identify: 'À quel modèle appartient la forme du passé surlignée ?', categories: ['sein', 'haben', 'Régulier en -te', 'Verbe fort', 'Modal'],
       complete: 'Choisis la forme du prétérit qui s’accorde avec le sujet.', write: 'Raconte la scène au prétérit. Commence par le premier groupe.',
+      transfer: [
+        ['Samedi, nous étions au cinéma.', 'am Samstag · wir · sein · im Kino', 'Am Samstag waren wir im Kino.', 'Le moment passe en tête. Accorde le passé de sein avec wir.'],
+        ['Avais-tu un chien ?', 'haben · du · einen Hund ?', 'Hattest du einen Hund?', 'La question commence par le verbe. Ajoute la terminaison de du au passé de haben.'],
+      ],
     }, [
       ['Ich [war] krank.', 'J’étais malade.', 'Ich · sein · krank', 'sein', 'bin|waren', 'Le passé de « être » a la même forme avec ich et er.'],
       ['Wir [hatten] Hunger.', 'Nous avions faim.', 'Wir · haben · Hunger', 'haben', 'hatte|haben', 'Cherche le passé de haben et la fin du pluriel.'],
-      ['Ben [spielte] Fussball.', 'Ben jouait au foot.', 'Ben · spielen · Fussball', 'Régulier en -te', 'spielt|spielten', 'Le radical spiel- reste stable au passé.'],
-      ['Mia [ging] nach Hause.', 'Mia rentrait à la maison.', 'Mia · gehen · nach Hause', 'Verbe fort', 'geht|gingen', 'Gehen change de radical. Mia est une seule personne.'],
-      ['Du [musstest] lernen.', 'Tu devais étudier.', 'Du · müssen · lernen', 'Modal', 'musste|musst', 'Garde la marque du passé et ajoute la terminaison de du.'],
+      ['Ben [spielte] Fussball.', 'Ben jouait au foot.', 'Ben · spielen · Fussball', 'Régulier en -te', 'spielt|spielten', 'Le radical spiel- reste stable au passé.', undefined, 11],
+      ['Mia [ging] nach Hause.', 'Mia rentrait à la maison.', 'Mia · gehen · nach Hause', 'Verbe fort', 'geht|gingen', 'Gehen change de radical. Mia est une seule personne.', undefined, 11],
+      ['Du [musstest] lernen.', 'Tu devais étudier.', 'Du · müssen · lernen', 'Modal', 'musste|musst', 'Garde la marque du passé et ajoute la terminaison de du.', undefined, 10],
       ['Ihr [wart] in Basel.', 'Vous étiez à Bâle.', 'Ihr · sein · in Basel', 'sein', 'warst|seid', 'Accorde le passé de sein avec la deuxième personne du pluriel.'],
-      ['Die Kinder [konnten] schwimmen.', 'Les enfants savaient nager.', 'Die Kinder · können · schwimmen', 'Modal', 'könnten|konnte', 'Au passé de können, retire le tréma et pense au pluriel.'],
+      ['Die Kinder [konnten] schwimmen.', 'Les enfants savaient nager.', 'Die Kinder · können · schwimmen', 'Modal', 'könnten|konnte', 'Au passé de können, retire le tréma et pense au pluriel.', undefined, 10],
       ['Lina [hatte] Zeit.', 'Lina avait le temps.', 'Lina · haben · Zeit', 'haben', 'hat|hatten', 'La troisième personne du singulier se conjugue ici comme ich.'],
-      ['Wir [machten] Fotos.', 'Nous faisions des photos.', 'Wir · machen · Fotos', 'Régulier en -te', 'machen|machte', 'Garde mach- et ajoute la marque du passé au pluriel.'],
-      ['Am Samstag [fuhr] ich nach Bern.', 'Samedi, je suis allé à Berne.', 'Am Samstag · ich · fahren · nach Bern', 'Verbe fort', 'fahre|fuhren', 'Le verbe vient après Am Samstag. Fahren change de voyelle.'],
+      ['Wir [machten] Fotos.', 'Nous faisions des photos.', 'Wir · machen · Fotos', 'Régulier en -te', 'machen|machte', 'Garde mach- et ajoute la marque du passé au pluriel.', undefined, 11],
+      ['Am Samstag [fuhr] ich nach Bern.', 'Samedi, je suis allé à Berne.', 'Am Samstag · ich · fahren · nach Bern', 'Verbe fort', 'fahre|fuhren', 'Le verbe vient après Am Samstag. Fahren change de voyelle.', undefined, 11],
     ]),
   },
 
   'verbes-de-modalite': {
+    stepYears: [9, 10, 9, 9, 9],
+    memoryYears: [9, 9, 10],
     steps: [
       ['Savoir faire ou avoir le droit ?', 'En français, « pouvoir » a deux sens. Choisis können pour une capacité et dürfen pour une permission.',
         's Ich|v kann|i schwimmen.', 's Je|v sais|i nager.',
@@ -188,16 +212,20 @@ export const guidedConjugation: Record<string, Theory> = {
         's Du|v musst|x nicht|i kommen.', 's Tu|v n’es pas obligé|i de venir.',
         'Pour « tu n’as pas le droit de venir » ?', 'du darfst nicht kommen', 'du musst nicht kommen', 'Nicht dürfen signale une interdiction.'],
     ],
-    memory: [table('Du français au modal', 'Idée|Infinitif|ich / er|du', ['capacité|können|kann|kannst', 'permission|dürfen|darf|darfst', 'nécessité|müssen|muss|musst', 'consigne|sollen|soll|sollst', 'volonté|wollen|will|willst', 'goût|mögen|mag|magst', 'souhait poli|mögen au Konjunktiv II|möchte|möchtest']),
-      table('Les modaux au pluriel', 'Idée|wir / sie / Sie|ihr', ['capacité|können|könnt', 'permission|dürfen|dürft', 'nécessité|müssen|müsst', 'consigne|sollen|sollt', 'volonté|wollen|wollt', 'goût|mögen|mögt', 'souhait poli|möchten|möchtet']), pastModals],
+    memory: [table('Du français au modal', 'Idée|Infinitif|ich / er|du', ['capacité|können|kann|kannst', 'permission|dürfen|darf|darfst', 'nécessité|müssen|muss|musst', 'consigne|sollen|soll|sollst', 'volonté|wollen|will|willst', 'goût|mögen|mag|magst', 'souhait poli|mögen au Konjunktiv II|möchte|möchtest'], [9, 9, 9, 10, 9, 9, 9]),
+      table('Les modaux au pluriel', 'Idée|wir / sie / Sie|ihr', ['capacité|können|könnt', 'permission|dürfen|dürft', 'nécessité|müssen|müsst', 'consigne|sollen|sollt', 'volonté|wollen|wollt', 'goût|mögen|mögt', 'souhait poli|möchten|möchtet'], [9, 9, 9, 10, 9, 9, 9]), pastModals],
     stages: practice({
       identify: 'Quelle idée exprime le modal dans cette phrase ?', categories: ['Capacité', 'Permission', 'Nécessité', 'Consigne', 'Volonté', 'Goût', 'Souhait poli'],
       complete: 'Choisis le modal qui exprime le sens français et s’accorde avec le sujet.', write: 'Écris la phrase en conjuguant le modal indiqué.',
+      transfer: [
+        ['Tu n’as pas le droit de nager ici.', 'du · dürfen · hier · nicht · schwimmen', 'Du darfst hier nicht schwimmen.', 'Pour une interdiction, utilise dürfen avec nicht. L’action se place à la fin.', ['Hier darfst du nicht schwimmen.']],
+        ['Nous ne sommes pas obligés d’attendre.', 'wir · müssen · nicht · warten', 'Wir müssen nicht warten.', 'Pour marquer l’absence d’obligation, associe müssen et nicht.'],
+      ],
     }, [
       ['Ich [kann] schwimmen.', 'Je sais nager.', 'Ich · können · schwimmen', 'Capacité', 'darf|kannst', 'Il s’agit de savoir faire quelque chose. Ich a la même forme que er.'],
       ['[Darf] ich gehen?', 'Ai-je le droit de partir ?', 'dürfen · ich · gehen ?', 'Permission', 'Muss|Dürfen', 'Tu demandes une autorisation pour toi seul.'],
       ['Wir [müssen] jetzt gehen.', 'Il faut que nous partions maintenant.', 'Wir · müssen · jetzt · gehen', 'Nécessité', 'wollen|müsst', 'Il faut partir. Avec wir, utilise la forme du pluriel.'],
-      ['Du [sollst] Papa anrufen.', 'Tu as pour consigne d’appeler papa.', 'Du · sollen · Papa · anrufen', 'Consigne', 'soll|darfst', 'Quelqu’un te demande de le faire. Pense à la terminaison de du.'],
+      ['Du [sollst] Papa anrufen.', 'Tu as pour consigne d’appeler papa.', 'Du · sollen · Papa · anrufen', 'Consigne', 'soll|darfst', 'Quelqu’un te demande de le faire. Pense à la terminaison de du.', undefined, 10],
       ['Lena [will] tanzen.', 'Lena veut danser.', 'Lena · wollen · tanzen', 'Volonté', 'wollen|muss', 'Lena exprime sa volonté. Avec elle, la forme est celle de ich.'],
       ['Ihr [mögt] Pizza.', 'Vous aimez la pizza.', 'Ihr · mögen · Pizza', 'Goût', 'mögen|wollt', 'On parle de ce que vous aimez. Cherche la forme de ihr.'],
       ['Ich [möchte] einen Tee.', 'Je voudrais un thé.', 'Ich · mögen (souhait poli) · einen Tee', 'Souhait poli', 'möchtest|mag', 'Tu passes une commande poliment pour toi-même.'],
@@ -228,6 +256,10 @@ export const guidedConjugation: Record<string, Theory> = {
     stages: practice({
       identify: 'Qui est invité à agir ? Appuie-toi sur la forme du verbe.', categories: ['Un ami', 'Des amis', 'Vous de politesse', 'Nous'],
       complete: 'Choisis la consigne qui convient au destinataire indiqué en français.', write: 'Écris la consigne. Le pronom entre parenthèses indique à qui elle s’adresse.',
+      transfer: [
+        ['Fermez la porte, les amis !', '(ihr) die Tür · zumachen', 'Macht die Tür zu!', 'Pars du présent avec ihr. La particule se place à la fin.'],
+        ['Aide-moi, s’il te plaît !', '(du) helfen · mir · bitte', 'Hilf mir bitte!', 'À l’impératif de helfen avec du, garde le i et enlève le pronom sujet.', ['Hilf bitte mir!', 'Bitte hilf mir!']],
+      ],
     }, [
       ['[Komm] bitte!', 'Viens, s’il te plaît !', '(du) kommen · bitte', 'Un ami', 'Kommt|Kommen Sie', 'À un ami, utilise le radical sans le pronom.', ['Komme bitte!', 'Bitte komm!']],
       ['[Öffnet] die Bücher!', 'Ouvrez les livres, les amis !', '(ihr) öffnen · die Bücher', 'Des amis', 'Öffne|Öffnen Sie', 'Pour le groupe, garde la forme du présent avec ihr.'],
@@ -265,6 +297,10 @@ export const guidedConjugation: Record<string, Theory> = {
       identify: 'Quel est le cas du pronom réfléchi ? Cherche ce qui reçoit directement l’action.', categories: ['Accusatif', 'Datif'],
       complete: 'Choisis le cas et le pronom réfléchi qui conviennent au sujet et à l’action.', checkCase: true,
       write: 'Conjugue le verbe et place le pronom réfléchi dans la phrase.',
+      transfer: [
+        ['Nous nous réjouissons.', 'wir · sich freuen', 'Wir freuen uns.', 'Accorde le pronom réfléchi avec le sujet wir.'],
+        ['Pourquoi t’énerves-tu ?', 'warum · du · sich ärgern ?', 'Warum ärgerst du dich?', 'Le verbe suit warum. Le pronom réfléchi se place après le sujet du.'],
+      ],
     }, [
       ['Ich wasche [mich].', 'Je me lave.', 'Ich · sich waschen', 'Accusatif', 'mir|sich', 'Je lave qui ? Moi-même.'],
       ['Du putzt [dir] die Zähne.', 'Tu te brosses les dents.', 'Du · sich die Zähne putzen', 'Datif', 'dich|mir', 'Les dents sont déjà l’objet direct. Cherche la forme pour du.'],
@@ -304,6 +340,10 @@ export const guidedConjugation: Record<string, Theory> = {
     stages: practice({
       identify: 'Que fait la personne qui parle ?', categories: ['Un souhait', 'Une demande polie', 'Une hypothèse avec si', 'Un regret passé'],
       complete: 'Choisis la forme qui convient au sujet et au moment évoqué.', write: 'Écris la phrase au Konjunktiv II avec les mots indiqués.',
+      transfer: [
+        ['Nous aimerions avoir plus de temps.', 'wir · haben · gern · mehr Zeit', 'Wir hätten gern mehr Zeit.', 'Prends la forme de haben pour un souhait au pluriel.', ['Wir hätten gerne mehr Zeit.']],
+        ['Si j’étais à Berlin, je visiterais le musée.', 'wenn · ich · in Berlin · sein / ich · das Museum · besuchen (würde)', 'Wenn ich in Berlin wäre, würde ich das Museum besuchen.', 'Termine la condition par sein au Konjunktiv II. Commence la suite par würde.'],
+      ],
     }, [
       ['Ich [hätte] gern ein Rad.', 'J’aimerais avoir un vélo.', 'Ich · haben · gern · ein Rad', 'Un souhait', 'hatte|hättest', 'Pour un souhait actuel avec haben, pense au tréma.'],
       ['[Könntest] du mir helfen?', 'Pourrais-tu m’aider ?', 'können · du · mir · helfen ?', 'Une demande polie', 'Könnte|Konntest', 'La personne s’adresse à un ami. Cherche la finale -st et le tréma.'],

@@ -25,13 +25,6 @@ export const advicePracticePages: Record<string, TheoryPracticePage> = {
       {front:'Propose une activité à ton partenaire.',back:'Möchtest du ins Kino gehen? Hast du am Samstag Zeit?'},
     ]},
   },
-  'conseils/expression-ecrite': {
-    title:'Ajoute un détail, puis relis ta phrase',intro:'Choisis la suite du texte ou la phrase que tu garderais dans ton brouillon.',level:'Révision',
-    choices:{title:'Une idée de plus',intro:'Choisis la suite qui respecte le thème.',items:[
-      {prompt:'Tu décris ta chambre.',sentence:'In meinem Zimmer steht ein Bücherregal.',choices:['Ich lese gern Comics.','Meine Tante arbeitet in Berlin.','Der Zug fährt um acht Uhr.'],answer:'Ich lese gern Comics.',hint:'Quel détail reste lié à la bibliothèque ?',feedback:'Tu précises ce que tu lis. Ce détail va avec la bibliothèque.'},
-      {prompt:'Tu relis la place du verbe.',sentence:'Choisis la phrase correcte.',choices:['Heute spiele ich Tennis.','Heute ich spiele Tennis.','Heute ich Tennis spiele.'],answer:'Heute spiele ich Tennis.',hint:'Heute occupe la première place.',feedback:'Le verbe conjugué spiele vient en deuxième position.'},
-    ]},
-  },
   'conseils/vocabulaire': {
     title:'Cache, retrouve, écris',intro:'Essaie sans regarder la réponse. Reviens sur ces mots demain.',level:'Révision',
     cards:{title:'Les mots fréquents',intro:'Dis le mot allemand avant de retourner la carte.',items:[

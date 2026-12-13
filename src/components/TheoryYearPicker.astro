@@ -1,0 +1,124 @@
+---
+import { theoryCategoryGuides } from '../data/theoryCategoryGuides';
+
+type Props = { slug?: string };
+const { slug } = Astro.props;
+const lesson = slug && Object.values(theoryCategoryGuides)
+  .flatMap(({ topics }) => topics.flatMap(({ lessons }) => lessons))
+  .find(item => item.slug === slug);
+const years = [
+  { value: 'all', label: 'Toutes' },
+  { value: '9', label: '9H' },
+  { value: '10', label: '10H' },
+  { value: '11', label: '11H' },
+];
+---
+
+<div class:list={['theory-year-row', { 'lesson-year': lesson }]}>
+  <fieldset class="year-picker" data-theory-year data-first-year={lesson ? lesson.firstYear : undefined} hidden>
+    <legend>Ton année</legend>
+    <div class="year-options">
+      {years.map(({ value, label }) => (
+        <label class="picker-choice">
+          <input type="radio" name="theory-year" value={value} checked={value === 'all'} />
+          <span>{label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  {lesson && (
+    <div class="theory-year-note" aria-live="polite" data-objectives-from={lesson.objectivesFromYear}>
+      {[9, 10, 11].map(year => {
+        const preview = lesson.firstYear >= year && lesson.firstYearPreview;
+        const focus = lesson.focus?.[year];
+        const label = lesson.firstYear > year ? 'Dès la ' + lesson.firstYear + 'H'
+          : year > lesson.firstYear && !focus ? 'Révision de ' + lesson.firstYear + 'H' : year + 'H';
+        return (
+          <p data-note-year={year} data-preview-title={preview && preview.title !== lesson.title ? preview.title : undefined} hidden>
+            <strong>{label}</strong> · {focus || (preview ? preview.note : lesson.note)}
+          </p>
+        );
+      })}
+    </div>
+  )}
+</div>
+
+<script>
+  import { onTheoryYear } from '../lib/theoryYear';
+
+  const noteBox = document.querySelector<HTMLElement>('.theory-year-note');
+  if (noteBox) {
+    const notes = noteBox.querySelectorAll<HTMLElement>('[data-note-year]');
+    const titles = document.querySelectorAll('.learning-page h1, .learning-page .breadcrumb [aria-current="page"]');
+    const fullTitle = titles[0]?.textContent ?? '';
+    const objectives = document.querySelector<HTMLElement>('.guided-lesson-header .objective-box');
+    onTheoryYear((year) => {
+      let title = fullTitle;
+      for (const note of notes) {
+        note.hidden = note.dataset.noteYear !== year;
+        if (!note.hidden && note.dataset.previewTitle) title = note.dataset.previewTitle;
+      }
+      if (titles[0]?.textContent !== title) {
+        for (const label of titles) label.textContent = title;
+        document.querySelector('#lesson[data-guided-panel]')?.setAttribute('aria-label', 'Comprendre ' + title);
+        document.querySelector('#practice[data-guided-panel]')?.setAttribute('aria-label', 'S’entraîner sur ' + title);
+      }
+      if (objectives && noteBox.dataset.objectivesFrom) {
+        objectives.hidden = year !== 'all' && Number(year) < Number(noteBox.dataset.objectivesFrom);
+        objectives.closest('header')?.classList.toggle('resource-header-with-callout', !objectives.hidden);
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .year-picker { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .theory-year-row { margin-bottom: 18px; }
+  .year-picker legend { padding: 0; margin-bottom: 5px; color: var(--ink); font-weight: 800; }
+  .year-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  :is([data-theory-demo], [data-theory-year]) .picker-choice { position: relative; display: grid; min-width: 0; font-weight: 800; cursor: pointer; }
+  :is([data-theory-demo], [data-theory-year]) .picker-choice input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :is([data-theory-demo], [data-theory-year]) .picker-choice input { margin: 0; }
+  :is([data-theory-demo], [data-theory-year]) .picker-choice span {
+    display: grid;
+    min-height: 44px;
+    place-items: center;
+    padding: 8px 13px;
+    border: 1px solid color-mix(in srgb, var(--muted) 46%, transparent);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    line-height: 1.25;
+    text-align: center;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  :is([data-theory-demo], [data-theory-year]) .picker-choice:hover span { background: var(--bg-top); }
+  :is([data-theory-demo], [data-theory-year]) .picker-choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .year-options span { min-width: 52px; }
+  :is([data-theory-demo], [data-theory-year]) .picker-choice input:checked + span {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .lesson-year { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+  .theory-year-note { flex: 1 1 280px; min-width: 0; }
+  .theory-year-note p { margin: 0; font-size: .96rem; line-height: 1.4; }
+  .theory-year-note strong { color: var(--link); }
+  @media (max-width: 530px) {
+    .theory-year-row { margin-bottom: 13px; }
+    .year-options { gap: 5px; }
+    .year-options .picker-choice span { min-width: 46px; padding-inline: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-theory-demo], [data-theory-year]) .picker-choice span { transition: none; }
+  }
+</style>

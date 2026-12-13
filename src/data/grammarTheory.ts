@@ -22,6 +22,7 @@ export type GrammarTable = {
   note?: string;
   columns: string[];
   rows: GrammarTableCell[][];
+  rowYears?: number[];
   tone?: GrammarTone;
   rowTones?: (GrammarTone | undefined)[];
   columnTones?: (GrammarTone | undefined)[];

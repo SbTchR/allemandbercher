@@ -17,7 +17,6 @@ const route = Astro.url.pathname.startsWith(siteBase)
   ? Astro.url.pathname.slice(siteBase.length)
   : Astro.url.pathname.replace(/^\/+/, '');
 const [section, group] = route.split('/');
-// Artwork: Perilous Shores (https://watabou.github.io/realm.html); D-A-CH uses Natural Earth and Mapzen.
 const backgrounds: Record<string, string> = {
   '': 'vallee',
   'conseils': 'lac',
@@ -31,10 +30,8 @@ const backgrounds: Record<string, string> = {
   'vocabulaire/10h': 'cote',
   'vocabulaire/11h': 'vallee',
 };
-const backgroundMap = backgrounds[`${section}/${group || ''}`] ?? backgrounds[section];
-const backgroundStyle = backgroundMap
-  ? `--map-image:url('${withBase(`/maps/${backgroundMap}.webp`)}')`
-  : undefined;
+const backgroundMap = backgrounds[`${section}/${group || ''}`] ?? backgrounds[section] ?? 'archipel';
+const backgroundStyle = `--map-image:url('${withBase(`/maps/${backgroundMap}.webp`)}')`;
 ---
 
 <!doctype html>
@@ -53,6 +50,18 @@ const backgroundStyle = backgroundMap
     </main>
     <footer class="site-footer">
       <p>Allemand Bercher - ressources pour apprendre l’allemand à Bercher.</p>
+      <p>Cartes de fond créées avec <a href="https://watabou.itch.io/perilous-shores">Perilous Shores</a> de watabou.</p>
+      {!section && (
+        <p>
+          Carte de l’Allemagne, de l’Autriche et de la Suisse réalisée avec <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>.
+          © <a href="https://www.mapzen.com/rights/">Mapzen</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+          et <a href="https://www.mapzen.com/rights/#services-and-data-sources">autres contributeurs</a>.
+          Les <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">sources du relief de Mapzen</a>
+          incluent les données Copernicus financées par l’Union européenne (EU-DEM).
+          Relief autrichien © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich.
+          Données mondiales ETOPO1 (NOAA), GMTED2010 et SRTM (U.S. Geological Survey).
+        </p>
+      )}
       <Gunther />
     </footer>
     <script>

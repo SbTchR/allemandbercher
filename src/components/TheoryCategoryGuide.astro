@@ -1,5 +1,6 @@
 ---
 import { theoryCategoryGuides, type TheoryCategory } from '../data/theoryCategoryGuides';
+import TheoryYearPicker from './TheoryYearPicker.astro';
 import { withBase } from '../lib/paths';
 import { resourceUrl, type TheoryEntry } from '../lib/resources';
 
@@ -47,26 +48,10 @@ if (otherLessons.length) {
   });
 }
 
-const years = [
-  { value: 'all', label: 'Toutes' },
-  { value: '9', label: '9H' },
-  { value: '10', label: '10H' },
-  { value: '11', label: '11H' },
-];
 ---
 
 <div class="theory-category" data-theory-guide>
-  <fieldset class="year-picker" data-theory-year hidden>
-    <legend>Ton année</legend>
-    <div class="year-options">
-      {years.map(({ value, label }) => (
-        <label class="picker-choice">
-          <input type="radio" name="theory-year" value={value} checked={value === 'all'} />
-          <span>{label}</span>
-        </label>
-      ))}
-    </div>
-  </fieldset>
+  <TheoryYearPicker />
 
   <div class="guide-layout">
     <section class="topic-picker" aria-labelledby="theory-topics-heading">
@@ -137,11 +122,9 @@ const years = [
 </div>
 
 <script>
-  const storageKey = 'allemandbercher:theory-year';
+  import { onTheoryYear } from '../lib/theoryYear';
 
   document.querySelectorAll<HTMLElement>('[data-theory-guide]').forEach((guide) => {
-    const yearPicker = guide.querySelector<HTMLFieldSetElement>('[data-theory-year]');
-    const yearInputs = Array.from(yearPicker?.querySelectorAll<HTMLInputElement>('input') ?? []);
     const tabList = guide.querySelector('[data-theory-tabs]');
     const status = guide.querySelector('[data-theory-status]');
     const topics = Array.from(guide.querySelectorAll<HTMLAnchorElement>('[data-theory-tab]')).flatMap((tab) => {
@@ -154,7 +137,7 @@ const years = [
         lessons: Array.from(panel.querySelectorAll<HTMLElement>('[data-theory-lesson]')),
       }];
     });
-    if (!yearPicker || !tabList || !topics.length) return;
+    if (!tabList || !topics.length) return;
 
     type Topic = (typeof topics)[number];
 
@@ -234,28 +217,12 @@ const years = [
       });
     }
 
-    try {
-      const saved = yearInputs.find((input) => input.value === sessionStorage.getItem(storageKey));
-      if (saved) saved.checked = true;
-    } catch {
-      // The filter also works when the browser blocks storage.
-    }
-
-    let year = yearInputs.find((input) => input.checked)?.value ?? 'all';
-    filterTopics(year, location.hash);
-    yearPicker.hidden = false;
-    for (const input of yearInputs) {
-      input.addEventListener('change', () => {
-        year = input.value;
-        try {
-          sessionStorage.setItem(storageKey, year);
-        } catch {
-          // Keep the selection on this page.
-        }
-        filterTopics(year);
-        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-      });
-    }
+    let year = 'all';
+    onTheoryYear((value, changed) => {
+      year = value;
+      filterTopics(year, changed ? '' : location.hash);
+      if (changed && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    });
 
     window.addEventListener('hashchange', () => filterTopics(year, location.hash));
 
@@ -274,22 +241,10 @@ const years = [
 </script>
 
 <style>
-  .year-picker, .example-options { min-width: 0; margin: 0; padding: 0; border: 0; }
-  .year-picker { margin-bottom: 18px; }
-  .year-picker legend { padding: 0; margin-bottom: 5px; color: var(--ink); font-weight: 800; }
-  .year-options, .topic-tabs, .demo-tools { display: flex; flex-wrap: wrap; gap: 8px; }
-  .picker-choice { position: relative; display: grid; min-width: 0; font-weight: 800; cursor: pointer; }
-  .picker-choice input, .guide-sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .picker-choice input { margin: 0; }
-  .picker-choice span, .topic-tab {
+  .example-options { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .topic-tabs, .demo-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .guide-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .topic-tab {
     display: grid;
     min-height: 44px;
     place-items: center;
@@ -302,14 +257,7 @@ const years = [
     text-align: center;
     transition: background-color 150ms ease, border-color 150ms ease;
   }
-  .picker-choice:hover span, .topic-tab:hover { background: var(--bg-top); }
-  .picker-choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .year-options span { min-width: 52px; }
-  .year-options input:checked + span, .example-options input:checked + span {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: #fff;
-  }
+  .topic-tab:hover { background: var(--bg-top); }
 
   .guide-layout {
     display: grid;
@@ -378,12 +326,11 @@ const years = [
     .guide-layout { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 530px) {
-    .year-picker { margin-bottom: 13px; }
     .topic-tab { flex: 1 1 calc(50% - 8px); min-width: 0; padding-inline: 7px; }
     .topic-panel { scroll-margin-top: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .picker-choice span, .topic-tab, .lesson-link, .lesson-link svg { transition: none; }
+    .topic-tab, .lesson-link, .lesson-link svg { transition: none; }
     .lesson-link:hover svg { transform: none; }
   }
 </style>

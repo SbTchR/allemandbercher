@@ -49,7 +49,6 @@ const vocabulary = [
 const dictionaries = [
   { title: 'LEO', href: 'http://www.leo.org/', note: 'Trouve la traduction d’un mot et vérifie le sens avec les exemples et le forum.' },
   { title: 'PONS', href: 'http://www.pons.com/', note: 'Compare les traductions et les expressions qui contiennent le mot.' },
-  { title: 'Google Traduction', href: 'http://translate.google.com/', note: 'Pour comprendre un passage. Pour écrire ton texte, pars des mots et des phrases que tu sais utiliser.' },
 ];
 
 const shortcuts = [
@@ -112,7 +111,7 @@ const shortcuts = [
 
     <section class="tools-group" id="dictionnaires" aria-labelledby="dictionary-title">
       <h2 id="dictionary-title">Chercher un mot ou comprendre un passage</h2>
-      <div class="tools-grid">
+      <div class="tools-grid tools-grid-two">
         {dictionaries.map(tool => (
           <a class="dictionary-card" href={tool.href}>
             <strong>{tool.title}</strong>

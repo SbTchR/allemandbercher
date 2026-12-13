@@ -2,12 +2,12 @@ export const adviceTopics = {
   'comprehension-ecrite': {
     action: 'Lire un texte',
     image: '10h-k6/buecher',
-    links: [['preparer', 'Lire l’annonce'], ['reperes', 'Mes repères'], ['practice', 'M’entraîner']],
+    links: [['genial-klick', 'Exercices Geni@l Klick'], ['preparer', 'Lire l’annonce'], ['reperes', 'Mes repères']],
   },
   'comprehension-orale': {
-    action: 'Écouter un message',
+    action: 'Comprendre un audio',
     image: '10h-k6/leseorte',
-    links: [['atelier', 'Écouter le message'], ['avant', 'Conseils d’écoute'], ['ressources', 'Autres audios']],
+    links: [['genial-klick', 'Exercices Geni@l Klick'], ['avant', 'Conseils d’écoute'], ['ressources', 'Autres audios']],
   },
   'expression-ecrite': {
     action: 'Écrire un texte',

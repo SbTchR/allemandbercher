@@ -69,7 +69,7 @@ const getCellTone = (
           table.rows.map((row, rowIndex) => {
             const rowTone = table.rowTones?.[rowIndex] ?? table.tone;
             return (
-              <tr class={rowTone ? `grammar-row-${rowTone}` : undefined} data-case={rowTone}>
+              <tr class={rowTone ? `grammar-row-${rowTone}` : undefined} data-case={rowTone} data-row-year={table.rowYears?.[rowIndex]}>
                 {row.map((cell, columnIndex) => {
                   const tone = getCellTone(cell, rowIndex, columnIndex);
                   const cellHtml = getCellHtml(cell);

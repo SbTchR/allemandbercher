@@ -1,7 +1,7 @@
 ---
 title: "Compréhension orale"
 germanTitle: "Hören"
-description: "Écoute le message pour Mia et distingue l’heure du rendez-vous de celle du film."
+description: "Repère ce qu’on te demande, écoute les indices utiles et vérifie ce que tu as compris."
 section: "conseils"
 category: "general"
 sourceUrl: "https://www.allemandbercher.ch/conseils/compr%C3%A9hension-orale"
@@ -45,7 +45,6 @@ migrationNotes: []
 <div class="guide-instruction">
 <h2>Écoute autour du mot qui t’a fait hésiter</h2>
 <p>Si tu as noté deux réponses possibles, marque la question à revoir. À la deuxième écoute, reprends le passage et fais attention à ce qui est dit juste avant ou après chaque réponse.</p>
-<p><a href="#atelier">Réécouter le message du cinéma</a></p>
 </div>
 <div class="guide-material">
 <div class="worked-example">

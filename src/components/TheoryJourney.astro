@@ -19,7 +19,7 @@ const { topic, lesson, embeddedPractice } = Astro.props;
         ))}
       </div>
       {lesson.steps.map(([title, rule, de, fr, question, answer, alternative, feedback, change], index) => (
-        <section id={'discovery-' + index} aria-labelledby={'discovery-title-' + index} data-step>
+        <section id={'discovery-' + index} aria-labelledby={'discovery-title-' + index} data-step data-step-year={lesson.stepYears?.[index]}>
           <h2 id={'discovery-title-' + index} tabindex="-1">{title}</h2>
           <p class="journey-rule">{rule}</p>
           <div id={'example-' + index} aria-live={change ? 'polite' : undefined}>
@@ -52,7 +52,7 @@ const { topic, lesson, embeddedPractice } = Astro.props;
         <a class="journey-next" href="#memory" data-guided-next data-to-memory>Mémoriser →</a>
       </div>
       <details class="external-quest" data-extra>
-        <summary>Aller plus loin dans la théorie</summary>
+        <summary>Aller plus loin dans la théorie · toutes les années</summary>
         <slot />
       </details>
     </div>
@@ -65,7 +65,7 @@ const { topic, lesson, embeddedPractice } = Astro.props;
         </div>
       )}
       {lesson.memory.map((table, index) => (
-        <section id={'revision-' + index} data-step>
+        <section id={'revision-' + index} data-step data-step-year={lesson.memoryYears?.[index]}>
           <h2 tabindex="-1">{table.title}</h2>
           <GrammarMatrix table={table} memorize compact />
         </section>
@@ -73,12 +73,12 @@ const { topic, lesson, embeddedPractice } = Astro.props;
       <a class="journey-next" href="#practice" data-guided-next>S’entraîner →</a>
     </div>
     <div slot="practice">
-      <GuidedPractice stages={lesson.stages} />
+      <GuidedPractice stages={lesson.stages} stages10H={lesson.stages10H} />
       {embeddedPractice ? (
         <a class="text-link journey-extra-link" href={embeddedPractice}>Autres exercices →</a>
       ) : (
         <details class="external-quest" data-extra>
-          <summary>Autres exercices et ressources</summary>
+          <summary>Autres exercices et ressources · toutes les années</summary>
           <slot name="practice" />
         </details>
       )}
@@ -92,8 +92,11 @@ const { topic, lesson, embeddedPractice } = Astro.props;
 )}
 
 <script>
+  import { lessonYear, onTheoryYear } from '../lib/theoryYear';
+
   for (const root of document.querySelectorAll<HTMLElement>('[data-journey]')) {
-    const panels = Array.from(root.querySelectorAll<HTMLElement>(':scope > [data-step]'));
+    const allPanels = Array.from(root.querySelectorAll<HTMLElement>(':scope > [data-step]'));
+    let panels = allPanels;
     const picker = root.querySelector<HTMLElement>('[data-picker]');
     const buttons = picker?.querySelectorAll('button');
     const nav = root.querySelector<HTMLElement>('.journey-nav');
@@ -104,21 +107,22 @@ const { topic, lesson, embeddedPractice } = Astro.props;
 
     function showStep(index: number, focus = false) {
       step = index;
-      panels.forEach((panel, i) => { panel.hidden = index !== i; });
-      buttons?.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+      allPanels.forEach((panel, i) => {
+        panel.hidden = panel !== panels[index];
+        buttons?.[i].setAttribute('aria-pressed', String(!panel.hidden));
+      });
       if (previous) previous.disabled = index === 0;
       if (forward) forward.hidden = index === panels.length - 1;
       if (memory) memory.hidden = index !== panels.length - 1;
       if (focus) panels[index].querySelector('h2')?.focus();
     }
 
-    buttons?.forEach((button, i) => button.addEventListener('click', () => showStep(i)));
+    buttons?.forEach((button, i) => button.addEventListener('click', () => showStep(panels.indexOf(allPanels[i]))));
     previous?.addEventListener('click', () => showStep(step - 1, true));
     forward?.addEventListener('click', () => showStep(step + 1, true));
-    if (picker) picker.hidden = false;
     if (nav) nav.hidden = false;
 
-    for (const panel of panels) {
+    for (const panel of allPanels) {
       const quiz = panel.querySelector('fieldset');
       if (!quiz) continue;
       const change = panel.querySelector<HTMLButtonElement>('[data-change]');
@@ -157,7 +161,24 @@ const { topic, lesson, embeddedPractice } = Astro.props;
       const match = panels.findIndex((panel) => panel.contains(target));
       if (match !== -1) showStep(match);
     };
-    showStep(0);
+    onTheoryYear((year, changed) => {
+      const limit = lessonYear(year);
+      const current = panels[step];
+      panels = allPanels.filter(panel => Number(panel.dataset.stepYear || 0) <= limit);
+      for (const row of root.querySelectorAll<HTMLElement>('[data-row-year]')) {
+        row.hidden = Number(row.dataset.rowYear) > limit;
+      }
+      buttons?.forEach((button, i) => {
+        const index = panels.indexOf(allPanels[i]);
+        button.hidden = index < 0;
+        if (index >= 0 && nav) {
+          button.textContent = String(index + 1);
+          button.setAttribute('aria-label', `Étape ${index + 1} sur ${panels.length} · ${button.title}`);
+        }
+      });
+      if (picker) picker.hidden = panels.length <= 1;
+      showStep(changed && panels.includes(current) ? panels.indexOf(current) : 0);
+    });
     followStep();
     window.addEventListener('hashchange', followStep);
   }

@@ -6,16 +6,26 @@ const exerciseSets = [
     description: 'Place le complément au bon endroit et garde le verbe conjugué en 2e position.',
     tip: 'Le groupe placé au début compte comme position 1. Le verbe conjugué vient juste après.',
     items: [
-      { german: 'Morgen gehe ich ins Kino.', french: 'Demain, je vais au cinéma.' },
-      { german: 'Heute haben wir keine Schule.', french: "Aujourd'hui, nous n'avons pas école." },
-      { german: 'Jeden Tag isst er einen Apfel.', french: 'Chaque jour, il mange une pomme.' },
-      { german: 'Heute ist das Wetter sehr schön.', french: "Aujourd'hui, le temps est très beau." },
-      { german: 'Am Abend liest sie gerne spannende Bücher.', french: 'Le soir, elle aime lire des livres passionnants.' },
-      { german: 'Morgens trinke ich immer einen heißen Kaffee.', french: 'Le matin, je bois toujours un café chaud.' },
-      { german: 'Nächste Woche fahren wir mit dem Zug nach Berlin.', french: 'La semaine prochaine, nous allons à Berlin en train.' },
-      { german: 'Im Garten spielen die Kinder fröhlich mit dem Hund.', french: 'Dans le jardin, les enfants jouent joyeusement avec le chien.' },
-      { german: 'Am Computer arbeitet er oft bis spät in die Nacht.', french: "Sur l'ordinateur, il travaille souvent tard dans la nuit." },
-      { german: 'Im Sommer schwimme ich im See.', french: 'En été, je nage dans le lac.' },
+      { german: 'Morgen gehe ich ins Kino.', french: 'Demain, je vais au cinéma.',
+        variants: ['Ich gehe morgen ins Kino.'] },
+      { german: 'Heute haben wir keine Schule.', french: "Aujourd'hui, nous n'avons pas école.",
+        variants: ['Wir haben heute keine Schule.'] },
+      { german: 'Jeden Tag isst er einen Apfel.', french: 'Chaque jour, il mange une pomme.',
+        variants: ['Er isst jeden Tag einen Apfel.'] },
+      { german: 'Heute ist das Wetter sehr schön.', french: "Aujourd'hui, le temps est très beau.",
+        variants: ['Das Wetter ist heute sehr schön.'] },
+      { german: 'Am Abend liest sie gerne spannende Bücher.', french: 'Le soir, elle aime lire des livres passionnants.',
+        variants: ['Sie liest am Abend gerne spannende Bücher.', 'Sie liest gerne am Abend spannende Bücher.'] },
+      { german: 'Morgens trinke ich immer einen heißen Kaffee.', french: 'Le matin, je bois toujours un café chaud.',
+        variants: ['Ich trinke morgens immer einen heißen Kaffee.', 'Ich trinke immer morgens einen heißen Kaffee.'] },
+      { german: 'Nächste Woche fahren wir mit dem Zug nach Berlin.', french: 'La semaine prochaine, nous allons à Berlin en train.',
+        variants: ['Wir fahren nächste Woche mit dem Zug nach Berlin.', 'Mit dem Zug fahren wir nächste Woche nach Berlin.', 'Nach Berlin fahren wir nächste Woche mit dem Zug.'] },
+      { german: 'Im Garten spielen die Kinder fröhlich mit dem Hund.', french: 'Dans le jardin, les enfants jouent joyeusement avec le chien.',
+        variants: ['Die Kinder spielen im Garten fröhlich mit dem Hund.', 'Die Kinder spielen fröhlich im Garten mit dem Hund.', 'Die Kinder spielen fröhlich mit dem Hund im Garten.', 'Die Kinder spielen mit dem Hund fröhlich im Garten.', 'Mit dem Hund spielen die Kinder fröhlich im Garten.'] },
+      { german: 'Am Computer arbeitet er oft bis spät in die Nacht.', french: "Sur l'ordinateur, il travaille souvent tard dans la nuit.",
+        variants: ['Er arbeitet oft bis spät in die Nacht am Computer.', 'Er arbeitet oft am Computer bis spät in die Nacht.', 'Er arbeitet am Computer oft bis spät in die Nacht.', 'Oft arbeitet er bis spät in die Nacht am Computer.', 'Bis spät in die Nacht arbeitet er oft am Computer.'] },
+      { german: 'Im Sommer schwimme ich im See.', french: 'En été, je nage dans le lac.',
+        variants: ['Ich schwimme im Sommer im See.', 'Im See schwimme ich im Sommer.'] },
     ],
   },
   {
@@ -24,16 +34,26 @@ const exerciseSets = [
     description: 'Repère les groupes de mots et reconstruis une phrase plus complète.',
     tip: 'Cherche d’abord le sujet et le verbe conjugué, puis ajoute les compléments.',
     items: [
-      { german: 'Ich möchte heute Abend ins Kino gehen.', french: 'J’aimerais aller au cinéma ce soir.' },
-      { german: 'Wir können morgen zusammen Fußball spielen.', french: 'Nous pouvons jouer au football ensemble demain.' },
-      { german: 'Er hat gestern eine Pizza gegessen.', french: 'Il a mangé une pizza hier.' },
-      { german: 'Sie ist letzte Woche nach Berlin gefahren.', french: 'Elle est allée à Berlin la semaine dernière.' },
-      { german: 'Am Morgen habe ich die Zeitung gelesen.', french: "Le matin, j'ai lu le journal." },
-      { german: 'Peter macht jeden Tag sein Zimmer sauber.', french: 'Peter nettoie sa chambre tous les jours.' },
-      { german: 'Ich habe meine Freunde gestern angerufen.', french: "J'ai appelé mes amis hier." },
-      { german: 'Heute früh bin ich sehr früh aufgestanden.', french: 'Ce matin, je me suis levé très tôt.' },
-      { german: 'Wir möchten im Sommer ans Meer fahren.', french: 'Nous aimerions aller à la mer cet été.' },
-      { german: 'Er hat mir eine E-Mail geschrieben.', french: "Il m'a écrit un e-mail." },
+      { german: 'Ich möchte heute Abend ins Kino gehen.', french: 'J’aimerais aller au cinéma ce soir.',
+        variants: ['Heute Abend möchte ich ins Kino gehen.', 'Ins Kino möchte ich heute Abend gehen.'] },
+      { german: 'Wir können morgen zusammen Fußball spielen.', french: 'Nous pouvons jouer au football ensemble demain.',
+        variants: ['Morgen können wir zusammen Fußball spielen.', 'Zusammen können wir morgen Fußball spielen.'] },
+      { german: 'Er hat gestern eine Pizza gegessen.', french: 'Il a mangé une pizza hier.',
+        variants: ['Gestern hat er eine Pizza gegessen.', 'Eine Pizza hat er gestern gegessen.'] },
+      { german: 'Sie ist letzte Woche nach Berlin gefahren.', french: 'Elle est allée à Berlin la semaine dernière.',
+        variants: ['Letzte Woche ist sie nach Berlin gefahren.', 'Nach Berlin ist sie letzte Woche gefahren.'] },
+      { german: 'Am Morgen habe ich die Zeitung gelesen.', french: "Le matin, j'ai lu le journal.",
+        variants: ['Ich habe am Morgen die Zeitung gelesen.', 'Die Zeitung habe ich am Morgen gelesen.'] },
+      { german: 'Peter macht jeden Tag sein Zimmer sauber.', french: 'Peter nettoie sa chambre tous les jours.',
+        variants: ['Jeden Tag macht Peter sein Zimmer sauber.', 'Sein Zimmer macht Peter jeden Tag sauber.'] },
+      { german: 'Ich habe meine Freunde gestern angerufen.', french: "J'ai appelé mes amis hier.",
+        variants: ['Ich habe gestern meine Freunde angerufen.', 'Gestern habe ich meine Freunde angerufen.', 'Meine Freunde habe ich gestern angerufen.'] },
+      { german: 'Heute Morgen bin ich sehr früh aufgestanden.', french: 'Ce matin, je me suis levé très tôt.',
+        variants: ['Ich bin heute Morgen sehr früh aufgestanden.', 'Sehr früh bin ich heute Morgen aufgestanden.'] },
+      { german: 'Wir möchten im Sommer ans Meer fahren.', french: 'Nous aimerions aller à la mer cet été.',
+        variants: ['Im Sommer möchten wir ans Meer fahren.', 'Ans Meer möchten wir im Sommer fahren.'] },
+      { german: 'Er hat mir eine E-Mail geschrieben.', french: "Il m'a écrit un e-mail.",
+        variants: ['Mir hat er eine E-Mail geschrieben.', 'Eine E-Mail hat er mir geschrieben.'] },
     ],
   },
   {
@@ -42,11 +62,16 @@ const exerciseSets = [
     description: 'Respecte la place du verbe dans les phrases avec dass, weil, wenn, damit ou bevor.',
     tip: 'Dans une subordonnée allemande, le verbe conjugué va à la fin du groupe subordonné.',
     items: [
-      { german: 'Ich bin sicher, dass sie die Prüfung bestehen wird.', french: "Je suis sûr qu'elle réussira l'examen." },
-      { german: 'Er bleibt zu Hause, weil es regnet.', french: "Il reste à la maison parce qu'il pleut." },
-      { german: 'Wenn ich Zeit habe, gehe ich ins Kino.', french: "Quand j'ai le temps, je vais au cinéma." },
-      { german: 'Wir lernen Deutsch, damit wir in Deutschland studieren können.', french: "Nous apprenons l'allemand pour pouvoir étudier en Allemagne." },
-      { german: 'Bevor ich zur Arbeit gehe, trinke ich einen Kaffee.', french: "Avant d'aller au travail, je bois un café." },
+      { german: 'Ich bin sicher, dass sie die Prüfung bestehen wird.', french: "Je suis sûr qu'elle réussira l'examen.",
+        start: 'Ich bin sicher,' },
+      { german: 'Er bleibt zu Hause, weil es regnet.', french: "Il reste à la maison parce qu'il pleut.",
+        variants: ['Weil es regnet, bleibt er zu Hause.'] },
+      { german: 'Wenn ich Zeit habe, gehe ich ins Kino.', french: "Quand j'ai le temps, je vais au cinéma.",
+        variants: ['Ich gehe ins Kino, wenn ich Zeit habe.'] },
+      { german: 'Wir lernen Deutsch, damit wir in Deutschland studieren können.', french: "Nous apprenons l'allemand pour pouvoir étudier en Allemagne.",
+        variants: ['Damit wir in Deutschland studieren können, lernen wir Deutsch.'] },
+      { german: 'Bevor ich zur Arbeit gehe, trinke ich einen Kaffee.', french: "Avant d'aller au travail, je bois un café.",
+        variants: ['Ich trinke einen Kaffee, bevor ich zur Arbeit gehe.'] },
     ],
   },
   {
@@ -55,16 +80,26 @@ const exerciseSets = [
     description: 'Travaille les structures avec zu, um zu et anstatt zu.',
     tip: 'Avec um ... zu ou anstatt ... zu, repère le bloc infinitif et garde l’infinitif à la fin.',
     items: [
-      { german: 'Ich habe keine Zeit, um heute einzukaufen.', french: "Je n'ai pas le temps de faire les courses aujourd'hui." },
-      { german: 'Er lernt viel, um gute Noten zu bekommen.', french: 'Il étudie beaucoup pour avoir de bonnes notes.' },
-      { german: 'Wir gehen ins Restaurant, anstatt zu Hause zu essen.', french: 'Nous allons au restaurant au lieu de manger à la maison.' },
-      { german: 'Sie hat beschlossen, früher ins Bett zu gehen.', french: "Elle a décidé d'aller se coucher plus tôt." },
-      { german: 'Er macht Sport, um fit zu bleiben.', french: 'Il fait du sport pour rester en forme.' },
-      { german: 'Ich versuche, jeden Tag früh aufzustehen.', french: "J'essaie de me lever tôt tous les jours." },
-      { german: 'Wir sparen Geld, um in den Urlaub zu fahren.', french: "Nous économisons de l'argent pour partir en vacances." },
-      { german: 'Sie hat den Bus genommen, um pünktlich zu sein.', french: "Elle a pris le bus pour être à l'heure." },
-      { german: 'Er hat Musik gehört, anstatt für die Prüfung zu lernen.', french: "Il a écouté de la musique au lieu d'étudier pour l'examen." },
-      { german: 'Es ist wichtig, regelmäßig Deutsch zu üben.', french: "Il est important de pratiquer l'allemand régulièrement." },
+      { german: 'Ich habe keine Zeit, heute einzukaufen.', french: "Je n'ai pas le temps de faire les courses aujourd'hui.",
+        start: 'Ich habe keine Zeit,' },
+      { german: 'Er lernt viel, um gute Noten zu bekommen.', french: 'Il étudie beaucoup pour avoir de bonnes notes.',
+        variants: ['Um gute Noten zu bekommen, lernt er viel.'] },
+      { german: 'Wir gehen ins Restaurant, anstatt zu Hause zu essen.', french: 'Nous allons au restaurant au lieu de manger à la maison.',
+        variants: ['Anstatt zu Hause zu essen, gehen wir ins Restaurant.'] },
+      { german: 'Sie hat beschlossen, früher ins Bett zu gehen.', french: "Elle a décidé d'aller se coucher plus tôt.",
+        start: 'Sie hat beschlossen,' },
+      { german: 'Er macht Sport, um fit zu bleiben.', french: 'Il fait du sport pour rester en forme.',
+        variants: ['Um fit zu bleiben, macht er Sport.'] },
+      { german: 'Ich versuche, jeden Tag früh aufzustehen.', french: "J'essaie de me lever tôt tous les jours.",
+        start: 'Ich versuche,' },
+      { german: 'Wir sparen Geld, um in den Urlaub zu fahren.', french: "Nous économisons de l'argent pour partir en vacances.",
+        variants: ['Um in den Urlaub zu fahren, sparen wir Geld.'] },
+      { german: 'Sie hat den Bus genommen, um pünktlich zu sein.', french: "Elle a pris le bus pour être à l'heure.",
+        variants: ['Um pünktlich zu sein, hat sie den Bus genommen.'] },
+      { german: 'Er hat Musik gehört, anstatt für die Prüfung zu lernen.', french: "Il a écouté de la musique au lieu d'étudier pour l'examen.",
+        variants: ['Anstatt für die Prüfung zu lernen, hat er Musik gehört.'] },
+      { german: 'Es ist wichtig, regelmäßig Deutsch zu üben.', french: "Il est important de pratiquer l'allemand régulièrement.",
+        variants: ['Es ist wichtig, Deutsch regelmäßig zu üben.'] },
     ],
   },
 ];
@@ -77,7 +112,7 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
     <div>
       <p class="home-section-label">Exercices intégrés</p>
       <h2 id="writing-exercise-title">Construire des phrases</h2>
-      <p>Remets les mots dans l’ordre directement dans la page, puis vérifie ta phrase.</p>
+      <p>Remets les mots dans l’ordre. Plusieurs débuts sont parfois possibles. Les majuscules et la ponctuation s’ajustent automatiquement.</p>
     </div>
     <output class="writing-exercise-score" data-writing-score aria-live="polite">0 / {totalItemCount}</output>
   </div>
@@ -165,17 +200,13 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
     let activeItemIndex = 0;
     let bankButtons = [];
 
-    const normalize = (value) =>
-      value
-        .trim()
-        .normalize('NFC')
-        .replace(/\.$/, '')
-        .replace(/\s+/g, ' ');
+    const normalize = (value) => value.normalize('NFC').toLocaleLowerCase('de').replace(/[,.]/g, '');
 
     const itemKey = () => `${activeSetIndex}-${activeItemIndex}`;
     const currentSet = () => exerciseSets[activeSetIndex];
     const currentItem = () => currentSet().items[activeItemIndex];
-    const currentAnswer = () => normalize(currentItem().german);
+    const answers = () => [currentItem().german, ...(currentItem().variants ?? [])];
+    const selectedWords = () => attempt().selected.map(index => bankButtons[index].textContent).join(' ');
     const attempt = () => attempts[activeSetIndex][activeItemIndex];
 
     const shuffleTokens = (tokens) => {
@@ -205,6 +236,19 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
     placeholder.className = 'writing-answer-placeholder';
     placeholder.textContent = 'Clique sur les mots dans le bon ordre.';
 
+    // Les mêmes étiquettes peuvent ouvrir une phrase ou suivre le verbe.
+    // La virgule se déplace avec la limite entre les deux propositions.
+    const formatAnswer = () => {
+      const prefix = normalize(selectedWords());
+      const model = answers().find(text => (normalize(text) + ' ').startsWith(prefix + ' '));
+      const words = (model || selectedWords()).split(' ');
+      answerZone.querySelectorAll('button').forEach((button, i) => {
+        const word = words[i];
+        button.textContent = i ? word : word[0].toLocaleUpperCase('de') + word.slice(1);
+        button.setAttribute('aria-label', `Retirer « ${button.textContent} »`);
+      });
+    };
+
     const appendWord = (index) => {
       const source = bankButtons[index];
       source.disabled = true;
@@ -212,11 +256,11 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'writing-token writing-token-answer';
-      button.textContent = source.textContent;
-      button.setAttribute('aria-label', `Retirer « ${source.textContent} »`);
+      button.lang = 'de';
       button.addEventListener('click', (event) => {
         attempt().selected = attempt().selected.filter(id => id !== index);
         button.remove();
+        formatAnswer();
         if (!attempt().selected.length) answerZone.append(placeholder);
         source.disabled = false;
         if (event.detail === 0) source.focus();
@@ -229,18 +273,21 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
       answerZone.replaceChildren(placeholder);
       bankButtons.forEach(button => { button.disabled = false; });
       attempt().selected.forEach(appendWord);
+      formatAnswer();
     };
 
     const renderWordBank = () => {
-      bankButtons = currentAnswer().split(' ').map((word, index) => {
+      const forms = new Set(answers().flatMap(text => text.replace(/[,.]/g, '').split(' ')));
+      bankButtons = currentItem().german.replace(/[,.]/g, '').split(' ').map((word, index) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'writing-token';
         button.lang = 'de';
-        button.textContent = word;
+        button.textContent = forms.has(normalize(word)) ? normalize(word) : word;
         button.addEventListener('click', (event) => {
           attempt().selected.push(index);
           appendWord(index);
+          formatAnswer();
           resetFeedback();
           if (event.detail === 0) {
             let next = button.nextElementSibling;
@@ -275,7 +322,9 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
       const item = currentItem();
       if (setTitle) setTitle.textContent = set.title;
       if (progress) progress.textContent = `Phrase ${activeItemIndex + 1} / ${set.items.length}`;
-      if (description) description.textContent = set.description;
+      if (description) description.textContent = item.start
+        ? `${set.description} Commence par « ${item.start} ».`
+        : set.description;
       if (prompt) prompt.textContent = item.french;
       if (tip) tip.textContent = set.tip;
       updateTabs();
@@ -296,9 +345,9 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
 
     checkButton?.addEventListener('click', () => {
       const { selected, mistakes } = attempt();
-      const userAnswer = normalize(selected.map(index => bankButtons[index].textContent).join(' '));
+      const userAnswer = normalize(selectedWords());
       const complete = selected.length === bankButtons.length;
-      const isCorrect = userAnswer === currentAnswer();
+      const isCorrect = complete && answers().some(text => normalize(text) === userAnswer);
       if (complete && !isCorrect) mistakes.add(userAnswer);
       revealButton.hidden = isCorrect || mistakes.size < 3;
       writingExercise.classList.toggle('is-correct', isCorrect);
@@ -332,7 +381,7 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
 
       if (feedback) {
         feedback.className = 'writing-exercise-feedback';
-        feedback.textContent = 'Les deux premiers mots sont placés. Continue la phrase.';
+        feedback.textContent = 'Voici un début possible. Continue la phrase.';
       }
     });
 

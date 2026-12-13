@@ -1,4 +1,5 @@
 type ItemText = {
+  fromYear?: number;
   french?: string;
   source?: { before: string; focus: string; after: string };
   sentence?: string;

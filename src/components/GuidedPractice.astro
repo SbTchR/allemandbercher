@@ -3,12 +3,13 @@ import type { GuidedStage } from '../lib/guidedPractice';
 
 type Props = {
   stages: GuidedStage[];
+  stages10H?: GuidedStage[];
 };
 
-const { stages } = Astro.props;
+const { stages, stages10H } = Astro.props;
 ---
 
-<div class="guided-practice" data-guided-practice={JSON.stringify(stages)}>
+<div class="guided-practice" data-guided-practice={JSON.stringify(stages)} data-intro-stages={JSON.stringify(stages10H)}>
   <h2>Entraîne-toi</h2>
   <div hidden data-ready>
     <div class="guided-stages" role="group" aria-label="Phases d’entraînement">
@@ -62,7 +63,8 @@ const { stages } = Astro.props;
 </div>
 
 <script>
-  import { normalizeGuidedAnswer, type GuidedStage } from '../lib/guidedPractice';
+  import { normalizeGuidedAnswer, type GuidedItem, type GuidedStage } from '../lib/guidedPractice';
+  import { lessonYear, onTheoryYear } from '../lib/theoryYear';
 
   type Feedback = { state: 'correct' | 'retry' | 'incomplete'; text: string };
   type Attempt = {
@@ -78,7 +80,10 @@ const { stages } = Astro.props;
   });
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-guided-practice]')) {
-    const stages = JSON.parse(root.dataset.guidedPractice!) as GuidedStage[];
+    const full = JSON.parse(root.dataset.guidedPractice!) as GuidedStage[];
+    const intro = root.dataset.introStages ? JSON.parse(root.dataset.introStages) as GuidedStage[] : null;
+    let categories: Set<string> | undefined;
+    let stages = full;
     const el = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
     const activity = el('[data-exercise]');
     const count = el('[data-count]');
@@ -94,13 +99,18 @@ const { stages } = Astro.props;
     const next = el<HTMLButtonElement>('[data-next]');
     const finish = el('[data-finish]');
     const stageButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-stage]'));
-    const attempts = stages.map(({ items }) => items.map(newAttempt));
+    // Une réponse reste liée à sa phrase, même si le filtre change sa position.
+    const attempts = new Map<GuidedItem, Attempt>();
     const positions = stages.map(() => 0);
     let stage = 0;
 
     const position = () => positions[stage];
     const exercise = () => stages[stage].items[position()];
-    const attempt = () => attempts[stage][position()];
+    const attempt = () => {
+      const item = exercise();
+      if (!attempts.has(item)) attempts.set(item, newAttempt());
+      return attempts.get(item)!;
+    };
 
     function showFeedback() {
       const current = attempt();
@@ -180,6 +190,7 @@ const { stages } = Astro.props;
         if (single) legend.className = 'guided-sr';
         field.append(legend, buttons);
         for (const choice of choices) {
+          if (index === 0 && !lang && categories && !categories.has(choice)) continue;
           const button = document.createElement('button');
           button.className = 'grammar-choice';
           button.type = 'button';
@@ -337,7 +348,7 @@ const { stages } = Astro.props;
       showFeedback();
     });
     el('[data-clear]').addEventListener('click', () => {
-      attempts[stage][position()] = newAttempt();
+      attempts.delete(exercise());
       render();
       if (exercise().kind === 'write') written.focus();
       else fields.querySelector('button')?.focus();
@@ -357,8 +368,8 @@ const { stages } = Astro.props;
         stage++;
         positions[stage] = 0;
       } else {
-        const scores = attempts.flat();
-        const total = scores.filter((item) => item.feedback?.state === 'correct').length;
+        const scores = stages.flatMap(({ items }) => items);
+        const total = scores.filter(item => attempts.get(item)?.feedback?.state === 'correct').length;
         const heading = el('[data-result]');
         heading.textContent = total + (total === 1 ? ' phrase réussie sur ' : ' phrases réussies sur ') + scores.length;
         activity.hidden = true;
@@ -373,12 +384,26 @@ const { stages } = Astro.props;
       render();
     }));
     el('[data-restart]').addEventListener('click', () => {
-      attempts.forEach((items) => items.forEach((_, index) => { items[index] = newAttempt(); }));
+      for (const phase of stages) for (const item of phase.items) attempts.delete(item);
       positions.fill(0);
       stage = 0;
       render(true);
     });
-    render();
+    onTheoryYear(year => {
+      const limit = lessonYear(year);
+      const previous = stages;
+      stages = intro && limit <= 10 ? intro : full.map(phase => ({
+        ...phase, items: phase.items.filter(item => !item.fromYear || item.fromYear <= limit),
+      }));
+      categories = stages !== intro && stages[0].items.length < full[0].items.length
+        ? new Set(stages[0].items.flatMap(item => item.kind === 'choice' ? [item.fields[0].answer] : []))
+        : undefined;
+      stages.forEach((phase, i) => {
+        positions[i] = Math.max(0, phase.items.indexOf(previous[i].items[positions[i]]));
+        stageButtons[i].textContent = `${i + 1}. ${phase.title}`;
+      });
+      render();
+    });
     el('[data-ready]').hidden = false;
   }
 </script>

@@ -28,27 +28,31 @@ export type Discovery = [
 
 export type Theory = {
   steps: Discovery[];
+  stepYears?: number[];
   memory: GrammarTable[];
+  memoryYears?: number[];
   stages: GuidedStage[];
+  // Quand la première année travaille un seul connecteur, la tâche de repérage change aussi.
+  stages10H?: GuidedStage[];
 };
 
-export function table(title: string, columns: string, rows: string[]): GrammarTable {
+export function table(title: string, columns: string, rows: string[], rowYears?: number[]): GrammarTable {
   const headers = columns.split('|');
   const cells = rows.map((row) => row.split('|'));
   if (cells.some((row) => row.length !== headers.length)) throw new Error(`Tableau incomplet « ${title} »`);
-  return { title, columns: headers, rows: cells };
+  return { title, columns: headers, rows: cells, rowYears };
 }
 
 // Les crochets délimitent le groupe à travailler. La première réponse est un indice
 // de sens ou de fonction. La deuxième difficulté porte sur la forme allemande.
 type Example = [
   german: string, french: string, cue: string, category: string,
-  alternatives: string | null, reason: string, variants?: string[],
+  alternatives: string | null, reason: string, variants?: string[], fromYear?: number,
 ];
 
 // En syntaxe, ~ introduit la partie à reconstruire et | sépare les groupes mobiles.
 type Construction = [
-  pattern: string, french: string, cue: string, category: string, reason: string, variants?: string[],
+  pattern: string, french: string, cue: string, category: string, reason: string, variants?: string[], fromYear?: number,
 ];
 
 type PracticePlan = {
@@ -57,26 +61,26 @@ type PracticePlan = {
   complete: string;
   checkCase?: boolean;
   write: string;
-  transfer?: [french: string, clues: string, correction: string, hint: string][];
+  transfer?: [french: string, clues: string, correction: string, hint: string, variants?: string[], fromYear?: number][];
 };
 
 export function syntax(plan: Omit<PracticePlan, 'complete'>, examples: Construction[]): GuidedStage[] {
   const instructions = 'Clique sur les groupes dans l’ordre ou glisse-les dans le cadre. Clique à nouveau pour les retirer.';
-  return practice({ ...plan, complete: instructions }, examples.map(([pattern, french, cue, category, reason, variants]) =>
-    [pattern, french, cue, category, null, reason, variants]));
+  return practice({ ...plan, complete: instructions }, examples.map(([pattern, french, cue, category, reason, variants, fromYear]) =>
+    [pattern, french, cue, category, null, reason, variants, fromYear]));
 }
 
 export function practice(plan: PracticePlan, examples: Example[]): GuidedStage[] {
   const identify: GuidedStage = { title: 'Repérer', instruction: plan.identify, items: [] };
   const complete: GuidedStage = { title: 'Compléter', instruction: plan.complete, items: [] };
   const write: GuidedStage = { title: 'Écrire', instruction: plan.write, items: [] };
-  examples.forEach(([pattern, french, cue, category, alternatives, reason, variants], index) => {
+  examples.forEach(([pattern, french, cue, category, alternatives, reason, variants, fromYear], index) => {
     const german = pattern.replace('~', '').replaceAll('|', ' ');
     const match = /^([^[]*)\[([^\]]+)\](.*)$/.exec(german);
     if (!match || !plan.categories.includes(category)) throw new Error(`Exemple incorrect « ${german} »`);
     const [, before, focus, after] = match;
     const correction = before + focus + after;
-    const common = { french, correction, explanation: reason };
+    const common = { french, correction, explanation: reason, fromYear };
     identify.items.push({
       ...common, kind: 'choice', source: { before, focus, after },
       fields: [{ label: 'Ton choix', choices: plan.categories, answer: category, hint: reason }],
@@ -106,9 +110,9 @@ export function practice(plan: PracticePlan, examples: Example[]): GuidedStage[]
   complete.items.push(...complete.items.splice(0, 3));
   write.items.push(...write.items.splice(0, 6));
   // Terminer par des situations que l’élève n’a pas encore vues dans les deux premières phases.
-  for (const [french, clues, correction, hint] of plan.transfer ?? []) {
-    write.items.push({ kind: 'write', label: 'Ta phrase en allemand', french, clues, correction,
-      answers: [correction], hint, explanation: hint });
+  for (const [french, clues, correction, hint, variants, fromYear] of plan.transfer ?? []) {
+    write.items.push({ kind: 'write', label: 'Ta phrase en allemand', french, clues, correction, fromYear,
+      answers: [correction, ...(variants ?? [])], hint, explanation: hint });
   }
   return [identify, complete, write];
 }

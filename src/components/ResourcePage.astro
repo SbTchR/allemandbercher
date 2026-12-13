@@ -24,6 +24,7 @@ import SyntaxQuestionsLesson from './SyntaxQuestionsLesson.astro';
 import SyntaxVerbPositionLesson from './SyntaxVerbPositionLesson.astro';
 import TheoryBox from './TheoryBox.astro';
 import TheoryJourney from './TheoryJourney.astro';
+import TheoryYearPicker from './TheoryYearPicker.astro';
 import { guidedGrammar } from '../data/guidedGrammar';
 import { guidedConjugation } from '../data/guidedConjugation';
 import { guidedSyntax } from '../data/guidedSyntax';
@@ -264,6 +265,7 @@ const hasChapterDashboard =
       )
     }
 
+    {isLearningPage && <TheoryYearPicker slug={slug} />}
     {isLearningPage && <LessonSupport showShortcuts={!hasGuidedLesson} />}
     <TheoryJourney lesson={journey} topic={entry.data.title} embeddedPractice={embeddedPractice}>
     {chapterPractice ? (

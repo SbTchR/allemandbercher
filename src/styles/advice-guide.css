@@ -28,8 +28,8 @@
 .guide-links span { color: var(--muted); }
 
 .guide-body, .guide-practice, [data-advice-resources] { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: white; }
-.guide-section, .guide-reference-section, .guide-listening, .guide-practice, [data-advice-resources] { padding: clamp(20px, 3.4vw, 36px) var(--guide-pad); }
-.guide-body > :is(section, .guide-listening) + :is(section, .guide-listening) { border-top: 1px solid var(--border); }
+.guide-section, .guide-reference-section, .guide-practice, [data-advice-resources] { padding: clamp(20px, 3.4vw, 36px) var(--guide-pad); }
+.guide-body > section + section { border-top: 1px solid var(--border); }
 .guide-section { display: grid; grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); align-items: start; gap: 18px clamp(24px,4.5vw,64px); }
 .guide-section :is(.guide-instruction,.guide-material) { min-width: 0; }
 .advice-guide :is(.guide-body,.guide-practice,[data-advice-resources]) h2 {
@@ -133,7 +133,6 @@
 .resource-group ul { margin-top: 0; }
 
 .guide-practice :is(.content-band,.theory-practice-hero,.theory-activity) { margin: 0; padding: 8px 0 0; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
-.guide-practice #atelier + #strategies { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); }
 .guide-practice .content-band::before, .guide-practice .content-band::after { content: none; }
 .guide-practice :is(.theory-practice-hero > span,.theory-practice-hero .home-section-label,.writing-exercise-header .home-section-label) { display: none; }
 .guide-practice .theory-practice-suite { gap: 10px; }
