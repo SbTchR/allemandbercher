@@ -441,7 +441,7 @@ export const chapterElevenFourPractice: ChapterPart[] = [
           { answer: 'Derselbe', hint: 'Le professeur enseigne. Il est donc le sujet au nominatif.' },
         ] },
         { cue: 'La couleur préférée est le sujet. Complète pour die Farbe.', sentence: '___ Farbe gefällt Nora und Mika am besten.', gaps: [
-          { answer: 'Dieselbe', hint: 'La forme féminine reste dieselbe au nominatif.' },
+          { answer: 'Dieselbe', hint: 'Commence par l’article féminin au nominatif et ajoute selb- avec la terminaison -e.' },
         ] },
         { cue: 'Les deux profils mentionnent le même plat. Complète la forme pour das Lieblingsgericht.', sentence: 'In beiden Profilen steht ___ Lieblingsgericht.', gaps: [
           { answer: 'dasselbe', hint: 'Le nom est neutre, comme das Hobby.' },
@@ -575,7 +575,7 @@ export const chapterElevenFourPractice: ChapterPart[] = [
       instruction: 'Complète avec la forme de lassen, le pronom ou l’infinitif demandé.',
       items: [
         { cue: 'Tu fais réparer ton vélo. Conjugue lassen avec ich.', sentence: 'Mein Fahrrad ist kaputt. Ich ___ es reparieren.', gaps: [
-          { answer: 'lasse', hint: 'Le sujet ich demande la forme lasse.' },
+          { answer: 'lasse', hint: 'Avec ich, ajoute la terminaison -e au radical de lassen.' },
         ] },
         { cue: 'Lina se fait couper les cheveux. Complète avec lassen.', sentence: 'Lina will eine neue Frisur. Sie ___ sich die Haare schneiden.', gaps: [
           { answer: 'lässt', hint: 'Sie désigne ici une seule personne. Pense au changement de voyelle.' },

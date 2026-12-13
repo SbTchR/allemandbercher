@@ -179,8 +179,8 @@ migrationNotes:
 <section id="ressources" data-advice-resources>
 <h2>Travailler la construction des phrases</h2>
 <div class="resource-group"><h3>Les verbes et leurs compléments</h3>
-<ul><li><a href="https://mein-deutschbuch.de/grammatikuebungen-verben-mit-dativ-akkusativ.html">Datif et accusatif</a></li>
-<li><a href="https://mein-deutschbuch.de/grammatikuebungen-perfekt.html">Passé composé</a></li>
+<ul><li><a href="https://mein-deutschbuch.de/grammatikuebungen-verben-mit-dativ-akkusativ/">Datif et accusatif</a></li>
+<li><a href="https://mein-deutschbuch.de/grammatikuebungen-perfekt/">Passé composé</a></li>
 <li><a href="https://www.grammatiktraining.de/satzbau/satzteile-in-hauptsaetzen-ergaenzen-uebung.html">Compléter des phrases</a></li>
 <li><a href="https://www.grammatiktraining.de/satzbau/grammatikuebung-satzobjekte-zuordnen.html">Associer les compléments</a></li></ul>
 </div>

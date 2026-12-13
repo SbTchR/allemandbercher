@@ -205,7 +205,7 @@ export const chapterTenSixPractice: ChapterPart[] = [
           { answer: 'Welchen', hint: 'Du est le sujet. Le masculin à l’accusatif suit le modèle de den.' },
         ] },
         { cue: 'Quel livre lis-tu en ce moment ?', sentence: '___ Buch liest du gerade?', gaps: [
-          { answer: 'Welches', hint: 'Buch est neutre. Le groupe garde welches à l’accusatif.' },
+          { answer: 'Welches', hint: 'Buch est neutre. Ajoute à welch- la terminaison du neutre à l’accusatif.' },
         ] },
         { cue: 'Quelle série Ada aime-t-elle regarder ?', sentence: '___ Serie sieht Ada gern?', gaps: [
           { answer: 'Welche', hint: 'Serie est féminin. Ada est le sujet de sieht.' },
@@ -527,7 +527,7 @@ export const chapterTenSixPractice: ChapterPart[] = [
             { text: 'konntet', label: 'Modal', tone: 'verb' },
             { text: 'ihr', label: 'Sujet', tone: 'nominative' },
             'den Film nicht',
-            { text: 'sehen.', label: 'Infinitif', tone: 'verb' },
+            { text: 'sehen.', label: 'Infinitif', tone: 'tail' },
           ] },
         ], note: 'Können, dürfen et müssen perdent leur tréma au prétérit. Dans le même récit, tu peux employer war, waren, hatte et hatten pour parler d’un lieu, d’un état ou de ce que quelqu’un avait.' },
       ],

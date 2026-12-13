@@ -372,7 +372,7 @@ const hasChapterDashboard =
     </div>
     {!hasPersonalPronounsLesson && extraResources.length > 0 && <section class="content-band">
       <h2>D’autres exercices pour continuer</h2>
-      <div class="external-button-grid">{extraResources.map(link => <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}</div>
+      <div class="external-button-grid">{extraResources.map(link => <a href={withBase(link.url)} target={link.url.startsWith('/') ? undefined : '_blank'} rel="noreferrer">{link.label}</a>)}</div>
     </section>}
     <ImageGallery images={customGrammarSlug ? [] : entry.data.images} />
     </Fragment>

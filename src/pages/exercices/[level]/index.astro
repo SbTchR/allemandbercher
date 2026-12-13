@@ -1,35 +1,29 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../../../components/Layout.astro';
-import { byOrderThenTitle, resourceUrl } from '../../../lib/resources';
 import { chapterLevels } from '../../../data/chapters';
+import { withBase } from '../../../lib/paths';
 
-export async function getStaticPaths() {
-  return ['9h', '10h', '11h'].map((level) => ({ params: { level } }));
+export function getStaticPaths() {
+  return chapterLevels.map((group) => ({ params: { level: group.level.toLowerCase() }, props: { group } }));
 }
 
-const level = Astro.params.level?.toUpperCase() as '9H' | '10H' | '11H';
-const exercices = (await getCollection('exercices', (entry) => entry.data.level === level)).sort(byOrderThenTitle);
-const exerciseBySlug = new Map(exercices.map((entry) => [entry.id.split('/').pop()?.replace(/\.md$/, ''), entry]));
-const levelData = chapterLevels.find((item) => item.level === level);
-const listedExercises =
-  levelData?.chapters
-    .map((chapter) => exerciseBySlug.get(chapter.exerciseSlug))
-    .filter((entry): entry is (typeof exercices)[number] => Boolean(entry)) ?? exercices;
+const { group } = Astro.props;
 ---
 
-<Layout title={`Exercices ${level}`} description={`Exercices d’allemand pour le niveau ${level}.`}>
+<Layout title={`Exercices ${group.level}`} description={`Exercices d’allemand pour le niveau ${group.level}.`}>
   <section class="hero compact-hero">
-    <h1>{level}</h1>
+    <p class="eyebrow">Geni@l&nbsp;Klick</p>
+    <h1>Exercices {group.level}</h1>
   </section>
 
-  <section class="content-band">
-    <ul class="resource-list">
-      {listedExercises.map((entry) => (
-        <li>
-          <a href={resourceUrl(entry)}>{`Kapitel ${entry.data.order ?? ''}`.trim()}</a>
-        </li>
+  <nav class="content-band" aria-label="Chapitres">
+    <div class="landing-tile-grid chapter-tile-grid">
+      {group.chapters.map((chapter) => (
+        <a class="landing-tile chapter-title-tile" href={withBase(`${group.exerciseHref}${chapter.exerciseSlug}/`)}>
+          <h2>Kapitel {chapter.order}</h2>
+          <span class="tile-description" lang="de">{chapter.title}</span>
+        </a>
       ))}
-    </ul>
-  </section>
+    </div>
+  </nav>
 </Layout>

@@ -63,7 +63,7 @@ export const chapterElevenOnePractice: ChapterPart[] = [
           { answer: 'helfe', hint: 'Le sujet est ich. Le verbe se termine par -e.' },
         ] },
         { cue: 'Quel nom complète « j’ai peu de patience » ?', sentence: 'Wenn ich lange warten muss, habe ich wenig ___.', gaps: [
-          { answer: 'Geduld', hint: 'La qualité de quelqu’un qui est geduldig se dit die Geduld.' },
+          { answer: 'Geduld', hint: 'Pars de geduldig. Retire la terminaison -ig et pense à la majuscule du nom.' },
         ] },
         { cue: 'Une équipe apprécie la capacité d’Iris à collaborer. Écris le nom de la famille de teamfähig.', sentence: 'Iris zeigt bei dem Projekt viel ___.', gaps: [
           { answer: 'Teamfähigkeit', hint: 'Assemble Teamfähig- et -keit.' },
@@ -401,7 +401,7 @@ export const chapterElevenOnePractice: ChapterPart[] = [
         { cue: 'J’ai réussi à présenter mon projet. Donne le groupe verbal avec präsentieren et zu.', sentence: 'Ich habe es geschafft, mein Projekt ___.', gaps: [
           { answer: 'zu präsentieren', hint: 'Place zu juste avant l’infinitif präsentieren.' },
         ] },
-        { cue: 'Pour s’entraîner avant un voyage, Alex veut suivre un cours de langue. Complète avec besuchen et zu.', sentence: 'Ich habe vor, in den Ferien einen Sprachkurs ___.', gaps: [
+        { cue: 'Alex prévoit d’aller à un concert avec Selin vendredi. Complète avec besuchen et zu.', sentence: 'Ich habe vor, am Freitag mit Selin ein Konzert ___.', gaps: [
           { answer: 'zu besuchen', hint: 'Be- ne se sépare pas dans besuchen. Écris donc zu avant le verbe entier.' },
         ] },
       ],
@@ -614,7 +614,7 @@ export const chapterElevenOnePractice: ChapterPart[] = [
           { answer: 'für die 11H', hint: 'L’en-tête précise la classe. Mets für avant le groupe.', variants: ['für die Klasse 11H'] },
         ] },
         { cue: 'Que peut-on faire en allemand au moment de rencontrer la famille d’accueil ? Écris « se présenter ».', sentence: 'Mit Deutsch kannst du dich der Gastfamilie ___.', gaps: [
-          { answer: 'vorstellen', hint: 'Le pronom dich est déjà donné. Après kannst, garde vorstellen en un mot.' },
+          { answer: 'vorstellen', hint: 'Le pronom dich est déjà donné. Reprends le verbe de l’affiche B à l’infinitif, avec sa particule.' },
         ] },
         { cue: 'Quel détail plaît à beaucoup d’élèves dans l’italien ? Écris le nom qui signifie « sonorité ».', sentence: 'Vielen gefällt der ___ des Italienischen.', gaps: [
           { answer: 'Klang', hint: 'Ce qui plaît est la façon dont la langue sonne.' },

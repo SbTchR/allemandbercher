@@ -44,7 +44,7 @@ Dans quelques expressions figées, on rencontre une forme liée à un pronom per
 
 <div class="external-button-grid">
 <a href="https://deutsch.lingolia.com/de/grammatik/deklination/genitiv/uebungen" target="_blank" rel="noreferrer">Lingolia : le génitif</a>
-<a href="https://mein-deutschbuch.de/grammatikuebungen-genitiv.html" target="_blank" rel="noreferrer">Mein Deutschbuch</a>
+<a href="https://mein-deutschbuch.de/grammatikuebungen-genitiv/" target="_blank" rel="noreferrer">Mein Deutschbuch</a>
 <a href="https://www.allemandfacile.com/exercices/exercice-allemand-2/exercice-allemand-114828.php" target="_blank" rel="noreferrer">Allemand facile : exercice 1</a>
 <a href="https://www.allemandfacile.com/exercices/exercice-allemand-2/exercice-allemand-87001.php" target="_blank" rel="noreferrer">Allemand facile : exercice 2</a>
 </div>

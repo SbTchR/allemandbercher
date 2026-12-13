@@ -403,7 +403,7 @@ export const chapterThreePractice: ChapterPart[] = [
             { text: 'Um halb sieben', label: 'Heure', tone: 'time' },
             { text: 'stehe', label: 'Verbe', tone: 'verb' },
             { text: 'ich', label: 'Sujet', tone: 'nominative' },
-            { text: 'auf.', label: 'Particule', tone: 'verb' },
+            { text: 'auf.', label: 'Particule', tone: 'tail' },
           ] },
           { label: 'Passer à la suite', cells: [
             { text: 'Danach', label: 'Étape', tone: 'time' },

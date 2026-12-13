@@ -81,7 +81,7 @@ Quelques exercices pour entraîner le prétérit des verbes réguliers et irrég
 <a href="https://online-lernen.levrai.de/deutsch-uebungen/grammatik_5_7/praeteritum_imperfekt/54_verben_imperfekt_uebung.htm" target="_blank" rel="noreferrer">Levrai · exercice 7</a>
 <a href="https://online-lernen.levrai.de/deutsch-uebungen/grammatik_5_7/praeteritum_imperfekt/52_zeiten_praeteritum_uebungen.htm" target="_blank" rel="noreferrer">Levrai · exercice 8</a>
 <a href="https://online-lernen.levrai.de/deutsch-uebungen/grammatik_5_7/praeteritum_imperfekt/53_verben_im_praeteritum_zeit_uebung.htm" target="_blank" rel="noreferrer">Levrai · exercice 9</a>
-<a href="https://mein-deutschbuch.de/grammatikuebungen-praeteritum.html" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 10</a>
+<a href="https://mein-deutschbuch.de/grammatikuebungen-praeteritum/" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 10</a>
 <a href="http://www.lehrerlenz.de/lektion_22_prteritum.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 11</a>
 <a href="https://www.schubert-verlag.de/aufgaben/uebungen_a2/a2_kap2_bach.htm" target="_blank" rel="noreferrer">Schubert · exercice 12</a>
 <a href="https://www.schubert-verlag.de/aufgaben/xg/xg07_04.htm" target="_blank" rel="noreferrer">Schubert · exercice 13</a>

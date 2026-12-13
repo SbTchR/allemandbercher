@@ -9,7 +9,7 @@
 <body>
     <div class="exercise-container">
         <h1>Phrases à bien connaître</h1>
-        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Tu as trois essais par phrase.</p>
+        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Après trois erreurs différentes sur une phrase, tu peux afficher son corrigé.</p>
 
         <div id="exercises">
             <!-- Les phrases seront insérées ici dynamiquement -->
@@ -20,6 +20,7 @@
             <p>Réussies du premier coup : <span id="score-first">0</span></p>
             <p>Réussies au deuxième coup : <span id="score-second">0</span></p>
             <p>Réussies au troisième coup : <span id="score-third">0</span></p>
+            <p>Réussies en quatre essais ou plus : <span id="score-later">0</span></p>
         </div>
     </div>
 
@@ -35,11 +36,11 @@
             { german: ["Was ist dein Hobby?"], french: "Quel est ton passe-temps ?" },
             { german: ["Ich spiele Fußball und höre Musik."], french: "Je joue au football et j'écoute de la musique." },
             { german: ["Was machst du in deiner Freizeit?"], french: "Que fais-tu pendant ton temps libre ?" },
-            { german: ["Ich treffe oft Freunde am Wochenende."], french: "Je vois souvent mes amis le week-end." },
-            { german: ["Mein Lieblingshobby ist schwimmen."], french: "Mon passe-temps préféré est la natation." },
+            { german: ["Ich treffe am Wochenende oft Freunde.", "Ich treffe oft Freunde am Wochenende.", "Ich treffe oft am Wochenende Freunde."], french: "Je vois souvent mes amis le week-end." },
+            { german: ["Mein Lieblingshobby ist Schwimmen."], french: "Mon passe-temps préféré est la natation." },
             { german: ["Meine Schule heißt Collège du Lac."], french: "Mon école s'appelle Collège du Lac." },
             { german: ["Mein Lieblingsfach ist Geschichte."], french: "Ma matière préférée est l'histoire." },
-            { german: ["Ich habe Deutsch am Montag und Freitag."], french: "J'ai allemand le lundi et le vendredi." },
+            { german: ["Ich habe am Montag und Freitag Deutsch.", "Ich habe Deutsch am Montag und Freitag."], french: "J'ai allemand le lundi et le vendredi." },
             { german: ["Wie heißt dein Mathelehrer?"], french: "Comment s'appelle ton professeur de maths ?" },
             { german: ["Mein Lehrer ist sehr nett."], french: "Mon professeur est très gentil." },
             { german: ["Wann ist Pause?"], french: "Quand est la récréation ?" },

@@ -99,9 +99,11 @@ export function mountGunther() {
     ].filter(safe);
   };
   function paintVisibility() {
-    const spotIsClear=!paused&&safe(pos);
-    avatar!.style.visibility=spotIsClear?'':'hidden';
-    if(!bubble!.hidden) pinBubble(spotIsClear);
+    // Pendant le défilement, laisser les clics passer jusqu’au contrôle sous Günther.
+    const clear = safe(pos);
+    avatar!.style.visibility = paused ? 'hidden' : '';
+    avatar!.classList.toggle('over-control', !clear);
+    if(!bubble!.hidden) pinBubble(!paused && clear);
   }
   function put(point:Position, facing?:number) {
     pos = fit(point);
@@ -111,8 +113,7 @@ export function mountGunther() {
   }
   function park(point = pos) {
     const opts = edgePositions().sort((a,b)=>Math.hypot(a.x-point.x,a.y-point.y)-Math.hypot(b.x-point.x,b.y-point.y));
-    if (!opts.length) { avatar!.style.visibility='hidden'; return false; }
-    avatar!.style.visibility='';
+    if (!opts.length) { paintVisibility(); return false; }
     put(opts[0]); remember();
     return true;
   }
@@ -443,6 +444,7 @@ export function mountGunther() {
     },11500);
     setTipTime(Date.now()+TIP_INTERVAL);
   }
+  let settleTimer = 0;
   function recheck() {
     if(root!.hidden||paused||geometryFrame)return;
     geometryFrame=requestAnimationFrame(()=>{
@@ -450,6 +452,18 @@ export function mountGunther() {
       if (root!.hidden || paused) return;
       readObstacles();
       paintVisibility();
+      clearTimeout(settleTimer);
+      if (!safe(pos)) {
+        settleTimer = window.setTimeout(() => {
+          if (root!.hidden || paused || drag || document.hidden || safe(pos)) return;
+          // Sans animation, aucune marche ne viendrait libérer le contrôle.
+          if (reduced.matches) park();
+          else if (!frame && !avatar!.matches(':focus-visible')) {
+            stopAction();
+            recoverPosition();
+          }
+        }, 240);
+      }
     });
   }
   function adjustFocus() {
@@ -458,7 +472,7 @@ export function mountGunther() {
     if(isBusy===paused) return;
     paused=isBusy;
     if(paused){stopAction();closeTip(); avatar!.style.visibility='hidden';}
-    else {readObstacles();paintVisibility();schedule();planTip();}
+    else {readObstacles();paintVisibility();recheck();schedule();planTip();}
   }
   function refresh() {
     toggle!.hidden=!desktopQuery.matches;
@@ -475,6 +489,7 @@ export function mountGunther() {
     readObstacles();
     put(pos);
     if(reduced.matches)stopAction();
+    if (!paused && !safe(pos)) recheck();
     clip('idle');
     schedule();
     planTip();

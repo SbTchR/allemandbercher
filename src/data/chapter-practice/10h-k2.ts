@@ -117,7 +117,7 @@ export const chapterTenTwoPractice: ChapterPart[] = [
           { answer: 'Snowboard', hint: 'Elif a les deux pieds sur une seule planche. Le nom du sport est aussi le nom de l’objet.' },
         ] },
         { cue: 'Quel objet visible avec la planche protège la tête ? Ajoute einen, eine ou ein.', sentence: 'Für ihren Sport braucht Elif auch ___.', gaps: [
-          { answer: 'einen Helm', hint: 'Le casque est à côté de la planche. Der Helm donne einen Helm après braucht.', variants: ['einen Schutzhelm'] },
+          { answer: 'einen Helm', hint: 'Le casque est à côté de la planche. Après braucht, mets le nom masculin à l’accusatif.', variants: ['einen Schutzhelm'] },
         ] },
         { cue: 'Avec quel objet Noé mesure-t-il le temps ? Ajoute einen, eine ou ein.', sentence: 'Für die Runden braucht Noé ___.', gaps: [
           { answer: 'eine Stoppuhr', hint: 'Regarde l’objet qui a un cadran dans la case C. Le nom allemand est féminin.' },
@@ -258,6 +258,7 @@ export const chapterTenTwoPractice: ChapterPart[] = [
         ] },
       ],
       links: [
+        { label: 'Les dates et les rangs', href: '/theorie/grammaire/dates-et-rangs/' },
         { label: 'Les phrases avec weil', href: '/theorie/syntaxe/weil/' },
       ],
     },

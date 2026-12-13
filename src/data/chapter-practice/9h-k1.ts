@@ -108,7 +108,7 @@ export const chapterOnePractice: ChapterPart[] = [
           note: 'Le verbe aufmachen se partage entre le début et la fin de la consigne.',
         },
       ],
-      links: [{ label: 'L’impératif', href: '/theorie/conjugaison/imperatif/' }],
+      links: [{ label: 'Les verbes à particule séparable', href: '/theorie/conjugaison/verbes-separables/' }, { label: 'L’impératif', href: '/theorie/conjugaison/imperatif/' }],
     },
     exercise: {
       title: 'Le prof donne le signal',
@@ -123,14 +123,14 @@ export const chapterOnePractice: ChapterPart[] = [
           { answer: 'an', hint: 'Quelle partie de ansehen est séparée du verbe ?' },
         ] },
         { cue: 'En informatique, il manque un mot dans le dialogue. · ergänzen', sentence: '___ das Wort im Dialog!', gaps: [
-          { answer: 'Ergänzt', hint: 'Écris le verbe de ihr ergänzt en tête de la consigne.' },
+          { answer: 'Ergänzt', hint: 'Enlève -en à ergänzen et ajoute la terminaison de ihr.' },
         ] },
         { cue: 'En histoire, il faut cocher la bonne date. · ankreuzen', sentence: '___ das richtige Datum ___!', gaps: [
           { answer: 'Kreuzt', hint: 'Conjugue kreuzen avec ihr et enlève le sujet.' },
           { answer: 'an', hint: 'La particule de ankreuzen se place tout à la fin.' },
         ] },
         { cue: 'La classe doit répéter le nom des matières. · nachsprechen', sentence: '___ die Namen der Schulfächer ___!', gaps: [
-          { answer: 'Sprecht', hint: 'Sprechen donne ihr sprecht au présent.' },
+          { answer: 'Sprecht', hint: 'Avec ihr, le e de sprechen reste un e. Pense à la terminaison du pluriel.' },
           { answer: 'nach', hint: 'Ce petit mot indique qu’on répète après quelqu’un.' },
         ] },
         { cue: 'Deux élèves jouent un dialogue pour le groupe. · vorspielen', sentence: '___ einen kurzen Dialog ___!', gaps: [
@@ -141,7 +141,7 @@ export const chapterOnePractice: ChapterPart[] = [
           { answer: 'Notiert', hint: 'La consigne s’adresse à un groupe. Pense à ihr.' },
         ] },
         { cue: 'La classe discute de l’horaire par deux. · sprechen', sentence: '___ zu zweit über den Stundenplan!', gaps: [
-          { answer: 'Sprecht', hint: 'Reprends la forme du présent de ihr sprecht.' },
+          { answer: 'Sprecht', hint: 'Conjugue sprechen avec ihr, puis enlève le pronom.' },
         ] },
         { cue: 'Le prof demande à la classe d’écouter attentivement. · zuhören', sentence: '___ gut ___!', gaps: [
           { answer: 'Hört', hint: 'Pars de ihr hört. Dans une consigne, enlève ihr.' },

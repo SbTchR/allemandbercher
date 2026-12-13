@@ -475,7 +475,7 @@ export const externalLinkGroups = {
         },
         {
           label: 'Mein Deutschbuch',
-          url: 'https://mein-deutschbuch.de/grammatikuebungen-adjektivdeklination-1.html',
+          url: 'https://mein-deutschbuch.de/grammatikuebungen-adjektivdeklination-1/',
         },
         {
           label: 'Deutschlernerblog',
@@ -509,7 +509,7 @@ export const externalLinkGroups = {
 
         {
           label: 'Mein Deutschbuch',
-          url: 'https://mein-deutschbuch.de/grammatikuebungen-genitiv.html',
+          url: 'https://mein-deutschbuch.de/grammatikuebungen-genitiv/',
         },
 
         {

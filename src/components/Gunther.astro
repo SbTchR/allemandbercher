@@ -43,6 +43,10 @@ import { withBase } from '../lib/paths';
     touch-action: none; user-select: none; cursor: grab;
   }
   .gunther-avatar:active { cursor: grabbing; }
+  .gunther-avatar.over-control { pointer-events: none; opacity: .48; }
+  @media (prefers-reduced-motion: no-preference) {
+    .gunther-avatar { transition: opacity .12s ease; }
+  }
   .gunther-avatar img { display: block; width: 100%; height: 100%; pointer-events: none; }
   .gunther-avatar:focus-visible, .gunther-toggle:focus-visible, .gunther-bubble__close:focus-visible {
     outline: 2px solid var(--ink); outline-offset: 3px;

@@ -9,7 +9,7 @@
 <body>
     <div class="exercise-container">
         <h1>Phrases à bien connaître</h1>
-        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Tu as trois essais par phrase.</p>
+        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Après trois erreurs différentes sur une phrase, tu peux afficher son corrigé.</p>
 
         <div id="exercises">
             <!-- Les phrases seront insérées ici dynamiquement -->
@@ -20,12 +20,13 @@
             <p>🥇Réussies du premier coup : <span id="score-first">0</span></p>
             <p>🥈Réussies au deuxième coup : <span id="score-second">0</span></p>
             <p>🥉Réussies au troisième coup : <span id="score-third">0</span></p>
+            <p>Réussies en quatre essais ou plus : <span id="score-later">0</span></p>
         </div>
     </div>
 
     <script>
         const phrases = [
-            { german: ["Ich engagiere mich in meiner Freizeit für den Tierschutz."], french: "Je m’engage dans ma vie privée pour la protection des animaux." },
+            { german: ["Ich engagiere mich in meiner Freizeit für den Tierschutz."], french: "Pendant mon temps libre, je m’engage pour la protection des animaux." },
             { german: ["Warum ist dir Engagement so wichtig?"], french: "Pourquoi l’engagement est-il si important pour toi ?" },
             { german: ["Wir haben eine Petition für den Klimaschutz organisiert."], french: "Nous avons organisé une pétition pour la protection du climat." },
             { german: ["In unserer Schule gibt es viele Möglichkeiten, sich zu engagieren."], french: "Dans notre école, il y a beaucoup de possibilités de s’engager." },
@@ -41,7 +42,7 @@
             { german: ["Sie hat uns gezeigt, wie man Konflikte lösen kann."], french: "Elle nous a montré comment résoudre des conflits." },
             { german: ["Manchmal ist es schwierig, einen Kompromiss zu finden."], french: "Parfois, il est difficile de trouver un compromis." },
             { german: ["Der Klassensprecher hat eine wichtige Rolle in der Schule."], french: "Le délégué de classe joue un rôle important à l’école." },
-            { german: ["Was sind für dich die wichtigsten Werte im Zusammenleben?"], french: "Quels sont pour toi les valeurs les plus importantes pour vivre ensemble ?" },
+            { german: ["Was sind für dich die wichtigsten Werte im Zusammenleben?"], french: "Quelles sont pour toi les valeurs les plus importantes pour vivre ensemble ?" },
             { german: ["Wir haben eine Diskussion über soziale Verantwortung geführt."], french: "Nous avons mené une discussion sur la responsabilité sociale." },
             { german: ["Sie arbeitet in ihrer Freizeit bei einer Organisation für Kinderrechte."], french: "Elle travaille pendant son temps libre pour une organisation pour les droits des enfants." },
             { german: ["Es ist wichtig, anderen zuzuhören, bevor man eine Entscheidung trifft."], french: "Il est important d’écouter les autres avant de prendre une décision." },

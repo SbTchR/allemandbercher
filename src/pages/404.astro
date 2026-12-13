@@ -8,6 +8,7 @@ const redirectMap = Object.fromEntries(
     .filter((entry) => entry.action === 'redirect')
     .map((entry) => [entry.sourcePath, entry.targetPath])
 );
+const basePath = withBase('/').replace(/\/+$/, '');
 ---
 
 <Layout title="Page introuvable" description="Page introuvable sur Allemand Bercher.">
@@ -29,17 +30,16 @@ const redirectMap = Object.fromEntries(
     </p>
   </section>
 
-  <script is:inline define:vars={{ redirectMap }}>
-    const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  <script is:inline define:vars={{ redirectMap, basePath }}>
     const normalizedPath = (() => {
       try {
         const decodedPath = decodeURIComponent(window.location.pathname);
-        const pathWithoutBase = basePath && decodedPath.startsWith(basePath)
+        const pathWithoutBase = basePath && decodedPath.startsWith(basePath + '/')
           ? decodedPath.slice(basePath.length) || '/'
           : decodedPath;
         return pathWithoutBase.replace(/\/+$/, '') || '/';
       } catch {
-        const pathWithoutBase = basePath && window.location.pathname.startsWith(basePath)
+        const pathWithoutBase = basePath && window.location.pathname.startsWith(basePath + '/')
           ? window.location.pathname.slice(basePath.length) || '/'
           : window.location.pathname;
         return pathWithoutBase.replace(/\/+$/, '') || '/';

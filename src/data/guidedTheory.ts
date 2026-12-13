@@ -57,6 +57,7 @@ type PracticePlan = {
   complete: string;
   checkCase?: boolean;
   write: string;
+  transfer?: [french: string, clues: string, correction: string, hint: string][];
 };
 
 export function syntax(plan: Omit<PracticePlan, 'complete'>, examples: Construction[]): GuidedStage[] {
@@ -104,5 +105,10 @@ export function practice(plan: PracticePlan, examples: Example[]): GuidedStage[]
   // Le passage au niveau suivant commence par une autre phrase.
   complete.items.push(...complete.items.splice(0, 3));
   write.items.push(...write.items.splice(0, 6));
+  // Terminer par des situations que l’élève n’a pas encore vues dans les deux premières phases.
+  for (const [french, clues, correction, hint] of plan.transfer ?? []) {
+    write.items.push({ kind: 'write', label: 'Ta phrase en allemand', french, clues, correction,
+      answers: [correction], hint, explanation: hint });
+  }
   return [identify, complete, write];
 }

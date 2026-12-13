@@ -136,7 +136,7 @@ Ferme la fenêtre, s’il te plaît ! → Mach bitte das Fenster zu! (v. = **zum
 Quelques exercices en ligne pour entraîner l'impératif.
 
 <div class="external-button-grid">
-<a href="https://mein-deutschbuch.de/grammatikuebungen-imperativ.html" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 1</a>
+<a href="https://mein-deutschbuch.de/grammatikuebungen-imperativ/" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 1</a>
 <a href="https://deutsch.lingolia.com/de/grammatik/verben/imperativ/uebungen" target="_blank" rel="noreferrer">Lingolia · exercice 2</a>
 <a href="https://www.schubert-verlag.de/aufgaben/xg/xg06_12.htm" target="_blank" rel="noreferrer">Schubert · exercice 3</a>
 <a href="http://lerngrammatik.de/uebung_verb_imperativ_1.htm" target="_blank" rel="noreferrer">Lerngrammatik · exercice 4</a>

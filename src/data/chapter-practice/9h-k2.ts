@@ -28,7 +28,7 @@ export const chapterTwoPractice: ChapterPart[] = [
             { text: 'kann', label: 'Verbe', tone: 'verb' },
             { text: 'man', label: 'Sujet', tone: 'nominative' },
             'Fussball',
-            { text: 'spielen.', label: 'Infinitif', tone: 'verb' },
+            { text: 'spielen.', label: 'Infinitif', tone: 'tail' },
           ] },
         ] },
       ],

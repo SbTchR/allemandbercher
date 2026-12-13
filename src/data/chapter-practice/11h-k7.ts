@@ -498,6 +498,7 @@ export const chapterElevenSevenPractice: ChapterPart[] = [
         },
       ],
       links: [
+        { label: 'Les dates et les rangs', href: '/theorie/grammaire/dates-et-rangs/' },
         { label: 'Les cas en allemand', href: '/theorie/grammaire/les-cas-theorie-de-base/' },
         { label: 'Les prépositions et les cas', href: '/theorie/grammaire/les-prepositions/' },
       ],

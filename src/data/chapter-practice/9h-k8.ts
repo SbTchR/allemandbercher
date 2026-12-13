@@ -23,7 +23,7 @@ export const chapterEightPractice: ChapterPart[] = [
             { text: 'Da', label: 'Le lieu déjà nommé', tone: 'tail' },
             { text: 'kann', label: 'Modal', tone: 'verb' },
             'ich Musik',
-            { text: 'hören.', label: 'Infinitif', tone: 'verb' },
+            { text: 'hören.', label: 'Infinitif', tone: 'tail' },
           ] },
           { label: 'Pourquoi j’aime ce lieu ?', cells: ['Da ist es gemütlich.'] },
         ] },
@@ -116,7 +116,7 @@ export const chapterEightPractice: ChapterPart[] = [
         ] },
         { cue: 'La première note dit que la lampe est sur le bureau. Corrige-la en complétant le verbe et le nom qui signifie « plafond ».', sentence: 'Die Lampe ___ an der ___.', gaps: [
           { answer: 'hängt', hint: 'Regarde le câble qui tient la lampe. Utilise hängen au singulier.' },
-          { answer: 'Decke', hint: 'La lampe est suspendue au plafond, die Decke en allemand.' },
+          { answer: 'Decke', hint: 'Le nom féminin qui désigne le plafond commence par D et rime avec Ecke.' },
         ] },
         { cue: 'La note parle d’un coussin bleu. Observe le coussin et écris sa vraie couleur.', sentence: 'Das Kissen auf dem Bett ist ___.', gaps: [
           { answer: 'rot', hint: 'Cherche le coussin posé sur la couverture bleue et indique sa couleur.' },
@@ -134,10 +134,10 @@ export const chapterEightPractice: ChapterPart[] = [
           { answer: 'das Poster', hint: 'Le mot du chapitre pour ce type d’affiche est neutre.', variants: ['das Plakat'] },
         ] },
         { cue: 'Au sol, que reconnais-tu à sa forme jaune rectangulaire ? Complète avec le nom allemand.', sentence: 'Auf dem Boden liegt ein ___.', gaps: [
-          { answer: 'Teppich', hint: 'Il s’agit du tapis, der Teppich.' },
+          { answer: 'Teppich', hint: 'Cherche le nom masculin du tapis. Il commence par T et contient deux p.' },
         ] },
         { cue: 'Complète avec le verbe qui dit que les livres sont rangés debout.', sentence: 'Im Regal ___ die Bücher.', gaps: [
-          { answer: 'stehen', hint: 'Pour des livres rangés debout, utilise stehen. Le sujet die Bücher est au pluriel.' },
+          { answer: 'stehen', hint: 'Choisis dans le rappel le verbe pour un objet debout. Le sujet die Bücher est au pluriel.' },
         ] },
         { cue: 'Où est la chaise par rapport au bureau ? Écris la préposition et l’article.', sentence: 'Der Stuhl steht ___ Schreibtisch.', gaps: [
           { answer: 'vor dem', hint: 'Sur l’image, la chaise est devant le bureau. Der devient dem au datif.' },
@@ -256,17 +256,17 @@ export const chapterEightPractice: ChapterPart[] = [
             { text: 'Am Abend', label: 'Moment', tone: 'time' },
             { text: 'räume', label: 'Verbe', tone: 'verb' },
             'ich mein Zimmer',
-            { text: 'auf.', label: 'Particule', tone: 'verb' },
+            { text: 'auf.', label: 'Particule', tone: 'tail' },
           ] },
           { label: 'Un conseil', cells: [
             'Du',
             { text: 'kannst', label: 'Modal', tone: 'verb' },
             'am Abend',
-            { text: 'aufräumen.', label: 'Infinitif', tone: 'verb' },
+            { text: 'aufräumen.', label: 'Infinitif', tone: 'tail' },
           ] },
         ], note: 'Dans la première phrase, auf se sépare du verbe. Après kannst, l’infinitif aufräumen reste en un mot.' },
       ],
-      links: [{ label: 'Placer les deux verbes avec können', href: '/theorie/syntaxe/les-phrases-avec-verbe-de-modalite/' }],
+      links: [{ label: 'Les verbes à particule séparable', href: '/theorie/conjugaison/verbes-separables/' }, { label: 'Placer les deux verbes avec können', href: '/theorie/syntaxe/les-phrases-avec-verbe-de-modalite/' }],
     },
     exercise: {
       title: 'Drei Tipps für Aylin',
@@ -557,9 +557,9 @@ export const chapterEightPractice: ChapterPart[] = [
       },
       examples: [
         { rows: [
-          { label: 'Où ?', cells: ['Ich wohne in der Altstadt, in einem Altbau.'] },
-          { label: 'Point positif', cells: ['Die Bäckerei ist in der Nähe. Das finde ich gut.'] },
-          { label: 'Point négatif', cells: [{ text: 'Leider', label: 'Malheureusement' }, 'ist die Wohnung klein.'] },
+          { label: 'Où ?', cells: ['Wir wohnen in einer Wohnung im Stadtzentrum.'] },
+          { label: 'Point positif', cells: ['Ich kann zu Fuss zur Schule gehen.'] },
+          { label: 'Point négatif', cells: [{ text: 'Leider', label: 'Malheureusement' }, 'haben wir keinen Balkon.'] },
         ], note: 'Distingue l’endroit général, comme in der Stadt ou auf dem Land, du bâtiment, comme in einem Reihenhaus.' },
       ],
       links: [
@@ -568,51 +568,51 @@ export const chapterEightPractice: ChapterPart[] = [
       ],
     },
     exercise: {
-      title: 'Vier Jugendliche, vier Wohnorte',
-      instruction: 'Lis les témoignages, puis complète les phrases avec le logement ou le détail qui convient.',
+      title: 'Wo machen wir die Plakate?',
+      instruction: 'La classe prépare des affiches. Lis les quatre propositions. Complète les phrases pour comparer les lieux et choisir où travailler.',
       context: [
-        { label: 'Eva', text: 'Ich wohne in Biel in einem Hochhaus. Die Bushaltestelle ist direkt vor dem Haus. Leider ist es an unserer Strasse auch abends laut.' },
-        { label: 'Milan', text: 'Unsere Wohnung ist in einem Altbau in Bern. Neben dem Haus ist eine Bäckerei. Das finde ich praktisch. Aber die Miete ist hoch.' },
-        { label: 'Nora', text: 'Wir wohnen in einem Reihenhaus. Gleich neben uns wohnt meine Grossmutter. Das finde ich schön. Leider muss ich mein Zimmer mit meiner Schwester teilen.' },
-        { label: 'Jan', text: 'Wir wohnen auf einem Bauernhof. Auf dem Land ist es ruhig und wir haben viel Platz. Meine Schule ist aber weit weg. Ich fahre mit dem Bus dorthin.' },
+        { label: 'Nora', text: 'Wir wohnen auf einem Bauernhof. In der Küche steht ein grosser Tisch. Da haben wir alle Platz. Leider muss ich nach der Schule bis fünf Uhr im Stall helfen.' },
+        { label: 'Jan', text: 'Ich wohne in einem Hochhaus in Biel. Auf dem Balkon sehe ich den See. Wir können den See malen! Leider ist mein Schreibtisch zu klein für die Plakate.' },
+        { label: 'Eva', text: 'Hinter unserem Reihenhaus ist ein Garten. Da stehen zwei Tische. Leider regnet es heute. Im Haus haben wir keinen Platz.' },
+        { label: 'Milan', text: 'Wir wohnen in einem Altbau. Im Keller haben wir einen grossen Tisch und vier Stühle. Leider ist es dort sehr chaotisch. Wir müssen zuerst aufräumen.' },
       ],
       items: [
-        { cue: 'Quel est le type de bâtiment d’Eva ? Complète l’article et le nom.', sentence: 'Eva wohnt in ___ in Biel.', gaps: [
-          { answer: 'einem Hochhaus', hint: 'Eva habite dans un immeuble haut. Hochhaus est neutre. Dans cette phrase de position, ein devient einem.' },
+        { cue: 'Où habite Nora ? Écris la préposition, l’article et le type de logement.', sentence: 'Nora wohnt ___.', gaps: [
+          { answer: 'auf einem Bauernhof', hint: 'Pour une ferme, le groupe de lieu commence par auf. Choisis le datif.' },
         ] },
-        { cue: 'Quel avantage Eva a-t-elle pour prendre le bus ? Reprends le nom du lieu qui est juste devant chez elle.', sentence: 'Die ___ ist direkt vor ihrem Haus.', gaps: [
-          { answer: 'Bushaltestelle', hint: 'La deuxième phrase d’Eva indique l’arrêt de bus.', variants: ['Haltestelle'] },
+        { cue: 'Dans quelle pièce le groupe peut-il travailler chez Nora ? Complète avec l’article et le nom.', sentence: 'Der grosse Tisch steht in ___.', gaps: [
+          { answer: 'der Küche', hint: 'Repère la pièce où on prépare les repas. Le nom est féminin et répond à Wo ?' },
         ] },
-        { cue: 'Pourquoi Eva est-elle gênée le soir ? Reprends l’adjectif du témoignage.', sentence: 'Leider ist es abends ___.', gaps: [
-          { answer: 'laut', hint: 'Eva dit qu’il y a du bruit à cette heure-là.' },
+        { cue: 'Pourquoi Nora n’est-elle pas libre dès la sortie de l’école ? Commence sa phrase par « malheureusement », puis ajoute le modal et le sujet.', sentence: '___ bis fünf Uhr im Stall helfen.', gaps: [
+          { answer: 'Leider muss ich', hint: 'Après le premier mot, place la forme de müssen qui va avec la personne qui parle.' },
+        ] },
+        { cue: 'Quel est le type de bâtiment de Jan ? Écris l’article et le nom.', sentence: 'Jan wohnt in ___ in Biel.', gaps: [
+          { answer: 'einem Hochhaus', hint: 'Jan habite dans une tour. Le nom est neutre. Après in, réponds à Wo ?' },
+        ] },
+        { cue: 'Que propose Jan de dessiner ? Reprends le nom avec son article défini.', sentence: 'Die Gruppe kann ___ malen.', gaps: [
+          { answer: 'den See', hint: 'Jan le voit depuis son balcon. Le nom est masculin et complément direct de malen.' },
+        ] },
+        { cue: 'Quel meuble pose problème chez Jan ? Donne son nom précis.', sentence: 'Leider ist sein ___ zu klein.', gaps: [
+          { answer: 'Schreibtisch', hint: 'Cherche dans la dernière phrase le meuble sur lequel Jan peut écrire.' },
+        ] },
+        { cue: 'Dans quel type de maison Eva habite-t-elle ? Écris le groupe de lieu en trois mots.', sentence: 'Eva wohnt ___.', gaps: [
+          { answer: 'in einem Reihenhaus', hint: 'Reprends le nom neutre de la maison mitoyenne et ajoute in avec le datif.' },
+        ] },
+        { cue: 'Où se trouvent les deux tables chez Eva ? Utilise une forme contractée et le nom du lieu.', sentence: 'Die beiden Tische stehen ___.', gaps: [
+          { answer: 'im Garten', hint: 'Cherche le lieu en plein air. Contracte in et l’article masculin au datif.' },
+        ] },
+        { cue: 'Pourquoi le groupe ne peut-il pas travailler dehors ? Reprends le verbe du message d’Eva.', sentence: 'Heute ___ es leider.', gaps: [
+          { answer: 'regnet', hint: 'Le verbe décrit la pluie. Avec es, pense à la terminaison de regnen.' },
         ] },
         { cue: 'Dans quel genre d’immeuble habite Milan ? Complète le groupe après in.', sentence: 'Milans Familie wohnt in ___.', gaps: [
-          { answer: 'einem Altbau', hint: 'Le début du témoignage nomme un immeuble ancien. Altbau est masculin.' },
+          { answer: 'einem Altbau', hint: 'Cherche le mot masculin pour un immeuble ancien. Mets l’article indéfini au datif.' },
         ] },
-        { cue: 'Quel commerce se trouve à côté du logement de Milan ? Complète avec son nom.', sentence: 'Gleich neben Milans Haus ist eine ___.', gaps: [
-          { answer: 'Bäckerei', hint: 'Repère le commerce décrit juste avant Das finde ich praktisch.' },
+        { cue: 'Dans quelle pièce Milan propose-t-il de travailler ? Donne le lieu avec la forme contractée de in.', sentence: '___ stehen ein grosser Tisch und vier Stühle.', gaps: [
+          { answer: 'Im Keller', hint: 'La pièce est sous la maison. Contracte in et l’article masculin au datif.' },
         ] },
-        { cue: 'Milan trouve pratique d’avoir ce commerce à côté. Relève le point négatif de son logement.', sentence: 'Leider ist die ___ hoch.', gaps: [
-          { answer: 'Miete', hint: 'À la fin, Milan parle du prix qu’on paie chaque mois pour habiter dans le logement.' },
-        ] },
-        { cue: 'Nora indique son type de maison. Complète la préposition et le groupe.', sentence: 'Wir wohnen ___.', gaps: [
-          { answer: 'in einem Reihenhaus', hint: 'Elle vit dans une maison mitoyenne. Utilise in et einem.' },
-        ] },
-        { cue: 'Qui habite juste à côté de Nora ? Écris seulement le mot de parenté.', sentence: 'Ihre ___ wohnt gleich nebenan.', gaps: [
-          { answer: 'Grossmutter', hint: 'Relis le détail positif. Le proche mentionné est un grand-parent.', variants: ['Oma'] },
-        ] },
-        { cue: 'Nora explique la difficulté. Écris la première partie de sa phrase, avec « malheureusement » et le modal.', sentence: '___ mein Zimmer mit meiner Schwester teilen.', gaps: [
-          { answer: 'Leider muss ich', hint: 'Commence par Leider. Le modal conjugué vient en deuxième position, suivi du sujet.' },
-        ] },
-        { cue: 'Quel est le type de logement de Jan ? Reprends les trois mots de son témoignage.', sentence: 'Jan wohnt ___.', gaps: [
-          { answer: 'auf einem Bauernhof', hint: 'Pour dire « dans une ferme » dans cette phrase, le chapitre utilise auf avec le datif.' },
-        ] },
-        { cue: 'Reprends la formule de lieu générale, puis l’adjectif qui décrit l’ambiance chez Jan.', sentence: '___ ist es ___.', gaps: [
-          { answer: 'Auf dem Land', hint: 'Cherche la tournure allemande qui signifie « à la campagne ».' },
-          { answer: 'ruhig', hint: 'Le témoignage décrit un lieu calme.' },
-        ] },
-        { cue: 'Quelle difficulté Jan rencontre-t-il pour aller en cours ? Reprends les mots qui disent que l’école est loin.', sentence: 'Für Jan gibt es ein Problem. Die Schule ist ___.', gaps: [
-          { answer: 'weit weg', hint: 'Reprends les deux mots qui qualifient la distance de l’école.', variants: ['weit entfernt'] },
+        { cue: 'Il est 16 h et il pleut. Qui a de la place à l’intérieur et peut accueillir le groupe maintenant ? Donne le prénom, puis dis ce qu’il faut faire avant de commencer.', sentence: 'Wir treffen uns bei ___. Wir müssen zuerst ___.', gaps: [
+          { answer: 'Milan', hint: 'Écarte la ferme avant 17 h, le petit bureau et le jardin sous la pluie.' },
+          { answer: 'aufräumen', hint: 'La pièce est en désordre. Après müssen, garde la particule attachée à l’infinitif.' },
         ] },
       ],
     },
@@ -665,14 +665,14 @@ export const chapterEightPractice: ChapterPart[] = [
       items: [
         { cue: 'Quelle vue correspond au texte d’Elif ? Donne la lettre et le moyen de transport visible.', sentence: 'Elifs Text passt zu Bild ___. Vor dem Geschäft steht ein rotes ___.', gaps: [
           { answer: 'A', hint: 'Cherche la vue où l’on peut reconnaître le commerce devant le vélo rouge.' },
-          { answer: 'Velo', hint: 'Le moyen de transport à deux roues est appelé Velo dans le texte.', variants: ['Fahrrad', 'Rad'] },
+          { answer: 'Velo', hint: 'Cherche dans le texte d’Elif son moyen de transport à deux roues.', variants: ['Fahrrad', 'Rad'] },
         ] },
         { cue: 'Quelle vue correspond au texte de Yan ? Associe la lettre et les animaux visibles.', sentence: 'Yans Text passt zu Bild ___. Auf der Wiese stehen zwei ___.', gaps: [
           { answer: 'B', hint: 'Yan parle d’un bâtiment de ferme et d’animaux dans un pré.' },
           { answer: 'Kühe', hint: 'Les deux animaux du pré sont des vaches.' },
         ] },
         { cue: 'Dans la vue A, un commerce vend du pain. Écris « une boulangerie » après Ich sehe.', sentence: 'Ich sehe ___.', gaps: [
-          { answer: 'eine Bäckerei', hint: 'Bäckerei est féminin. Après sehen, écris eine Bäckerei.' },
+          { answer: 'eine Bäckerei', hint: 'Le nom de ce commerce est féminin. Son article indéfini ne change pas à l’accusatif.' },
         ] },
         { cue: 'Le vélo rouge est devant la boulangerie. Complète son article indéfini après sehen.', sentence: 'Vor der Bäckerei sehe ich ___ rotes Velo.', gaps: [
           { answer: 'ein', hint: 'Velo est neutre. Son article indéfini reste ein à l’accusatif.' },

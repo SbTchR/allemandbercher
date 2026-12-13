@@ -1,39 +1,34 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../../../components/Layout.astro';
-import ResourceGrid from '../../../components/ResourceGrid.astro';
-import { byOrderThenTitle } from '../../../lib/resources';
+import { chapterLevels } from '../../../data/chapters';
+import { withBase } from '../../../lib/paths';
 
-export async function getStaticPaths() {
-  return ['9h', '10h', '11h'].map((level) => ({ params: { level } }));
+export function getStaticPaths() {
+  return chapterLevels.map((group) => ({ params: { level: group.level.toLowerCase() }, props: { group } }));
 }
 
-const level = Astro.params.level?.toUpperCase() as '9H' | '10H' | '11H';
-const entries = (await getCollection('vocabulaire', (entry) => entry.data.level === level)).sort(byOrderThenTitle);
-
-const levelSubtitles = {
+const { group } = Astro.props;
+const books = {
   '9H': 'Geni@l Klick 9. Klasse',
   '10H': 'Geni@l Klick 10. und 11. Klasse Band 1',
   '11H': 'Geni@l Klick 10. und 11. Klasse Band 2',
-} as const;
+};
 ---
 
-<Layout title={`Vocabulaire ${level}`} description={`Vocabulaire d’allemand pour le niveau ${level}.`}>
+<Layout title={`Vocabulaire ${group.level}`} description={`Vocabulaire d’allemand pour le niveau ${group.level}.`}>
   <section class="hero compact-hero">
-    <p class="eyebrow">Vocabulaire</p>
-    <h1>{level}</h1>
-    <p class="lead">{levelSubtitles[level]}</p>
+    <p class="eyebrow" lang="de">{books[group.level]}</p>
+    <h1>Vocabulaire {group.level}</h1>
   </section>
 
-  <section class="content-band">
-    <div class="source-intro prose">
-      <h2>Wortschatz {level}</h2>
-      <p>{levelSubtitles[level]}</p>
-      <p>Kapitel 1 à Kapitel 8</p>
+  <nav class="content-band" aria-label="Chapitres">
+    <div class="landing-tile-grid chapter-tile-grid">
+      {group.chapters.map((chapter) => (
+        <a class="landing-tile chapter-title-tile" href={withBase(`${group.vocabularyHref}${chapter.vocabularySlug}/`)}>
+          <h2>Kapitel {chapter.order}</h2>
+          <span class="tile-description" lang="de">{chapter.title}</span>
+        </a>
+      ))}
     </div>
-  </section>
-
-  <section class="content-band">
-    <ResourceGrid entries={entries} />
-  </section>
+  </nav>
 </Layout>

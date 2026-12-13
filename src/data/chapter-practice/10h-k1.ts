@@ -357,11 +357,11 @@ export const chapterTenOnePractice: ChapterPart[] = [
             'Ich',
             { text: 'will', label: 'Modal conjugué', tone: 'verb' },
             'neue Leute',
-            { text: 'kennenlernen.', label: 'Infinitif', tone: 'verb' },
+            { text: 'kennenlernen.', label: 'Infinitif', tone: 'tail' },
           ] },
           { label: 'Une seule phrase', cells: [
             'Ich mache einen Austausch, weil ich neue Leute',
-            { text: 'kennenlernen', label: 'Infinitif', tone: 'verb' },
+            { text: 'kennenlernen', label: 'Infinitif', tone: 'tail' },
             { text: 'will.', label: 'Modal à la fin', tone: 'verb' },
           ] },
         ], note: 'Repère le verbe qui change avec le sujet. Dans ich will, c’est will qui se place à la fin.' },

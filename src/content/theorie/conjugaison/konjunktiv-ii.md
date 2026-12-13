@@ -76,5 +76,5 @@ Au passé, le choix entre **hätte** et **wäre** suit le même principe que le 
 ## Liens externes conservés
 
 <div class="external-button-grid">
-<a href="https://francais.lingolia.com/fr/grammaire/les-verbes/conditionnel" target="_blank" rel="noreferrer">francais.lingolia.com · exercice 1</a>
+<a href="https://mein-deutschbuch.de/grammatikuebungen-konjunktiv-2/" target="_blank" rel="noreferrer">Mein Deutschbuch · Konjunktiv II</a>
 </div>

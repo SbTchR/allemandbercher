@@ -9,7 +9,7 @@
 <body>
     <div class="exercise-container">
         <h1>Phrases à bien connaître</h1>
-        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Tu as trois essais par phrase.</p>
+        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Après trois erreurs différentes sur une phrase, tu peux afficher son corrigé.</p>
 
         <div id="exercises">
             <!-- Les phrases seront insérées ici dynamiquement -->
@@ -20,6 +20,7 @@
             <p>🥇Réussies du premier coup : <span id="score-first">0</span></p>
             <p>🥈Réussies au deuxième coup : <span id="score-second">0</span></p>
             <p>🥉Réussies au troisième coup : <span id="score-third">0</span></p>
+            <p>Réussies en quatre essais ou plus : <span id="score-later">0</span></p>
         </div>
     </div>
 
@@ -27,11 +28,11 @@
         const phrases = [
             { german: ["Wie geht es dir? – Mir geht es gut, danke."], french: "Comment ça va ? – Je vais bien, merci." },
             { german: ["Ich bin heute sehr glücklich, weil die Sonne scheint."], french: "Aujourd'hui, je suis très heureux parce qu'il y a du soleil." },
-            { german: ["Warum bist du traurig? – Ich habe meinen Schlüssel verloren."], french: "Pourquoi es-tu triste ? – J'ai perdu mes clés." },
+            { german: ["Warum bist du traurig? – Ich habe meinen Schlüssel verloren."], french: "Pourquoi es-tu triste ? – J'ai perdu ma clé." },
             { german: ["Ich bin wütend, weil mein Freund nicht gekommen ist."], french: "Je suis en colère parce que mon ami n'est pas venu." },
             { german: ["Wenn ich müde bin, höre ich Musik."], french: "Quand je suis fatigué, j'écoute de la musique." },
             { german: ["Es tut mir leid, dass ich zu spät bin."], french: "Je suis désolé d'être en retard." },
-            { german: ["Was ist los mit dir? – Ich habe einen schlechten Tag."], french: "Qu'est-ce qui ne va pas ? – J'ai passé une mauvaise journée." },
+            { german: ["Was ist los mit dir? – Ich habe einen schlechten Tag."], french: "Qu'est-ce qui ne va pas ? – Je passe une mauvaise journée." },
             { german: ["Du solltest dich mehr entspannen."], french: "Tu devrais te détendre davantage." },
             { german: ["Ich ärgere mich, wenn mein Bruder mein Zimmer betritt."], french: "Je m'énerve quand mon frère entre dans ma chambre." },
             { german: ["Ich streite mich manchmal mit meiner Schwester."], french: "Je me dispute parfois avec ma sœur." },

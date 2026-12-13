@@ -664,6 +664,7 @@ export const chapterElevenSixPractice: ChapterPart[] = [
         },
       ],
       links: [
+        { label: 'Les verbes à préposition', href: '/theorie/grammaire/verbes-a-preposition/' },
         { label: 'Les prépositions', href: '/theorie/grammaire/les-prepositions/' },
         { label: 'Les cas', href: '/theorie/grammaire/les-cas-theorie-de-base/' },
       ],

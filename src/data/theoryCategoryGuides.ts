@@ -40,6 +40,7 @@ export const theoryCategoryGuides: Record<TheoryCategory, { topics: Topic[]; dem
         lessons: [
           { slug: 'les-cas-theorie-de-base', title: 'Nominatif, accusatif, datif', note: 'Repérer le rôle d’un groupe.', firstYear: 9 },
           { slug: 'les-prepositions', title: 'Les prépositions', note: 'Choisir le cas après une préposition.', firstYear: 9 },
+          { slug: 'verbes-a-preposition', title: 'Les verbes à préposition', note: 'Distinguer woran, daran et an wen.', firstYear: 11 },
           { slug: 'tableaux-de-declinaisons', title: 'Les tableaux de déclinaisons', note: 'Retrouver une terminaison.', firstYear: 9 },
           { slug: 'le-genitif', title: 'Le génitif', note: 'Indiquer à qui appartient quelque chose.', firstYear: 11 },
         ],
@@ -56,6 +57,8 @@ export const theoryCategoryGuides: Record<TheoryCategory, { topics: Topic[]; dem
         id: 'grammar-group-les-adjectifs',
         title: 'Décrire et comparer',
         lessons: [
+          { slug: 'dates-et-rangs', title: 'Les dates et les rangs', note: 'Lire une date et indiquer une place dans un classement.', firstYear: 9,
+            firstYearPreview: { title: 'Les dates', note: 'Donner le jour ou le mois de ton anniversaire.' } },
           { slug: 'les-adjectifs', title: 'Les adjectifs', note: 'Accorder un adjectif.', firstYear: 10 },
           { slug: 'le-comparatif', title: 'Le comparatif', note: 'Comparer deux personnes ou deux choses.', firstYear: 10 },
           { slug: 'le-superlatif', title: 'Le superlatif', note: 'Dire qui est le plus grand, le plus rapide…', firstYear: 10 },
@@ -135,6 +138,7 @@ export const theoryCategoryGuides: Record<TheoryCategory, { topics: Topic[]; dem
         title: 'Présent et types de verbes',
         lessons: [
           { slug: 'present', title: 'Präsens', note: 'Réviser le présent appris en 7–8H.', firstYear: 9, lang: 'de' },
+          { slug: 'verbes-separables', title: 'Trennbare Verben', note: 'Placer la particule d’un verbe séparable.', firstYear: 9, lang: 'de' },
           { slug: 'imperatif', title: 'Imperativ', note: 'Donner une consigne.', firstYear: 9, lang: 'de' },
           { slug: 'verbes-de-modalite', title: 'Modalverben', note: 'Dire ce que tu peux, dois ou veux faire.', firstYear: 9, lang: 'de' },
           { slug: 'les-verbes-reflexifs', title: 'Reflexive Verben', note: 'Utiliser les verbes avec un pronom réfléchi.', firstYear: 10, lang: 'de' },

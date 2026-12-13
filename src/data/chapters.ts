@@ -13,6 +13,7 @@ export type ChapterItem = {
   title: string;
   exerciseSlug: string;
   vocabularySlug: string;
+  vocabularyPages: string;
 };
 
 export const chapterLevels: ChapterLevel[] = [
@@ -29,6 +30,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Die neue Schule',
         exerciseSlug: 'kap-1-die-neue-schule',
         vocabularySlug: 'gk9-kapitel-1',
+        vocabularyPages: '4–9',
       },
       {
         order: 2,
@@ -36,6 +38,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Meine Stadt',
         exerciseSlug: 'kap-2-meine-stadt',
         vocabularySlug: 'gk9-kapitel-2',
+        vocabularyPages: '11–16',
       },
       {
         order: 3,
@@ -43,6 +46,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Meine Familie',
         exerciseSlug: 'kap-3-meine-familie',
         vocabularySlug: 'gk9-kapitel-3',
+        vocabularyPages: '19–22',
       },
       {
         order: 4,
@@ -50,6 +54,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Alles Gute',
         exerciseSlug: 'kap-4-alles-gute',
         vocabularySlug: 'gk9-kapitel-4',
+        vocabularyPages: '25–28',
       },
       {
         order: 5,
@@ -57,6 +62,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Wir fahren weg!',
         exerciseSlug: 'kap-5-wir-fahren-weg',
         vocabularySlug: 'gk9-kapitel-5',
+        vocabularyPages: '31–36',
       },
       {
         order: 6,
@@ -64,6 +70,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Klassenfahrt nach Basel',
         exerciseSlug: 'kap-6-klassenfahrt-nach-basel',
         vocabularySlug: 'gk9-kapitel-6',
+        vocabularyPages: '39–42',
       },
       {
         order: 7,
@@ -71,6 +78,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Freunde haben - Freunde finden',
         exerciseSlug: 'kap-7-freunde-haben-freunde-finden',
         vocabularySlug: 'gk9-kapitel-7',
+        vocabularyPages: '45–48',
       },
       {
         order: 8,
@@ -78,6 +86,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Bei uns zu Hause',
         exerciseSlug: 'kap-8-bei-uns-zu-hause',
         vocabularySlug: 'gk9-kapitel-8',
+        vocabularyPages: '51–53',
       },
     ],
   },
@@ -94,6 +103,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: "Los geht's",
         exerciseSlug: 'k1-los-gehts',
         vocabularySlug: 'gk1011-kapitel-1',
+        vocabularyPages: '4–8',
       },
       {
         order: 2,
@@ -101,6 +111,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Fit und sportlich!',
         exerciseSlug: 'k2-fit-und-sportlich',
         vocabularySlug: 'gk1011-kapitel-2',
+        vocabularyPages: '11–15',
       },
       {
         order: 3,
@@ -108,6 +119,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: "Wie geht's denn so?",
         exerciseSlug: 'k3-wie-gehts-denn-so',
         vocabularySlug: 'gk1011-kapitel-3',
+        vocabularyPages: '18–21',
       },
       {
         order: 4,
@@ -115,6 +127,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Kaufen, verkaufen, leihen',
         exerciseSlug: 'k4-kaufen-verkaufen-leihen',
         vocabularySlug: 'gk1011-kapitel-4',
+        vocabularyPages: '24–27',
       },
       {
         order: 5,
@@ -122,6 +135,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: "Schmeckt's?",
         exerciseSlug: 'k5-schmeckts',
         vocabularySlug: 'gk1011-kapitel-5',
+        vocabularyPages: '30–34',
       },
       {
         order: 6,
@@ -129,6 +143,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Lies mal wieder!',
         exerciseSlug: 'k6-lies-mal-wieder',
         vocabularySlug: 'gk1011-kapitel-6',
+        vocabularyPages: '37–40',
       },
       {
         order: 7,
@@ -136,6 +151,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Geld allein macht nicht glücklich',
         exerciseSlug: 'k7-geld-allein-macht-nicht-glucklich',
         vocabularySlug: 'gk1011-kapitel-7',
+        vocabularyPages: '43–46',
       },
       {
         order: 8,
@@ -143,6 +159,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Talente gesucht',
         exerciseSlug: 'k8-talente-gesucht',
         vocabularySlug: 'gk1011-kapitel-8',
+        vocabularyPages: '49–53',
       },
     ],
   },
@@ -159,6 +176,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Meine Stärken, meine Schwächen',
         exerciseSlug: 'k1-meine-starken-meine-schwachen',
         vocabularySlug: 'gk11-kapitel-1',
+        vocabularyPages: '4–9',
       },
       {
         order: 2,
@@ -166,6 +184,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Wir und die Medien',
         exerciseSlug: 'k2-wir-und-die-medien',
         vocabularySlug: 'gk11-kapitel-2',
+        vocabularyPages: '12–16',
       },
       {
         order: 3,
@@ -173,6 +192,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Für die Umwelt',
         exerciseSlug: 'k3-fur-die-umwelt',
         vocabularySlug: 'gk11-kapitel-3',
+        vocabularyPages: '19–23',
       },
       {
         order: 4,
@@ -180,6 +200,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Ich, du, wir',
         exerciseSlug: 'k4-ich-du-wir',
         vocabularySlug: 'gk11-kapitel-4',
+        vocabularyPages: '26–30',
       },
       {
         order: 5,
@@ -187,6 +208,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Ich wünsche mir...',
         exerciseSlug: 'k5-ich-wunsche-mir',
         vocabularySlug: 'gk11-kapitel-5',
+        vocabularyPages: '33–36',
       },
       {
         order: 6,
@@ -194,6 +216,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'Wir tun was!',
         exerciseSlug: 'k6-wir-tun-was',
         vocabularySlug: 'gk11-kapitel-6',
+        vocabularyPages: '39–42',
       },
       {
         order: 7,
@@ -201,6 +224,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: 'So war es - so ist es jetzt',
         exerciseSlug: 'k7-so-war-es-so-ist-es-jetzt',
         vocabularySlug: 'gk11-kapitel-7',
+        vocabularyPages: '45–48',
       },
       {
         order: 8,
@@ -208,6 +232,7 @@ export const chapterLevels: ChapterLevel[] = [
         title: "Wie geht's weiter?",
         exerciseSlug: 'k8-wie-gehts-weiter',
         vocabularySlug: 'gk11-kapitel-8',
+        vocabularyPages: '51–53',
       },
     ],
   },

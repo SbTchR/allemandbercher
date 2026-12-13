@@ -18,7 +18,7 @@ export const chapterTenSevenPractice: ChapterPart[] = [
       examples: [
         { label: 'Le montant', rows: [
           { label: 'Recevoir', cells: ['Ich bekomme 40 Franken im Monat.'] },
-          { label: 'Dépenser', cells: ['Ich', { text: 'gebe', label: 'verbe conjugué', tone: 'verb' }, '15 Franken für Bücher', { text: 'aus.', label: 'particule', tone: 'verb' }] },
+          { label: 'Dépenser', cells: ['Ich', { text: 'gebe', label: 'verbe conjugué', tone: 'verb' }, '15 Franken für Bücher', { text: 'aus.', label: 'particule', tone: 'tail' }] },
           { label: 'Économiser', cells: ['Ich spare 25 Franken.'] },
         ] },
         { label: 'Est-ce suffisant ?', rows: [
@@ -60,7 +60,7 @@ export const chapterTenSevenPractice: ChapterPart[] = [
           { answer: 'gerade so', hint: '12 et 18 francs font exactement 30. L’expression veut dire « tout juste ».', variants: ['gerade', 'genau'] },
         ] },
         { cue: 'Après le concert, Eloi n’a plus d’argent. Fais-lui dire « je suis fauché » avec l’adjectif du chapitre.', sentence: 'Nach dem Konzert bin ich ___.', gaps: [
-          { answer: 'pleite', hint: 'En allemand familier, on dit pleite sein quand on n’a plus d’argent.' },
+          { answer: 'pleite', hint: 'Cherche le mot familier qui signifie « fauché ». Il commence par pl- et se termine par -e.' },
         ] },
         { cue: 'Noura estime que 24 francs, c’est trop peu pour le maillot. Complète son avis avec sein.', sentence: 'Ich finde, dass 24 Franken für das Trikot ___ ___.', gaps: [
           { answer: 'zu wenig', hint: 'Utilise l’expression « trop peu » avant le verbe.', variants: ['nicht genug'] },
@@ -559,7 +559,7 @@ export const chapterTenSevenPractice: ChapterPart[] = [
         { label: 'Une suite inattendue', rows: [
           { label: 'Ce qu’on sait', cells: ['Die Lampe ist alt.'] },
           { label: 'Ce qui surprend', cells: [{ text: 'Trotzdem', label: 'première place' }, { text: 'funktioniert', label: 'verbe conjugué', tone: 'verb' }, { text: 'sie', label: 'sujet', tone: 'nominative' }, 'noch.'] },
-          { label: 'Avec un verbe séparable', cells: ['Es regnet.', { text: 'Trotzdem', label: 'première place' }, { text: 'findet', label: 'verbe conjugué', tone: 'verb' }, 'der Markt', { text: 'statt.', label: 'particule', tone: 'verb' }] },
+          { label: 'Avec un verbe séparable', cells: ['Es regnet.', { text: 'Trotzdem', label: 'première place' }, { text: 'findet', label: 'verbe conjugué', tone: 'verb' }, 'der Markt', { text: 'statt.', label: 'particule', tone: 'tail' }] },
         ] },
         { label: 'Échanger ou partager', rows: [
           { label: 'Objet donné et objet reçu', cells: ['Milo tauscht seine Taschenlampe gegen ein Buch.'] },

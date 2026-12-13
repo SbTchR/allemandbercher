@@ -1,4 +1,4 @@
-import { practice, table, type Theory } from './guidedTheory';
+import { practice, syntax, table, type Theory } from './guidedTheory';
 
 const present = table('Les terminaisons du présent', 'Sujet|Fin|machen|arbeiten', [
   'ich|-e|mache|arbeite', 'du|-st|machst|arbeitest', 'er / sie / es|-t|macht|arbeitet',
@@ -16,6 +16,52 @@ const pastModals = table('Les modaux au prétérit', 'Sujet|können|müssen|woll
 ]);
 
 export const guidedConjugation: Record<string, Theory> = {
+  'verbes-separables': {
+    steps: [
+      ['Un verbe en deux morceaux', 'Aufmachen signifie « ouvrir ». Dans une phrase simple au présent, conjugue machen et place la particule auf à la fin.',
+        's Wir|*v machen|a das Fenster|*n auf.', 's Nous|*v ouvrons|a la fenêtre.',
+        'Tu fermes la fenêtre avec zumachen. Quel mot termine la phrase ?', 'zu', 'zumachen', 'Tu conjugues machen. Seule la particule de zumachen reste à la fin.',
+        { action: 'Fermer la fenêtre', de: 's Wir|*v machen|a das Fenster|*n zu.', fr: 's Nous|*v fermons|a la fenêtre.',
+          note: 'Le verbe conjugué ne change pas. Seule la particule change et le sens s’inverse.' }],
+      ['Donner une consigne', 'Pour parler à la classe, pars de ihr macht. Enlève ihr et mets le verbe en tête. La particule reste à la fin.',
+        '*v Macht|a die Bücher|*n auf!', '*v Ouvrez|a les livres !',
+        'Comment demander à la classe de fermer les livres ?', 'Macht die Bücher zu!', 'Zumacht die Bücher!', 'Macht commande l’action. Zu précise qu’il faut fermer.'],
+      ['Poser une question', 'Avec wann, le verbe conjugué vient juste après le mot interrogatif. La particule attend toujours la fin.',
+        'q Wann|*v fängt|s der Kurs|*n an?', 'q Quand|*v commence|s le cours ?',
+        'Quel infinitif chercher dans le dictionnaire ?', 'anfangen', 'fangen', 'Réunis an et fangen. Avec der Kurs, le a de fangen devient ä.',
+        { action: 'Demander si le cours commence maintenant', de: '*v Fängt|s der Kurs|m jetzt|*n an?', fr: 's Le cours|*v commence|m maintenant ?',
+          note: 'Sans mot interrogatif, le verbe conjugué passe en première position.' }],
+      ['Avec un verbe de modalité', 'C’est maintenant können qui se conjugue. Le verbe séparable reste à l’infinitif, en un seul mot.',
+        's Wir|*v können|a das Zimmer|*i aufräumen.', 's Nous|*v pouvons|*i ranger|a la chambre.',
+        'Complète « Ich muss meine Mutter … » avec anrufen.', 'anrufen', 'rufen an', 'Après muss, place l’infinitif entier à la fin.',
+        { action: 'Enlever können', de: 's Wir|*v räumen|a das Zimmer|*n auf.', fr: 's Nous|*v rangeons|a la chambre.',
+          note: 'Sans le modal, c’est räumen qui se conjugue. Auf se détache.' }],
+    ],
+    memory: [
+      table('Retrouver le verbe', 'Sens|Infinitif|Exemple', ['ouvrir|aufmachen|Ich mache auf.', 'fermer|zumachen|Wir machen zu.', 'commencer|anfangen|Es fängt an.', 'apporter|mitbringen|Du bringst Saft mit.', 'appeler|anrufen|Sie ruft an.', 'inviter|einladen|Er lädt uns ein.', 'ranger|aufräumen|Ihr räumt auf.']),
+      table('La place de la particule', 'Situation|Phrase', ['Affirmation|Du machst die Tür auf.', 'Question|Machst du die Tür auf?', 'Consigne à la classe|Macht die Tür auf!', 'Avec un modal|Du kannst die Tür aufmachen.']),
+    ],
+    stages: syntax({
+      identify: 'Retrouve l’infinitif du verbe surligné. Regarde aussi le dernier mot.',
+      categories: ['aufmachen', 'zumachen', 'mitbringen', 'anrufen', 'aufräumen', 'anfangen', 'einladen'],
+      write: 'Écris la phrase avec le verbe proposé. Respecte le début indiqué. Pour un ordre ou une question sans mot interrogatif, commence par le verbe.',
+      transfer: [
+        ['Fermez les fenêtres !', 'ihr · zumachen · die Fenster', 'Macht die Fenster zu!', 'Adresse-toi à la classe sans écrire ihr. La particule ferme la consigne.'],
+        ['Lea doit appeler Max.', 'Lea · müssen · Max · anrufen', 'Lea muss Max anrufen.', 'Le modal porte la terminaison. Garde ensuite l’infinitif entier.'],
+      ],
+    }, [
+      ['Ich ~[mache]|die Tür|auf.', 'J’ouvre la porte.', 'Ich · aufmachen · die Tür', 'aufmachen', 'La particule indique que la porte s’ouvre.'],
+      ['~[Macht]|die Hefte|zu!', 'Fermez les cahiers !', 'ihr · zumachen · die Hefte', 'zumachen', 'Pour donner un ordre à la classe, retire ihr et laisse la particule à la fin.'],
+      ['Lina ~[bringt]|Saft|mit.', 'Lina apporte du jus.', 'Lina · mitbringen · Saft', 'mitbringen', 'Le dernier mot précise que Lina apporte quelque chose avec elle.'],
+      ['Wann ~[fängt]|der Film|an?', 'Quand le film commence-t-il ?', 'Wann · anfangen · der Film', 'anfangen', 'Place la forme conjuguée juste après wann. Pense au changement de voyelle.'],
+      ['~[Rufst]|du|Tom|an?', 'Est-ce que tu appelles Tom ?', 'du · anrufen · Tom ?', 'anrufen', 'Dans cette question, le verbe conjugué précède le sujet.'],
+      ['Ben ~[lädt]|Mia|ein.', 'Ben invite Mia.', 'Ben · einladen · Mia', 'einladen', 'Avec Ben, le a du radical devient ä. Cherche la particule de l’invitation.'],
+      ['Wir ~müssen|die Küche|[aufräumen].', 'Nous devons ranger la cuisine.', 'Wir · müssen · die Küche · aufräumen', 'aufräumen', 'Le premier verbe est le modal. Garde le deuxième en un seul mot.'],
+      ['Am Montag ~[rufe]|ich|Lea|an.', 'Lundi, j’appelle Lea.', 'Am Montag · ich · anrufen · Lea', 'anrufen', 'Le moment occupe la première place. Mets le verbe avant le sujet.'],
+      ['Du ~kannst|das Buch|[mitbringen].', 'Tu peux apporter le livre.', 'Du · können · das Buch · mitbringen', 'mitbringen', 'Können est conjugué. Le verbe qui dit quoi faire reste entier.'],
+      ['Ihr ~[räumt]|das Zimmer|auf.', 'Vous rangez la chambre.', 'Ihr · aufräumen · das Zimmer', 'aufräumen', 'Avec ihr, le verbe prend la terminaison -t. La particule vient après das Zimmer.'],
+    ]),
+  },
   present: {
     steps: [
       ['Trouve le radical', 'Comme dans « je joue, nous jouons », une partie reste stable. Enlève -en à spielen pour trouver spiel-.',
@@ -71,7 +117,7 @@ export const guidedConjugation: Record<string, Theory> = {
     memory: [table('Werden au présent pour former le futur', 'Sujet|Auxiliaire|Infinitif final', ['ich|werde|spielen', 'du|wirst|spielen', 'er / sie / es|wird|spielen', 'wir|werden|spielen', 'ihr|werdet|spielen', 'sie / Sie|werden|spielen'])],
     stages: practice({
       identify: 'Quel temps allemand annonce ce projet ? Observe la forme surlignée et la fin de la phrase.', categories: ['Présent', 'Futur I'],
-      complete: 'Choisis la forme conjuguée. Regarde si un infinitif est déjà placé à la fin.', write: 'Écris le projet au temps indiqué entre parenthèses. Garde le premier groupe.',
+      complete: 'Choisis la forme conjuguée. Regarde si un infinitif est déjà placé à la fin.', write: 'Écris au temps indiqué entre parenthèses. Garde le premier groupe dans une affirmation. Pour une question oui/non, commence par le verbe conjugué.',
     }, [
       ['Morgen [spiele] ich Tennis.', 'Demain, je joue au tennis.', 'Morgen · ich · spielen · Tennis (Präsens)', 'Présent', 'werde|spielt', 'Le mot de temps suffit ici. Le verbe spielen porte la terminaison de ich.'],
       ['Ich [werde] Deutsch lernen.', 'J’apprendrai l’allemand.', 'Ich · Deutsch · lernen (Futur I)', 'Futur I', 'wirst|wird', 'L’action à la fin est un infinitif. Accorde l’auxiliaire avec ich.'],

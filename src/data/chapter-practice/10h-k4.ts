@@ -495,7 +495,7 @@ export const chapterTenFourPractice: ChapterPart[] = [
           { answer: 'Mina', hint: 'Cherche la phrase qui commence par Wenn es heiss ist.' },
         ] },
         { cue: 'Rapporte l’opinion de Dara sur les chaussures de sport. Écris le mot de liaison et le verbe.', sentence: 'Dara findet, ___ feste Schuhe beim Sport wichtig ___.', gaps: [
-          { answer: 'dass', hint: 'Tu introduces le contenu de l’opinion après findet.' },
+          { answer: 'dass', hint: 'Tu introduis le contenu de l’opinion après findet.' },
           { answer: 'sind', hint: 'feste Schuhe est au pluriel. Place sein conjugué à la fin.' },
         ] },
         { cue: 'La mode a peu d’importance pour Mina. Transforme pour parler d’elle.', sentence: 'Mina erklärt, dass Mode für ___ nicht so wichtig ___.', gaps: [
@@ -615,7 +615,7 @@ export const chapterTenFourPractice: ChapterPart[] = [
             'Die Modeschau',
             { text: 'findet', label: 'Verbe', tone: 'verb' },
             'am Samstag im Jugendzentrum',
-            { text: 'statt.', label: 'Particule', tone: 'verb' },
+            { text: 'statt.', label: 'Particule', tone: 'tail' },
           ] },
           { label: 'Décrire une tenue', cells: ['Jetzt kommt Lina. Sie hat eine kurze Jacke an. Dazu trägt sie weisse Schuhe.'] },
           { label: 'Donner le nombre de visiteurs', cells: ['Es waren etwa vierzig Leute da.'] },

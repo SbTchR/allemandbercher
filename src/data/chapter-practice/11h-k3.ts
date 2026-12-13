@@ -451,7 +451,7 @@ export const chapterElevenThreePractice: ChapterPart[] = [
           { answer: 'habe', hint: 'Le verbe se conjugue avec ich.' },
         ] },
         { cue: 'Compare les durées du train et du bus. Complète avec « moins longtemps » en un mot.', sentence: 'Die Fahrt mit dem Zug dauert ___ als die Fahrt mit dem Bus.', gaps: [
-          { answer: 'kürzer', hint: 'Pour une durée, kurz devient kürzer.' },
+          { answer: 'kürzer', hint: 'Mets kurz au comparatif. Pense au changement de voyelle avant -er.' },
         ] },
         { cue: 'Compare les prix. Complète kostet … als avec un seul mot.', sentence: 'Der Bus kostet ___ als der Zug.', gaps: [
           { answer: 'weniger', hint: 'Compare 12 et 18 francs.' },
@@ -560,7 +560,7 @@ export const chapterElevenThreePractice: ChapterPart[] = [
       examples: [
         { label: 'Commenter ce qui a été fait', rows: [
           { label: 'Cela me plaît', cells: ['Mir gefällt, dass du mit dem Rad zur Schule', { text: 'fährst.', label: 'verbe conjugué', tone: 'verb' }] },
-          { label: 'Cela me plaît moins', cells: ['Ich finde es nicht so gut, dass du Plastiktüten', { text: 'benutzt.', label: 'verbe conjugué', tone: 'verb' }] },
+          { label: 'Cela me plaît moins', cells: ['Ich finde es schade, dass du so viel Papier', { text: 'verbrauchst.', label: 'verbe conjugué', tone: 'verb' }] },
         ], note: 'Avec dass, écris le verbe conjugué à la fin. Quand tu t’adresses à la personne, utilise du.' },
         { label: 'Dire ce qu’on va essayer', rows: [
           { label: 'Je voudrais', cells: ['Ich', { text: 'möchte', label: 'verbe conjugué', tone: 'verb' }, 'weniger Wasser', { text: 'verbrauchen.', label: 'infinitif', tone: 'tail' }] },

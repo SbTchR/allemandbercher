@@ -3,16 +3,22 @@ const scoreContainer = document.getElementById('score-container');
 const scoreFirstElem = document.getElementById('score-first');
 const scoreSecondElem = document.getElementById('score-second');
 const scoreThirdElem = document.getElementById('score-third');
+const scoreLaterElem = document.getElementById('score-later');
 document.documentElement.classList.toggle('embedded', window.self !== window.top);
 
-let scoreFirst = 0, scoreSecond = 0, scoreThird = 0;
+let scoreFirst = 0, scoreSecond = 0, scoreThird = 0, scoreLater = 0;
 
 const playablePhrases = phrases.filter(phrase => phrase.french.trim() && phrase.german[0]?.trim());
 playablePhrases.forEach((phrase, index) => {
-    const correctAnswer = phrase.german[0].replace('.', '').trim().replace(/\s+/g, ' ');
-    const words = correctAnswer.split(' ').sort(() => Math.random() - 0.5);
-    let lastAnswer = '';
-    let attempts = 0;
+    const answers = phrase.german.map(text => text.trim().replace(/\.$/, '').replace(/\s+/g, ' '));
+    const words = answers[0].split(' ');
+    for (let i = words.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [words[i], words[j]] = [words[j], words[i]];
+    }
+    if (answers.includes(words.join(' '))) words.push(words.shift());
+    const mistakes = new Set();
+    const mistakesBeforeSolution = words.length === 2 ? 1 : 3;
 
     const div = document.createElement('section');
     div.classList.add('phrase');
@@ -23,8 +29,10 @@ playablePhrases.forEach((phrase, index) => {
         <div class="answer" id="answer-${index}" role="group" aria-label="Ta réponse"></div>
         <div class="btn-container">
             <button class="btn-validate" type="button" id="validate-${index}" disabled>Valider</button>
+            <button type="button" aria-controls="solution-${index}" aria-expanded="false" hidden>Voir le corrigé</button>
             <p id="feedback-${index}" class="feedback" aria-live="polite"></p>
         </div>
+        <p class="solution" id="solution-${index}" lang="de" hidden></p>
     `;
     container.appendChild(div);
     div.querySelector('p').append(phrase.french);
@@ -33,6 +41,15 @@ playablePhrases.forEach((phrase, index) => {
     const answerContainer = document.getElementById(`answer-${index}`);
     const feedback = document.getElementById(`feedback-${index}`);
     const bank = document.getElementById(`words-${index}`);
+    const reveal = div.querySelector('[aria-expanded]');
+    const solution = document.getElementById(`solution-${index}`);
+    function showSolution(open) {
+        solution.hidden = !open;
+        solution.textContent = open ? phrase.german[0] : '';
+        reveal.setAttribute('aria-expanded', String(open));
+        reveal.textContent = open ? 'Masquer le corrigé' : 'Voir le corrigé';
+    }
+    reveal.addEventListener('click', () => showSolution(solution.hidden));
 
     words.forEach(word => {
         const choice = document.createElement('button');
@@ -63,30 +80,30 @@ playablePhrases.forEach((phrase, index) => {
     }
 
     function toggleValidateButton() {
-        const isComplete = answerContainer.children.length === words.length;
-        validateBtn.disabled = !isComplete || currentAnswer() === lastAnswer;
+        const complete = answerContainer.children.length === words.length;
+        const repeated = complete && mistakes.has(currentAnswer());
+        validateBtn.disabled = !complete || repeated;
+        feedback.textContent = repeated ? 'Tu as déjà essayé cet ordre. Essaie une autre combinaison.' : '';
     }
 
     validateBtn.addEventListener('click', () => {
         const userAnswer = currentAnswer();
-        attempts++;
-        lastAnswer = userAnswer;
-
-        if (userAnswer === correctAnswer) {
-            feedback.textContent = "Bonne réponse !";
-            feedback.className = "feedback correct";
-            validateBtn.disabled = true;
+        validateBtn.disabled = true;
+        if (answers.includes(userAnswer)) {
+            feedback.textContent = 'Bonne réponse !';
+            feedback.className = 'feedback correct';
+            reveal.hidden = true;
+            showSolution(false);
             answerContainer.querySelectorAll('button').forEach(button => { button.disabled = true; });
-            scoreByAttempts(attempts);
+            scoreByAttempts(mistakes.size + 1);
         } else {
-            feedback.textContent = `Faux ! Tentative ${attempts}/3. Essayez encore.`;
-            feedback.className = "feedback incorrect";
-            if (attempts >= 3) {
-                feedback.textContent = `Faux ! Réponse correcte : "${phrase.german[0]}". Vous pouvez réessayer.`;
-                attempts = 0;
-            }
+            mistakes.add(userAnswer);
+            reveal.hidden = mistakes.size < mistakesBeforeSolution;
+            feedback.className = 'feedback incorrect';
+            feedback.textContent = reveal.hidden
+                ? `Essai ${mistakes.size} sur ${mistakesBeforeSolution} avant le corrigé. Vérifie l’ordre des mots.`
+                : 'Essaie encore ou consulte le corrigé de cette phrase.';
         }
-        toggleValidateButton();
     });
 });
 
@@ -94,8 +111,9 @@ function scoreByAttempts(attempts) {
     if (attempts === 1) scoreFirst++;
     else if (attempts === 2) scoreSecond++;
     else if (attempts === 3) scoreThird++;
+    else scoreLater++;
 
-    if (scoreFirst + scoreSecond + scoreThird === playablePhrases.length) {
+    if (scoreFirst + scoreSecond + scoreThird + scoreLater === playablePhrases.length) {
         showScore();
     }
 }
@@ -104,5 +122,6 @@ function showScore() {
     scoreFirstElem.textContent = scoreFirst;
     scoreSecondElem.textContent = scoreSecond;
     scoreThirdElem.textContent = scoreThird;
+    scoreLaterElem.textContent = scoreLater;
     scoreContainer.style.display = 'block';
 }

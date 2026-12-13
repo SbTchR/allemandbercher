@@ -20,6 +20,7 @@ h1 { margin: 0 0 12px; line-height: 1.15; }
 .exercise-container > p { margin: 0 0 18px; }
 .phrase { padding: 18px 0; border-top: 1px solid var(--border); }
 .phrase > p { margin: 0 0 10px; font-weight: 700; }
+.phrase > .solution { margin: 12px 0 0; }
 .phrase > p strong { margin-right: 4px; color: var(--link); }
 
 .words, .answer, .btn-container { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

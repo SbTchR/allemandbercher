@@ -74,8 +74,8 @@ Quelques exercices pour entraîner la conjugaison des verbes au présent.
 <a href="https://online-lernen.levrai.de/deutsch-uebungen/grammatik_5_7/02_verben_grammatik/09_a_uebungen_verben_gegenwart.htm" target="_blank" rel="noreferrer">Levrai · exercice 5</a>
 <a href="https://www.schubert-verlag.de/aufgaben/xg/xg03_06.htm" target="_blank" rel="noreferrer">Schubert · exercice 6</a>
 <a href="https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap1_verbauswahl1.htm" target="_blank" rel="noreferrer">Schubert · exercice 7</a>
-<a href="https://mein-deutschbuch.de/grammatikuebungen-verbkonjugation.html" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 8</a>
-<a href="https://mein-deutschbuch.de/grammatikuebungen-unregelmaessige-verben.html" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 9</a>
+<a href="https://mein-deutschbuch.de/grammatikuebungen-verbkonjugation/" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 8</a>
+<a href="https://mein-deutschbuch.de/grammatikuebungen-unregelmaessige-verben/" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 9</a>
 <a href="http://lerngrammatik.de/uebung_verb_praesens_unregelmaessige_verben_1.htm" target="_blank" rel="noreferrer">Lerngrammatik · exercice 10</a>
 <a href="https://deutschlernerblog.de/verben-konjugieren-uebungen-starke-und-unregelmaessige-verben-a1/" target="_blank" rel="noreferrer">deutschlernerblog.de · exercice 11</a>
 </div>

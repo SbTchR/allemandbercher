@@ -258,7 +258,7 @@ export const chapterSixPractice: ChapterPart[] = [
           { label: 'La proposition', cells: [
             'Ich möchte',
             { text: 'ins Kunstmuseum', label: 'Destination', tone: 'tail' },
-            { text: 'gehen.', label: 'Infinitif', tone: 'verb' },
+            { text: 'gehen.', label: 'Infinitif', tone: 'tail' },
           ] },
         ] },
         { label: 'Inviter et répondre', rows: [

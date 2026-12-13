@@ -9,7 +9,7 @@
 <body>
     <div class="exercise-container">
         <h1>Phrases à bien connaître</h1>
-        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Tu as trois essais par phrase.</p>
+        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Après trois erreurs différentes sur une phrase, tu peux afficher son corrigé.</p>
 
         <div id="exercises">
             <!-- Les phrases seront insérées ici dynamiquement -->
@@ -20,6 +20,7 @@
             <p>🥇Réussies du premier coup : <span id="score-first">0</span></p>
             <p>🥈Réussies au deuxième coup : <span id="score-second">0</span></p>
             <p>🥉Réussies au troisième coup : <span id="score-third">0</span></p>
+            <p>Réussies en quatre essais ou plus : <span id="score-later">0</span></p>
         </div>
     </div>
 
@@ -32,7 +33,7 @@
             { german: ["Er hat mir ein tolles Geschenk gemacht."], french: "Il m’a fait un super cadeau." },
             { german: ["Was wünschst du dir zu Weihnachten?"], french: "Que souhaites-tu pour Noël ?" },
             { german: ["Es macht mich glücklich, anderen eine Freude zu machen."], french: "Ça me rend heureux de faire plaisir aux autres." },
-            { german: ["Ich finde, dass man nicht alles kaufen kann, was man will."], french: "Je trouve qu’on ne peut pas tout acheter, même si on le veut." },
+            { german: ["Ich finde, dass man nicht alles kaufen kann, was man will."], french: "Je trouve qu’on ne peut pas acheter tout ce qu’on veut." },
             { german: ["Geld allein macht nicht glücklich."], french: "L’argent seul ne rend pas heureux." },
             { german: ["Sie hat mir ein Buch geschenkt, das ich schon lange wollte."], french: "Elle m’a offert un livre que je voulais depuis longtemps." },
             { german: ["Hast du schon einmal online eingekauft?"], french: "As-tu déjà fait des achats en ligne ?" },

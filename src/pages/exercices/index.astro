@@ -7,8 +7,8 @@ import { chapterLevels, type ChapterItem } from '../../data/chapters';
 const exercices = await getCollection('exercices');
 const levelTitles = {
   '9H': 'Geni@l Klick 9H',
-  '10H': 'Geni@l 10H',
-  '11H': 'Geni@l 11H',
+  '10H': 'Geni@l Klick 10H',
+  '11H': 'Geni@l Klick 11H',
 };
 const exerciseBySlug = new Map(
   exercices.map((entry) => [entry.id.split('/').pop()?.replace(/\.md$/, ''), entry])

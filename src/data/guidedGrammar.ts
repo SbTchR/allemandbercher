@@ -13,6 +13,103 @@ function fromFrench(table: GrammarTable): GrammarTable {
 }
 
 export const guidedGrammar: Record<string, Theory> = {
+  'dates-et-rangs': {
+    steps: [
+      ['9H · Le mois ou le jour ?', 'Si tu donnes le mois seul, choisis im. Pour un jour précis, choisis am et mets un point après le chiffre.',
+        's Mia|v hat|*m im Mai|a Geburtstag.', 's Mia|v fête|a son anniversaire|*m en mai.',
+        'Que choisis-tu devant le 5 mai ?', 'am 5. Mai', 'im 5. Mai', 'Le chiffre précise le jour du mois.',
+        { action: 'Préciser le jour', de: 's Mia|v hat|*m am 5. Mai|a Geburtstag.', fr: 's Mia|v fête|a son anniversaire|*m le 5 mai.',
+          note: 'Im Mai devient am 5. Mai. Le nom du mois garde sa majuscule.' }],
+      ['9H · Lire une date', 'Après am, les nombres de 1 à 19 se terminent généralement par -ten. Retiens en particulier ersten, dritten, siebten et achten. Dès 20, utilise -sten.',
+        's Wir|v feiern|*m am dritten Juni.', 's Nous|v faisons la fête|*m le 3 juin.',
+        'Comment lis-tu am 20. Juni ?', 'am zwanzigsten Juni', 'am zwanzigten Juni', 'À partir de vingt, ajoute -sten après le nombre.'],
+      ['10H · Donner un classement', 'Pour dire à quelle place se trouve une équipe, utilise auf dem … Platz. Tu retrouves la même terminaison qu’après am.',
+        's Unser Team|v ist|*p auf dem ersten Platz.', 's Notre équipe|v est|*p à la première place.',
+        'Quelle forme va avec auf dem 3. Platz ?', 'dritten', 'dreiten', 'Pour le troisième rang, pars de dritt-.'],
+      ['11H · Dire la date du jour', 'Dans Heute ist der …, la date commence par der. On entend -te ou -ste. Compare avec la date d’un événement après am.',
+        'm Heute|v ist|*s der vierte April.', '*s Nous|v sommes|m le 4 avril.',
+        'Comment lis-tu Heute ist der 21. Mai ?', 'Heute ist der einundzwanzigste Mai.', 'Heute ist der einundzwanzigsten Mai.', 'Après der dans cette phrase, il n’y a pas de n final.',
+        { action: 'Annoncer la date du match', de: 's Das Spiel|v ist|*m am vierten April.', fr: 's Le match|v a lieu|*m le 4 avril.',
+          note: 'Avec am, vierte prend un n. Le point reste le même si tu écris la date en chiffres.' }],
+    ],
+    memory: [
+      table('Dire quand', 'En français|En allemand|À voix haute', ['en mai|im Mai|im Mai', 'le 1er mai|am 1. Mai|am ersten Mai', 'le 3 mai|am 3. Mai|am dritten Mai', 'le 7 mai|am 7. Mai|am siebten Mai', 'le 8 mai|am 8. Mai|am achten Mai', 'le 20 mai|am 20. Mai|am zwanzigsten Mai']),
+      table('Changer de contexte', 'Situation|À voix haute', [
+        'Aujourd’hui, le 2 mai|Heute ist der zweite Mai.', 'Le 2 mai (quand ?)|am zweiten Mai', 'À la 2e place|auf dem zweiten Platz',
+        'Aujourd’hui, le 4 mai|Heute ist der vierte Mai.', 'Le 4 mai (quand ?)|am vierten Mai', 'À la 4e place|auf dem vierten Platz',
+        'Aujourd’hui, le 21 mai|Heute ist der einundzwanzigste Mai.', 'Le 21 mai (quand ?)|am einundzwanzigsten Mai', 'À la 21e place|auf dem einundzwanzigsten Platz',
+      ]),
+    ],
+    stages: practice({
+      identify: 'Que précise le groupe surligné ? Lis aussi le début de la phrase.',
+      categories: ['Mois seul', 'Jour d’un événement', 'Classement', 'Date du jour'],
+      complete: 'Choisis le groupe qui convient. Lis le nombre à voix haute s’il y en a un.',
+      write: 'Dès la 10H, écris les nombres en toutes lettres. Commence par le premier indice. En 9H, entraîne-toi d’abord à dire les dates dans « Mémoriser ».',
+      transfer: [
+        ['Nous jouons le 8 mai.', 'wir · spielen · 8. Mai', 'Wir spielen am achten Mai.', 'Le jour du match répond à wann. Acht a déjà un t.'],
+        ['Nous sommes le 20 juin.', 'heute · sein · 20. Juni', 'Heute ist der zwanzigste Juni.', 'Donne la date du jour. Dès vingt, pense au s.'],
+      ],
+    }, [
+      ['Nina hat [im Mai] Geburtstag.', 'Nina fête son anniversaire en mai.', 'Nina · Geburtstag haben · Mai', 'Mois seul', 'am Mai|in Mai', 'Aucun jour précis n’est donné.'],
+      ['Wir feiern [am dritten Juni].', 'Nous faisons la fête le 3 juin.', 'wir · feiern · 3. Juni', 'Jour d’un événement', 'am dreiten Juni|im dritten Juni', 'Pour le jour de la fête, pars de dritt- et ajoute la terminaison après am.'],
+      ['Die Schule beginnt [im August].', 'L’école commence en août.', 'die Schule · beginnen · August', 'Mois seul', 'am August|in August', 'Le mois seul répond à la question « en quel mois ? ».'],
+      ['Max kommt [am ersten Juli].', 'Max vient le 1er juillet.', 'Max · kommen · 1. Juli', 'Jour d’un événement', 'am einsten Juli|am erste Juli', 'Le premier jour se construit avec erst-. Après am, pense au n final.'],
+      ['Das Fest ist [am zwanzigsten Mai].', 'La fête a lieu le 20 mai.', 'das Fest · sein · 20. Mai', 'Jour d’un événement', 'am zwanzigten Mai|am zwanzigste Mai', 'À partir de vingt, ajoute un s avant le t. Après am, garde le n final.'],
+      ['Lara ist [auf dem zweiten Platz].', 'Lara est à la deuxième place.', 'Lara · sein · auf · 2. Platz', 'Classement', 'auf den zweiten Platz|auf dem zweite Platz', 'La position de Lara dans le classement se donne avec le datif.'],
+      ['Wir sind [auf dem dritten Platz].', 'Nous sommes à la troisième place.', 'wir · sein · auf · 3. Platz', 'Classement', 'auf dem dreiten Platz|auf der dritten Platz', 'Platz est masculin. Pour le rang, pars de dritt-.'],
+      ['Heute ist [der vierte Mai].', 'Nous sommes le 4 mai.', 'heute · sein · 4. Mai', 'Date du jour', 'der vierten Mai|am vierten Mai', 'Après Heute ist, utilise der avec la forme courte du rang.'],
+      ['Heute ist [der einundzwanzigste Juni].', 'Nous sommes le 21 juin.', 'heute · sein · 21. Juni', 'Date du jour', 'der einundzwanzigte Juni|der einundzwanzigsten Juni', 'Le rang dépasse vingt. Vérifie le s et la terminaison après der.'],
+      ['Der Kurs beginnt [am siebten April].', 'Le cours commence le 7 avril.', 'der Kurs · beginnen · 7. April', 'Jour d’un événement', 'im siebten April|am siebte April', 'Pour le jour du cours, utilise am avec la forme de siebt- terminée par n.', ['Der Kurs beginnt am siebenten April.']],
+    ]),
+  },
+  'verbes-a-preposition': {
+    steps: [
+      ['Le verbe donne la préposition', 'Apprends warten auf avec l’accusatif. Pour retrouver le cas, remplace le nom par un masculin singulier. Der Bus devient den Bus.',
+        's Wir|*v warten|*p auf den Bus.', 's Nous|*v attendons|*a le bus.',
+        'Tu attends ton frère. Quel groupe complète Ich warte … ?', 'auf meinen Bruder', 'auf meinem Bruder', 'Dans warten auf, auf demande l’accusatif. Mein prend la même fin que den.'],
+      ['Changer de verbe', 'Dans träumen von, von demande le datif. Le français ne suffit pas pour retrouver la préposition allemande.',
+        's Wir|*v träumen|*p von einem Hund.', 's Nous|*v rêvons|*p d’un chien.',
+        'Que devient ein Hund après von ?', 'einem Hund', 'einen Hund', 'Après von, le masculin singulier prend la forme du datif.'],
+      ['Une chose ou une idée', 'Pour interroger, joins wo et la préposition. Pour reprendre la chose, utilise da avec la même préposition. Ajoute un r devant une voyelle.',
+        '*q Woran|v denkt|s ihr?', 's Vous|v pensez|*q à quoi ?',
+        'Avec träumen von, comment demander de quoi ?', 'Wovon?', 'Worvon?', 'Von commence par une consonne. Tu peux le joindre directement à wo.',
+        { action: 'Répondre à propos du projet', de: 's Wir|v denken|*x daran.', fr: 's Nous|*x y|v pensons.',
+          note: 'Denken an garde an. Wo + r + an interroge, da + r + an reprend le projet.' }],
+      ['Une personne', 'Garde la préposition séparée. Utilise wen à l’accusatif et wem au datif. Dans la réponse, choisis un pronom au même cas.',
+        '*q Mit wem|v sprichst|s du?', 's Tu|v parles|*q avec qui ?',
+        'Tu veux savoir qui ton ami attend. Quel début choisir ?', 'Auf wen', 'Auf wem', 'Warten auf demande l’accusatif, même quand on attend une personne.',
+        { action: 'Répondre à propos de Mia', de: 's Ich|v spreche|*p mit ihr.', fr: 's Je|v parle|*p avec elle.',
+          note: 'Avec mit, garde le datif. Pour Mia, le pronom sie devient ihr.' }],
+    ],
+    memory: [
+      table('Apprendre les trois éléments ensemble', 'Sens|Verbe et cas|Exemple', [
+        'attendre|warten auf + acc.|auf den Bus', 'penser à|denken an + acc.|an den Test', 'se souvenir de|sich erinnern an + acc.|an den Ausflug',
+        'rêver de|träumen von + dat.|von dem Spiel', 'parler avec|sprechen mit + dat.|mit der Lehrerin',
+      ]),
+      table('Poser la question et répondre', 'Ce dont on parle|Question|Reprise', ['le bus|Worauf?|darauf', 'le test|Woran?|daran', 'un match|Wovon?|davon', 'Max, que tu attends|Auf wen?|auf ihn', 'Mia, à qui tu parles|Mit wem?|mit ihr']),
+    ],
+    stages: practice({
+      identify: 'Le groupe surligné sert-il à poser une question ou à reprendre un élément déjà nommé ? Distingue la personne de la chose.',
+      categories: ['Question · personne', 'Question · chose', 'Reprise · personne', 'Reprise · chose'],
+      complete: 'Pars du verbe et de sa préposition. Vérifie ensuite si tu parles d’une personne ou d’une chose.',
+      write: 'Écris la phrase avec le verbe indiqué. Commence les questions par le groupe interrogatif et les réponses par le sujet.',
+      transfer: [
+        ['À qui pensez-vous ?', 'ihr · denken · personne', 'An wen denkt ihr?', 'Avec denken, cherche la préposition et le cas de la personne.'],
+        ['Nous nous en souvenons.', 'wir · sich erinnern · le concert', 'Wir erinnern uns daran.', 'Reprends le concert avec da et la préposition du verbe. Vérifie le pronom réfléchi.'],
+      ],
+    }, [
+      ['[Worauf] wartest du?', 'Qu’attends-tu ?', 'du · warten · chose', 'Question · chose', 'Wovon|Womit', 'Warten demande auf. Pour une chose, ajoute un r entre wo et la voyelle.'],
+      ['[Auf wen] wartet Lea?', 'Qui Lea attend-elle ?', 'Lea · warten · personne', 'Question · personne', 'Auf wem|An wen', 'Pour une personne, garde la préposition de warten et choisis l’accusatif.'],
+      ['Wir warten [darauf].', 'Nous attendons cela.', 'wir · warten · le début du match', 'Reprise · chose', 'daran|davon', 'Reprends le début du match avec da et la préposition de warten.'],
+      ['Ich warte [auf ihn].', 'Je l’attends.', 'ich · warten · Max', 'Reprise · personne', 'auf ihm|an ihn', 'Max est une personne. Choisis le pronom masculin à l’accusatif après auf.'],
+      ['[Woran] denkst du?', 'À quoi penses-tu ?', 'du · denken · chose', 'Question · chose', 'Worauf|Womit', 'Denken se construit avec an. Devant une voyelle, pense au r de liaison.'],
+      ['Lea denkt [an sie].', 'Lea pense à elle.', 'Lea · denken · Mia', 'Reprise · personne', 'an ihr|auf sie', 'Mia est une personne. Utilise le pronom féminin à l’accusatif.'],
+      ['[Wovon] träumt Max?', 'De quoi Max rêve-t-il ?', 'Max · träumen · chose', 'Question · chose', 'Woran|Worvon', 'La préposition de träumen commence par une consonne.'],
+      ['Wir träumen [davon].', 'Nous en rêvons.', 'wir · träumen · les vacances', 'Reprise · chose', 'daran|darauf', 'Pour reprendre les vacances, assemble da et la préposition de träumen.'],
+      ['[Mit wem] sprichst du?', 'Avec qui parles-tu ?', 'du · sprechen · mit · personne', 'Question · personne', 'Mit wen|Mit wer', 'Mit demande le datif. Vérifie la voyelle de sprechen avec du.'],
+      ['Max spricht [mit ihr].', 'Max parle avec elle.', 'Max · sprechen · mit · Lea', 'Reprise · personne', 'mit sie|mit ihn', 'Avec mit, choisis le pronom féminin au datif.'],
+    ]),
+  },
   'le-comparatif': {
     steps: [
       ['Plus… que', 'Compare deux personnes. En français, tu ajoutes « plus ». En allemand, ajoute -er à l’adjectif et place als devant la deuxième personne.',

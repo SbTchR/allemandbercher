@@ -9,7 +9,7 @@
 <body>
     <div class="exercise-container">
         <h1>Phrases à bien connaître</h1>
-        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Tu as trois essais par phrase.</p>
+        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Après trois erreurs différentes sur une phrase, tu peux afficher son corrigé.</p>
 
         <div id="exercises">
             <!-- Les phrases seront insérées ici dynamiquement -->
@@ -20,6 +20,7 @@
             <p>🥇Réussies du premier coup : <span id="score-first">0</span></p>
             <p>🥈Réussies au deuxième coup : <span id="score-second">0</span></p>
             <p>🥉Réussies au troisième coup : <span id="score-third">0</span></p>
+            <p>Réussies en quatre essais ou plus : <span id="score-later">0</span></p>
         </div>
     </div>
 
@@ -28,7 +29,7 @@
             { german: ["Zum Frühstück esse ich oft Brot mit Marmelade."], french: "Au petit-déjeuner, je mange souvent du pain avec de la confiture." },
             { german: ["Ich trinke morgens immer eine Tasse Tee."], french: "Je bois toujours une tasse de thé le matin." },
             { german: ["Was isst du gern? – Ich esse gern Pizza und Pasta."], french: "Que manges-tu volontiers ? – J'aime manger de la pizza et des pâtes." },
-            { german: ["Mein Lieblingsessen ist Spaghetti Bolognese."], french: "Mon plat préféré, ce sont les spaghettis bolognaises." },
+            { german: ["Mein Lieblingsessen sind Spaghetti Bolognese."], french: "Mon plat préféré, ce sont les spaghettis à la bolognaise." },
             { german: ["Ich mag keine scharfen Speisen."], french: "Je n'aime pas les plats épicés." },
             { german: ["Kaffee schmeckt mir nicht so gut."], french: "Je n'aime pas tellement le café." },
             { german: ["In Deutschland isst man oft Brot zum Abendessen."], french: "En Allemagne, on mange souvent du pain pour le dîner." },
@@ -46,7 +47,7 @@
             { german: ["Schokolade macht glücklich!"], french: "Le chocolat rend heureux !" },
             { german: ["Zum Dessert esse ich am liebsten Eis oder Kuchen."], french: "En dessert, je préfère manger de la glace ou du gâteau." },
             { german: ["Kannst du die Zutaten für das Rezept aufschreiben?"], french: "Peux-tu écrire les ingrédients pour la recette ?" },
-            { german: ["Welche Getränke mögen deine Freunde? – Sie trinken gern Cola und Saft."], french: "Quels boissons aiment tes amis ? – Ils aiment boire du coca et du jus." },
+            { german: ["Welche Getränke mögen deine Freunde? – Sie trinken gern Cola und Saft."], french: "Quelles boissons aiment tes amis ? – Ils aiment boire du coca et du jus." },
             { german: ["In der Schweiz isst man oft Rösti."], french: "En Suisse, on mange souvent des röstis." },
             { german: ["Wir haben einen Nudelsalat für das Picknick gemacht."], french: "Nous avons fait une salade de pâtes pour le pique-nique." },
             { german: ["Ich probiere gerne neue Gerichte aus anderen Ländern."], french: "J'aime essayer de nouveaux plats d'autres pays." },

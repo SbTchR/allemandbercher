@@ -341,7 +341,7 @@ export const chapterTenThreePractice: ChapterPart[] = [
       examples: [
         { label: 'Au présent', rows: [
           { label: 'Une question', cells: [{ text: 'Freust', label: 'verbe', tone: 'verb' }, 'du', { text: 'dich', label: 'pronom de du', tone: 'accusative' }, 'auf die Ferien?'] },
-          { label: 'Un verbe séparable', cells: ['Ihr', { text: 'regt', label: 'verbe', tone: 'verb' }, { text: 'euch', label: 'pronom de ihr', tone: 'accusative' }, 'über den Lärm', { text: 'auf.', label: 'particule', tone: 'verb' }] },
+          { label: 'Un verbe séparable', cells: ['Ihr', { text: 'regt', label: 'verbe', tone: 'verb' }, { text: 'euch', label: 'pronom de ihr', tone: 'accusative' }, 'über den Lärm', { text: 'auf.', label: 'particule', tone: 'tail' }] },
         ] },
         { label: 'Avec deux verbes', rows: [
           { label: 'Au parfait', cells: ['Wir', { text: 'haben', label: 'auxiliaire', tone: 'verb' }, { text: 'uns', label: 'pronom de wir', tone: 'accusative' }, 'für morgen verabredet.'] },
@@ -490,7 +490,7 @@ export const chapterTenThreePractice: ChapterPart[] = [
       examples: [
         { label: 'De l’ordre au récit', rows: [
           { label: 'Ce qu’on me dit', cells: ['Ruf bitte deinen Bruder an!'] },
-          { label: 'Ce que je rapporte', cells: ['Mein Vater sagt, ich', { text: 'soll', label: 'modal conjugué', tone: 'verb' }, 'meinen Bruder', { text: 'anrufen.', label: 'infinitif', tone: 'verb' }] },
+          { label: 'Ce que je rapporte', cells: ['Mein Vater sagt, ich', { text: 'soll', label: 'modal conjugué', tone: 'verb' }, 'meinen Bruder', { text: 'anrufen.', label: 'infinitif', tone: 'tail' }] },
         ], note: 'Dans l’ordre Ruf … an, le verbe se sépare. Après sollen, il reste entier à l’infinitif.' },
         { label: 'Formes de sollen', rows: [
           { label: 'ich, er, sie, es', cells: [{ text: 'soll', label: 'singulier', tone: 'verb' }] },

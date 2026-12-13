@@ -52,7 +52,7 @@ const games = [
     </nav>
 
     <header class="vocab-chapter-heading">
-      <p class="eyebrow">{entry.data.level} · {chapterLabel}</p>
+      <p class="eyebrow">{entry.data.level} · {chapterLabel}{chapter && ` · Wort-Schatz p. ${chapter.vocabularyPages}`}</p>
       <h1 lang="de">{title}</h1>
       <a href="#mots-du-chapitre">Revoir la liste de mots <span aria-hidden="true">↓</span></a>
     </header>
@@ -99,6 +99,11 @@ const games = [
       </details>
     </section>
 
+    {level && chapter && (
+      <a class="vocab-method" href={withBase(`${level.exerciseHref}${chapter.exerciseSlug}/`)}>
+        Exercices et défi phrases du chapitre <span aria-hidden="true">→</span>
+      </a>
+    )}
     <a class="vocab-method" href={withBase('/conseils/vocabulaire/')}>Conseils pour apprendre le vocabulaire <span aria-hidden="true">→</span></a>
 
     {entry.body?.trim() && <div class="prose"><Content /></div>}
@@ -186,7 +191,7 @@ const games = [
   .vocab-quizlet { margin-top: 10px; border-top: 1px solid var(--border); }
   .vocab-quizlet summary { min-height: 44px; align-content: center; color: var(--link); font-weight: 750; cursor: pointer; }
   .vocab-quizlet iframe { display: block; width: 100%; min-height: clamp(390px, 56vw, 580px); margin-top: 6px; }
-  .vocab-method { margin-top: 8px; }
+  .vocab-method { display: flex; max-width: 100%; margin-top: 8px; }
 
   @media (prefers-reduced-motion: no-preference) {
     .vocab-game, .vocab-game img { transition: transform .18s, border-color .18s, box-shadow .18s; }

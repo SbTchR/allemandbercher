@@ -147,6 +147,7 @@ export const chapterElevenEightPractice: ChapterPart[] = [
         },
       ],
       links: [
+        { label: 'Les verbes à préposition', href: '/theorie/grammaire/verbes-a-preposition/' },
         { label: 'Les questions', href: '/theorie/syntaxe/les-questions/' },
         { label: 'Les prépositions', href: '/theorie/grammaire/les-prepositions/' },
       ],
@@ -244,6 +245,7 @@ export const chapterElevenEightPractice: ChapterPart[] = [
         },
       ],
       links: [
+        { label: 'Les verbes à préposition', href: '/theorie/grammaire/verbes-a-preposition/' },
         { label: 'Les pronoms personnels', href: '/theorie/grammaire/les-pronoms-personnels/' },
         { label: 'Les verbes de modalité dans la phrase', href: '/theorie/syntaxe/les-phrases-avec-verbe-de-modalite/' },
       ],

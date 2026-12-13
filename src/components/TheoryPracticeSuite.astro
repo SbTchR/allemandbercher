@@ -122,7 +122,15 @@ const sortActivity = practice?.sort;
                 <div class="theory-feedback-row">
                   <button class="text-link" type="button" data-check-gap>Vérifier cette phrase</button>
                   <button class="text-link" type="button" data-open-theory-hint data-hint={item.hint}>Indice</button>
-                  <button class="text-link" type="button" data-show-gap-answer hidden>Voir le corrigé</button>
+                  {item.gaps.map((gap, gapIndex) => (
+                    <>
+                      <button class="text-link" type="button" data-show-gap-answer hidden aria-expanded="false"
+                        aria-controls={`${sectionId}-gap-${itemIndex}-${gapIndex}`}>
+                        <span>Voir le corrigé{item.gaps.length > 1 && ` du trou ${gapIndex + 1}`}</span>
+                      </button>
+                      <strong id={`${sectionId}-gap-${itemIndex}-${gapIndex}`} hidden>{gap.answer}</strong>
+                    </>
+                  ))}
                   <p data-feedback aria-live="polite"></p>
                 </div>
               </section>
@@ -186,7 +194,9 @@ const sortActivity = practice?.sort;
                   <button class="text-link" type="button" data-check-order>Vérifier</button>
                   <button class="text-link" type="button" data-reset-order>Effacer</button>
                   <button class="text-link" type="button" data-open-theory-hint data-hint={item.hint}>Indice</button>
-                  <button class="text-link" type="button" data-show-order-answer hidden>Voir le corrigé</button>
+                  <button class="text-link" type="button" data-show-order-answer hidden aria-expanded="false"
+                    aria-controls={`${sectionId}-order-${index}`}>Voir le corrigé</button>
+                  <strong id={`${sectionId}-order-${index}`} lang="de" hidden>{item.answer}</strong>
                   <p data-feedback aria-live="polite"></p>
                 </div>
               </section>
@@ -306,6 +316,29 @@ const sortActivity = practice?.sort;
           updateScore();
         });
 
+        // Le modèle reste séparé de la réponse de l’élève et ne modifie jamais le score.
+        const correction = (button, threshold = 3) => {
+          const model = document.getElementById(button.getAttribute('aria-controls'));
+          const label = button.textContent.trim();
+          const mistakes = new Set();
+          const show = (expanded) => {
+            model.hidden = !expanded;
+            button.setAttribute('aria-expanded', String(expanded));
+            button.textContent = expanded ? label.replace('Voir', 'Masquer') : label;
+          };
+          button.addEventListener('click', () => show(model.hidden));
+          root.querySelector('[data-reset-theory-practice]').addEventListener('click', () => {
+            mistakes.clear();
+            show(false);
+            button.hidden = true;
+          });
+          return (answer, correct) => {
+            if (answer && !correct) mistakes.add(answer);
+            button.hidden = correct || mistakes.size < threshold;
+            if (button.hidden || !answer) show(false);
+          };
+        };
+
         root.querySelectorAll('[data-theory-gaps]').forEach((activity) => {
           const items = Array.from(activity.querySelectorAll('[data-gap-item]'));
           const score = activity.querySelector('[data-gap-score]');
@@ -314,70 +347,46 @@ const sortActivity = practice?.sort;
             if (score) score.textContent = `${correct} / ${items.length}`;
           };
           const accepted = (input) => String(input.dataset.answer ?? '').split('|').map(normalizeTheoryAnswer);
-          const primary = (input) => String(input.dataset.answer ?? '').split('|')[0] ?? '';
-
-          const checkItem = (item) => {
+          items.forEach((item) => {
             const inputs = Array.from(item.querySelectorAll('[data-gap-input]'));
             const feedback = item.querySelector('[data-feedback]');
-            const reveal = item.querySelector('[data-show-gap-answer]');
-            const complete = inputs.every((input) => normalizeTheoryAnswer(input.value));
-            if (!complete) {
-              item.dataset.state = 'wrong';
-              if (feedback) feedback.textContent = 'Complète la phrase avant de vérifier.';
-              if (reveal) reveal.hidden = true;
-              updateScore();
-              return;
-            }
+            const corrections = Array.from(item.querySelectorAll('[data-show-gap-answer]'), (button) => correction(button));
+            const checkItem = () => {
+              let complete = true;
+              let isCorrect = true;
+              inputs.forEach((input, index) => {
+                const answer = normalizeTheoryAnswer(input.value);
+                const ok = answer !== '' && accepted(input).includes(answer);
+                input.classList.toggle('is-correct', ok);
+                input.classList.toggle('is-wrong', !!answer && !ok);
+                input.setAttribute('aria-invalid', String(!!answer && !ok));
+                corrections[index](answer, ok);
+                if (!answer) complete = false;
+                if (!ok) isCorrect = false;
+              });
 
-            let isCorrect = true;
-            inputs.forEach((input) => {
-              const ok = accepted(input).includes(normalizeTheoryAnswer(input.value));
-              input.classList.toggle('is-correct', ok);
-              input.classList.toggle('is-wrong', !ok);
-              if (!ok) isCorrect = false;
-            });
-
-            item.dataset.state = isCorrect ? 'correct' : 'wrong';
-            if (feedback) {
-              feedback.textContent = isCorrect ? 'Correct.' : 'À corriger. Vérifie l’indice avant d’afficher le corrigé.';
+              item.dataset.state = isCorrect ? 'correct' : 'wrong';
+              feedback.textContent = isCorrect ? 'Correct.' : complete ? 'À corriger. Consulte l’indice et réessaie.' : 'Complète les réponses manquantes.';
               feedback.classList.toggle('is-correct', isCorrect);
               feedback.classList.toggle('is-wrong', !isCorrect);
-            }
-            if (reveal) reveal.hidden = false;
-            updateScore();
-          };
+              updateScore();
+            };
 
-          items.forEach((item) => {
-            item.querySelector('[data-check-gap]')?.addEventListener('click', () => checkItem(item));
-            item.querySelectorAll('[data-gap-input]').forEach((input) => {
+            item.querySelector('[data-check-gap]')?.addEventListener('click', checkItem);
+            inputs.forEach((input) => {
               input.addEventListener('input', () => {
                 input.classList.remove('is-correct', 'is-wrong');
+                input.removeAttribute('aria-invalid');
                 item.removeAttribute('data-state');
-                const feedback = item.querySelector('[data-feedback]');
-                if (feedback) feedback.textContent = '';
+                feedback.textContent = '';
                 updateScore();
               });
               input.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter') {
                   event.preventDefault();
-                  checkItem(item);
+                  checkItem();
                 }
               });
-            });
-            item.querySelector('[data-show-gap-answer]')?.addEventListener('click', () => {
-              item.querySelectorAll('[data-gap-input]').forEach((input) => {
-                input.value = primary(input);
-                input.classList.add('is-correct');
-                input.classList.remove('is-wrong');
-              });
-              item.dataset.state = 'correct';
-              const feedback = item.querySelector('[data-feedback]');
-              if (feedback) {
-                feedback.textContent = 'Corrigé affiché pour cette phrase.';
-                feedback.classList.add('is-correct');
-                feedback.classList.remove('is-wrong');
-              }
-              updateScore();
             });
           });
           updateScore();
@@ -423,8 +432,9 @@ const sortActivity = practice?.sort;
           items.forEach((item) => {
             const built = item.querySelector('[data-order-built]');
             const feedback = item.querySelector('[data-feedback]');
-            const reveal = item.querySelector('[data-show-order-answer]');
             const tokenButtons = Array.from(item.querySelectorAll('[data-order-token]'));
+            // Deux groupes ne permettent qu’un seul ordre incorrect.
+            const checkOrder = correction(item.querySelector('[data-show-order-answer]'), tokenButtons.length === 2 ? 1 : 3);
             let tokens = [];
 
             const render = () => {
@@ -443,14 +453,16 @@ const sortActivity = practice?.sort;
             });
 
             item.querySelector('[data-check-order]')?.addEventListener('click', () => {
-              const isCorrect = normalizeTheoryAnswer(tokens.join(' ')) === normalizeTheoryAnswer(item.dataset.answer);
+              const complete = tokens.length === tokenButtons.length;
+              const answer = complete ? normalizeTheoryAnswer(tokens.join(' ')) : '';
+              const isCorrect = complete && answer === normalizeTheoryAnswer(item.dataset.answer);
+              checkOrder(answer, isCorrect);
               item.dataset.state = isCorrect ? 'correct' : 'wrong';
               if (feedback) {
-                feedback.textContent = isCorrect ? 'Correct.' : 'À corriger : vérifie la place du verbe.';
+                feedback.textContent = isCorrect ? 'Correct.' : complete ? 'Vérifie la place du verbe, puis efface pour réessayer.' : 'Utilise tous les groupes avant de vérifier.';
                 feedback.classList.toggle('is-correct', isCorrect);
                 feedback.classList.toggle('is-wrong', !isCorrect);
               }
-              if (reveal) reveal.hidden = false;
               updateScore();
             });
 
@@ -462,22 +474,7 @@ const sortActivity = practice?.sort;
               });
               item.removeAttribute('data-state');
               if (feedback) feedback.textContent = '';
-              if (reveal) reveal.hidden = true;
-              render();
-              updateScore();
-            });
-
-            reveal?.addEventListener('click', () => {
-              tokens = String(item.dataset.answer ?? '').split(' ');
-              tokenButtons.forEach((button) => {
-                button.disabled = true;
-              });
-              item.dataset.state = 'correct';
-              if (feedback) {
-                feedback.textContent = 'Corrigé affiché.';
-                feedback.classList.add('is-correct');
-                feedback.classList.remove('is-wrong');
-              }
+              checkOrder('', false);
               render();
               updateScore();
             });
@@ -496,6 +493,7 @@ const sortActivity = practice?.sort;
           });
           root.querySelectorAll('input[data-gap-input]').forEach((input) => {
             input.value = '';
+            input.removeAttribute('aria-invalid');
             input.classList.remove('is-correct', 'is-wrong');
           });
           root.querySelectorAll('.is-correct, .is-wrong').forEach((element) => {
@@ -507,9 +505,6 @@ const sortActivity = practice?.sort;
           root.querySelectorAll('[data-feedback]').forEach((feedback) => {
             feedback.textContent = '';
             feedback.classList.remove('is-correct', 'is-wrong');
-          });
-          root.querySelectorAll('[data-show-gap-answer], [data-show-order-answer]').forEach((button) => {
-            button.hidden = true;
           });
           root.querySelectorAll('[data-order-built]').forEach((built) => {
             built.textContent = '';

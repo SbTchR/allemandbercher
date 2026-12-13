@@ -104,7 +104,7 @@ Les déclinaisons des adjectifs sont apprises en 10H.
 
 <div class="external-button-grid">
 <a href="http://www.lehrerlenz.de/lektion_18_adjektivdeklination.html" target="_blank" rel="noreferrer">lehrerlenz.de · exercice 1</a>
-<a href="https://mein-deutschbuch.de/grammatikuebungen-adjektivdeklination-1.html" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 2</a>
+<a href="https://mein-deutschbuch.de/grammatikuebungen-adjektivdeklination-1/" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 2</a>
 <a href="https://deutschlernerblog.de/uebungen-zur-adjektivdeklination-deutsch-a1-a2/" target="_blank" rel="noreferrer">deutschlernerblog.de · exercice 3</a>
 <a href="https://www.schubert-verlag.de/aufgaben/xg/xg05_15.htm" target="_blank" rel="noreferrer">Schubert · exercice 4</a>
 <a href="https://www.hueber.de/shared/uebungen/schritte-international/fset.php?Volume=4&amp;Lection=2&amp;Exercise=1&amp;SubExercise=1" target="_blank" rel="noreferrer">hueber.de · exercice 5</a>

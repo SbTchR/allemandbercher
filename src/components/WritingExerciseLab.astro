@@ -15,7 +15,7 @@ const exerciseSets = [
       { german: 'Nächste Woche fahren wir mit dem Zug nach Berlin.', french: 'La semaine prochaine, nous allons à Berlin en train.' },
       { german: 'Im Garten spielen die Kinder fröhlich mit dem Hund.', french: 'Dans le jardin, les enfants jouent joyeusement avec le chien.' },
       { german: 'Am Computer arbeitet er oft bis spät in die Nacht.', french: "Sur l'ordinateur, il travaille souvent tard dans la nuit." },
-      { german: 'Im Sommer liebe ich es, draußen im Park zu sein.', french: "En été, j'aime être dehors dans le parc." },
+      { german: 'Im Sommer schwimme ich im See.', french: 'En été, je nage dans le lac.' },
     ],
   },
   {
@@ -24,7 +24,7 @@ const exerciseSets = [
     description: 'Repère les groupes de mots et reconstruis une phrase plus complète.',
     tip: 'Cherche d’abord le sujet et le verbe conjugué, puis ajoute les compléments.',
     items: [
-      { german: 'Ich möchte heute Abend ins Kino gehen.', french: 'Je veux aller au cinéma ce soir.' },
+      { german: 'Ich möchte heute Abend ins Kino gehen.', french: 'J’aimerais aller au cinéma ce soir.' },
       { german: 'Wir können morgen zusammen Fußball spielen.', french: 'Nous pouvons jouer au football ensemble demain.' },
       { german: 'Er hat gestern eine Pizza gegessen.', french: 'Il a mangé une pizza hier.' },
       { german: 'Sie ist letzte Woche nach Berlin gefahren.', french: 'Elle est allée à Berlin la semaine dernière.' },
@@ -32,7 +32,7 @@ const exerciseSets = [
       { german: 'Peter macht jeden Tag sein Zimmer sauber.', french: 'Peter nettoie sa chambre tous les jours.' },
       { german: 'Ich habe meine Freunde gestern angerufen.', french: "J'ai appelé mes amis hier." },
       { german: 'Heute früh bin ich sehr früh aufgestanden.', french: 'Ce matin, je me suis levé très tôt.' },
-      { german: 'Wir möchten im Sommer ans Meer fahren.', french: 'Nous voulons aller à la mer cet été.' },
+      { german: 'Wir möchten im Sommer ans Meer fahren.', french: 'Nous aimerions aller à la mer cet été.' },
       { german: 'Er hat mir eine E-Mail geschrieben.', french: "Il m'a écrit un e-mail." },
     ],
   },
@@ -111,8 +111,8 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
       <p class="writing-exercise-description" data-writing-description>{exerciseSets[0].description}</p>
       <p class="writing-exercise-prompt"><strong>À traduire :</strong> <span data-writing-prompt>{exerciseSets[0].items[0].french}</span></p>
 
-      <div class="writing-answer-zone" aria-label="Ta phrase" data-writing-answer></div>
-      <div class="writing-word-bank" aria-label="Mots disponibles" data-writing-bank></div>
+      <div class="writing-answer-zone" role="group" aria-label="Ta phrase" data-writing-answer></div>
+      <div class="writing-word-bank" role="group" aria-label="Mots disponibles" data-writing-bank></div>
 
       <div class="writing-exercise-feedback" data-writing-feedback aria-live="polite"></div>
 
@@ -120,7 +120,7 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
         <button class="quest-launch-button writing-check-button" type="button" data-writing-check>Vérifier</button>
         <button class="text-link" type="button" data-writing-clear>Effacer</button>
         <button class="text-link" type="button" data-writing-hint>Indice</button>
-        <button class="text-link" type="button" data-writing-reveal hidden>Révéler la réponse</button>
+        <button class="text-link" type="button" data-writing-reveal hidden aria-controls="writing-solution" aria-expanded="false">Voir le corrigé</button>
         <button class="text-link" type="button" data-writing-previous>Phrase précédente</button>
         <button class="text-link" type="button" data-writing-next>Phrase suivante</button>
       </div>
@@ -133,7 +133,7 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
         <li>Place les groupes de temps et de lieu.</li>
         <li>Vérifie la fin de phrase: infinitif, participe passé ou verbe subordonné.</li>
       </ol>
-      <p data-writing-solution hidden></p>
+      <p id="writing-solution" data-writing-solution lang="de" hidden></p>
     </aside>
   </div>
 </section>
@@ -160,9 +160,10 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
     const previousButton = writingExercise.querySelector('[data-writing-previous]');
     const nextButton = writingExercise.querySelector('[data-writing-next]');
     const solved = new Set();
+    const attempts = exerciseSets.map(set => set.items.map(() => ({ selected: [], mistakes: new Set() })));
     let activeSetIndex = 0;
     let activeItemIndex = 0;
-    let selectedTokens = [];
+    let bankButtons = [];
 
     const normalize = (value) =>
       value
@@ -175,7 +176,7 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
     const currentSet = () => exerciseSets[activeSetIndex];
     const currentItem = () => currentSet().items[activeItemIndex];
     const currentAnswer = () => normalize(currentItem().german);
-    const tokenId = (index) => `${activeSetIndex}-${activeItemIndex}-${index}`;
+    const attempt = () => attempts[activeSetIndex][activeItemIndex];
 
     const shuffleTokens = (tokens) => {
       const mixed = [...tokens];
@@ -200,52 +201,63 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
       });
     };
 
-    const renderAnswer = () => {
-      if (!(answerZone instanceof HTMLElement)) return;
-      answerZone.innerHTML = '';
+    const placeholder = document.createElement('span');
+    placeholder.className = 'writing-answer-placeholder';
+    placeholder.textContent = 'Clique sur les mots dans le bon ordre.';
 
-      if (selectedTokens.length === 0) {
-        const empty = document.createElement('span');
-        empty.className = 'writing-answer-placeholder';
-        empty.textContent = 'Clique sur les mots dans le bon ordre.';
-        answerZone.append(empty);
-        return;
-      }
-
-      selectedTokens.forEach((token) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'writing-token writing-token-answer';
-        button.textContent = token.word;
-        button.addEventListener('click', () => {
-          selectedTokens = selectedTokens.filter((selected) => selected.id !== token.id);
-          renderAnswer();
-          renderWordBank();
-          resetFeedback();
-        });
-        answerZone.append(button);
+    const appendWord = (index) => {
+      const source = bankButtons[index];
+      source.disabled = true;
+      placeholder.remove();
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'writing-token writing-token-answer';
+      button.textContent = source.textContent;
+      button.setAttribute('aria-label', `Retirer « ${source.textContent} »`);
+      button.addEventListener('click', (event) => {
+        attempt().selected = attempt().selected.filter(id => id !== index);
+        button.remove();
+        if (!attempt().selected.length) answerZone.append(placeholder);
+        source.disabled = false;
+        if (event.detail === 0) source.focus();
+        resetFeedback();
       });
+      answerZone.append(button);
+    };
+
+    const renderAnswer = () => {
+      answerZone.replaceChildren(placeholder);
+      bankButtons.forEach(button => { button.disabled = false; });
+      attempt().selected.forEach(appendWord);
     };
 
     const renderWordBank = () => {
-      if (!(wordBank instanceof HTMLElement)) return;
-      wordBank.innerHTML = '';
-      const usedIds = new Set(selectedTokens.map((token) => token.id));
-      const words = currentAnswer().split(' ').map((word, index) => ({ id: tokenId(index), word }));
-      shuffleTokens(words).forEach((token) => {
+      bankButtons = currentAnswer().split(' ').map((word, index) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'writing-token';
-        button.textContent = token.word;
-        button.disabled = usedIds.has(token.id);
-        button.addEventListener('click', () => {
-          selectedTokens = [...selectedTokens, token];
-          renderAnswer();
-          renderWordBank();
+        button.lang = 'de';
+        button.textContent = word;
+        button.addEventListener('click', (event) => {
+          attempt().selected.push(index);
+          appendWord(index);
           resetFeedback();
+          if (event.detail === 0) {
+            let next = button.nextElementSibling;
+            while (next?.disabled) next = next.nextElementSibling;
+            (next ?? wordBank.querySelector('button:enabled') ?? checkButton).focus();
+          }
         });
-        wordBank.append(button);
+        return button;
       });
+      wordBank.replaceChildren(...shuffleTokens(bankButtons));
+    };
+
+    const showSolution = (open) => {
+      solution.hidden = !open;
+      solution.textContent = open ? currentItem().german : '';
+      revealButton.setAttribute('aria-expanded', String(open));
+      revealButton.textContent = open ? 'Masquer le corrigé' : 'Voir le corrigé';
     };
 
     const resetFeedback = () => {
@@ -254,39 +266,23 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
         feedback.textContent = '';
         feedback.className = 'writing-exercise-feedback';
       }
-      if (solution instanceof HTMLElement) {
-        solution.hidden = true;
-        solution.textContent = '';
-      }
-      if (revealButton instanceof HTMLButtonElement) {
-        revealButton.hidden = true;
-      }
+      showSolution(false);
+      revealButton.hidden = attempt().mistakes.size < 3;
     };
 
     const renderExercise = () => {
       const set = currentSet();
       const item = currentItem();
-      selectedTokens = [];
       if (setTitle) setTitle.textContent = set.title;
       if (progress) progress.textContent = `Phrase ${activeItemIndex + 1} / ${set.items.length}`;
       if (description) description.textContent = set.description;
       if (prompt) prompt.textContent = item.french;
       if (tip) tip.textContent = set.tip;
       updateTabs();
-      renderAnswer();
       renderWordBank();
+      renderAnswer();
       resetFeedback();
       updateScore();
-    };
-
-    const showSolution = () => {
-      if (solution instanceof HTMLElement) {
-        solution.hidden = false;
-        solution.innerHTML = `<strong>Réponse :</strong> ${currentItem().german}`;
-      }
-      if (revealButton instanceof HTMLButtonElement) {
-        revealButton.hidden = true;
-      }
     };
 
     tabs.forEach((tab) => {
@@ -299,45 +295,39 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
     });
 
     checkButton?.addEventListener('click', () => {
-      const userAnswer = normalize(selectedTokens.map((token) => token.word).join(' '));
+      const { selected, mistakes } = attempt();
+      const userAnswer = normalize(selected.map(index => bankButtons[index].textContent).join(' '));
+      const complete = selected.length === bankButtons.length;
       const isCorrect = userAnswer === currentAnswer();
+      if (complete && !isCorrect) mistakes.add(userAnswer);
+      revealButton.hidden = isCorrect || mistakes.size < 3;
       writingExercise.classList.toggle('is-correct', isCorrect);
       writingExercise.classList.toggle('is-wrong', !isCorrect);
 
       if (feedback) {
         feedback.className = `writing-exercise-feedback ${isCorrect ? 'is-correct' : 'is-wrong'}`;
-        feedback.textContent = isCorrect
-          ? 'Correct. La phrase est bien construite.'
-          : 'Pas encore. Tu peux corriger ou révéler la réponse si tu es bloqué.';
+        if (isCorrect) feedback.textContent = 'Correct. La phrase est bien construite.';
+        else if (!complete) feedback.textContent = 'Place tous les mots avant de vérifier.';
+        else if (mistakes.size < 3) feedback.textContent = `Essai ${mistakes.size} sur 3. Vérifie la place du verbe et essaie un autre ordre.`;
+        else feedback.textContent = 'Essaie encore ou consulte le corrigé de cette phrase.';
       }
 
       if (isCorrect) {
         solved.add(itemKey());
         updateScore();
-        if (revealButton instanceof HTMLButtonElement) {
-          revealButton.hidden = true;
-        }
-      } else if (revealButton instanceof HTMLButtonElement) {
-        revealButton.hidden = false;
+        showSolution(false);
       }
     });
 
     clearButton?.addEventListener('click', () => {
-      selectedTokens = [];
+      attempt().selected = [];
       renderAnswer();
-      renderWordBank();
       resetFeedback();
     });
 
     hintButton?.addEventListener('click', () => {
-      const firstTokens = currentAnswer()
-        .split(' ')
-        .slice(0, 2)
-        .map((word, index) => ({ id: tokenId(index), word }));
-
-      selectedTokens = firstTokens;
+      attempt().selected = [0, 1];
       renderAnswer();
-      renderWordBank();
       resetFeedback();
 
       if (feedback) {
@@ -347,7 +337,7 @@ const totalItemCount = exerciseSets.reduce((count, set) => count + set.items.len
     });
 
     revealButton?.addEventListener('click', () => {
-      showSolution();
+      if (!revealButton.hidden) showSolution(solution.hidden);
     });
 
     previousButton?.addEventListener('click', () => {

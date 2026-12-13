@@ -44,6 +44,6 @@ La subordonnée compte comme une place : le verbe de la principale suit la virgu
 ## Pour continuer
 
 <div class="external-button-grid">
-<a href="https://mein-deutschbuch.de/grammatikuebungen-konjunktionen.html" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 1</a>
+<a href="https://mein-deutschbuch.de/grammatikuebungen-konjunktionen/" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 1</a>
 <a href="https://deutsch.lingolia.com/de/grammatik/satzbau/konjunktionen/uebungen" target="_blank" rel="noreferrer">Lingolia · exercice 2</a>
 </div>

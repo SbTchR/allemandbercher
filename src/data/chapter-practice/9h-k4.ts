@@ -99,6 +99,7 @@ export const chapterFourPractice: ChapterPart[] = [
         ],
         note: 'Dans une date écrite en chiffres, le point après le jour marque le nombre ordinal.',
       }],
+      links: [{ label: 'Les dates et les rangs', href: '/theorie/grammaire/dates-et-rangs/' }],
     },
     exercise: {
       title: 'Le calendrier du groupe',
@@ -169,17 +170,17 @@ export const chapterFourPractice: ChapterPart[] = [
             'Ich',
             { text: 'lade', label: 'Verbe', tone: 'verb' },
             'dich zu meiner Party',
-            { text: 'ein.', label: 'Particule', tone: 'verb' },
+            { text: 'ein.', label: 'Particule', tone: 'tail' },
           ] },
           { label: 'Donner l’heure du début', cells: [
             'Die Feier',
             { text: 'fängt', label: 'Verbe', tone: 'verb' },
             'um vier',
-            { text: 'an.', label: 'Particule', tone: 'verb' },
+            { text: 'an.', label: 'Particule', tone: 'tail' },
           ] },
         ], note: 'Dans ces phrases au présent, le verbe conjugué vient en deuxième position et la particule à la fin.' },
       ],
-      links: [{ label: 'La place du verbe', href: '/theorie/syntaxe/la-place-du-verbe-principal/' }],
+      links: [{ label: 'Les verbes à particule séparable', href: '/theorie/conjugaison/verbes-separables/' }, { label: 'La place du verbe', href: '/theorie/syntaxe/la-place-du-verbe-principal/' }],
     },
     exercise: {
       title: 'Les messages d’Amira',
@@ -410,7 +411,7 @@ export const chapterFourPractice: ChapterPart[] = [
             { text: 'ich', label: 'Sujet', tone: 'nominative' }, 'Musik', { text: 'hören.', label: 'Fin · Infinitif', tone: 'verb' },
           ] },
           { label: 'Verbe à particule', cells: ['Am Feiertag', { text: 'muss', tone: 'verb' }, 'ich nicht früh',
-            { text: 'aufstehen.', label: 'Infinitif', tone: 'verb' }] },
+            { text: 'aufstehen.', label: 'Infinitif', tone: 'tail' }] },
         ], note: 'À l’infinitif, la particule de aufstehen reste attachée.' },
       ],
       links: [
@@ -489,7 +490,7 @@ export const chapterFourPractice: ChapterPart[] = [
         rows: [
           { label: 'L’heure du début', cells: [
             { text: 'Wann', label: 'Mot interrogatif', tone: 'time' }, { text: 'fängt', label: 'Verbe', tone: 'verb' },
-            'der Film', { text: 'an?', label: 'Particule', tone: 'verb' },
+            'der Film', { text: 'an?', label: 'Particule', tone: 'tail' },
           ] },
           { label: 'Qui ?', cells: [
             { text: 'Wer', label: 'Mot interrogatif et sujet', tone: 'nominative' }, { text: 'kommt', label: 'Verbe', tone: 'verb' }, 'ins Kino?',

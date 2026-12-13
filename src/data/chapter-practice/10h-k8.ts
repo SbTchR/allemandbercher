@@ -131,8 +131,8 @@ export const chapterTenEightPractice: ChapterPart[] = [
           { answer: 'gewinnt', hint: 'Mila remporte un prix. Le sujet est singulier.' },
         ] },
         { cue: 'Indique le métier que Mila exerce comme chanteuse. Conjugue werden et écris le nom du métier.', sentence: 'Mila ___ ___.', gaps: [
-          { answer: 'wird', hint: 'Avec sie, werden donne wird.' },
-          { answer: 'Sängerin', hint: 'Le nom Sänger donne Sängerin au féminin.' },
+          { answer: 'wird', hint: 'Mila correspond à sie au singulier. Le e du radical devient i et la forme se termine par d.' },
+          { answer: 'Sängerin', hint: 'Ajoute la marque du féminin au nom de métier Sänger.' },
         ] },
         { cue: 'Quel est le projet de Noé ? Écris « devenir réalisateur de films » après will.', sentence: 'Noé will ___.', gaps: [
           { answer: 'Filmregisseur werden', hint: 'Le nom du métier précède l’infinitif werden.', variants: ['Regisseur werden'] },

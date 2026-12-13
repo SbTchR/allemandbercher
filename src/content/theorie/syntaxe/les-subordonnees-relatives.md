@@ -52,7 +52,7 @@ La relative précise un nom. Elle est encadrée de **virgules** et son verbe con
 ## Pour continuer
 
 <div class="external-button-grid">
-<a href="https://mein-deutschbuch.de/grammatikuebungen-relativsaetze.html" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 1</a>
+<a href="https://mein-deutschbuch.de/grammatikuebungen-relativsaetze/" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 1</a>
 <a href="https://deutsch.lingolia.com/de/grammatik/satzbau/relativsaetze/uebungen" target="_blank" rel="noreferrer">Lingolia · exercice 2</a>
 <a href="http://lerngrammatik.de/uebung_satz_relativsatz_1.htm" target="_blank" rel="noreferrer">Lerngrammatik · exercice 3</a>
 <a href="https://www.schubert-verlag.de/aufgaben/xg/xg09_04.htm" target="_blank" rel="noreferrer">Schubert · exercice 4</a>

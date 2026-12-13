@@ -454,11 +454,11 @@ export const chapterSevenPractice: ChapterPart[] = [
         { cue: 'Pour le rendez-vous de 16 h, Mira est arrivée à 16 h 20. Utilise le contraire de pünktlich.', sentence: 'Heute ist Mira ___. Sie kommt zwanzig Minuten zu spät.', gaps: [
           { answer: 'unpünktlich', hint: 'Ajoute le préfixe de sens contraire à pünktlich.' },
         ] },
-        { cue: 'Nino a peur de parler devant la classe, mais il se lance. Écris le contraire de feige.', sentence: 'Nino spricht trotzdem vor der Klasse. Das ist ___.', gaps: [
+        { cue: 'Nino a peur de parler devant la classe, mais il se lance. Écris le contraire de feige.', sentence: 'Nino hat Angst, aber er spricht vor der Klasse. Das ist ___.', gaps: [
           { answer: 'mutig', hint: 'Dans cette paire, le contraire se forme avec un autre mot que feige.' },
         ] },
         { cue: 'Lise fait toujours rire ses camarades. Utilise l’adjectif du chapitre.', sentence: 'Ich muss immer lachen, wenn Lise erzählt. Sie ist ___.', gaps: [
-          { answer: 'lustig', variants: ['witzig'], hint: 'Le premier verbe de la phrase, lachen, t’aide à retrouver l’adjectif qui signifie « drôle ».' },
+          { answer: 'lustig', variants: ['witzig'], hint: 'Le verbe lachen t’aide à retrouver l’adjectif qui signifie « drôle ».' },
         ] },
         { cue: 'Yan explique les règles à tout le monde et les applique de la même manière. Complète avec le contraire de unfair.', sentence: 'Für alle gelten dieselben Regeln. Yan spielt ___.', gaps: [
           { answer: 'fair', hint: 'Enlève le préfixe de sens contraire de unfair.' },
@@ -470,10 +470,10 @@ export const chapterSevenPractice: ChapterPart[] = [
           { answer: 'Die meisten', hint: 'C’est la formule du rappel pour parler du groupe qui a le plus de réponses.' },
           { answer: 'ehrlich', hint: 'Choisis la qualité dont le pourcentage est le plus élevé dans les résultats.' },
         ] },
-        { cue: 'Quel pourcentage a choisi geduldig ? Donne seulement le nombre.', sentence: '___ Prozent finden es wichtig, dass Freunde geduldig sind.', gaps: [
+        { cue: 'Quel pourcentage a choisi geduldig ? Donne seulement le nombre.', sentence: '___ Prozent sagen: «Ein Freund muss geduldig sein.»', gaps: [
           { answer: '25', variants: ['fünfundzwanzig'], hint: 'Repère le pourcentage à côté de geduldig.' },
         ] },
-        { cue: 'Quelle qualité est la moins citée dans le sondage ?', sentence: 'Nur fünf Prozent finden es wichtig, dass ihre Freunde ___ sind.', gaps: [
+        { cue: 'Quelle qualité est la moins citée dans le sondage ?', sentence: 'Nur fünf Prozent sagen: «Ein Freund muss ___ sein.»', gaps: [
           { answer: 'sportlich', hint: 'Cherche dans les résultats la qualité associée au plus petit chiffre.' },
         ] },
         { cue: 'Applique le modèle avec weil. Reprends l’adjectif qui convenait à Lea et forme la fin de la phrase.', sentence: 'Ich mag Lea, weil sie ___.', gaps: [
@@ -505,7 +505,7 @@ export const chapterSevenPractice: ChapterPart[] = [
         { label: 'Formuler un conseil', rows: [
           { label: 'Donner une possibilité', cells: [
             'Du', { text: 'kannst', label: 'Modal', tone: 'verb' },
-            'am Mittwoch', { text: 'mitkommen.', label: 'Infinitif', tone: 'verb' },
+            'am Mittwoch', { text: 'mitkommen.', label: 'Infinitif', tone: 'tail' },
           ] },
           { label: 'Inviter à essayer', cells: [
             { text: 'Komm', label: 'Impératif', tone: 'verb' }, 'doch mal ins Jugendzentrum!',
@@ -525,7 +525,7 @@ export const chapterSevenPractice: ChapterPart[] = [
         { label: 'Lio · Frage', text: 'Ich bin seit drei Wochen in einer neuen Klasse. Hier kenne ich noch niemanden. Ich klettere gern. Wie kann ich Leute kennenlernen?' },
         { label: 'Mina · Antwort', text: 'Komm doch mal in die Kletterhalle. Am Dienstag trainieren wir dort. Du kannst mitmachen.' },
         { label: 'Anis · Antwort', text: 'Mach doch deiner Sitznachbarin ein Kompliment. Sag zum Beispiel: «Dein Schal steht dir gut.» Dann könnt ihr zusammen in die Pause gehen.' },
-        { label: 'Nora · Antwort', text: 'Frag die anderen, ob sie Hilfe brauchen. Vielleicht versteht jemand eine Aufgabe in Mathe. Kannst du dann helfen?' },
+        { label: 'Nora · Antwort', text: 'Frag die anderen: «Braucht ihr Hilfe?» Vielleicht ist eine Aufgabe in Mathe schwer. Kannst du dann helfen?' },
       ],
       items: [
         { cue: 'Depuis combien de temps Lio est-il dans sa nouvelle classe ? Reprends la durée.', sentence: 'Lio ist seit ___ in seiner neuen Klasse.', gaps: [

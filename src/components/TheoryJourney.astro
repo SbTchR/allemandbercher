@@ -164,7 +164,8 @@ const { topic, lesson, embeddedPractice } = Astro.props;
 
   // Les liens des chapitres peuvent cibler un atelier de la fiche détaillée.
   function openReference() {
-    const target = document.getElementById(location.hash.slice(1));
+    // Le navigateur décode aussi les ancres accentuées, comme « prétérit ».
+    const target = document.querySelector(':target');
     if (!target?.closest('[data-extra]')) return;
     for (let parent = target.parentElement; parent; parent = parent.parentElement) {
       if (parent instanceof HTMLDetailsElement) parent.open = true;

@@ -1,6 +1,6 @@
 ---
 title: "K1 - Die neue Schule"
-description: "Ancienne fiche conservée pour compatibilité; utiliser la page principale du Kapitel 1."
+description: "Retrouve les activités et le défi phrases du premier chapitre de 9H."
 section: "exercices"
 level: "9H"
 category: "general"
@@ -30,4 +30,4 @@ primaryAction:
   src: "/embeds/exercices/9h-kap-1-die-neue-schule-phrases.html"
 ---
 
-<p>Cette fiche est un doublon technique. La fiche publiée dans la navigation est <a href="../kap-1-die-neue-schule/">K1 - Die neue Schule</a>.</p>
+<p>Les exercices ont changé d’adresse. <a href="../kap-1-die-neue-schule/">Ouvrir le chapitre 1 · Die neue Schule</a></p>

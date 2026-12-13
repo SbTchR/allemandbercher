@@ -408,7 +408,7 @@ export const chapterFivePractice: ChapterPart[] = [
             'Ich',
             { text: 'möchte', label: 'Verbe conjugué', tone: 'verb' },
             'dort',
-            { text: 'surfen.', label: 'Infinitif', tone: 'verb' },
+            { text: 'surfen.', label: 'Infinitif', tone: 'tail' },
           ] },
           { label: 'Autre possibilité', cells: ['Ich fahre nach Hamburg. Ich möchte dort ein Konzert hören.'] },
         ], note: 'Dort reprend le lieu cité dans la première phrase.' },

@@ -45,7 +45,7 @@ Place **um / ohne / (an)statt** après la virgule et **zu** juste avant l’infi
 <a href="https://deutsch.lingolia.com/de/grammatik/satzbau/nebensaetze/infinitivsaetze/uebungen" target="_blank" rel="noreferrer">Lingolia · exercice 1</a>
 <a href="https://www.schubert-verlag.de/aufgaben/xg/xg11_02.htm" target="_blank" rel="noreferrer">Schubert · exercice 2</a>
 <a href="https://sprachekulturkommunikation.com/ergaenzungsaetze-infinitivsaetze-mit-zu-tipps-und-beispielsaetze/" target="_blank" rel="noreferrer">sprachekulturkommunikation.com · exercice 3</a>
-<a href="https://mein-deutschbuch.de/grammatikuebungen-infinitivsaetze.html" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 4</a>
+<a href="https://mein-deutschbuch.de/grammatikuebungen-infinitivsaetze/" target="_blank" rel="noreferrer">Mein Deutschbuch · exercice 4</a>
 <a href="https://deutsch.lingolia.com/de/grammatik/verben/infinitiv/uebungen" target="_blank" rel="noreferrer">Lingolia · exercice 5</a>
 <a href="http://lernox.de/lernmaterial/infinitivsaetze-mit-oder-ohne-zu-rsr1535" target="_blank" rel="noreferrer">lernox.de · exercice 6</a>
 <a href="https://schulminator.com/community/germanikus/128" target="_blank" rel="noreferrer">schulminator.com · exercice 7</a>

@@ -1,5 +1,20 @@
 // Additional working resources from the original site, checked on 6 September 2026.
 export const lessonResources: Record<string, { label: string; url: string }[]> = {
+  "conjugaison/verbes-separables": [
+    { label: "9H K1 · Consignes", url: "/exercices/9h/kap-1-die-neue-schule/#consignes" },
+    { label: "9H K4 · Invitations", url: "/exercices/9h/kap-4-alles-gute/#einladung" },
+    { label: "9H K8 · Ranger sa chambre", url: "/exercices/9h/kap-8-bei-uns-zu-hause/#aufraeumen" },
+  ],
+  "grammaire/dates-et-rangs": [
+    { label: "9H K4 · Anniversaires", url: "/exercices/9h/kap-4-alles-gute/#geburtstagskalender" },
+    { label: "10H K2 · Classements", url: "/exercices/10h/k2-fit-und-sportlich/#statistik" },
+    { label: "11H K7 · Dates historiques", url: "/exercices/11h/k7-so-war-es-so-ist-es-jetzt/#datum" },
+  ],
+  "grammaire/verbes-a-preposition": [
+    { label: "11H K6 · Prépositions et cas", url: "/exercices/11h/k6-wir-tun-was/#verben" },
+    { label: "11H K8 · Questions", url: "/exercices/11h/k8-wie-gehts-weiter/#fragen" },
+    { label: "11H K8 · Album de classe", url: "/exercices/11h/k8-wie-gehts-weiter/#album" },
+  ],
   "grammaire/les-cas-theorie-de-base": [
     {
       "label": "Hueber : choisir le cas",
@@ -29,7 +44,7 @@ export const lessonResources: Record<string, { label: string; url: string }[]> =
   "grammaire/les-pronoms-personnels": [
     {
       "label": "Pronoms : exercices guidés",
-      "url": "https://mein-deutschbuch.de/grammatikuebungen-personalpronomen.html"
+      "url": "https://mein-deutschbuch.de/grammatikuebungen-personalpronomen/"
     },
     {
       "label": "Pronoms : texte à compléter 1",

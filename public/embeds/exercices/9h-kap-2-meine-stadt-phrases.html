@@ -9,7 +9,7 @@
 <body>
     <div class="exercise-container">
         <h1>Phrases à bien connaître</h1>
-        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Tu as trois essais par phrase.</p>
+        <p>Remets les mots dans le bon ordre. Sélectionne un mot pour l’ajouter ou le retirer. Après trois erreurs différentes sur une phrase, tu peux afficher son corrigé.</p>
 
         <div id="exercises">
             <!-- Les phrases seront insérées ici dynamiquement -->
@@ -20,6 +20,7 @@
             <p>🥇Réussies du premier coup : <span id="score-first">0</span></p>
             <p>🥈Réussies au deuxième coup : <span id="score-second">0</span></p>
             <p>🥉Réussies au troisième coup : <span id="score-third">0</span></p>
+            <p>Réussies en quatre essais ou plus : <span id="score-later">0</span></p>
         </div>
     </div>
 
@@ -56,15 +57,13 @@
             { german: ["Es gibt viele Sehenswürdigkeiten in meiner Stadt."], french: "Il y a beaucoup de monuments dans ma ville." },
             { german: ["Die Luft in meiner Stadt ist sauber."], french: "L'air dans ma ville est propre." },
             { german: ["Mein Schulweg dauert 20 Minuten."], french: "Mon trajet pour aller à l'école dure 20 minutes." },
-            { german: ["Morgens fahre ich mit dem Bus, nachmittags zu Fuß."], french: "Le matin, je prends le bus, l'après-midi je vais à pied." },
+            { german: ["Morgens fahre ich mit dem Bus, nachmittags gehe ich zu Fuss."], french: "Le matin, je prends le bus, l'après-midi je vais à pied." },
             { german: ["Der Weg zur Schule ist sicher."], french: "Le chemin vers l'école est sûr." },
             { german: ["Ich gehe an der Kirche vorbei und dann nach rechts."], french: "Je passe devant l'église et tourne ensuite à droite." },
             { german: ["Wo wohnst du? Ich wohne in der Stadtmitte."], french: "Où habites-tu ? J'habite dans le centre-ville." },
             { german: ["Was gibt es in deiner Stadt?"], french: "Qu'y a-t-il dans ta ville ?" },
             { german: ["Gibt es einen Spielplatz in der Nähe?"], french: "Y a-t-il une aire de jeux à proximité ?" },
             { german: ["Kannst du mir den Weg zum Bahnhof zeigen?"], french: "Peux-tu me montrer le chemin vers la gare ?" },
-            { german: [""], french: "" },
-            
         ];
     </script>
     <script src="./phrases.js"></script>
