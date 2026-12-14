@@ -7,7 +7,7 @@ import { withBase } from '../lib/paths';
   <section class="hero home-hero">
     <div class="home-hero-copy">
       <h1>Allemand<wbr />bercher<span>.ch</span></h1>
-      <p>Des ressources pour apprendre l’allemand, de la 9H à la 11H, tous niveaux confondus.</p>
+      <p>Des ressources pour réviser l’allemand, de la 9H à la 11H.</p>
     </div>
     <div
       class="home-map"
@@ -18,15 +18,14 @@ import { withBase } from '../lib/paths';
 
   <section class="content-band home-main-panel" aria-labelledby="home-routes-title">
     <div class="home-section-head">
-      <p class="home-section-label">Carte de départ</p>
-      <h2 id="home-routes-title">Choisis ta prochaine étape</h2>
-    </div>
+      <p class="home-section-label">Départ</p>
+          </div>
 
     <div class="quest-grid">
       <a class="quest-card" href={withBase('/conseils/')}>
         <span class="quest-rank" aria-hidden="true">01</span>
         <span class="quest-title">Conseils</span>
-        <span class="quest-copy">Trouve des conseils pour préparer les tests.</span>
+        <span class="quest-copy">Pour préparer les tests.</span>
         <span class="quest-action">Ouvrir la piste</span>
       </a>
 
@@ -34,7 +33,7 @@ import { withBase } from '../lib/paths';
         <span class="quest-rank" aria-hidden="true">02</span>
         <span class="quest-title">Exercices</span>
         <span class="quest-copy">
-          Exerce-toi en ligne avec des exercices interactifs auto-corrigés pour chaque chapitre vu en classe.
+          Exercices interactifs auto-corrigés pour chaque chapitre. <br> Pas à pas.
         </span>
         <span class="quest-action">S'entraîner</span>
       </a>
@@ -43,7 +42,7 @@ import { withBase } from '../lib/paths';
         <span class="quest-rank" aria-hidden="true">03</span>
         <span class="quest-title">Théorie</span>
         <span class="quest-copy">
-          Observe les exemples, mémorise les formes et entraîne-toi à écrire des phrases.
+          Explications des sujets de grammaire, syntaxe et conjugaison. <br> Exercices interactifs pour s'entrainer.
         </span>
         <span class="quest-action">Consulter</span>
       </a>
@@ -52,7 +51,7 @@ import { withBase } from '../lib/paths';
         <span class="quest-rank" aria-hidden="true">04</span>
         <span class="quest-title">Vocabulaire</span>
         <span class="quest-copy">
-          Retrouve les pages du Wort-Schatz et révise les mots du chapitre avec des jeux.
+          Révise les mots avec des jeux. <br> Conseils et applications utiles.
         </span>
         <span class="quest-action">Réviser</span>
       </a>
@@ -62,16 +61,14 @@ import { withBase } from '../lib/paths';
       <div class="info-panel warning-panel">
         <h3>À garder en tête</h3>
         <p>
-          Certains exercices sur d'autres sites peuvent ne pas être adapté à ton niveau.
+          Certains exercices sur d'autres sites peuvent ne pas être adapté à ton niveau. Essaie en t'aidant d'un  <a href="http://www.leo.org/" rel="noreferrer" target="_blank">dictionnaire en ligne</a> ou choisi un autre exercice.
         </p>
       </div>
 
       <div class="info-panel tool-panel">
-        <h3>Équipement utile</h3>
+        <h3>Avertissement</h3>
         <p>
-          Pense à utiliser un
-          <a href="http://www.leo.org/" rel="noreferrer" target="_blank">dictionnaire en ligne</a>
-          pour vérifier le sens d’un mot.
+          Ce site a été créé en grande partie avec une IA, il peut donc y avoir des imprécisions ou des explications peu claires. Il est progressivement amélioré manuellement, mais cela prend du temps...
         </p>
       </div>
     </div>
