@@ -42,6 +42,18 @@ const backgroundStyle = `--map-image:url('${withBase(`/maps/${backgroundMap}.web
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <title>{pageTitle}</title>
+    {import.meta.env.PROD && Astro.site?.hostname === 'www.allemandbercher.ch' && (
+      <script
+        is:inline
+        defer
+        src="https://cloud.umami.is/script.js"
+        data-website-id="42eaf9d0-0689-4e01-88c4-fc6c2ca45833"
+        data-domains="www.allemandbercher.ch"
+        data-exclude-search="true"
+        data-exclude-hash="true"
+        data-do-not-track="true"
+      ></script>
+    )}
   </head>
   <body data-background-map={backgroundMap} style={backgroundStyle}>
     <Nav />
